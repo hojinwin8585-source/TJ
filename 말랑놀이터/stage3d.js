@@ -353,7 +353,7 @@ function game(id,def){
   };
 }
 
-M.T3={on,under,supported,open,close,game,games:GAMES,clay,tex,S,SHAPE,snd,E,V3,TH,mesh,geo,clamp,lerp,
+M.T3={on,under,center:o=>center(o).clone(),supported,open,close,game,games:GAMES,clay,tex,S,SHAPE,snd,E,V3,TH,mesh,geo,clamp,lerp,
   get G(){return G},get canvas(){return canvas},
   /* what the hand should do right now, in page pixels (used by the automatic player in tests/) */
   probe(){if(!G)return null;const s=G.step,r=canvas.getBoundingClientRect(),f=o=>{if(!o)return null;const c=G.screen(center(o));return[c[0]+r.left,c[1]+r.top]};
