@@ -176,7 +176,9 @@ function display(cat,def,color){
   q.feet[0].position.x=-.24;q.feet[1].position.x=.24;const w=wear(q,cat,def,color);
   const [y,k]={dress:[.1,1],hair:[.15,1.05],shoes:[-.1,1.9],crown:[-.15,1.45],hand:[-.35,1.25],back:[.35,.85]}[cat];h.position.y=y;h.scale.setScalar(k);o.userData.w=w;return o;
 }
-M.P3={DRESS,HAIR,SHOES,CROWN,HAND,BACK,CAT,wear,display,bow};
+/* where each piece goes on a doll (d.q) */
+function sockets(d){d.skirt=S.group([0,0,0],d.socket.dress);d.q={dress:d.socket.dress,skirt:d.skirt,armL:d.armL,armR:d.armR,hair:d.socket.hair,crown:d.socket.crown,back:d.socket.back,handR:d.socket.handR,legs:d.legs,feet:d.socket.feet};return d}
+M.P3={sockets,DRESS,HAIR,SHOES,CROWN,HAND,BACK,CAT,wear,display,bow};
 
 T.game('princess3d',{name:'공주 옷방',en:'Princess room',max:5,look:{sky:['#F1DDEB','#FBF3EA'],top:0xFFF6FB,ground:0xF0D0D8},
   build(g){
@@ -188,8 +190,7 @@ T.game('princess3d',{name:'공주 옷방',en:'Princess room',max:5,look:{sky:['#
     g.react(mir,()=>{snd.sparkle();g.puff('spark',mir,{n:6,spread:.9,size:.1})});
     /* stand on the right with three big hooks */
     const bar=S.group([4.3,0,-.6],g.roomG);S.cyl(.09,.09,6.4,clay('#E9BFA0'),[0,5.55,0],{to:bar,r:[0,0,PI/2]});for(const x of[-3.1,3.1]){S.cyl(.1,.1,5.5,clay('#E9BFA0'),[x,2.75,0],{to:bar});S.ball(.2,gold(),[x,5.55,0],{to:bar})}
-    g.doll=C.doll(g,{at:[-.9,.36,0],s:1.22});const d=g.doll;d.skirt=S.group([0,0,0],d.socket.dress);
-    d.q={dress:d.socket.dress,skirt:d.skirt,armL:d.armL,armR:d.armR,hair:d.socket.hair,crown:d.socket.crown,back:d.socket.back,handR:d.socket.handR,legs:d.legs,feet:d.socket.feet};
+    g.doll=C.doll(g,{at:[-.9,.36,0],s:1.22});const d=g.doll;sockets(d);
     d.on={};g.toto=C.animal(g,'bunny',{at:[-4.5,0,1.4],s:.66,ry:.5});
     /* skirts and wings follow a little late */
     let ry=0,vel=0;g.upd.add((dt,t)=>{const w=d.root.rotation.y-ry;ry=d.root.rotation.y;vel=lerp(vel,clamp(w/dt,-8,8),.12);d.skirt.rotation.y=-vel*.05;const f=1+Math.min(.14,Math.abs(vel)*.025);d.skirt.scale.set(f,1-(f-1)*.6,f);d.socket.hair.rotation.y=-vel*.03;d.socket.back.children.forEach(c=>{if(c.userData.wing)c.rotation.y=c.userData.wing*(.35+Math.sin(t*(d.dancing?7:2.4))*(d.dancing?.4:.14))})});

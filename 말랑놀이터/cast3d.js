@@ -119,7 +119,8 @@ function doll(g,o={}){
   const root=new TH.Group(),sk=clay(o.skin||SKIN,{rim:.35}),ink=clay('#33231D',{rough:.18,env:1.4,rim:0}),white=clay('#FFFFFF',{rough:.3,glow:'#FFFFFF',glowI:.35,rim:0}),slip=clay('#FFFFFF');
   const bodyG=S.group([0,0,0],root);
   const legs=[-1,1].map(s=>{const l=S.group([.21*s,1.15,0],root);S.caps(.13,.72,sk,[0,-.5,0],{to:l});const f=S.group([0,-1.02,.06],l);const toe=S.ball(1,sk,[0,0,.03],{to:f,s:[.14,.1,.22]});f.userData.bare=toe;l.userData.foot=f;return l});
-  const body=S.lathe('torso',[[0,0],[.34,0],[.3,.3],[.26,.5],[.32,.8],[.3,.98],[.14,1.1],[0,1.12]],sk,[0,1.15,0],{to:bodyG,s:[1,1,.8]});
+  /* the body itself is a white under-dress: whatever happens to the dress on top, she is never undressed */
+  const body=S.lathe('torso',[[0,-.1],[.3,-.1],[.35,0],[.31,.3],[.27,.5],[.33,.8],[.31,.9],[.24,.96],[0,.96]],slip,[0,1.15,0],{to:bodyG,s:[1,1,.8]});S.lathe('chest',[[.2,.8],[.3,.86],[.29,.98],[.14,1.1],[0,1.12]],sk,[0,0,0],{to:body});
   const slipG=S.group([0,0,0],bodyG);S.lathe('slip',[[.0,.9],[.3,.88],[.33,.7],[.28,.42],[.5,-.1],[.56,-.16],[.5,-.16]],slip,[0,1.15,0],{to:slipG,s:[1,1,.86]});
   S.cyl(.11,.13,.24,sk,[0,2.3,0],{to:bodyG});
   const head=S.group([0,2.98,0],bodyG);S.ball(1,sk,[0,0,0],{to:head,s:[.72,.7,.66]});
