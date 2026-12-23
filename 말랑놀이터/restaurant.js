@@ -26,7 +26,7 @@ const HEAD_PX=(SHELL.header||{}).heightPx||72,BACK_PX=Math.max(64,num(((RULES.sa
 const TRAY_R=(SHELL.tray||{}).heightRatio||[.18,.22],STAGE_R=(SHELL.stage||{}).heightRatio||[.6,.66];
 const BRIDGE_MS=Math.round(num(((RULES.doNotPressToSkip||{}).replace||{})['다음 ▶'],0,1.5)*1000);
 const TAP_LOCK=TOUCH.tapLockMs||1200;
-const COV=Object.assign({doneAt:.85,radiusRatio:.16},(((CF.games||{}).petsalon||{}).tools||{}).coverage||{});
+const COV=Object.assign({doneAt:.4,radiusRatio:.16},(((CF.games||{}).petsalon||{}).tools||{}).coverage||{});
 const MISS=(VO.onWrongPlace||[{ko:'여기야, 여기!',en:'Right here!'}]).map(m=>[m.ko,m.en]);
 const PRAISE=VO.praise||[{ko:'잘했어!',en:'Good job!'}];
 const LV=GC.levels&&GC.levels.length?GC.levels:[{level:1,new:'호텔 아침 식사, 재료 카드 2장'}];
@@ -38,10 +38,10 @@ const stepOf=(m,i)=>((MENUS.find(x=>x.id===m)||{}).steps||[])[i]||'';
 const N_CHICKEN=Math.max(2,Math.min(6,num(stepOf('chicken',1),0,4)));   // '조각 4개를 다 넣어야 다음'
 const N_CRACK=Math.max(1,Math.min(4,num(stepOf('toast',1),0,2)));       // '톡 깨서(콕 2번)'
 /* not in config: slices of bread in the toaster, presses of the lever until golden, fruit on the plate */
-const N_BREAD=2,N_PRESS=3,N_FRUIT=3;
+const N_BREAD=2,N_PRESS=2,N_FRUIT=3;
 const N_TOMATO=Math.max(2,Math.min(3,num(stepOf('burger',3),0,2)));        // '토마토 2조각'
 /* not in config: knife strokes through the bun, tears in the leaf, taps to boil, spaghetti bundles, shakes of the colander, ladles, tosses, orange halves, cucumber slices */
-const N_STROKE=3,N_TEAR=2,N_BOIL=3,N_BUNDLE=2,N_SHAKE=2,N_LADLE=3,N_TOSS=3,N_SQUEEZE=3,N_CUKE=3;
+const N_STROKE=2,N_TEAR=2,N_BOIL=2,N_BUNDLE=2,N_SHAKE=2,N_LADLE=2,N_TOSS=2,N_SQUEEZE=2,N_CUKE=3;
 const BIG_R=Math.max(.45,Math.min(.6,num(GC.customerBig,0,50)/100));        // 주문·건네주기 순간 손님 키 = 무대 높이의 50%
 const PITCH_GAP=1;                                                           // the pitcher's spout sits a whole spout-to-bottom height above the finger
 const SIDES=(GC.sides&&GC.sides.length?GC.sides:[{id:'juice',ko:'주스',en:'juice'},{id:'salad',ko:'샐러드',en:'salad'}]);
@@ -902,7 +902,7 @@ function overFood(fn){const te=[...stage.querySelectorAll('.tl-tool')].find(x=>x
   te.classList.toggle('rs-over',!!f&&!(t.right<f.left||t.left>f.right||t.bottom<f.top||t.top>f.bottom))}
 function rubTool(o){
   killTool();toolTarget=o.target;
-  tool=P.makeTool(stage,{tool:o.icon,effect:o.effect||'foam',anchor:o.anchor,gapScale:o.gap,cells:o.cells,target:o.target,rub:Object.assign({tapChunk:.12},o.rub||{}),tilt:true,tapAnim:420,
+  tool=P.makeTool(stage,{tool:o.icon,effect:o.effect||'foam',anchor:o.anchor,gapScale:o.gap,cells:o.cells,target:o.target,rub:Object.assign({tapChunk:.35},o.rub||{}),tilt:true,tapAnim:420,
     cfg:()=>({offsetAboveFingerRatio:.55,coverage:Object.assign({},COV,{grid:o.grid||[4,4],radiusRatio:o.rad||.1},o.cov||{})}),
     fx:o.fx,onMiss:miss,onFrame:(F,t,Wp)=>{if(o.over)overFood(o.over);if(o.frame)o.frame(F,t,Wp)},onTap:o.tap,
     onTouch:()=>{G.touch();if(o.stopIntro)o.stopIntro();LOG.push('press:'+o.log);if(o.touch)o.touch()},onRelease:()=>{G.release();if(o.release)o.release()},

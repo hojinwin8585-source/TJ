@@ -214,12 +214,12 @@ window.MLCFG = {
     "maxChoicesPerScreen": 3,
     "tapLockMs": 1200,
     "rub": {
-      "_설명": "문지르기를 더 쉽게: 대상에 손가락이 닿는 순간부터 진행. 조금만 움직여도, 가만히 누르고만 있어도 천천히 진행.",
+      "_설명": "문지르기를 더 쉽게: 대상에 손가락이 닿는 순간부터 진행. 조금만 움직여도, 가만히 누르고만 있어도 진행. 콕 세 번이면 끝(설계/3D/터치상담.md 5번).",
       "startOnTargetThenAnywhere": true,
       "targetMargin": 0.25,
-      "tapChunk": 0.08,
-      "needStageWidths": 2,
-      "holdProgressPerSec": 0.12,
+      "tapChunk": 0.35,
+      "needStageWidths": 1,
+      "holdProgressPerSec": 0.6,
       "minMovePx": 0.5,
       "effectFollowsFinger": true,
       "neverLoseProgress": true,
@@ -249,11 +249,11 @@ window.MLCFG = {
       "_설명": "선 긋기는 천천히, 끝까지 갈 수 있게 돕습니다. 실패 없음.",
       "pathWidthRatio": 0.18,
       "countsWithinRatio": 0.4,
-      "creepWhileTouchingPerSec": 0.05,
+      "creepWhileTouchingPerSec": 0.2,
       "maxSpeedPerSec": 0.35,
-      "tapAlsoAdvances": 0.12,
+      "tapAlsoAdvances": 0.35,
       "showHandAfterIdleMs": 2000,
-      "autoFinishAt": 0.9,
+      "autoFinishAt": 0.6,
       "neverFail": true
     }
   },
@@ -695,7 +695,7 @@ window.MLCFG = {
           ],
           "insidePetOnly": true,
           "radiusRatio": 0.16,
-          "doneAt": 0.85,
+          "doneAt": 0.4,
           "autoFinishRest": "나머지는 반짝이며 저절로 깨끗해짐",
           "holdStillCleansNearest": true,
           "neverGoesBack": true
@@ -1565,8 +1565,8 @@ window.MLCFG = {
           "ko": "램프에 굽기",
           "en": "Cure",
           "tool": "젤 램프(둥근 지붕 모양, 웃는 얼굴)",
-          "how": "큰 램프 버튼을 콕 → 손이 램프 안으로 쏙 → 램프가 부드러운 연보라빛으로 켜짐(깜빡이지 않음) → '하나, 둘, 셋, 넷, 다섯! One, two, three, four, five!' 천천히 셈(점 5개가 하나씩 참) → '띵' → 손을 빼면 손톱에 윤기가 생김",
-          "seconds": 5,
+          "how": "큰 램프 버튼을 콕 → 손이 램프 안으로 쏙 → 램프가 부드러운 연보라빛으로 켜짐(깜빡이지 않음) → '하나, 둘! One, two!' 셈(점 2개가 하나씩 참) → '띵' → 손을 빼면 손톱에 윤기가 생김",
+          "seconds": 2,
           "sound": "낮고 부드러운 웅 소리(작게), 끝에 맑은 띵"
         },
         "art": {
@@ -1741,8 +1741,8 @@ window.MLCFG = {
           "Which color?"
         ],
         "cure": [
-          "램프에 넣고 구워요! 하나, 둘, 셋, 넷, 다섯!",
-          "Into the lamp! One, two, three, four, five!"
+          "램프에 넣고 구워요! 하나, 둘!",
+          "Into the lamp! One, two!"
         ],
         "shiny": [
           "반짝반짝 윤기가 나요!",
@@ -1849,9 +1849,9 @@ window.MLCFG = {
           "en": "fried chicken",
           "steps": [
             "닭 조각에 튀김가루 묻히기(쓱쓱 굴리기)",
-            "기름 냄비에 하나씩 퐁당(조각 4개를 다 넣어야 다음)",
+            "기름 냄비에 하나씩 퐁당(조각 2개를 다 넣어야 다음)",
             "지글지글, 노릇해지면 집게로 건지기",
-            "바구니에 4조각 담기"
+            "바구니에 2조각 담기"
           ]
         },
         {
@@ -1859,7 +1859,7 @@ window.MLCFG = {
           "ko": "버거",
           "en": "burger",
           "steps": [
-            "빵을 칼로 슥슥 반 자르기(3번 밀기, 콕도 됨)",
+            "빵을 칼로 슥슥 반 자르기(2번 밀기, 콕도 됨)",
             "고기를 판에 올리고 뒤집개로 꾹꾹 → 휙 뒤집기(분홍 → 갈색), 치즈가 사르르 녹음",
             "상추를 물에 씻고 콕콕 찢기(3조각)",
             "토마토 2조각 썰기(콕 한 번에 한 조각)",
@@ -1874,7 +1874,7 @@ window.MLCFG = {
           "steps": [
             "물 끓이기(콕콕, 보글보글) → 면 2묶음 넣기 → 큰 숟가락으로 빙글빙글 젓기(면이 말랑)",
             "체에 쏟고 탈탈 흔들기",
-            "소스 고르기(토마토·크림) → 국자로 3번 붓기 → 면 넣고 휙휙 3번 섞기",
+            "소스 고르기(토마토·크림) → 국자로 2번 붓기 → 면 넣고 휙휙 2번 섞기",
             "포크로 돌돌 담기 → 치즈 솔솔, 바질"
           ]
         }

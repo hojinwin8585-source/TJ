@@ -15,7 +15,7 @@ const id='pizza',L=life(id),OL=A.OL,S3=`stroke="${OL}" stroke-width="3.5" stroke
 const cur=()=>M.current();
 const CF=M.CFG||{},PZ=(CF.games||{}).pizza||{},RULES=CF.rules||{},SHELL=CF.shell||{},TOUCH=CF.touch||{},TRACE=TOUCH.trace||{},VO=CF.voice||{},PAL=(CF.calm||{}).palette||{};
 const LEVELS=PZ.levels&&PZ.levels.length?PZ.levels:[{level:1,scenes:['소스 쓱쓱','토핑 콕','굽기 콕'],toppings:['tomato']}];
-const COV=Object.assign({doneAt:.85,radiusRatio:.16},(((CF.games||{}).petsalon||{}).tools||{}).coverage||{});   // the shared coverage numbers (salon tools)
+const COV=Object.assign({doneAt:.4,radiusRatio:.16},(((CF.games||{}).petsalon||{}).tools||{}).coverage||{});   // the shared coverage numbers (salon tools)
 const num=(s,i,d)=>{const m=String(s||'').match(/\d+(?:\.\d+)?/g);return m&&m[i]!=null?+m[i]:d};
 const HEAD_PX=(SHELL.header||{}).heightPx||72;
 const BACK_PX=Math.max(64,num(((RULES.sameLayoutEverywhere||{}).sizes||{}).back,0,64));
@@ -598,7 +598,7 @@ const STEP={
     const v=LINE_PTS.map(()=>0);
     rubTool({icon:A.TOOL.wheel,anchor:[.4,.4],gap:.15,cells:LINE_PTS.map(p=>[p.x,p.y]),grid:[5,5],log:'slice',stopIntro:stopI,effect:'cut',fx:()=>'',
       radius:(h,t)=>t.width*(TRACE.pathWidthRatio||.18)*(1+(TRACE.countsWithinRatio||.4)),
-      rub:{tapChunk:TRACE.tapAlsoAdvances==null?.12:TRACE.tapAlsoAdvances,holdProgressPerSec:TRACE.creepWhileTouchingPerSec==null?.05:TRACE.creepWhileTouchingPerSec},
+      rub:{tapChunk:TRACE.tapAlsoAdvances==null?.35:TRACE.tapAlsoAdvances,holdProgressPerSec:TRACE.creepWhileTouchingPerSec==null?.05:TRACE.creepWhileTouchingPerSec},
       cov:{doneAt:TRACE.autoFinishAt||.9},sound:()=>noise(.08,{freq:1800,q:.8,vol:.08}),
       cell:(i,val)=>{v[i]=val;const li=LINE_PTS[i].li;if(!S.lines[li]&&LINE_PTS.every((p,j)=>p.li!==li||v[j]>=1)){S.lines[li]=true;cut++;sweepTone(500,300,.25,'triangle',.08);{const [cx,cy]=toClient(0,0),[sx,sy]=stXY(cx,cy);K.crumbs(sx,sy,4,'#F0C27A')}say(`${P.CNT_KO_UNIT(cut*2)} 조각!`,`${cap(CNT_EN[cut*2-1])} slices!`)}},
       done:()=>{S.lines=[true,true,true];draw();SFX.sparkle();say('여섯 조각 완성!','Six slices!');finish()}});

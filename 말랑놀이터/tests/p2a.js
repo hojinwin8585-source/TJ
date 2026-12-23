@@ -78,7 +78,7 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
     await p.mouse.up();
   }
   s=await st();
-  ok('계속하면 85%에서 헹굼 끝 (나머지는 저절로)',s.doneRatio.rinse>=.85&&s.doneRatio.rinse<1.0001,'끝난 순간 처리된 칸 '+Math.round(s.doneRatio.rinse*100)+'%');
+  ok('계속하면 설정한 만큼(coverage.doneAt)에서 헹굼 끝 (나머지는 저절로)',s.doneRatio.rinse>=await p.evaluate(()=>window.MLCFG.games.petsalon.tools.coverage.doneAt)-.001&&s.doneRatio.rinse<1.0001,'끝난 순간 처리된 칸 '+Math.round(s.doneRatio.rinse*100)+'%');
   await waitPhase('dry',6000);await W(1300);
 
   /* ---------- 3. dryer ---------- */

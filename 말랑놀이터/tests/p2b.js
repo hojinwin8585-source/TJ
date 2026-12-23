@@ -102,6 +102,7 @@ const HAT='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.
   await pickNeed('muddy');await waitPhase('foam',8000);await W(500);s=await st();
   const look0=s.look;await shot('6state_muddy','#psStage');
   await holdStill('foam');await waitPhase('rinse',6000);await W(1400);
+  await p.evaluate(()=>{const C=window.MLCFG,c=C.games.petsalon.tools.coverage,r=C.touch.rub;window.__amt=[c.doneAt,r.tapChunk,r.holdProgressPerSec,r.needStageWidths];c.doneAt=.85;r.tapChunk=.08;r.holdProgressPerSec=.02;r.needStageWidths=2});   // 칸별 모습을 자세히 보는 동안만 일의 양을 늘림
   let r=await petBox();await p.mouse.move(r.x+r.width*.3,r.y+r.height*.25);await p.mouse.down();
   for(let k=0;k<60;k++){const a=k*.45;await p.mouse.move(r.x+r.width*(.3+.09*Math.cos(a)),r.y+r.height*(.27+.08*Math.sin(a*1.3)));await W(30)}
   await p.mouse.up();await W(300);s=await st();
@@ -112,6 +113,7 @@ const HAT='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.
   const domKinds=await p.evaluate(()=>{const o={};document.querySelectorAll('#psPet .over .pc').forEach(e=>{const k=[...e.classList].find(c=>c.startsWith('pc-')&&c!=='pc'),h=e.innerHTML,x=o[k]=o[k]||{n:0,drop:0,foam:0};x.n++;if(/#9FD0F0/i.test(h))x.drop++;if(/#CDE9FA/i.test(h))x.foam++});return o});
   ok('헹군 왼쪽 위 칸은 "젖음", 오른쪽 아래 칸은 "거품" 그대로 (그림도 다름)',tl(s.stateGrid).includes('wet')&&br(s.stateGrid).filter(Boolean).every(x=>x==='foamy')&&domKinds['pc-wet']&&domKinds['pc-foamy']&&domKinds['pc-wet'].drop>0&&domKinds['pc-foamy'].drop===0&&domKinds['pc-foamy'].foam>0,
     '전체 모습 '+s.look+' · 칸 그림 '+JSON.stringify(domKinds));
+  await p.evaluate(()=>{const C=window.MLCFG,c=C.games.petsalon.tools.coverage,r=C.touch.rub;[c.doneAt,r.tapChunk,r.holdProgressPerSec,r.needStageWidths]=window.__amt});   // 진짜 값으로
   await shot('6state_rinse_partly','#psStage');
   await holdStill('rinse');await W(300);s=await st();const lookWet=s.look,wetClass=await p.evaluate(()=>document.querySelector('#psPet .psbase svg').getAttribute('class'));
   await waitPhase('dry',6000);await W(1400);await shot('6state_wet','#psStage');
@@ -160,7 +162,7 @@ const HAT='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.
   ok('3단계: 엉킨 털 손님이 가게 앞에',found,s.lobby.map(c=>c.kind+'('+c.need+')').join(', '));
   if(found){await pickNeed('tangled');s=await st();ok('엉킨 털 손님은 빗질 단계',s.plan.join()==='brush',s.plan.join());
     await waitPhase('brush',8000);await W(1400);s=await st();const tg=s.states.filter(x=>x==='tangled').length;await shot('8brush_tangled','#psStage');
-    r=await petBox();await p.mouse.move(r.x+r.width*.35,r.y+r.height*.5);await p.mouse.down();for(let k=0;k<20;k++){await p.mouse.move(r.x+r.width*(.3+.3*(k%5)/5),r.y+r.height*(.45+.1*Math.sin(k)));await W(40)}
+    r=await petBox();await p.mouse.move(r.x+r.width*.35,r.y+r.height*.5);await p.mouse.down();for(let k=0;k<5;k++){await p.mouse.move(r.x+r.width*(.3+.3*(k%5)/5),r.y+r.height*(.45+.1*Math.sin(k)));await W(40)}
     await W(200);await shot('8brush_combing','#psStage');s=await st();const toolOn=!!s.tool;await p.mouse.up();
     const tB=await holdStill('brush');s=await st();
     ok('빗이 손가락을 따라오고, 가만히 대고만 있어도 20초 안에 엉킨 털이 다 풀림',toolOn&&tB<20&&tg>=8&&!s.states.includes('tangled'),`엉킨 칸 ${tg}개 → 0, ${tB.toFixed(1)}초`);

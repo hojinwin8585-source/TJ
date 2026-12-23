@@ -19,7 +19,7 @@ const HEAD_PX=(SHELL.header||{}).heightPx||72,BACK_PX=Math.max(64,num(((RULES.sa
 const TRAY_R=(SHELL.tray||{}).heightRatio||[.18,.22],STAGE_R=(SHELL.stage||{}).heightRatio||[.6,.66];
 const BRIDGE_MS=Math.round(num(((RULES.doNotPressToSkip||{}).replace||{})['다음 ▶'],0,1.5)*1000);
 const TAP_LOCK=TOUCH.tapLockMs||1200;
-const COV=Object.assign({doneAt:.85,radiusRatio:.16},(((CF.games||{}).petsalon||{}).tools||{}).coverage||{});
+const COV=Object.assign({doneAt:.4,radiusRatio:.16},(((CF.games||{}).petsalon||{}).tools||{}).coverage||{});
 const MISS=(VO.onWrongPlace||[{ko:'여기야, 여기!',en:'Right here!'}]).map(m=>[m.ko,m.en]);
 const PRAISE=VO.praise||[{ko:'잘했어!',en:'Good job!'}];
 const LV=GC.levels&&GC.levels.length?GC.levels:[{level:1,new:'한 스쿱, 맛 2가지'}];
@@ -309,7 +309,7 @@ function finish(between){
 function run(){H={};act=null;killTool();G.stop();busy=false;tray.onpointerdown=null;const k=plan[pi];if(!k)return;phase=k;strip();size();draw();G.place();STEP[k]()}
 function rubTool(o){
   killTool();
-  tool=P.makeTool(stage,{tool:o.icon,effect:'rub',anchor:o.anchor,gapScale:o.gap,cells:o.cells,target:o.target,rub:Object.assign({tapChunk:.12},o.rub||{}),tilt:true,tapAnim:o.tapAnim==null?420:o.tapAnim,
+  tool=P.makeTool(stage,{tool:o.icon,effect:'rub',anchor:o.anchor,gapScale:o.gap,cells:o.cells,target:o.target,rub:Object.assign({tapChunk:.35},o.rub||{}),tilt:true,tapAnim:o.tapAnim==null?420:o.tapAnim,
     cfg:()=>({offsetAboveFingerRatio:.55,coverage:Object.assign({},COV,{grid:o.grid||[4,4],radiusRatio:o.rad||.1},o.cov||{})}),
     fx:o.fx||(()=>''),onMiss:miss,onFrame:o.frame,onTap:o.tap,
     onTouch:()=>{G.touch();if(o.stopIntro)o.stopIntro();LOG.push('press:'+o.log);rubBelly(false);if(o.touch)o.touch()},onRelease:()=>{G.release();if(o.release)o.release()},

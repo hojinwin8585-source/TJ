@@ -583,8 +583,8 @@ function zoneTool(o){
   const cols=Math.round(VBW/o.step),rows=Math.round(VBH/o.step);
   tool=P.makeTool(stage,{tool:o.icon,effect:'brush',fx:o.fx||(()=>''),anchor:o.anchor||[.16,.84],gapScale:o.gap==null?.18:o.gap,size:()=>Math.min(toolPx(),o.px||220),
     cells:cells.map(([x,y])=>[x/VBW,y/VBH]),target:()=>custR(),face:null,
-    radius:()=>o.rad*u(),rub:Object.assign({tapChunk:.12,needStageWidths:1.1,holdProgressPerSec:0},o.rub||{}),
-    cfg:()=>({coverage:{grid:[cols,rows],doneAt:o.doneAt||.85,holdStillCleansNearest:false}}),
+    radius:()=>o.rad*u(),rub:Object.assign({tapChunk:.35,needStageWidths:.8,holdProgressPerSec:.6},o.rub||{}),
+    cfg:()=>({coverage:{grid:[cols,rows],doneAt:o.doneAt||.4,holdStillCleansNearest:true}}),
     onMiss:miss,
     onTouch:(e)=>{G.touch();if(introStop){introStop();introStop=null}custEl.classList.add('acting');S.lastTouch=performance.now();checkPlace(e,o);if(o.onTouch)o.onTouch(e)},
     onRelease:()=>{G.release();setTimeout(()=>custEl.classList.remove('acting'),800);if(o.onRelease)o.onRelease()},
@@ -680,7 +680,7 @@ const STEP={
   blush(){
     face('');colorCards('blush',en=>{S.look.blush={col:en};drawCust();say('볼을 톡톡! 양쪽 다!','Dab the cheeks! Both sides!',true);
       zoneTool({icon:ICON.blushBrush,name:TOOL_NAME.blush,cells:ZONE.cheeks.cells,step:ZONE.cheeks.step,rad:24,vals:S.vals.cheeks,redraw:'blush',zone:'cheeks',guide:'tap',anchor:[.14,.86],
-        rub:{tapChunk:.13},onTouch:()=>{face('happy');giggle()},onRelease:()=>face(''),
+        rub:{tapChunk:.35},onTouch:()=>{face('happy');giggle()},onRelease:()=>face(''),
         onCell:(i,v,pv,why)=>{if(v>=1&&pv<1&&why!=='auto'&&Math.random()<.4){const [x,y]=fpt(...ZONE.cheeks.cells[i]);sparkleAt(x,y)}},
         onDone:()=>{face('happy');SFX.sparkle();const t=praise('발그레!','Rosy cheeks!');say(t[0],t[1]);if(al)al.play('hop');L.later(()=>face(''),1300);next()}})});
   },
@@ -705,7 +705,7 @@ const STEP={
   lips(){
     face('');colorCards('lips',en=>{S.look.lips={col:en};drawCust();face('shut','pucker');if(al)al.sound('hehe');say('입술을 쭉! 입술에만 칠해 줘!','Pucker up! Only on the lips!',true);
       zoneTool({icon:lipstickSVG(colorOf(en).hex),name:TOOL_NAME.lips,cells:ZONE.lips.cells,step:ZONE.lips.step,rad:13,vals:S.vals.lips,redraw:'lips',zone:'lips',anchor:[.2,.8],
-        rub:{needStageWidths:.9,tapChunk:.1},
+        rub:{needStageWidths:.7,tapChunk:.35},
         onDone:()=>{face('happy','kiss');const [x,y]=fpt(...LIP);heartAt(x,y);say('음~마!','Mwah!');tone(880,.08,'sine',.12);tone(660,.12,'sine',.1,.12);
           L.later(()=>{face('');mouth('');const t=praise('예뻐!','So pretty!');say(t[0],t[1]);next()},1200)}});
     });
