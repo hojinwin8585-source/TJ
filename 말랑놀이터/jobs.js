@@ -938,7 +938,7 @@ function toolStep(o){
   pic.addEventListener('pointerdown',()=>{actx();intro()});
   L.later(intro,300);
   tool=P.makeTool(stage,{tool:TOOL[o.use||o.icon],face:o.face,effect:o.effect||'foam',fx:o.fx,anchor:o.anchor,gapScale:o.gap,cells:o.cells,target:o.target,tilt:true,tapAnim:420,
-    cfg:()=>({offsetAboveFingerRatio:.55,coverage:{radiusRatio:o.radius||.1,doneAt:1,holdStillCleansNearest:false,grid:[8,8]}}),rub:{tapChunk:o.tapChunk||.07},
+    cfg:()=>({offsetAboveFingerRatio:.55,coverage:{radiusRatio:o.radius||.1,doneAt:o.cells.length<=4?1:.6,holdStillCleansNearest:true,grid:[8,8]}}),rub:{tapChunk:Math.max(.35,o.tapChunk||0)},
     onMiss:miss,onTouch:()=>{G.touch();if(stop){stop();stop=null}LOG.push('press:'+o.icon);o.onTouch&&o.onTouch()},
     onRelease:()=>{G.release();lastT=0;o.onRelease&&o.onRelease()},
     onTap:(F,W)=>{LOG.push('tap:'+o.icon);o.onTap&&o.onTap(F,W)},

@@ -984,7 +984,7 @@ function makeRub(el,o={}){
   }
   function holdLoop(t){
     raf=0;if(id==null||done||!enabled)return;
-    const dt=Math.min(.1,(t-lastT)/1000);lastT=t;add((cfg().holdProgressPerSec==null?.12:cfg().holdProgressPerSec)*dt,'hold');
+    const dt=Math.min(.1,(t-lastT)/1000);lastT=t;add((cfg().holdProgressPerSec==null?.6:cfg().holdProgressPerSec)*dt,'hold');
     if(id!=null&&!done)raf=requestAnimationFrame(holdLoop);
   }
   function stopHold(){if(raf){cancelAnimationFrame(raf);raf=0}}
@@ -1000,14 +1000,14 @@ function makeRub(el,o={}){
     if(o.onTouch)o.onTouch(e);
     try{el.setPointerCapture(e.pointerId)}catch(_){}
     id=e.pointerId;lx=e.clientX;ly=e.clientY;lastT=performance.now();place(e);
-    add(c.tapChunk==null?.08:c.tapChunk,'tap');
+    add(c.tapChunk==null?.35:c.tapChunk,'tap');
     if(!done)raf=requestAnimationFrame(holdLoop);
   }
   function move(e){
     if(id==null||e.pointerId!==id||done)return;
     const c=cfg(),d=Math.hypot(e.clientX-lx,e.clientY-ly);lx=e.clientX;ly=e.clientY;place(e);
     if(d>=(c.minMovePx==null?.5:c.minMovePx)){
-      add(d/(hr().width*(c.needStageWidths||2)),'move');
+      add(d/(hr().width*(c.needStageWidths||1)),'move');
       trailD+=d;const rad=hr().width*(c.effectRadiusRatio||.16);if(trailD>rad*.8){trailD=0;trail(e,rad)}
     }
   }
@@ -1083,7 +1083,7 @@ const volTool=h=>window.ART&&window.ART.vol?window.ART.vol.litAll(h):h;
 function makeTool(el,o={}){
   const host=o.host||el,SVGNS='http://www.w3.org/2000/svg';
   const rub=()=>Object.assign({},(M.CFG.touch||{}).rub,o.rub||{}),tcfg=()=>Object.assign({},(M.CFG.touch||{}).tool),cfg=()=>Object.assign({offsetAboveFingerRatio:.55,coverage:{}},o.cfg?o.cfg():{});
-  const cov=()=>Object.assign({radiusRatio:.16,doneAt:.85,holdStillCleansNearest:true},cfg().coverage||{});
+  const cov=()=>Object.assign({radiusRatio:.16,doneAt:.4,holdStillCleansNearest:true},cfg().coverage||{});
   const tool=document.createElement('div');tool.className='tl-tool tl-'+(o.effect||'foam');tool.innerHTML=volTool(o.tool||'');host.appendChild(tool);
   const fx=document.createElementNS(SVGNS,'svg');fx.setAttribute('class','tl-fx tl-fx-'+(o.effect||'foam'));fx.style.display='none';host.appendChild(fx);
   const N=o.cells.length,v=o.cells.map(()=>0);
@@ -1097,6 +1097,7 @@ function makeTool(el,o={}){
     const cw=t.width/cols,ch=t.height/rows;
     return{h,t,rad,pts:o.cells.map(c=>[t.left-h.left+c[0]*t.width,t.top-h.top+c[1]*t.height]),perRad:Math.max(1,Math.PI*rad*rad/Math.max(1,cw*ch))};
   }
+  const job=()=>N*Math.min(1,cov().doneAt);   // 터치상담: 콕 한 번 = 할 일의 35%, 대고 있으면 1초에 60%, 무대 폭만큼 문지르면(needStageWidths 1) 끝
   const ratio=()=>processed/N,progress=()=>v.reduce((s,x)=>s+x,0)/N;
   function add(i,d,why){
     if(done||v[i]>=1||d<=0)return 0;const pv=v[i];v[i]=Math.min(1,pv+d);if(v[i]>=1)processed++;
@@ -1159,8 +1160,8 @@ function makeTool(el,o={}){
     raf=0;if(done||!enabled)return;
     if(id==null){if(!ghost)return;if(performance.now()>ghost){ghost=0;release();return}}
     const dt=Math.min(.1,(t-lastT)/1000);lastT=t;
-    const c=rub(),hold=c.holdProgressPerSec==null?.12:c.holdProgressPerSec;
-    if(cov().holdStillCleansNearest!==false&&(ghost||performance.now()-lastMove>200)&&hold>0){spend(hold*N*dt,F.x,F.y,1e9,'hold');report('hold')}
+    const c=rub(),hold=c.holdProgressPerSec==null?.6:c.holdProgressPerSec;
+    if(cov().holdStillCleansNearest!==false&&!ghost&&performance.now()-lastMove>200&&hold>0){spend(hold*job()*dt,F.x,F.y,1e9,'hold');report('hold')}
     if(o.tilt){if(performance.now()-lastMove>90)tilt.goal=0;const w=16,acc=w*w*(tilt.goal-tilt.a)-2*.25*w*tilt.v;tilt.v+=acc*dt;tilt.a+=tilt.v*dt}
     if(!done){drawFx(t);if(o.onFrame)o.onFrame(F,t,lastW);raf=requestAnimationFrame(loop)}
   }
@@ -1171,7 +1172,7 @@ function makeTool(el,o={}){
     if(was&&o.onRelease)o.onRelease();
   }
   function down(e){
-    if(!enabled||done||id!=null)return;e.preventDefault();actx();
+    if(!enabled||done)return;e.preventDefault();actx();if(id!=null)release();   // the newest finger wins: a resting thumb never blocks
     if(ghost){ghost=0;release()}
     const r=o.target(),c=rub(),tm=(c.targetMargin==null?.25:c.targetMargin)/4,mx=r.width*tm,my=r.height*tm;
     if(!(e.clientX>=r.left-mx&&e.clientX<=r.right+mx&&e.clientY>=r.top-my&&e.clientY<=r.bottom+my)){if(o.onMiss)o.onMiss(e);return}
@@ -1180,14 +1181,14 @@ function makeTool(el,o={}){
     if(o.onTouch)o.onTouch(e,downs);
     if(o.sound)snd=o.sound(downs);
     fx.style.display='block';
-    spend((c.tapChunk==null?.08:c.tapChunk)*N,F.x,F.y,G.rad*1.5,'tap');report('tap');
+    spend((c.tapChunk==null?.35:c.tapChunk)*job(),F.x,F.y,G.rad*1.5,'tap');report('tap');
     if(!done){drawFx(performance.now());if(o.onFrame)o.onFrame(F,performance.now(),lastW);raf=requestAnimationFrame(loop)}
   }
   function move(e){
     if(id==null||e.pointerId!==id||done)return;
     const h=G.h,x=e.clientX-h.left,y=e.clientY-h.top,c=rub(),d=Math.hypot(x-F.x,y-F.y);
     if(d<(c.minMovePx==null?.5:c.minMovePx))return;
-    const k=N/(h.width*(c.needStageWidths||2)*G.perRad),steps=Math.max(1,Math.ceil(d/(G.rad/3))),seg=d/steps;
+    const k=job()/(h.width*(c.needStageWidths||1)*G.perRad),steps=Math.max(1,Math.ceil(d/(G.rad/3))),seg=d/steps;
     for(let s=1;s<=steps;s++){const px=F.x+(x-F.x)*(s-.5)/steps,py=F.y+(y-F.y)*(s-.5)/steps;within(px,py,k*seg,'move')}
     if(o.onMove)o.onMove({x,y},d);
     moveSum+=d;if(o.tilt){const ms=Math.max(8,performance.now()-lastMove);tilt.goal=Math.max(-TILT_MAX,Math.min(TILT_MAX,(x-F.x)/ms*9))}

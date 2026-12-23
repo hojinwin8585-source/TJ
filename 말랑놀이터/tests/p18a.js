@@ -54,6 +54,7 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
     for(let k=1;k<=4;k++){await W(k===1?260:180);if(SHOT)await p.locator('#psStage').screenshot({path:path.join(SHOT,`p18a_mane_${name}_${k}.png`)})}
     const a=(await st()).hair.strands;return a};
   const meanDev=a=>a.reduce((s,x)=>s+x.dev[0]+x.dev[1]+x.dev[2],0)/a.length;
+  await p.evaluate(()=>{const C=window.MLCFG,c=C.games.petsalon.tools.coverage,r=C.touch.rub;window.__amt=[c.doneAt,r.tapChunk,r.holdProgressPerSec,r.needStageWidths];c.doneAt=.85;r.tapChunk=.08;r.holdProgressPerSec=.02;r.needStageWidths=2});   // 칸별 모습을 자세히 보는 동안만 일의 양을 늘림
   const L=await hold(.18,'left');const devL=meanDev(L);await p.mouse.up();
   const t0=Date.now();await W(1000);const after=(await st()).hair.strands;const settle=Math.max(...after.map(x=>Math.max(...x.dev.map(Math.abs))));
   const R=await hold(.82,'right');const devR=meanDev(R);await p.mouse.up();await W(1000);
@@ -63,6 +64,7 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
   const lim=await p.evaluate(()=>window.MLCFG.motion.whileActing.maxRotateDeg);
   ok('관절 하나의 바람 각도는 motion.whileActing 한도 안',maxL<=lim+.01,maxL.toFixed(1)+'° ≤ '+lim+'°');
 
+  await p.evaluate(()=>{const C=window.MLCFG,c=C.games.petsalon.tools.coverage,r=C.touch.rub;[c.doneAt,r.tapChunk,r.holdProgressPerSec,r.needStageWidths]=window.__amt});   // 진짜 값으로
   /* ---------- 5. taps only: the dry step finishes ---------- */
   let taps=0;for(;taps<80&&(await st()).phase==='dry';taps++){await p.mouse.click(r.x+r.width*(.3+.4*((taps*37)%10)/10),r.y+r.height*(.25+.35*((taps*53)%10)/10));await W(220);if(taps===2)await shot('p18a_hair_2_tap','#psStage')}
   s=await st();const tapLog=s.log.filter(x=>x==='tap:dry').length;

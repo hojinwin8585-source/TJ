@@ -305,14 +305,14 @@ const geo=i=>H.geo(cs.kind,i);
 function freshNail(hasFile){return{filed:hasFile?[0,0,0,0,0,0]:null,base:null,col:[],cured:false,top:null,topCured:false,oil:null,drop:false,art:[],parts:[],shine:false,dust:false}}
 /* the level's steps → stages; neighbouring art/stamp/parts become one free decorating stage */
 function makePlan(steps){const out=[];steps.forEach(k=>{if(DECO.includes(k)){const last=out[out.length-1];if(last&&last.deco)last.modes.push(k);else out.push({deco:true,modes:[k]})}else out.push({key:k})});return out}
-function exitRoom(){L.begin();killTools();stopBrush();G.stop();clearFloats();lobbyAliveOff();if(al){al.detach();al=null}handWait(false);dd=null;cd=null;stroke=null;cards=null;zoomI=null;mirrorT=0;
+function exitRoom(){followStop();L.begin();killTools();stopBrush();G.stop();clearFloats();lobbyAliveOff();if(al){al.detach();al=null}handWait(false);dd=null;cd=null;stroke=null;cards=null;zoomI=null;mirrorT=0;
   stage.classList.remove('cure','lampon');handEl.style.transform='';handEl.classList.remove('raise');zoomEl.hidden=true;zbg.classList.remove('on');hideCorner(nextBtn);hideCorner(mirBtn);hideCorner(modeBtn);arrowsOff();handBackBtn.hidden=true;gLoop++;glowKey='';glowEl.innerHTML='';stage.classList.remove('crop');handEl.style.height='';handEl.style.overflow=''}
 function clearFloats(){sec.querySelectorAll('.ns-float,.ns-photo,.ns-abrush').forEach(f=>f.remove());pfx.innerHTML=''}
 function enterRoom(i){
   exitRoom();const c=lobby[i];if(!c){showLobby();return}
   const lv=LV();view='room';phase='enter';seatIdx=i;c.inside=true;
-  cs={kind:c.kind,want:c.want,level:lv.level,lv,nails:[]};plan=makePlan(lv.steps);pi=0;decoN=0;firstDeco=0;cureN=0;reacted=false;colSel=-1;colSet=0;mode='';
-  for(let k=0;k<nailCount();k++)cs.nails.push(freshNail(lv.steps.includes('file')));
+  cs={kind:c.kind,want:c.want,level:lv.level,lv,nails:[]};const todo=thin(lv.steps);plan=makePlan(todo);pi=0;decoN=0;firstDeco=0;cureN=0;reacted=false;colSel=-1;colSet=0;mode='';
+  for(let k=0;k<nailCount();k++)cs.nails.push(freshNail(todo.includes('file')));
   LOG.push('level:'+lv.level,'hand:'+c.kind);
   lobbyEl.hidden=true;roomEl.hidden=false;homeBtn.hidden=true;backBtn.hidden=false;panel.innerHTML='';
   if(AL){al=AL.attach(custEl,{kind:alKind(c.kind)});const me=al;L.onEnd(()=>{me.detach();if(al===me)al=null})}
@@ -407,6 +407,24 @@ nextBtn.addEventListener('click',()=>{if(nextBtn.hidden||view!=='room')return;ad
 const need3=()=>Math.min(3,nailCount());   // flow: 손톱 3개 이상 하면 다음 버튼
 
 /* ---------- tool steps: file, base, color, top, oil (ML.P2.makeTool, only the touched cells inside the nail change) ---------- */
+/* 설계/3D/터치상담.md 5번: the child paints the first nail; after a 1.2 s rest the middle ones follow by themselves, and the last one waits for the child.
+   Any touch stops the followers at once, so a child who wants to paint them all still can */
+let followNo=0,following=false;
+function followStop(){followNo++;following=false}
+function followSoon(k){
+  const my=++followNo,mine=()=>my===followNo&&cs&&phase===k&&view==='room';
+  L.later(()=>{if(!mine())return;if(abrush){followSoon(k);return}const list=remaining().slice(0,-1);if(!list.length)return;LOG.push('follow:'+list.length);G.stop();
+    const NOTE=[523,587,659,784,880,1047];let n=0;
+    const one=()=>{if(!mine())return;const i=list.shift();if(i==null){following=false;rd();if(remaining().length)G.start({type:'scrub',at:()=>{const r=nailRect(target());return secXY(r.left+r.width/2,r.top+r.height/2)}});return}
+      const t=tools[i];following=true;tone(NOTE[n++%6],.16,'triangle',.12);if(k==='oil')cs.nails[i].drop=true;if(t&&!t.done){const N=t.cellPts().length;for(let c=0;c<N&&!t.done;c++)t.fill(c,1)}wiggle();L.later(one,320)};
+    one()},1200);
+}
+/* one extra care step per visit (file, base, top gel + its lamp, oil take turns), so a visit stays short */
+function thin(steps){
+  if(M.__nsAll)return steps;   // tests: every step in one visit
+  const X=['file','base','top','oil'].filter(k=>steps.includes(k));if(X.length<2)return steps;const keep=X[(X.length-1+DATA.served)%X.length];let seen=false;
+  return steps.filter((k,i)=>{if(k==='cure'){if(seen)return keep==='top';seen=true;return true}return !X.includes(k)||k===keep});
+}
 function killTools(){tools.forEach(t=>t&&t.destroy());tools=[]}
 const toolIcon=k=>k==='file'?H.TOOLS.file:k==='oil'?H.TOOLS.dropper:k==='color'?H.TOOLS.brush(colSel>=0?curColors()[colSel].hex:'#F3EEE8'):H.TOOLS.brush('#EAF6FF',true);
 const fxFor=k=>a=>{const c=k==='color'&&colSel>=0?curColors()[colSel].hex:k==='oil'?'#F4CD6C':k==='file'?'#E9D8C8':'#EAF6FF';
@@ -419,7 +437,7 @@ function makeNailTool(i,k){
     cfg:()=>({offsetAboveFingerRatio:TOOLS.offsetAboveFingerRatio,coverage:Object.assign({},COV,{grid:[H.GRID,H.GRID]})}),rub,
     radius:(h,t)=>t.width*(k==='file'?.36:.3),target:()=>nailRect(i),fx:fxFor(k),
     onMiss:()=>{},
-    onTouch:()=>{G.touch();stopBrush();LOG.push('press:'+k);handWait(false);if(al)al.setTool('nailBrush');if(k==='color'&&colSel<0)selectColor(0,true,true);if(k==='oil'&&!cs.nails[i].drop){cs.nails[i].drop=true;tone(1180,.08,'sine',.1);rd()}},
+    onTouch:()=>{G.touch();stopBrush();followStop();LOG.push('press:'+k);handWait(false);if(al)al.setTool('nailBrush');if(k==='color'&&colSel<0)selectColor(0,true,true);if(k==='oil'&&!cs.nails[i].drop){cs.nails[i].drop=true;tone(1180,.08,'sine',.1);rd()}},
     onRelease:()=>{G.release();if(al)al.setTool(null);if(TOOLSTEPS.includes(phase))handWait(true)},
     onCell:(c,v,pv,why)=>{const n=cs.nails[i];if(why!=='auto')wiggle();
       if(k==='file'){n.filed[c]=v;const t=performance.now();if(why==='move'&&t-lastDust>140){lastDust=t;const r=nailRect(i),[x,y]=stXY(r.left+r.width*cl[c].fx,r.top+r.height*cl[c].fy);spawn('<circle r="2.5" fill="#E9D8C8"/>',x,y,{dx:(Math.random()-.5)*20,dy:40,ms:700})}}
@@ -442,12 +460,14 @@ function nailDone(i,k){
   if(k==='color'){n.shine=true;SFX.sparkle();
     if(!reacted){reacted=true;const want=levelColors()[cs.want],c=curColors()[Math.max(0,colSel)];drawCust('happy');alPlay('hop');if(al)al.sound('wow');
       sayL(want&&c&&want.hex===c.hex?LINE.likeIt(c):LINE.prettyToo);L.later(()=>drawCust('idle'),1600)}
-    else if(first){const p=praise();say(p[0],p[1])}}
+    else if(first&&!following){const p=praise();say(p[0],p[1])}}
   else if(k==='file'){n.dust=true;SFX.sparkle()}
   else{tone(1046,.12,'sine',.08);if(first&&doneN.size===1){const p=praise();say(p[0],p[1])}}
   if(k==='color'){const t=tools[i];if(t){t.destroy();tools[i]=makeNailTool(i,k)}}else if(tools[i]){tools[i].destroy();tools[i]=null}
   rd();
   if(doneN.size>=need3())showNext();
+  if(first&&following)return;
+  if(first&&remaining().length>1)followSoon(k);
   if(first){if(remaining().length)helperNext();else if(!nextBtn.hidden)cornerGuide(nextBtn)}
 }
 /* colour bottles: 3 calm cards from the level's colours; tapping the chosen card again shows the next 3 */
@@ -466,6 +486,7 @@ function selectColor(k,quiet,noArm){
 /* tap on a nail (no rubbing): the brush paints it slowly by itself */
 function stopBrush(){if(abrush){abrush.el.remove();abrush=null;if(al)al.setTool(null)}}
 function autoBrush(i){
+  followStop();
   if(!cs||phase!=='color'||!tools[i])return;stopBrush();if(colSel<0)selectColor(0,true,true);
   const g=geo(i),cl=H.cells(g),order=cl.map((c,j)=>j).sort((a,b)=>cl[a].c-cl[b].c||(cl[a].c%2?cl[b].r-cl[a].r:cl[a].r-cl[b].r));
   const el=document.createElement('div');el.className='ns-abrush';el.innerHTML=toolIcon('color');stage.appendChild(el);

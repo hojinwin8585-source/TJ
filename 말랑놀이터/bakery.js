@@ -19,7 +19,7 @@ const HEAD_PX=(SHELL.header||{}).heightPx||72,BACK_PX=Math.max(64,num(((RULES.sa
 const TRAY_R=(SHELL.tray||{}).heightRatio||[.18,.22],STAGE_R=(SHELL.stage||{}).heightRatio||[.6,.66];
 const BRIDGE_MS=Math.round(num(((RULES.doNotPressToSkip||{}).replace||{})['다음 ▶'],0,1.5)*1000);
 const TAP_LOCK=TOUCH.tapLockMs||1200;
-const COV=Object.assign({doneAt:.85,radiusRatio:.16},(((CF.games||{}).petsalon||{}).tools||{}).coverage||{});
+const COV=Object.assign({doneAt:.4,radiusRatio:.16},(((CF.games||{}).petsalon||{}).tools||{}).coverage||{});
 const MISS=(VO.onWrongPlace||[{ko:'여기야, 여기!',en:'Right here!'}]).map(m=>[m.ko,m.en]);
 const LV=GC.levels&&GC.levels.length?GC.levels:[{level:1,new:''}];
 const LOG=[];

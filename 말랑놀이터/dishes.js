@@ -18,7 +18,7 @@ const HEAD_PX=(SHELL.header||{}).heightPx||72,BACK_PX=Math.max(64,num(((RULES.sa
 const TRAY_R=(SHELL.tray||{}).heightRatio||[.18,.22],STAGE_R=(SHELL.stage||{}).heightRatio||[.6,.66];
 const BRIDGE_MS=Math.round(num(((RULES.doNotPressToSkip||{}).replace||{})['다음 ▶'],0,1.5)*1000);
 const TAP_LOCK=TOUCH.tapLockMs||1200;
-const COV=Object.assign({doneAt:.85,radiusRatio:.16},(((CF.games||{}).petsalon||{}).tools||{}).coverage||{});
+const COV=Object.assign({doneAt:.4,radiusRatio:.16},(((CF.games||{}).petsalon||{}).tools||{}).coverage||{});
 const MISS=(VO.onWrongPlace||[{ko:'여기야, 여기!',en:'Right here!'}]).map(m=>[m.ko,m.en]);
 const LV=DG.levels&&DG.levels.length?DG.levels:[{level:1,new:'접시 2개: 세제, 거품, 헹굼'}];
 const LOG=[];
@@ -459,7 +459,7 @@ const STEP={
   /* 탄 자국: 냄비만, 철수세제로 더 오래 */
   burnt(){
     kind='rub';const stopI=intro(ICON.scourer,'철수세미!','Scrubber!');say('냄비의 탄 자국은 오래오래 쓱쓱 문질러요!','Burnt spots need extra scrubbing!',true);
-    rubTool({icon:ICON.scourer,anchor:[.5,.74],gap:.4,log:'burnt',stopIntro:stopI,filter:(d)=>d.burnt,rad:.075,rub:{needStageWidths:4},cell:(d,i,v)=>{d.bv[i]=v},every:200,frame:(F,t,W)=>K.crumbs(W.wx,W.wy,2,'#6B5448',{sp:34}),
+    rubTool({icon:ICON.scourer,anchor:[.5,.74],gap:.4,log:'burnt',stopIntro:stopI,filter:(d)=>d.burnt,rad:.075,rub:{needStageWidths:1.5},cell:(d,i,v)=>{d.bv[i]=v},every:200,frame:(F,t,W)=>K.crumbs(W.wx,W.wy,2,'#6B5448',{sp:34}),
       done:()=>{S.dishes.forEach(d=>d.bv.fill(1));draw();SFX.sparkle();say('탄 자국이 없어졌어요!','The burnt spots are gone!');finish()}});
     guideAt(()=>{const d=S.dishes.find(x=>x.burnt);return d?dishCenterClient(d):ctr(sinkEl)},'scrub','쓱쓱 문질러 봐!','Rub rub!');
   },

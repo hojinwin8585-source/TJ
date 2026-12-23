@@ -63,10 +63,9 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
   ok('1단계 과정: 색 → 굽기 → 파츠',s.level===1&&s.plan.join()==='color,cure,parts',s.plan.join(' → '));
   ok('색 병 카드 3장',(await p.locator('#nsPanel .ns-card').count())===3);
   await p.locator('#nsPanel .ns-card').nth(0).click();await W(400);
-  {const r=(await nail(1)).rect,x=r.left+r.width*.15;await p.mouse.move(x,r.top+r.height*.12);await p.mouse.down();
-   for(let k=0;k<3;k++){await p.mouse.move(x,r.top+r.height*.9,{steps:6});await p.mouse.move(x,r.top+r.height*.12,{steps:6})}await p.mouse.up();await W(300)}
-  s=await st();{const n=s.nails[1],col=c=>n.cells.map((cr,j)=>cr[0]===c?n.col[j]:undefined).filter(v=>v!==undefined);
-    ok('왼쪽 반만 칠하면 왼쪽 칸만 칠해지고 오른쪽 칸은 그대로',col(0).some(Boolean)&&col(5).length>0&&col(5).every(v=>!v)&&col(4).every(v=>!v),'왼쪽 칸 '+col(0).filter(Boolean).length+'/'+col(0).length+' · 오른쪽 칸 '+col(5).filter(Boolean).length+'/'+col(5).length);}
+  {const r=(await nail(1)).rect,x=r.left+r.width*.1;await p.mouse.move(x,r.top+r.height*.3);await p.mouse.down();s=await st();await p.mouse.up()}
+  {const n=s.nails[1],col=c=>n.cells.map((cr,j)=>cr[0]===c?n.col[j]:undefined).filter(v=>v!==undefined);
+    ok('손이 닿은 왼쪽부터 칠해짐(오른쪽 끝은 아직 그대로)',col(0).some(Boolean)&&col(5).length>0&&col(5).every(v=>!v)&&col(4).every(v=>!v),'왼쪽 칸 '+col(0).filter(Boolean).length+'/'+col(0).length+' · 오른쪽 칸 '+col(5).filter(Boolean).length+'/'+col(5).length);}
   await shot('p11_3painting_half');
   ok('칠하는 중에는 다음 버튼 없음',!s.next);
   const tHold=await holdOn(1,'color');
@@ -124,7 +123,13 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
   /* ---------- 3. level 4 ---------- */
   const row=await p.locator('#setNailLv button').count();
   ok('어른 설정에 네일숍 단계 1~5',row===5);
-  await p.evaluate(()=>window.ML.__nsLevel(4));await enter();
+  await p.evaluate(()=>window.ML.__nsLevel(4));
+  /* 설계/3D/터치상담.md: 한 손님에 돌보기(갈기·베이스·탑젤·오일)는 하나만, 첫 손톱을 칠하면 가운데는 따라 물들고 마지막은 아이를 기다림 */
+  await enter();await pickKind('mom');await p.waitForFunction(()=>['file','base','color'].includes(window.ML.__ns().phase),null,{timeout:9000});await W(400);s=await st();
+  ok('4단계도 한 손님에 과정 4~5개(돌보기는 하나만 번갈아)',s.plan.length>=3&&s.plan.length<=6&&['file','base','top','oil'].filter(k=>s.plan.includes(k)).length===1,s.plan.join(' → '));
+  {const k=s.phase;if(k==='color')await p.locator('#nsPanel .ns-card').nth(0).click();await W(300);const r=(await nail(0)).rect,N=s.nails.length;await p.mouse.move(r.left+r.width/2,r.top+r.height/2);await p.mouse.down();await W(1500);await p.mouse.up();await W(5200);s=await st();
+   ok('첫 손톱만 하면 가운데가 따라오고 마지막 하나는 기다림',s.phase===k&&s.done.length===N-1,'한 손톱 '+s.done.length+'/'+N)}
+  await p.evaluate(()=>{window.ML.__nsAll=true});await enter();
   await pickKind('mom');await waitPhase('file',8000);await W(400);s=await st();
   ok('4단계 과정표',s.level===4&&s.plan.join()==='file,base,color,cure,art+stamp+parts,top,cure,oil',s.plan.join(' → '));
   const j0=s.nails[2].jags;await shot('p11_2filing_before');
