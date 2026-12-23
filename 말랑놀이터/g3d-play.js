@@ -145,7 +145,7 @@ T.game('fire3d',{name:'소방차 출동',en:'Fire truck, go!',max:5,look:{sky:['
     await g.tell('준비 끝!','Ready!',.8);snd.noise(1,250,1,.1);await g.tw(g.shutter.position,{y:4.6},1);g.shutter.visible=false;
     await cat.walk([-.4,0,-.2],4);await g.tw(cat.root.scale,{x:.01,y:.01,z:.01},.3);cat.root.visible=false;
     /* drive: pull the truck to the right along the road */
-    const drv=C.animal(g,'cat',{s:.42,quiet:true});truck.add(drv.root);drv.root.position.set(1.15,1.62,0);drv.root.rotation.y=PI/2;drv.mood('happy');
+    const drv=C.animal(g,'cat',{s:.42,quiet:true});truck.add(drv.root);drv.root.position.set(1.15,1.62,0);drv.root.rotation.y=PI/2;drv.mood('happy');{const h=hel.clone();drv.head.add(h);h.position.set(0,.68,0);h.rotation.set(0,0,0);h.scale.setScalar(1.08)}
     await g.tw(truck.position,{z:1.4,x:-1},.9);g.view([1.5,4.8,14],[1.2,2,0]);await g.wait(1);let x=-1;const END=21.4;const dogStop=lv>=2&&lv<5?11:null;let dog=null;if(dogStop!=null)dog=C.animal(g,'dog',{at:[14.6,0,4.2],s:.85,ry:PI});
     const goal=new V3();let first=true,mv=0;const roll=g.every(dt=>{mv=lerp(mv,0,dt*3)});
     const driveTo=async lim=>{if(x<lim-.05)await driveStep(lim)};

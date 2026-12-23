@@ -35,7 +35,7 @@ T.game('bath3d',{name:'동물 목욕탕',en:'Bath time',max:5,look:{sky:['#D9EDF
     g.view([.4,4.6,14.2],[.4,2.3,0]);
     /* water */
     g.water.visible=true;g.duckToy.visible=true;g.duckToy.scale.setScalar(.01);g.tw(g.duckToy.scale,{x:1,y:1,z:1},.4,'back',.8);
-    const bob=g.every(()=>{const y=g.water.position.y;g.duckToy.position.y=y-.02+Math.sin(g.t*2)*.05;g.duckToy.rotation.z=Math.sin(g.t*1.6)*.1;g.water.rotation.y=g.t*.1});
+    const bob=g.every(()=>{const y=g.water.position.y;g.duckToy.position.y=y-.02+Math.sin(g.t*2)*.05;g.duckToy.rotation.z=Math.sin(g.t*1.6)*.1});
     const spout=new V3();
     await g.hold(g.tapO,1,{line:['꾹 눌러, 물을 받자!','Press! Warm water!'],on:k=>{snd.water();g.tub.localToWorld(spout.set(1.8,2.3,-.9));g.puff('drop',spout,{n:2,spread:.06,v:[0,-2,0],vs:.2,grav:6,life:.5,size:.13});g.water.position.y=lerp(.35,1.18,k);const w=1.12*lerp(.66,.96,k);g.water.scale.set(w,1,w*.73)}});
     /* splash */
