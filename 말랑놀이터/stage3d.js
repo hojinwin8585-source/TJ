@@ -1,0 +1,361 @@
+/* 말랑 놀이터 3D 무대 (ML.T3) — 태블릿 가로 화면에서 쓰는 진짜 3D 무대 하나.
+   화면 하나(canvas)를 놀이마다 옮겨 쓰고, 놀이는 async 대본으로 씁니다.
+     T3.game(id, {name, en, max, look, build(G), play(G, level)})
+   대본에서 쓰는 손동작 네 가지: G.tap(콕) · G.rub(쓱쓱) · G.drag(끌어다 놓기) · G.hold(꾹)
+   손동작마다 안내 손이 저절로 붙고, 가까이만 만져도 인정합니다. 실패는 없습니다.
+   세로 휴대폰이거나 3D가 안 되는 기기에서는 켜지지 않고 예전 그림판이 그대로 나옵니다. */
+(()=>{
+'use strict';
+const M=window.ML,TH=window.THREE;if(!M||!TH)return;
+const V3=TH.Vector3,PI=Math.PI,TAU=PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t;
+const E={
+  lin:t=>t,io:t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,out:t=>1-Math.pow(1-t,3),in:t=>t*t*t,
+  back:t=>1+2.4*Math.pow(t-1,3)+1.4*Math.pow(t-1,2),
+  bounce:t=>{const n=7.5625,d=2.75;if(t<1/d)return n*t*t;if(t<2/d)return n*(t-=1.5/d)*t+.75;if(t<2.5/d)return n*(t-=2.25/d)*t+.9375;return n*(t-=2.625/d)*t+.984375}
+};
+
+/* ---------- can we? ---------- */
+let glOK=null;
+function supported(){
+  if(glOK!==null)return glOK;
+  try{const c=document.createElement('canvas');glOK=!!(c.getContext('webgl2'))}catch(e){glOK=false}
+  return glOK;
+}
+const forced=(()=>{try{return new URLSearchParams(location.search).get('v')}catch(e){return null}})();   // ?v=2d / ?v=3d (시험용)
+const on=()=>forced==='2d'?false:supported()&&(forced==='3d'||innerWidth>innerHeight);
+
+/* ---------- renderer (made on first use) ---------- */
+let R=null,canvas=null,ENV=null,G=null,raf=0,last=0,ratio=1,slow=0,host=null;
+const ray=new TH.Raycaster(),tmpA=new V3(),tmpB=new V3(),tmp2=new TH.Vector2();
+function init(){
+  if(R)return R;
+  canvas=document.createElement('canvas');canvas.className='t3-cv';
+  R=new TH.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+  R.outputColorSpace=TH.SRGBColorSpace;R.toneMapping=TH.NeutralToneMapping;R.toneMappingExposure=1;
+  R.shadowMap.enabled=true;R.shadowMap.type=TH.PCFShadowMap;
+  ratio=M.__t3Ratio||Math.min(window.devicePixelRatio||1,1.75);R.setPixelRatio(ratio);
+  const pm=new TH.PMREMGenerator(R),re=new TH.RoomEnvironment();ENV=pm.fromScene(re,.05).texture;pm.dispose();
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(M.current()!=='home')M.go('home')});
+  bindInput();
+  return R;
+}
+function size(){
+  if(!R||!host)return;const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;
+  R.setSize(w,h,false);if(G){G.cam.aspect=w/h;fitFov();G.cam.updateProjectionMatrix()}
+}
+/* the scenes are composed for 4:3 ~ 16:10; a narrower window gets a wider lens so nothing falls off the sides */
+function fitFov(){const a=G.cam.aspect,base=G.fov||32,want=1.38;G.cam.fov=a>=want?base:2*Math.atan(Math.tan(base*PI/360)*want/a)*180/PI}
+let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(size,80)});
+
+/* ---------- materials: soft clay with a light rim (cached by colour) ---------- */
+const MATS=new Map();
+function rim(m,amt){
+  m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',
+    `float rimF=pow(1.0-clamp(dot(normalize(vViewPosition),normal),0.0,1.0),3.0);outgoingLight+=diffuseColor.rgb*rimF*${amt.toFixed(2)};\n#include <opaque_fragment>`)};
+  m.customProgramCacheKey=()=>'rim'+amt.toFixed(2);return m;
+}
+function clay(color,o={}){
+  const key=o.own?null:color+JSON.stringify(o);if(key&&MATS.has(key))return MATS.get(key);
+  const m=new TH.MeshStandardMaterial({color,roughness:o.rough==null?.62:o.rough,metalness:o.metal||0,envMapIntensity:o.env==null?.55:o.env,
+    transparent:o.alpha!=null&&o.alpha<1,opacity:o.alpha==null?1:o.alpha,side:o.side||TH.FrontSide,emissive:o.glow||0,emissiveIntensity:o.glowI==null?1:o.glowI,map:o.map||null,depthWrite:!(o.alpha<.6)});
+  rim(m,o.rim==null?.42:o.rim);if(key)MATS.set(key,m);return m;
+}
+const TEX=new Map();
+function tex(key,w,h,draw,rx=1,ry=1){
+  const k=key+rx+','+ry;if(TEX.has(k))return TEX.get(k);
+  const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);
+  const t=new TH.CanvasTexture(c);t.colorSpace=TH.SRGBColorSpace;t.anisotropy=4;t.wrapS=t.wrapT=TH.RepeatWrapping;t.repeat.set(rx,ry);TEX.set(k,t);return t;
+}
+
+/* ---------- shapes ---------- */
+const GEO=new Map(),geo=(k,f)=>{let g=GEO.get(k);if(!g){g=f();g.userData.keep=true;GEO.set(k,g)}return g};
+function mesh(g,m,p,o={}){
+  const x=new TH.Mesh(g,typeof m==='object'?m:clay(m,o.mat||{}));if(p)x.position.set(p[0],p[1],p[2]);
+  if(o.s)Array.isArray(o.s)?x.scale.set(...o.s):x.scale.setScalar(o.s);if(o.r)x.rotation.set(...o.r);
+  x.castShadow=o.cast!==false;x.receiveShadow=o.recv!==false;if(o.to)o.to.add(x);return x;
+}
+const big=(r,o)=>{const s=o&&o.s;return r*(s?(Array.isArray(s)?Math.max(...s):s):1)>.24};
+const S={
+  ball:(r,m,p,o)=>mesh(big(r,o)?geo('b',()=>new TH.SphereGeometry(1,30,20)):geo('bs',()=>new TH.SphereGeometry(1,14,10)),m,p,Object.assign({},o,{s:o&&o.s?(Array.isArray(o.s)?o.s.map(v=>v*r):o.s*r):r})),
+  caps:(r,l,m,p,o)=>mesh(geo('c'+r+','+l,()=>new TH.CapsuleGeometry(r,l,5,r>.15?18:10)),m,p,o),
+  box:(w,h,d,m,p,o={})=>{const rr=Math.min(o.round==null?.12:o.round,w/2.01,h/2.01,d/2.01);return mesh(geo(`x${w},${h},${d},${rr}`,()=>new TH.RoundedBoxGeometry(w,h,d,3,rr)),m,p,o)},
+  cyl:(r1,r2,h,m,p,o)=>mesh(geo(`y${r1},${r2},${h}`,()=>new TH.CylinderGeometry(r1,r2,h,40)),m,p,o),
+  cone:(r,h,m,p,o)=>mesh(geo(`k${r},${h}`,()=>new TH.ConeGeometry(r,h,36)),m,p,o),
+  ring:(r,t,m,p,o)=>mesh(geo(`t${r},${t}`,()=>new TH.TorusGeometry(r,t,r>.5?12:8,r>.5?44:22)),m,p,o),
+  arc:(r,t,a,m,p,o)=>mesh(geo(`a${r},${t},${a}`,()=>new TH.TorusGeometry(r,t,6,16,a)),m,p,o),
+  lathe:(key,pts,m,p,o)=>{if(pts[0][1]>pts[pts.length-1][1])pts=pts.slice().reverse();return mesh(geo('l'+key,()=>new TH.LatheGeometry(pts.map(q=>new TH.Vector2(q[0],q[1])),40)),m,p,o)},
+  /* flat cookie-like shape with round edges */
+  cookie:(key,draw,depth,m,p,o)=>mesh(geo('e'+key+depth,()=>{const s=new TH.Shape();draw(s);const g=new TH.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:4,curveSegments:20});g.translate(0,0,-depth/2);return g}),m,p,o),
+  tube:(pts,r,m,o)=>mesh(new TH.TubeGeometry(new TH.CatmullRomCurve3(pts.map(q=>new V3(...q))),28,r,10),m,null,o),
+  group:(p,to)=>{const g=new TH.Group();if(p)g.position.set(...p);if(to)to.add(g);return g}
+};
+const SHAPE={
+  heart(s,k=1){s.moveTo(0,-.9*k);s.bezierCurveTo(-1.5*k,.1*k,-.9*k,1.15*k,0,.45*k);s.bezierCurveTo(.9*k,1.15*k,1.5*k,.1*k,0,-.9*k)},
+  star(s,k=1){for(let i=0;i<10;i++){const a=PI/2+i*PI/5,r=(i%2?.5:1)*k;s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}s.closePath()},
+  tri(s,k=1){s.moveTo(-.95*k,-.75*k);s.lineTo(.95*k,-.75*k);s.lineTo(0,.95*k);s.closePath()},
+  square(s,k=1){const a=.8*k;s.moveTo(-a,-a);s.lineTo(a,-a);s.lineTo(a,a);s.lineTo(-a,a);s.closePath()},
+  circle(s,k=1){s.absarc(0,0,.92*k,0,TAU)},
+  flower(s,k=1){for(let i=0;i<=60;i++){const a=i/60*TAU,r=(.72+.24*Math.cos(a*5))*k;s[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}},
+  moon(s,k=1){s.absarc(0,0,.95*k,PI*.28,PI*1.72,false);s.absarc(.42*k,0,.72*k,PI*1.6,PI*.4,true)}
+};
+
+/* ---------- sounds that fit the hand ---------- */
+const snd=(()=>{
+  let buf=null;const ok=()=>M.S.sound&&M.actx();
+  function noise(d,f,q,v,to,type='bandpass'){const a=ok();if(!a)return;if(!buf){buf=a.createBuffer(1,a.sampleRate*2,a.sampleRate);const b=buf.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}
+    const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime;s.buffer=buf;s.loop=true;fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,t);if(to)fl.frequency.exponentialRampToValueAtTime(to,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.04,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(fl);fl.connect(g);g.connect(a.destination);s.start(t,Math.random());s.stop(t+d+.05)}
+  function slide(f1,f2,d,v,type='sine'){const a=ok();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+  let lt={};const gap=(k,ms,f)=>{const n=performance.now();if(n-(lt[k]||0)<ms)return;lt[k]=n;f()};
+  return{noise,slide,
+    squish:()=>gap('sq',150,()=>{slide(260+Math.random()*90,150,.14,.12);noise(.1,700,1,.05)}),
+    bubble:()=>gap('bu',90,()=>slide(420+Math.random()*500,900+Math.random()*700,.08,.07)),
+    water:()=>gap('wa',150,()=>noise(.3,1700,.6,.06,1200)),
+    wind:()=>gap('wi',220,()=>noise(.4,500,.8,.07,750)),
+    plop:()=>slide(500,180,.16,.2),up:()=>slide(300,720,.22,.13),whoosh:()=>noise(.35,400,1,.1,1800),
+    thud:()=>slide(150,70,.16,.28),giggle:()=>[0,.1,.2,.3].forEach((d,i)=>M.tone(620+(i%2)*120+i*20,.09,'triangle',.09,d)),
+    munch:()=>[0,.18,.36].forEach(d=>setTimeout(()=>noise(.09,1000,1.2,.13),d*1000)),
+    oh:()=>slide(420,330,.22,.09,'triangle'),sparkle:()=>[1047,1319,1568,2093].forEach((f,i)=>M.tone(f,.28,'sine',.06,i*.07))};
+})();
+
+/* ---------- a stage for one visit; leaving throws it away and every pending wait dies with it ---------- */
+function newStage(look={}){
+  const scene=new TH.Scene();
+  const sky=look.sky||['#CFE6EE','#F7F0E4'];
+  scene.background=tex('sky'+sky.join(),8,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);sky.forEach((s,i)=>g.addColorStop(i/(sky.length-1),s));c.fillStyle=g;c.fillRect(0,0,w,h)});
+  scene.environment=ENV;scene.environmentIntensity=look.env==null?.42:look.env;
+  if(look.fog)scene.fog=new TH.Fog(look.fog,look.fogNear||26,look.fogFar||60);
+  const hemi=new TH.HemisphereLight(look.top||0xffffff,look.ground||0xE8CDB0,look.hemi||1.0);scene.add(hemi);
+  const sun=new TH.DirectionalLight(look.sun||0xFFF3E0,look.sunI||1.75);sun.position.set(...(look.sunAt||[-5,11,8]));sun.castShadow=true;
+  const sw=look.shadow||9;Object.assign(sun.shadow.camera,{left:-sw,right:sw,top:sw,bottom:-sw,near:1,far:40});sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0006;sun.shadow.normalBias=.035;sun.shadow.radius=5;scene.add(sun,sun.target);
+  const cam=new TH.PerspectiveCamera(32,1.4,.1,120);
+  const g={scene,cam,sun,hemi,fov:look.fov||32,alive:true,t:0,tweens:new Set(),upd:new Set(),live:[],step:null,free:true,round:0,timers:new Set(),camPos:new V3(0,4,13),camLook:new V3(0,2,0),fit:1,sway:look.sway==null?1:look.sway,shake:0};
+  g.add=o=>{scene.add(o);return o};
+  g.never=new Promise(()=>{});
+  g.wait=s=>new Promise(r=>{const h={left:s,f:r};g.timers.add(h)});
+  g.every=f=>{g.upd.add(f);return()=>g.upd.delete(f)};
+  /* tween any numeric props: tw(obj.position,{y:2},.4,'out') */
+  g.tw=(o,to,d=.5,e='io',delay=0)=>new Promise(r=>{
+    for(const w of g.tweens)if(w.o===o)for(const k in to)delete w.to[k];
+    g.tweens.add({o,to:Object.assign({},to),from:null,d:Math.max(.001,d),e:E[e]||E.io,t:-delay,r});
+  });
+  g.pop=(o,s=1,d=.45)=>{o.visible=true;o.scale.setScalar(.001);return g.tw(o.scale,{x:s,y:s,z:s},d,'back')};
+  g.squash=(o,k=.18)=>{const b=o.userData.base||(o.userData.base=o.scale.clone());o.scale.copy(b);return g.tw(o.scale,{x:b.x*(1+k),y:b.y*(1-k),z:b.z*(1+k)},.1,'out').then(()=>g.tw(o.scale,{x:b.x,y:b.y,z:b.z},.4,'back'))};
+  g.fly=(o,to,d=.6,h=1.2)=>{const a=o.position.clone(),b=to.isVector3?to.clone():new V3(...to),k={t:0};
+    const stop=g.every(()=>{o.position.lerpVectors(a,b,k.t);o.position.y+=Math.sin(k.t*PI)*h});return g.tw(k,{t:1},d,'io').then(()=>{stop();o.position.copy(b)})};
+  g.view=(p,l,d=1.4)=>{if(d)g.tw(g,{fit:1},d);else g.fit=1;if(!d){g.camPos.set(...p);g.camLook.set(...l);return Promise.resolve()}return Promise.all([g.tw(g.camPos,{x:p[0],y:p[1],z:p[2]},d),g.tw(g.camLook,{x:l[0],y:l[1],z:l[2]},d)])};
+  g.world=(o,v=new V3())=>o.isVector3?v.copy(o):Array.isArray(o)?v.set(...o):o.getWorldPosition(v);
+  g.screen=o=>{const v=g.world(o,tmpA).project(cam),r=canvas.getBoundingClientRect();return[(v.x+1)/2*r.width,(1-v.y)/2*r.height]};
+  g.say=(ko,en,q)=>M.say(ko,en||'',q);
+  /* say and leave time to hear it */
+  g.tell=(ko,en,min)=>{M.say(ko,en||'');return g.wait(min==null?Math.min(3.2,.7+ko.length*.09):min)};
+  addFX(g);addHands(g);
+  return g;
+}
+
+/* ---------- particles: soft little things, few and slow ---------- */
+function addFX(g){
+  const pool=[];
+  const kinds={
+    bubble:()=>S.ball(1,clay('#EAF7FF',{alpha:.5,rough:.08,env:1.6,rim:.9}),null,{cast:false}),
+    foam:()=>S.ball(1,clay('#FFFFFF',{rough:.9}),null,{cast:false}),
+    drop:()=>S.ball(1,clay('#9AD4F2',{alpha:.85,rough:.1,env:1.3}),null,{cast:false}),
+    steam:()=>S.ball(1,clay('#FFFFFF',{alpha:.32,rough:1,rim:0}),null,{cast:false,recv:false}),
+    smoke:()=>S.ball(1,clay('#C9C4CE',{alpha:.5,rough:1,rim:.1}),null,{cast:false,recv:false}),
+    heart:()=>S.cookie('heart',s=>SHAPE.heart(s),.25,clay('#F48FA6'),null,{cast:false}),
+    star:()=>S.cookie('star',s=>SHAPE.star(s),.25,clay('#F6CE62',{glow:'#6B4A00',glowI:.5}),null,{cast:false}),
+    spark:()=>S.ball(1,new TH.MeshBasicMaterial({color:'#FFF3C4',transparent:true}),null,{cast:false,recv:false}),
+    note:()=>{const n=new TH.Group(),m=clay('#B49BE6');S.ball(.7,m,[0,0,0],{to:n,s:[1,.8,.7],cast:false});S.cyl(.14,.14,2.2,m,[.6,1.1,0],{to:n,cast:false});S.box(.9,.3,.25,m,[.95,2.1,0],{to:n,cast:false});return n},
+    leaf:()=>S.ball(1,clay('#9CCB8C'),null,{s:[1,.15,.6],cast:false}),
+    flour:()=>S.ball(1,clay('#FFF9EE',{alpha:.7}),null,{cast:false})
+  };
+  g.puff=(kind,at,o={})=>{
+    const n=o.n||6,p=g.world(at,new V3());
+    for(let i=0;i<n;i++){
+      let it=pool.find(x=>!x.on&&x.kind===kind);
+      if(!it){if(pool.length>150)return;it={kind,m:kinds[kind](),v:new V3()};pool.push(it);g.scene.add(it.m)}
+      const sp=o.spread==null?.4:o.spread,vv=o.v||[0,1.2,0],vs=o.vs==null?.9:o.vs;
+      it.on=true;it.m.visible=true;it.age=-(o.stagger||0)*i;it.life=(o.life||1.3)*(.8+Math.random()*.4);it.s=(o.size||.12)*(.6+Math.random()*.8);it.g=o.grav||0;it.grow=o.grow||0;it.spin=(Math.random()-.5)*2;
+      it.m.position.set(p.x+(Math.random()-.5)*2*sp,p.y+(Math.random()-.5)*2*sp,p.z+(Math.random()-.5)*2*sp*(o.flat==null?1:o.flat));
+      it.v.set(vv[0]+(Math.random()-.5)*2*vs,vv[1]+(Math.random()-.5)*vs,vv[2]+(Math.random()-.5)*2*vs);it.floor=o.floor;it.m.scale.setScalar(.0001);
+    }
+  };
+  g.upd.add(dt=>{for(const it of pool){if(!it.on)continue;it.age+=dt;if(it.age<0)continue;const k=it.age/it.life;if(k>=1){it.on=false;it.m.visible=false;continue}
+    it.v.y-=it.g*dt;it.m.position.addScaledVector(it.v,dt);if(it.floor!=null&&it.m.position.y<it.floor){it.m.position.y=it.floor;it.v.multiplyScalar(.2)}
+    const e=k<.2?E.out(k/.2):k>.7?1-(k-.7)/.3:1;it.m.scale.setScalar(Math.max(.0001,it.s*(1+it.grow*k)*e));if(it.kind==='heart'||it.kind==='star'||it.kind==='note')it.m.rotation.set(0,Math.sin(it.age*2+it.spin)*.6,it.spin*.2)}});
+  g.joy=at=>{snd.sparkle();g.puff('star',at,{n:5,spread:.9,v:[0,1.3,.3],vs:1.1,size:.17,life:1.9,stagger:.07});g.puff('heart',at,{n:4,spread:.9,v:[0,1.1,.3],vs:1,size:.15,life:2,stagger:.1})};
+}
+
+/* ---------- hands ---------- */
+let P=null;   // the one finger we follow
+const NEAR=140,NEAR3=110; // px: how close counts as touching (one thing / a choice of three)
+const far=()=>G&&G.miss>=1?1.4:1;   // after a miss everything gets easier to reach (설계/3D/터치상담.md)
+function toRay(x,y){const r=canvas.getBoundingClientRect();tmp2.set((x-r.left)/r.width*2-1,-((y-r.top)/r.height)*2+1);ray.setFromCamera(tmp2,G.cam);return ray}
+function under(list,x,y,near){near=(near||(list.length>2?NEAR3:NEAR))*far();
+  const os=list.filter(o=>o&&o.parent&&vis(o));if(!os.length)return null;
+  toRay(x,y);const h=ray.intersectObjects(os,true).find(q=>!q.object.userData.ghost);
+  if(h){let o=h.object;while(o&&!os.includes(o))o=o.parent;if(o)return{o,p:h.point}}
+  let best=null,bd=near;const r=canvas.getBoundingClientRect();
+  for(const o of os){const c=G.screen(center(o)),d=Math.hypot(c[0]-(x-r.left),c[1]-(y-r.top));if(d<bd){bd=d;best=o}}
+  return best?{o:best,p:center(best).clone(),near:true}:null;
+}
+const vis=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
+function center(o){if(o.isVector3)return o;const c=o.userData.mid;if(c)return o.localToWorld(tmpB.set(...c));return o.getWorldPosition(tmpB)}
+/* the point on a plane facing the camera through `at` */
+const pl=new TH.Plane(),nn=new V3();
+function onPlane(x,y,at,flat){toRay(x,y);if(flat)pl.set(nn.set(0,1,0),-at.y);else{G.cam.getWorldDirection(nn).negate();pl.setFromNormalAndCoplanarPoint(nn,at)}return ray.ray.intersectPlane(pl,new V3())}
+
+function bindInput(){
+  canvas.addEventListener('pointerdown',e=>{if(!G)return;e.preventDefault();
+    if(P){const w=innerWidth,h=innerHeight,ed=Math.min(e.clientX,e.clientY,w-e.clientX,h-e.clientY);if(ed<30&&performance.now()-P.last<400)return;const q=P;P=null;if(G.step&&G.step.up)G.step.up(q,true);if(G.onUp)G.onUp(q)}
+    try{canvas.setPointerCapture(e.pointerId)}catch(_){}
+    P={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),last:performance.now(),moved:0};G.hand.touch();G.idle=0;
+    const s=G.step;let used=false;if(s&&G.t-s.t0<.3)used=true;                       // a hurried double tap must not skip the next step
+    else if(s&&s.down){used=s.down(P);if(!used&&!loose(P)){G.miss=(G.miss||0)+1;if(s.missed)s.missed(P,G.miss)}else if(!used)G.miss=(G.miss||0)+.34}
+    else loose(P)});
+  canvas.addEventListener('pointermove',e=>{if(!P||e.pointerId!==P.id||!G)return;P.moved+=Math.hypot(e.clientX-P.x,e.clientY-P.y);P.dx=e.clientX-P.x;P.dy=e.clientY-P.y;P.x=e.clientX;P.y=e.clientY;P.last=performance.now();G.idle=0;if(G.step&&G.step.move)G.step.move(P);if(G.onMove)G.onMove(P)});
+  const up=e=>{if(!P||e.pointerId!==P.id)return;const q=P;P=null;if(!G)return;G.hand.release();if(G.step&&G.step.up)G.step.up(q);if(G.onUp)G.onUp(q)};
+  canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('lostpointercapture',up);
+}
+/* touching anything that is not the task still answers: characters giggle, things wobble */
+function loose(p){
+  const h=under(G.live.map(l=>l.o),p.x,p.y,40);if(!h)return false;const l=G.live.find(q=>q.o===h.o);if(l){const n=performance.now();if(n-(l.last||0)<350)return true;l.last=n;l.f(h.p)}return true
+}
+function addHands(g){
+  g.hand=M.Guide.make(host,{say:M.say});g.idle=0;
+  g.react=(o,f)=>{g.live.push({o,f:f||(()=>{snd.plop();g.squash(o)})});return o};
+  g.unreact=o=>{g.live=g.live.filter(l=>l.o!==o)};
+  const begin=(s)=>{g.step=s;s.t0=g.t;g.miss=Math.max(0,Math.floor((g.miss||0)-1));const L=s.line;
+    const at=()=>{const a=s.hintAt();if(!a)return[-200,-200];const c=g.screen(center(a));return c};
+    g.hand.start({type:s.type==='tap'?'tap':s.type==='hold'?'hold':s.type==='rub'?'scrub':'tap',at,ko:L&&L[0],en:L&&L[1],after:2600});
+    if(L&&!s.quiet)M.say(L[0],L[1]||'')};
+  const end=()=>{g.step=null;g.hand.stop();glow(null)};
+  /* a calm bob on what to touch (one thing at a time) */
+  let gl=null;const glow=o=>{if(gl&&gl!==o)gl.userData.glowY=0;gl=o};
+  g.upd.add(dt=>{g.idle+=dt;if(g.step&&g.step.hintAt&&g.hand.state().on)g.hand.place();
+    if(g.step&&g.step.drag&&g.hand.state().on&&!P){const s=g.step,a=s.hintAt(),b=s.goalAt&&s.goalAt();if(a&&b){const c1=g.screen(center(a)),c2=g.screen(center(b)),k=(g.t%2.4)/2.4,q=k<.15?0:k>.8?1:E.io((k-.15)/.65);const el=host.querySelector('.ghand');if(el){el.style.left=lerp(c1[0],c2[0],q)+'px';el.style.top=lerp(c1[1],c2[1],q)+'px';el.style.setProperty('opacity',k>.93?'0':'')}}}});
+
+  /* 콕: returns the touched object. o.keep: list to choose from; wrong touches just wobble */
+  g.tap=(objs,o={})=>new Promise(res=>{const list=Array.isArray(objs)?objs:[objs];const done=(h)=>{end();snd.plop();res(h);return true};
+    begin({type:'tap',line:o.line,quiet:o.quiet,pts:()=>list,hintAt:()=>o.hint||list.find(vis),down:p=>{const h=under(list,p.x,p.y,o.near);return h?done(h.o):false},missed:(p,n)=>{if(n>=3&&list.length===1)done(list[0])}})});
+  /* 꾹: sec seconds in all; every press also counts, so tapping three times works as well. Nothing is ever lost */
+  g.hold=(obj,sec,o={})=>new Promise(res=>{let k=0,want=0,down=false,over=false;const list=Array.isArray(obj)?obj:[obj];sec=Math.min(sec,1);
+    const stop=g.every(dt=>{if(down)want=Math.max(want,Math.min(1,k+dt/sec+.02));if(k>=want){return}k=Math.min(want,k+dt/sec);o.on&&o.on(k,dt);if(k>=1&&!over){over=true;stop();end();o.off&&o.off();res()}});
+    const press=()=>{down=true;want=Math.min(1,Math.max(want,k)+.36);o.press&&!press.n++&&o.press();return true};press.n=0;
+    begin({type:'hold',line:o.line,pts:()=>list,hintAt:()=>o.hint||list[0],down:p=>under(list,p.x,p.y,o.near)?press():false,move:p=>{if(p.moved>40){p.moved=0;if(down)want=Math.min(1,want+.1)}},up:()=>{if(down){down=false;o.off&&o.off()}},missed:(p,n)=>{if(n>=3)press()}})});
+  /* 쓱쓱: need = world length to rub. A tap gives 35%, just resting the finger also goes on. The tool follows the finger */
+  g.rub=(obj,need,o={})=>new Promise(res=>{let done=0,down=false,lastP=null,over=false;const list=Array.isArray(obj)?obj:[obj];const T=o.tool,home=T&&T.position.clone(),hr=T&&T.rotation.clone();
+    const put=(p,snap)=>{if(!T)return;const f=o.toolOff||[0,.1,.55];tmpA.set(p.x+f[0],p.y+f[1],p.z+f[2]);if(snap)g.tw(T.position,{x:tmpA.x,y:tmpA.y,z:tmpA.z},.12,'out');else{for(const w of g.tweens)if(w.o===T.position)g.tweens.delete(w);T.position.copy(tmpA)}};
+    const fin=()=>{if(over)return;over=true;stop();down=false;if(T&&!o.keepTool){g.tw(T.position,{x:home.x,y:home.y,z:home.z},.5);g.tw(T.rotation,{x:hr.x,y:hr.y,z:hr.z},.5)}o.off&&o.off();end();res()};
+    const more=(d,q,m,h)=>{done=Math.min(need,done+d);o.on&&o.on(q,done/need,m,h);if(done>=need)fin()};
+    const at=p=>{const h=under(list,p.x,p.y,150);if(!h)return null;let q=h.p;if(h.near){q=onPlane(p.x,p.y,center(h.o).clone());if(!q)return null;const c=center(h.o).clone(),r=o.radius||1.1;if(q.distanceTo(c)>r)q=c.add(q.sub(c).setLength(r))}return{q,h}};
+    const step=p=>{const a=at(p);if(!a)return;const d=lastP?lastP.distanceTo(a.q):0;lastP=a.q.clone();put(a.q,!d);more(Math.min(d,.9),a.q,d,a.h)};
+    let burst=0;const stop=g.every(dt=>{if(over)return;if(burst>0&&lastP){const x=Math.min(burst,need*dt*1.6);burst-=x;more(x,lastP,x)}if(down&&lastP&&!over)more(need*dt*.6,lastP,0)});
+    begin({type:'rub',line:o.line,pts:()=>T?[...list,T]:list,hintAt:()=>o.hint||list[0],down:p=>{const h=under(T?[...list,T]:list,p.x,p.y,150);if(!h)return false;down=true;lastP=null;o.press&&o.press();if(h.o===T){lastP=center(list[0]).clone();put(lastP,true)}else step(p);return true},
+      move:p=>{if(down)step(p)},up:p=>{if(down&&!over&&p.moved<24)burst+=need*.35;down=false;o.off&&o.off()},missed:(p,n)=>{if(n>=3){lastP=center(list[0]).clone();put(lastP,true);burst+=need*.35}}})});
+  /* 끌어다 놓기: items → targets. match(item,target) optional. Returns {item,target}. Being near is enough; let go elsewhere → it floats back.
+     One tap on the item carries it over by itself. Let go too early → it waits right there, nearer to the goal */
+  g.drag=(items,targets,o={})=>new Promise(res=>{const its=Array.isArray(items)?items:[items],tg=Array.isArray(targets)?targets:[targets],okFor=(i,t)=>!o.match||o.match(i,t);
+    let cur=null,off=new V3(),from=null,plane=null;const posOf=t=>t.isVector3?t:center(t).clone();
+    const drop=(it,t)=>{end();snd.plop();res({item:it,target:t})};
+    const parentPos=(it,w)=>it.parent&&it.parent!==g.scene?it.parent.worldToLocal(w):w;
+    const hint=()=>o.hint||its.find(i=>vis(i)&&tg.some(t=>okFor(i,t)));
+    begin({type:'tap',drag:true,line:o.line,quiet:o.quiet,pts:()=>[...its,...tg],hintAt:hint,goalAt:()=>{const i=hint();return i&&tg.find(t=>okFor(i,t))},
+      down:p=>{const h=under(o.also?[...its,...o.also]:its,p.x,p.y,o.pick);if(!h)return false;if(o.also&&o.also.includes(h.o)){end();snd.plop();res({item:h.o,target:null,also:true});return true}cur=h.o;from=cur.position.clone();const w=center(cur).clone();plane=w.clone();const q=onPlane(p.x,p.y,plane);off.copy(cur.getWorldPosition(new V3())).sub(q);snd.up();cur.userData.held=true;
+        for(const w2 of g.tweens)if(w2.o===cur.position)g.tweens.delete(w2);o.lift&&o.lift(cur);return true},
+      move:p=>{if(!cur)return;const q=onPlane(p.x,p.y,plane);if(!q)return;q.add(off);q.y+=.15;q.z+=.35;cur.position.copy(parentPos(cur,q));
+        const t=close(p);if(t&&o.over)o.over(cur,t)},
+      up:(p,swapped)=>{if(!cur)return;const it=cur,cur0=cur.position.clone();cur=null;if(swapped)p.moved=99;it.userData.held=false;
+        let t=close(p,it);
+        if(!t&&p.moved<24)t=tg.find(q=>okFor(it,q));
+        if(t){drop(it,t);return}
+        const wrong=close(p,it,true);if(wrong&&o.wrong){o.wrong(it,wrong);g.fly(it,from,.45,.4)}
+        else{const c=g.screen(center(it)),r=canvas.getBoundingClientRect(),ok=c[0]>70&&c[0]<r.width-70;g.miss=(g.miss||0)+1;const n=from.clone();if(ok)n.x=cur0.x;
+          if(g.miss>=2&&!o.learn){const w2=parentPos(it,posOf(tg.find(q=>okFor(it,q))||tg[0]).clone());n.x=lerp(n.x,w2.x,.5)}snd.plop();g.fly(it,n,.35,.1)}
+        g.squash(it)}});
+    function close(p,it=cur,any){const r=canvas.getBoundingClientRect(),w=g.screen(center(it)).slice();let b=null,bd=Math.max(o.near||0,o.learn?200:240)*far();for(const t of tg){if(!any&&!okFor(it,t))continue;if(any&&okFor(it,t))continue;const c=g.screen(posOf(t)),d=Math.min(Math.hypot(c[0]-(p.x-r.left),c[1]-(p.y-r.top)),Math.hypot(c[0]-w[0],c[1]-w[1]));if(d<bd){bd=d;b=t}}return b}
+  });
+}
+
+/* whatever has to be touched now must be on the screen, with room for a finger: if not, the camera backs up a little */
+function fitStep(g,dt){const s=g.step;if(!s||!s.pts)return;let m=0;for(const o of s.pts()){if(!o||(!o.isVector3&&(!vis(o)||o.userData.held)))continue;const v=tmpA.copy(center(o)).project(g.cam);m=Math.max(m,Math.abs(v.x)/.84,Math.abs(v.y)/.84)}
+  if(m>1.005&&g.fit<1.9)g.fit=Math.min(1.9,g.fit+Math.min(.9,(m-1)*2.4)*Math.min(dt,.1)+.0005)}
+
+/* ---------- loop ---------- */
+function frame(now){
+  raf=requestAnimationFrame(frame);if(!G||document.hidden)return;
+  let dt=(now-last)/1000;last=now;if(dt<=0)return;const real=dt;dt=Math.min(dt,.25)*(M.__t3Speed||1);
+  const g=G;g.t+=dt;
+  for(const h of [...g.timers]){h.left-=dt;if(h.left<=0){g.timers.delete(h);h.f()}}
+  for(const w of [...g.tweens]){w.t+=dt;if(w.t<0)continue;if(!w.from){w.from={};for(const k in w.to)w.from[k]=w.o[k]}
+    const k=Math.min(1,w.t/w.d),e=w.e(k);for(const p in w.to)w.o[p]=w.from[p]===undefined?w.to[p]:lerp(w.from[p],w.to[p],e);if(k>=1){g.tweens.delete(w);w.r()}}
+  for(const f of [...g.upd])f(dt,g.t);
+  const s=g.sway;fitStep(g,dt);const c=g.camPos,l=g.camLook,k=g.fit;g.cam.position.set(l.x+(c.x-l.x)*k+Math.sin(g.t*.23)*.18*s,l.y+(c.y-l.y)*k+Math.sin(g.t*.31)*.07*s,l.z+(c.z-l.z)*k);g.cam.lookAt(g.camLook);
+  if(M.__t3NoDraw){g.scene.updateMatrixWorld();g.cam.updateMatrixWorld()}else R.render(g.scene,g.cam);
+  /* a slow tablet gets fewer pixels, not fewer frames */
+  if(real>.034)slow++;else slow=Math.max(0,slow-2);if(slow>45&&ratio>.8&&!M.__t3Ratio){ratio=Math.max(.8,ratio*.82);R.setPixelRatio(ratio);size();slow=0}
+}
+function open(el,look){
+  init();close();host=el;el.appendChild(canvas);G=newStage(look);size();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);return G;
+}
+function close(){
+  cancelAnimationFrame(raf);P=null;if(!G)return;const g=G;G=null;g.alive=false;g.hand.destroy();g.tweens.clear();g.timers.clear();g.upd.clear();
+  g.scene.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose();if(o.isInstancedMesh)o.dispose()});if(g.sun.shadow.map)g.sun.shadow.map.dispose();
+  M.stopTalk&&M.stopTalk();
+}
+
+/* ---------- frame around the canvas: back button, stars (pictures only) ---------- */
+const css=`
+.t3{position:fixed!important;inset:0;padding:0!important;margin:0!important;max-width:none!important;width:auto!important;overflow:hidden;background:#EFE8DD;z-index:5;border-radius:0!important}
+.t3 .t3-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+.t3 .t3-back{position:absolute;z-index:30;left:calc(env(safe-area-inset-left,0px) + 16px);top:calc(env(safe-area-inset-top,0px) + 14px);width:76px;height:76px;border:0;border-radius:50%;padding:16px;background:#FFFDF9;box-shadow:0 5px 0 rgba(91,74,66,.16),0 10px 18px rgba(91,74,66,.14)}
+.t3 .t3-back:active{transform:translateY(3px)}
+.t3 .t3-back svg{width:100%;height:100%;display:block}
+.t3 .t3-stars{position:absolute;z-index:29;right:calc(env(safe-area-inset-right,0px) + 20px);top:calc(env(safe-area-inset-top,0px) + 18px);padding:10px 16px;border-radius:999px;background:rgba(255,253,249,.85);display:flex;pointer-events:none}
+.t3 .t3-stars .mlp-star{width:36px;height:36px}
+.t3 .ghand{z-index:25;transform:scale(1.35)}
+.t3 .t3-veil{position:absolute;inset:0;background:#FBF6EE;z-index:28;opacity:1;pointer-events:none;transition:opacity .55s ease}
+.t3 .t3-veil.off{opacity:0}
+@media (max-height:480px){.t3 .t3-back{width:60px;height:60px;padding:12px}.t3 .t3-stars .mlp-star{width:26px;height:26px}.t3 .ghand{transform:scale(.9)}}
+`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+const GAMES={};
+function game(id,def){
+  if(document.getElementById(id))return;
+  const sec=document.createElement('section');sec.id=id;sec.className='screen t3';sec.hidden=true;
+  sec.innerHTML=`<button type="button" class="t3-back" data-go="home" aria-label="뒤로">${M.Shell.ICON.back}</button><div class="t3-stars"></div><div class="t3-veil"></div>`;
+  document.getElementById('home').parentElement.appendChild(sec);
+  GAMES[id]=def;def.id=id;M.NAMES[id]=def.name;M.Progress.register(id,{max:def.max||5,name:def.name+' (3D)'});
+  const starsEl=sec.querySelector('.t3-stars'),veil=sec.querySelector('.t3-veil');let stopAfter=null;
+  M.games[id]={
+    enter(){
+      veil.classList.remove('off');const g=open(sec,def.look);g.id=id;g.sec=sec;starsEl.innerHTML=M.Progress.stars(id);
+      const run=async()=>{
+        await def.build(g);requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));
+        while(g.alive){
+          const lv=M.__t3Level||M.Progress.get(id).level;g.level=lv;g.round++;
+          await def.play(g,lv);if(!g.alive)return;
+          const r=M.Progress.clear(id);g.finished=(g.finished||0)+1;
+          await new Promise(res=>{stopAfter=M.Progress.after(id,r,{starsEl,host:sec,thing:null,then:res})});
+          if(r.up){snd.sparkle();await g.tell('우와! 새로운 것이 생겼어!','Wow! Something new!',1.6)}
+          await g.wait(.8);
+          veil.classList.remove('off');await g.wait(.6);
+          /* a fresh stage for the next round */
+          if(!g.alive)return;M.games[id].exit();M.games[id].enter();return;
+        }
+      };
+      run().catch(e=>{console.error('mallang3d',id,e);if(M.current()===id)M.go('home')});
+    },
+    exit(){if(stopAfter){stopAfter();stopAfter=null}close()}
+  };
+}
+
+M.T3={on,supported,open,close,game,games:GAMES,clay,tex,S,SHAPE,snd,E,V3,TH,mesh,geo,clamp,lerp,
+  get G(){return G},get canvas(){return canvas},
+  /* what the hand should do right now, in page pixels (used by the automatic player in tests/) */
+  probe(){if(!G)return null;const s=G.step,r=canvas.getBoundingClientRect(),f=o=>{if(!o)return null;const c=G.screen(center(o));return[c[0]+r.left,c[1]+r.top]};
+    return{id:G.id,level:G.level,round:G.round,finished:G.finished||0,type:s&&!(G.t-s.t0<.35)?(s.drag?'drag':s.type):null,at:s?f(s.hintAt()):null,to:s&&s.goalAt?f(s.goalAt()):null,t:G.t,calls:R.info.render.calls,tris:R.info.render.triangles}}};
+})();
