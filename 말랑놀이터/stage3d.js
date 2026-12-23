@@ -293,7 +293,7 @@ function frame(now){
     const k=Math.min(1,w.t/w.d),e=w.e(k);for(const p in w.to)w.o[p]=w.from[p]===undefined?w.to[p]:lerp(w.from[p],w.to[p],e);if(k>=1){g.tweens.delete(w);w.r()}}
   for(const f of [...g.upd])f(dt,g.t);
   const s=g.sway;fitStep(g,dt);const c=g.camPos,l=g.camLook,k=g.fit;g.cam.position.set(l.x+(c.x-l.x)*k+Math.sin(g.t*.23)*.18*s,l.y+(c.y-l.y)*k+Math.sin(g.t*.31)*.07*s,l.z+(c.z-l.z)*k);g.cam.lookAt(g.camLook);
-  if(M.__t3NoDraw){g.scene.updateMatrixWorld();g.cam.updateMatrixWorld()}else R.render(g.scene,g.cam);
+  if(M.__t3NoDraw||window.__t3NoDraw){g.scene.updateMatrixWorld();g.cam.updateMatrixWorld()}else R.render(g.scene,g.cam);
   /* a slow tablet gets fewer pixels, not fewer frames */
   if(real>.034)slow++;else slow=Math.max(0,slow-2);if(slow>45&&ratio>.8&&!M.__t3Ratio){ratio=Math.max(.8,ratio*.82);R.setPixelRatio(ratio);size();slow=0}
 }
@@ -353,7 +353,7 @@ function game(id,def){
   };
 }
 
-M.T3={on,supported,open,close,game,games:GAMES,clay,tex,S,SHAPE,snd,E,V3,TH,mesh,geo,clamp,lerp,
+M.T3={on,under,supported,open,close,game,games:GAMES,clay,tex,S,SHAPE,snd,E,V3,TH,mesh,geo,clamp,lerp,
   get G(){return G},get canvas(){return canvas},
   /* what the hand should do right now, in page pixels (used by the automatic player in tests/) */
   probe(){if(!G)return null;const s=G.step,r=canvas.getBoundingClientRect(),f=o=>{if(!o)return null;const c=G.screen(center(o));return[c[0]+r.left,c[1]+r.top]};

@@ -13,27 +13,27 @@ const MAX=[0,11,13,14,15,16];   // 터치상담 1번 표 + 여유 2
   async function one([id,lv,mode]){
     const cx=await b.newContext({viewport:{width:1180,height:820},hasTouch:true});const p=await cx.newPage();const errs=[];
     p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,300))});
-    await p.addInitScript(()=>{localStorage.setItem('mallang_cast',JSON.stringify({hero:{setup:true,name:'하은'}}));localStorage.setItem('mallang_settings',JSON.stringify({timer:0}))});
+    await p.addInitScript(()=>{window.__t3NoDraw=1;localStorage.setItem('mallang_cast',JSON.stringify({hero:{setup:true,name:'하은'}}));localStorage.setItem('mallang_settings',JSON.stringify({timer:0}))});
     await p.goto(URL);await p.evaluate(([i,l])=>{ML.__t3Speed=4;ML.__t3Ratio=.2;ML.__t3NoDraw=1;ML.__t3Level=l;ML.go(i)},[id,lv]);
     const c=await cx.newCDPSession(p);let extra=mode==='thumb'?[{x:6,y:520,id:9}]:[];
     const T=(type,pts)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:pts});
     if(extra.length){await p.waitForTimeout(500);await T('touchStart',extra)}
-    const t0=Date.now();let n=0,done=false,last='';const log=[];
+    const t0=Date.now();let n=0,done=false,last=null;const log=[];
     while(Date.now()-t0<45000){
       await p.waitForTimeout(80);const s=await p.evaluate(()=>{const q=ML.T3.probe();return Object.assign({cur:ML.current()},q)});
       if(s.cur!==id){errs.push('놀이에서 나감: '+s.cur);break}if(s.finished){done=true;break}if(!s.type||!s.at)continue;
-      const [x,y]=s.at;n++;log.push(s.type);const f=(a,b)=>[...extra,{x:Math.round(a),y:Math.round(b),id:1}];
+      const [x,y]=s.at;n++;log.push(s.type);const f=(a,b)=>{last={x:Math.round(a),y:Math.round(b),id:1};return[...extra,last]};
       await T('touchStart',f(x,y));
       if(mode==='rub'||(mode!=='tap'&&s.type==='rub')){for(let i=1;i<=14;i++){await T('touchMove',f(x+Math.sin(i*1.7)*80,y+Math.cos(i*1.2)*60));await p.waitForTimeout(12)}
         if(s.type==='drag'&&s.to)await T('touchMove',f(s.to[0],s.to[1]))}
       else if(mode!=='tap'&&s.type==='drag'&&s.to){for(let i=1;i<=4;i++){await T('touchMove',f(x+(s.to[0]-x)*i/4,y+(s.to[1]-y)*i/4));await p.waitForTimeout(12)}}
       else if(mode!=='tap'&&s.type==='hold')await p.waitForTimeout(420);
-      await T('touchEnd',extra);await p.waitForTimeout(s.type==='rub'||s.type==='hold'?150:40);
+      await T('touchEnd',extra.length?[last]:[]);await p.waitForTimeout(s.type==='rub'||s.type==='hold'?150:40);
     }
     const lim=mode==='normal'?MAX[lv]:99,over=n>lim;if(!done||errs.length||over){bad++;console.log('X',id,lv+'단계',mode,done?'끝':'못 끝냄','터치',n,over?'(한도 '+lim+' 넘음)':'',[...new Set(errs)].slice(0,3).join(' | '),done?'':log.slice(-5).join(','))}
     else{ok++;console.log('O',id,lv+'단계',mode,'터치',n,((Date.now()-t0)/1000).toFixed(0)+'초')}
     await cx.close();
   }
-  await Promise.all([0,1,2,3].map(async()=>{while(jobs.length)await one(jobs.shift())}));
+  await Promise.all([0,1,2].map(async()=>{while(jobs.length)await one(jobs.shift())}));
   console.log('passed:',ok,'failed:',bad);await b.close();process.exit(bad?1:0);
 })();
