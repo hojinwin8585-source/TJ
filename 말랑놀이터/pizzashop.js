@@ -167,14 +167,15 @@ const stEl=document.createElement('style');stEl.textContent=css;document.head.ap
 
 const WALL=`<svg viewBox="0 0 100 34" preserveAspectRatio="none"><rect width="100" height="34" fill="#F3E7DC"/><rect y="24" width="100" height="10" fill="#EEDFD1"/>
   <rect x="34" y="4" width="22" height="15" rx="2.5" fill="#DCEBF0" stroke="#D9BFA6" stroke-width="1.4"/><path d="M45 4V19M34 11.5H56" stroke="#D9BFA6" stroke-width="1.2"/></svg>`;
+const ROOM=()=>M.Shell.backdrop({wall:'#F7E9DB',tile:'#F0D9C6',wood:'#D9AE84',floor:'#E7D2B8'},['#E39A86','#F0D58A','#A9CFA0','#E9A06B','#F3E3C8']);
 /* P16: the screen and its header come from the common shell (ML.Shell.screen): same back picture, size and place on every screen */
 const LOBBY_BG=`<svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMax slice"><defs><filter id="pzLp" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#5B3A29" flood-opacity=".2"/></filter></defs>
   <rect width="100" height="130" fill="#F3E7DC"/><g filter="url(#pzLp)"><rect y="0" width="100" height="11" fill="#E39A86"/></g>${Array.from({length:10},(_,i)=>`<path d="M${i*10} 10Q${i*10+5} 17 ${i*10+10} 10Z" fill="${i%2?'#FFF6EA':'#E39A86'}"/>`).join('')}
   <g filter="url(#pzLp)"><rect x="12" y="24" width="46" height="34" rx="6" fill="#D9BFA6"/></g><rect x="16" y="28" width="38" height="26" rx="4" fill="#F6D7B0"/><path d="M18 52Q35 34 52 52Z" fill="#E9A06B"/><circle cx="35" cy="46" r="7" fill="#F0C27A"/><circle cx="33" cy="45" r="1.6" fill="#D2412A"/><circle cx="37.5" cy="47" r="1.4" fill="#D2412A"/>
   <g filter="url(#pzLp)"><path d="M66 70V34Q66 22 78 22Q90 22 90 34V70Z" fill="#B9D3B0"/></g><circle cx="78" cy="36" r="5.5" fill="#DCEBF0"/><circle cx="86" cy="52" r="1.6" fill="#F0D58A"/>
   <g filter="url(#pzLp)"><rect y="70" width="100" height="60" fill="#E7D2B8"/></g><path d="M0 86H100M0 104H100" stroke="#DCC3A4" stroke-width=".6"/></svg>`;
-const SCR=M.Shell.screen(id,{title:'피자가게',headClass:'pz-head',backClass:'pz-back',stripClass:'pz-strip',stripId:'pzStrip',after:'<div class="pzstars" id="pzStars"></div>',body:`<div class="pz-stage" id="pzStage"><div class="pz-wall">${WALL}</div><div class="pz-shelf" id="pzShelf"></div><div class="pz-table"></div>
-<div class="pz-cust" id="pzCust"></div><div class="pz-bub" id="pzBub" hidden></div><div class="pz-main" id="pzMain"></div><div class="pz-plate" id="pzPlate" hidden></div><div class="pz-fx" id="pzFx"></div><div class="pz-lobby" id="pzLobby" hidden><div class="pz-lbg">${LOBBY_BG}</div></div></div>
+const SCR=M.Shell.screen(id,{title:'피자가게',headClass:'pz-head',backClass:'pz-back',stripClass:'pz-strip',stripId:'pzStrip',after:'<div class="pzstars" id="pzStars"></div>',body:`<div class="pz-stage" id="pzStage"><div class="pz-wall">${WALL}${ROOM()}</div><div class="pz-shelf" id="pzShelf"></div><div class="pz-table"></div>
+<div class="pz-cust" id="pzCust"></div><div class="pz-bub" id="pzBub" hidden></div><div class="pz-main" id="pzMain"></div><div class="pz-plate" id="pzPlate" hidden></div><div class="pz-fx" id="pzFx"></div><div class="pz-lobby" id="pzLobby" hidden><div class="pz-lbg">${LOBBY_BG}${ROOM()}</div></div></div>
 <div class="pz-tray" id="pzTray"></div>`}),sec=SCR.sec;
 const $=s=>sec.querySelector(s);
 const stage=$('#pzStage'),stripEl=$('#pzStrip'),custEl=$('#pzCust'),bubEl=$('#pzBub'),mainEl=$('#pzMain'),plateEl=$('#pzPlate'),fxEl=$('#pzFx'),tray=$('#pzTray'),shelfEl=$('#pzShelf'),lobbyEl=$('#pzLobby');
@@ -689,7 +690,7 @@ function wantPizza(want){const tops=want&&want.length?BUB_PTS.map((p,i)=>topSVG(
   return `<svg viewBox="-120 -120 240 240">${svgInner(`<svg>${A.pizza({r:100,sauce:true,cheese:[],tops:[],baked:true})}</svg>`)}${tops}</svg>`}
 function layoutLobby(){
   if(lobbyEl.hidden)return;const r=stage.getBoundingClientRect(),W=r.width,Hh=r.height;if(!W)return;
-  const bw=Math.round(Math.max(112,Math.min(W*.3,150))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);
+  const bw=M.Shell.lobbyW(W,Hh,Math.round(Math.max(112,Math.min(W*.3,150)))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);
   lobbyEl.querySelectorAll('.pz-lc').forEach((b,i)=>Object.assign(b.style,{left:(gap+i*(bw+gap))+'px',bottom:Math.round(Hh*.05)+'px',width:bw+'px',height:bh+'px'}));
 }
 function newCustomer(){

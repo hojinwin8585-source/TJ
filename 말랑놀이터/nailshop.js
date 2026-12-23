@@ -176,6 +176,13 @@ const css=`
 .ns-float svg{width:100%;height:100%;display:block;overflow:visible}
 .ns-photo{position:absolute;z-index:11;pointer-events:none;opacity:0;transition:opacity .35s}
 .ns-photo.on{opacity:1}.ns-photo svg{width:100%;height:100%;display:block}
+@media ${M.Shell.LAND}{
+.nl-win{width:24%;top:13%;height:24%}.nl-frames{left:29%;right:41%;top:13%;height:15%}.nl-door{left:61%;width:28%;top:12%;height:61%}
+.ns-room{flex-direction:row;gap:10px}
+.ns-panel{width:var(--lt);height:auto;flex-direction:column;gap:14px}
+.ns-card{flex:0 1 auto;width:var(--lc);height:var(--lc);grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.ns-toolcard{width:var(--lc);height:var(--lc);grid-template:minmax(0,1fr)/minmax(0,1fr)}
+}
 `;
 const stEl=document.createElement('style');stEl.textContent=css;document.head.appendChild(stEl);
 
@@ -235,7 +242,7 @@ function fillLobby(avoid){
   lobby.forEach((c,i)=>{if(c&&custPool().some(p=>p.id===c.kind))return;lobby[i]=null});
   lobby.forEach((c,i)=>{if(c)return;const others=lobby.filter(Boolean);let n=newCustomer(others.map(o=>o.kind).concat(avoid||[]));let k=0;while(others.some(o=>o.want===n.want)&&k++<8)n.want=(Math.random()*levelColors().length)|0;lobby[i]=n});
 }
-function seatBox(i){const r=lobbyEl.getBoundingClientRect(),W=r.width,Hh=r.height,bw=Math.round(Math.max(112,Math.min(W*.3,Hh*.26,210))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);return{left:gap+i*(bw+gap),bottom:Math.round(Hh*.03),w:bw,h:bh}}
+function seatBox(i){const r=lobbyEl.getBoundingClientRect(),W=r.width,Hh=r.height,bw=M.Shell.lobbyW(W,Hh,Math.round(Math.max(112,Math.min(W*.3,Hh*.26,210)))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);return{left:gap+i*(bw+gap),bottom:Math.round(Hh*.03),w:bw,h:bh}}
 function custHTML(c,i){const k=custOf(c.kind),col=levelColors()[c.want]||COLORS[0];return `<button class="nl-cust" data-i="${i}" aria-label="${k.ko}"><span class="nl-ani">${H.portrait(c.kind,'idle')}</span><span class="nl-bub">${DROP(col.hex)}</span></button>`}
 function renderSeats(skip){
   seatsEl.innerHTML='';

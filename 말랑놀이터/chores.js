@@ -135,6 +135,7 @@ const css=`
 .ch-wall{left:0;right:0;top:0;height:34%;pointer-events:none}
 .ch-wall svg,.ch-floor svg{width:100%;height:100%;display:block}
 .ch-floor{left:0;right:0;top:34%;bottom:0;pointer-events:none;background:linear-gradient(180deg,#EBD9BF,#E3CBA9);border-top:4px solid ${OL}}
+@media ${M.Shell.LAND}{.ch-wall{height:28%}.ch-floor{top:28%}}
 .ch-win,.ch-plank{pointer-events:none;z-index:1}
 .ch-win svg,.ch-plank svg{width:100%;height:100%;display:block}
 .ch-cust{z-index:3;pointer-events:none}
@@ -214,18 +215,19 @@ function size(){
   const sh=sec.clientHeight;if(!sh)return;
   const pad=20,gaps=12,trMin=sh*TRAY_R[0],trMax=sh*TRAY_R[1],want=sh*(TRAY_R[0]+(TRAY_R[1]-TRAY_R[0])*.75);
   tray.style.height=Math.round(Math.min(trMax,Math.max(trMin,want,sh-pad-HEAD_PX-gaps-sh*STAGE_R[1])))+'px';
-  const r=stR(),W=r.width,Hh=r.height;if(!W)return;const wallH=Hh*.34;
+  const r=stR(),W=r.width,Hh=r.height;if(!W)return;const WD=M.Shell.wide(),wallH=Hh*(WD?.28:.34);
   const ch=Math.min(wallH*.98,W*.34*230/200),cw=ch*200/230;
   Object.assign(custEl.style,{width:cw+'px',height:ch+'px',right:(W*.03)+'px',top:(wallH-ch*.93)+'px'});
   Object.assign(bubEl.style,{right:(W*.03+cw+10)+'px',top:(wallH*.12)+'px'});
   const ww=W*.36,wh=wallH*.58;Object.assign(winEl.style,{left:(W*.04)+'px',top:(wallH*.06)+'px',width:ww+'px',height:wh+'px'});
   Object.assign(plankEl.style,{left:(W*.02)+'px',top:(wallH*.06+wh+2)+'px',width:(W*.44)+'px',height:'14px'});
-  const top=wallH+6,hh=Hh-top-8;Object.assign(M0,{x:W*.03,y:top,w:W*.94,h:hh});
+  const top=wallH+6,hh=Hh-top-8;const mw=WD?Math.min(W*.94,hh*1.27):W*.94;Object.assign(M0,{x:WD?(W-mw)/2:W*.03,y:top,w:mw,h:hh,s:WD?Math.min(mw,hh*1.16):mw});   // s: size unit (landscape: from the height)
   Object.assign(mainEl.style,{left:M0.x+'px',top:M0.y+'px',width:M0.w+'px',height:M0.h+'px'});
   Object.assign(waterEl.style,{});
   if(S)S.items.forEach(pos);
 }
-function pos(it){const w=M0.w,h=M0.h,g=it.g,s=Math.max(g.s*w,g.min||0),sh=s*(g.ar||1);Object.assign(it.el.style,{left:(g.x*w-s/2)+'px',top:(g.y*h-sh/2)+'px',width:s+'px',height:sh+'px'})}
+const kx=()=>M.Shell.wide()?M0.s/M0.w:1,ky=()=>M.Shell.wide()?M0.s/M0.h:1;   // size unit as a part of the width / height
+function pos(it){const w=M0.w,h=M0.h,g=it.g,s=Math.max(g.s*M0.s,g.min||0),sh=s*(g.ar||1);Object.assign(it.el.style,{left:(g.x*w-s/2)+'px',top:(g.y*h-sh/2)+'px',width:s+'px',height:sh+'px'})}
 function mkItem(cls,g,svg,extra){
   const el=document.createElement('div');el.className='ch-it '+(cls||'');mainEl.appendChild(el);
   const it=Object.assign({el,g,svg},extra||{});it.draw=()=>{el.innerHTML=it.svg(it)};S.items.push(it);it.draw();pos(it);return it;
@@ -303,7 +305,7 @@ function buildToys(){
 function buildPlants(){
   clearMain();const n=POTS[Math.min(POTS.length,lv.level)-1],cols=shuffle(CC.slice()).map(c=>c.vivid);
   const xs=n===2?[.3,.7]:n===3?[.18,.5,.82]:[.14,.38,.62,.86];
-  S.pots=xs.map((x,i)=>mkItem('pot',{x,y:.2,s:.27,ar:1.2},potSVG,{water:0,bloom:false,col:cols[i%cols.length],sunX:x,
+  S.pots=xs.map((x,i)=>mkItem('pot',{x,y:M.Shell.wide()&&n<3?.26:.2,s:M.Shell.wide()?(n<3?.38:.3):.27,ar:1.2},potSVG,{water:0,bloom:false,col:cols[i%cols.length],sunX:x,
     leaves:[{x:26+rand(6),y:78,r:-20,gone:false},{x:72-rand(6),y:77,r:20,gone:false}],moved:false,wc:0}));
   S.beam=mkItem('back',{x:.5,y:.74,s:.94,ar:.5},sunPatch,{});S.beam.el.style.opacity='0';
   S.faucet=mkItem('',{x:.28,y:.74,s:.36},faucetSVG,{});
@@ -417,7 +419,7 @@ const STEP={
   /* 물 주기: 물뿌리개를 움직이면 닿은 화분만 고개를 듦 */
   water(){
     kind='rub';S.can.el.style.opacity='.3';const cells=[];
-    S.pots.forEach(p=>{[[-.3,-.2],[.3,-.2],[0,-.1],[-.2,.1],[.2,.1],[0,.2]].forEach(([dx,dy])=>cells.push({fx:p.g.x+dx*p.g.s,fy:p.g.y+dy*p.g.s*1.2,p}))});
+    S.pots.forEach(p=>{[[-.3,-.2],[.3,-.2],[0,-.1],[-.2,.1],[.2,.1],[0,.2]].forEach(([dx,dy])=>cells.push({fx:p.g.x+dx*p.g.s*kx(),fy:p.g.y+dy*p.g.s*1.2*ky(),p}))});
     const stopI=intro(canSVG(1),'물뿌리개!','Watering can!');say('물뿌리개를 움직여서 화분마다 물을 줘요!','Move the can over each plant!',true);
     const n={};
     rubTool({icon:canSVG(1),effect:'water',anchor:[.04,.28],gap:.5,cells,log:'water',stopIntro:stopI,hold:'shower',rad:.075,sp:30,
@@ -528,7 +530,7 @@ const STEP={
   /* 걸레: 얼룩을 쓱쓱 */
   mop(){
     kind='rub';const stopI=intro(T.mop,'걸레!','Mop!');say('걸레로 얼룩을 쓱쓱 닦아요!','Wipe the stains with the mop!',true);
-    const cells=[];S.stains.forEach(it=>{[[-.25,-.2],[.25,-.15],[0,.05],[-.2,.25],[.25,.25]].forEach(([dx,dy])=>cells.push({fx:it.g.x+dx*it.g.s,fy:it.g.y+dy*it.g.s,it}))});
+    const cells=[];S.stains.forEach(it=>{[[-.25,-.2],[.25,-.15],[0,.05],[-.2,.25],[.25,.25]].forEach(([dx,dy])=>cells.push({fx:it.g.x+dx*it.g.s*kx(),fy:it.g.y+dy*it.g.s*ky(),it}))});
     rubTool({icon:T.mop,anchor:[.5,.84],gap:.4,cells,effect:'foam',log:'mop',stopIntro:stopI,rad:.075,sp:30,
       cell:(c,v)=>{const mine=cells.filter(x=>x.it===c.it);c.v=v;c.it.v=mine.reduce((a,x)=>a+(x.v||0),0)/mine.length;c.it.el.style.opacity=(1-c.it.v).toFixed(2)},
       done:()=>{S.stains.forEach(i=>{i.v=1;i.el.style.opacity='0'});SFX.sparkle();say('반짝반짝 마루!','Sparkling floor!');spark(...stXY(...ctr(mainEl)),3);finish()}});

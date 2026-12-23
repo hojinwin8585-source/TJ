@@ -110,7 +110,7 @@ async function perform(g,o,k,n=0){(voice[k]||snd.sparkle)();const a=o.userData.a
   if(k==='plane'||k==='cloud'||k==='star'){await g.tw(o.position,{y:y+.9},.45,'out');return g.tw(o.position,{y},.5)}if(n%2){return g.tw(o.rotation,{y:o.rotation.y+PI*2},.8)}await g.tw(o.position,{y:y+.6},.2,'out');await g.tw(o.position,{y},.3,'bounce');return g.squash(o)}
 T.game('words3d',{name:'깜짝 선물 낱말',en:'Surprise words',max:5,look:{sky:['#F8E6D2','#FDF6EC']},
   build(g){C.room(g,{wall:'#F9E9D2',lower:'#DDEBD3',lowerH:1.8,floor:['#E6C096','#DFB688'],z:-4.2});C.windowBox(g.scene,[-4.4,5.7,-4],{w:2.6,h:2.4,curtain:'#A8CFA0'});S.cyl(4.6,4.6,.08,clay('#F7C9C0',{rough:1}),[0,.04,1.2],{to:g.scene,cast:false});S.cyl(3.7,3.7,.1,clay('#FFF3E4',{rough:1}),[0,.05,1.2],{to:g.scene,cast:false});
-    g.shelfO=C.shelf(g.scene,[2.6,4.9,-3.5],7);g.shelfO.userData.mid=[0,.7,0];g.toto=C.animal(g,'bunny',{at:[-6.1,0,1.4],s:.82,ry:.45});g.view([0,5.2,16],[0,2.9,0],0);
+    g.shelfO=C.shelf(g.scene,[2.6,4.9,-3.5],7);g.shelfO.userData.mid=[0,.7,0];g.toto=C.animal(g,'bunny',{at:[-5.7,0,-.3],s:.82,ry:.45});g.view([0,5.2,16],[0,2.9,0],0);
     /* friends met before still sit on the shelf */
     const met=(M.store.get('mallang_3d_met',[])||[]).slice(-3);met.forEach((k,i)=>{const o=make(g,k,.5);o.position.set(.5+i*2.1,4.98,-3.4);o.userData.old=1;g.react(o,()=>{const w=find(k);g.say(w[0]+'!',w[1]+'!');perform(g,o,k,1)});(g.olds=g.olds||[]).push(o)})},
   async play(g,lv){

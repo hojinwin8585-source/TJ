@@ -326,6 +326,16 @@ const css=`
 .lb-cust:active .lb-ani{transform:translateY(3px)}
 @keyframes lbwalk{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .lb-walker{position:absolute;z-index:5;pointer-events:none}
+@media ${M.Shell.LAND}{
+.lb-win{width:24%;top:13%;height:24%}.lb-frames{left:29%;right:41%;top:13%;height:15%}.lb-door{left:61%;width:28%;top:12%;height:61%}
+.ps-salon{flex-direction:row;gap:10px}
+.ps-panel{width:var(--lt);height:auto;flex-direction:column;gap:14px}
+.ps-card{flex:0 1 auto;width:var(--lc);height:var(--lc);grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.ps-panel .pzmeter{flex-direction:column;width:var(--lt);height:min(100%,560px);padding:16px 10px}
+.ps-panel .pzmeter .mbar{flex:1;width:46px;height:auto;border-radius:23px;display:flex;align-items:flex-end}
+.ps-panel .pzmeter .mbar i{width:100%!important;height:var(--p,0%);border-radius:12px 12px 0 0;transition:height .3s ease-out}
+.ps-panel .pzmeter .mi{order:3;width:var(--lc);height:var(--lc)}.ps-panel .pzmeter .mstar{order:1}.ps-panel .pzmeter .mbar{order:2}
+}
 `;
 const stEl=document.createElement('style');stEl.textContent=css;document.head.appendChild(stEl);
 
@@ -412,7 +422,7 @@ function size(){
 /* progress: the 3-star row at the top (ML.Progress). n = how many to show filled (default: the saved clears) */
 function stars(n){$('#psStars').innerHTML=PROG?PROG.stars(id,n):''}
 function meter(icon){panel.innerHTML=`<div class="pzmeter"><span class="mi">${icon}</span><div class="mbar"><i></i></div><span class="mstar">${ICON.star}</span></div>`}
-function prog(p){p=Math.max(0,Math.min(1,p));const b=panel.querySelector('.mbar i');if(b)b.style.width=(p*100)+'%';const s=panel.querySelector('.mstar');if(s)s.classList.toggle('full',p>=1)}
+function prog(p){p=Math.max(0,Math.min(1,p));const b=panel.querySelector('.mbar i');if(b){b.style.width=(p*100)+'%';b.style.setProperty('--p',(p*100)+'%')}const s=panel.querySelector('.mstar');if(s)s.classList.toggle('full',p>=1)}
 function anim(cls){petEl.classList.remove('enter','callme','leave');void petEl.offsetWidth;if(cls)petEl.classList.add(cls)}
 const secXY=(x,y)=>{const sr=sec.getBoundingClientRect();return[x-sr.left,y-sr.top]};
 const petXY=(fx,fy)=>{const r=petEl.getBoundingClientRect();return secXY(r.left+r.width*fx,r.top+r.height*fy)};
@@ -458,7 +468,7 @@ function fillLobby(avoid){
   if(fresh)shuffle(lobby);
   if(forceKind&&fresh){const k=forceKind;forceKind=null;lobby[0]={kind:k,need:isHair(k)?'hair':'muddy',name:kindOf(k).name||kindOf(k).ko,inside:false}}   // tests only
 }
-function seatBox(i){const r=lobbyEl.getBoundingClientRect(),W=r.width,H=r.height,bw=Math.round(Math.max(112,Math.min(W*.3,H*.26,210))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);return{left:gap+i*(bw+gap),bottom:Math.round(H*.03),w:bw,h:bh,W,H}}
+function seatBox(i){const r=lobbyEl.getBoundingClientRect(),W=r.width,H=r.height,bw=M.Shell.lobbyW(W,H,Math.round(Math.max(112,Math.min(W*.3,H*.26,210)))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);return{left:gap+i*(bw+gap),bottom:Math.round(H*.03),w:bw,h:bh,W,H}}
 function custHTML(c,i){const a=kindOf(c.kind);return `<button class="lb-cust" data-i="${i}" aria-label="${a.ko}"><span class="lb-ani">${A.animal(c.kind,'idle',{lash:true})}</span><span class="lb-bub">${bubble(isFace(c.kind)?'wash':c.need)}</span></button>`}
 function renderSeats(skip){
   seatsEl.innerHTML='';

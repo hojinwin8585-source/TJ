@@ -457,7 +457,8 @@ const css=`
 .bk-smoke{position:absolute;width:30px;height:30px;border-radius:50%;background:#EDE7DF;pointer-events:none}
 `;
 const gst=document.createElement('style');gst.textContent=css;document.head.appendChild(gst);
-stage.insertAdjacentHTML('afterbegin',`<div class="bk-lobby" id="bkLobby" hidden><div class="bk-lbg">${LOBBY_BG}</div></div><div class="bk-wall" id="bkWall">${WALL}</div><div class="bk-counter" id="bkCounter"></div><div class="bk-cust" id="bkCust"></div><div class="bk-bub" id="bkBub" hidden></div><div class="bk-work" id="bkWork"></div>`);
+const ROOM=()=>M.Shell.backdrop({wall:'#F8EFE0',tile:'#EFDFC4',wood:'#D8B58A',floor:'#E6D3B6'},['#F2DDA0','#E8A0AE','#FFFDF9','#C9A27A','#C3B4E6']);
+stage.insertAdjacentHTML('afterbegin',`<div class="bk-lobby" id="bkLobby" hidden><div class="bk-lbg">${LOBBY_BG}${ROOM()}</div></div><div class="bk-wall" id="bkWall">${WALL}${ROOM()}</div><div class="bk-counter" id="bkCounter"></div><div class="bk-cust" id="bkCust"></div><div class="bk-bub" id="bkBub" hidden></div><div class="bk-work" id="bkWork"></div>`);
 const lobbyEl=$('#bkLobby'),wallEl=$('#bkWall'),counterEl=$('#bkCounter'),bubEl=$('#bkBub'),work=$('#bkWork');custEl=$('#bkCust');
 let E={},G0={W:0,H:0,wallH:0,Hc:0,SL:112,SX:150},HOT=()=>[],lobbyAl=[],turns=null;
 const rectOf=n=>E[n]?E[n].getBoundingClientRect():null;
@@ -466,9 +467,10 @@ const showView=v=>{S.view=v;lobbyEl.hidden=v!=='lobby';[wallEl,counterEl,custEl,
 function mkIt(name,html,cls){const d=document.createElement('div');d.className='bk-it hide '+(cls||'');d.dataset.n=name;d.innerHTML=html;work.appendChild(d);E[name]=d;return d}
 const slot=(c,y,s,i)=>[c+((i%2)?1:-1)*(s/2+3),y+(i<2?-1:1)*(s/2+3),s-2,s-2];
 const cpt=(q,x,y)=>[q[0]-q[2]/2+x*q[2]/340,q[1]-q[3]/2+y*q[3]/270];
+let KW=1;   // landscape: size caps grow with the counter
 function cakeRect(mode){
-  const {W,Hc,SL}=G0,cw=Math.min(W*.96,340),ch=cw*270/340;
-  if(mode==='small'){const w=Math.min(190,(Hc-16-2*SL-8)/(270/340));return[W/2,4+w*270/340/2,w,w*270/340]}
+  const {W,Hc,SL}=G0,cw=Math.min(W*.96,340*KW),ch=cw*270/340;
+  if(mode==='small'){const w=Math.min(190*KW,(Hc-16-2*SL-8)/(270/340));return[W/2,4+w*270/340/2,w,w*270/340]}
   if(mode==='low')return[W/2,Hc-4-ch/2,cw,ch];
   return[W/2,Hc/2,cw,ch];
 }
@@ -476,24 +478,24 @@ function LAY(){
   const {W,Hc,SL,SX}=G0,cx=W/2,sh=2*SL+14,shX=2*SX+14,sCy=Hc-8-sh/2,r={},ph=phase,nb=S.nb;
   if(S.order==='bread'){
     const bw0=Math.min(W*.84,Hc*.7),bw1=Math.min(W*.96,Hc*.9),ow=Math.min(W*.96,Hc*.96),pcs=f=>{for(let i=0;i<nb;i++){const q=f(i);if(q)r['pc'+i]=q}};
-    if(ph==='add'){r.bowl=[cx,Hc-bw0*.75/2-8,bw0,bw0*.75];r.src=[cx,Math.max(64,(Hc-bw0*.75-8)/2),124,124]}
+    if(ph==='add'){r.bowl=[cx,Hc-bw0*.75/2-8,bw0,bw0*.75];r.src=[cx,Math.max(64,(Hc-bw0*.75-8)/2),124*KW,124*KW]}
     else if(ph==='stir'){r.bowl=[cx,Hc/2,bw1,bw1*.75];const bh=bw1*.75;r.swirl=[cx,Hc/2-bh/2+bh*64/150,bw1*156/200,bh*58/150]}
     else if(ph==='knead'){const ls=Math.min(W*.74,Hc*.7);r.board=[cx,Hc/2,W*.94,Hc*.86];r.lump=[cx,Hc/2,ls,ls]}
-    else if(ph==='place'||ph==='shape'){if(S.pl<nb)r.lump=[cx,70,124,124];r.sheet=[cx,sCy,sh,sh];pcs(i=>S.pcOn[i]?slot(cx,sCy,SL,i):null)}
+    else if(ph==='place'||ph==='shape'){if(S.pl<nb)r.lump=[cx,70*KW,124*KW,124*KW];r.sheet=[cx,sCy,sh,sh];pcs(i=>S.pcOn[i]?slot(cx,sCy,SL,i):null)}
     else if(ph==='bake'||(ph==='out'&&!S.out)){const wc=i=>[cx-ow/2+ow*(.225+.18*i),Hc/2-ow/2+ow*.62,ow*.17,ow*.17];r.oven=[cx,Hc/2,ow,ow];
       if(ph==='bake'&&!S.inOven){r.sheet=[cx,sCy,sh,sh];pcs(i=>slot(cx,sCy,SL,i))}else pcs(wc)}
     else if(ph==='out'||ph==='jam'||ph==='spread'){r.sheet=[cx,Hc/2,shX,shX];pcs(i=>slot(cx,Hc/2,SX,i))}
-    else if(ph==='serve'){const bh=Math.min(135,Hc-8-sh-8);r.box=[cx,4+bh/2,bh*1.1,bh];r.sheet=[cx,sCy,sh,sh];pcs(i=>S.packed[i]?[cx,4+bh/2,26,26]:slot(cx,sCy,SL,i))}
+    else if(ph==='serve'){const bh=Math.min(135*KW,Hc-8-sh-8);r.box=[cx,4+bh/2,bh*1.1,bh];r.sheet=[cx,sCy,sh,sh];pcs(i=>S.packed[i]?[cx,4+bh/2,26,26]:slot(cx,sCy,SL,i))}
   }else{
     const gcy=Hc-8-SL-3,bw0=Math.min(W*.84,Hc*.7),bw1=Math.min(W*.96,Hc*.9);
-    if(ph==='cin'){r.bowl=[cx,Hc-bw0*.75/2-8,bw0,bw0*.75];r.src=[cx,Math.max(64,(Hc-bw0*.75-8)/2),124,124]}
+    if(ph==='cin'){r.bowl=[cx,Hc-bw0*.75/2-8,bw0,bw0*.75];r.src=[cx,Math.max(64,(Hc-bw0*.75-8)/2),124*KW,124*KW]}
     else if(ph==='whip'||ph==='tint'||ph==='fill'){const bh=bw1*.75,by=Hc/2+(ph==='fill'?bh*.08:bh*.06);r.bowl=[cx,by,bw1,bh];r.swirl=[cx,by-bh/2+bh*64/150,bw1*156/200,bh*58/150];
-      if(ph==='fill'){const z=Math.min(120,Hc*.3);r.bag=[W-z/2-6,z/2+4,z,z]}}
+      if(ph==='fill'){const z=Math.min(120*KW,Hc*.3);r.bag=[W-z/2-6,z/2+4,z,z]}}
     else if(ph==='cream'||ph==='pipe'||ph==='serve'||ph==='enter')r.cake=cakeRect('big');
     else if(ph==='pickFruit'||ph==='cut'||ph==='top'){r.cake=cakeRect('small');
-      if(S.fruit&&ph==='cut'&&S.cutN<N_CUT)r.fruit=[cx,gcy,130,130];
+      if(S.fruit&&ph==='cut'&&S.cutN<N_CUT)r.fruit=[cx,gcy,130*KW,130*KW];
       for(let k=0;k<N_CUT;k++){const st=S.sl[k];if(st==='board')r['sl'+k]=slot(cx,gcy,SL,k);else if(st&&st.cake)r['sl'+k]=st.cake}}
-    else{const q=cakeRect('low');r.cake=q;S.cd.forEach((c,i)=>{if(c.on){const p=cpt(q,CSPOT[i][0],CSPOT[i][1]);r['cd'+i]=[p[0],p[1]+28-75,112,150]}})}
+    else{const q=cakeRect('low'),KC=KW>1?q[2]/340:1;r.cake=q;S.cd.forEach((c,i)=>{if(c.on){const p=cpt(q,CSPOT[i][0],CSPOT[i][1]);r['cd'+i]=[p[0],p[1]-47*KC,112*KC,150*KC]}})}
   }
   return r;
 }
@@ -505,13 +507,13 @@ function lay(){
 }
 function jump(el,q){el.style.transition='none';Object.assign(el.style,{left:(q[0]-q[2]/2)+'px',top:(q[1]-q[3]/2)+'px',width:q[2]+'px',height:q[3]+'px'});el.classList.remove('hide');void el.offsetWidth;el.style.transition=''}
 function layoutLobby(){
-  if(!S||S.view!=='lobby')return;const r=lobbyEl.getBoundingClientRect(),W=r.width,Hh=r.height,bw=Math.round(Math.max(112,Math.min(W*.3,150))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);
+  if(!S||S.view!=='lobby')return;const r=lobbyEl.getBoundingClientRect(),W=r.width,Hh=r.height,bw=M.Shell.lobbyW(W,Hh,Math.round(Math.max(112,Math.min(W*.3,150)))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);
   lobbyEl.querySelectorAll('.bk-lc').forEach((b,i)=>Object.assign(b.style,{left:(gap+i*(bw+gap))+'px',bottom:Math.round(Hh*.04)+'px',width:bw+'px',height:bh+'px'}));
 }
 function layout(){
   const r=stR(),W=r.width,Hh=r.height;if(!W||!Hh)return;
   const wallH=Math.round(Math.max(90,Math.min(Hh*.27,Hh-410))),Hc=Hh-wallH;
-  const SL=Math.max(112,Math.round(cl((Hc-30)/3.3,112,128))),SX=Math.max(112,Math.round(Math.min(150,(Hc-24)/2.15,(W-24)/2.15)));
+  KW=M.Shell.capK(Hc);const SL=Math.max(112,Math.round(cl((Hc-30)/3.3,112,128*KW))),SX=Math.max(112,Math.round(Math.min(150*KW,(Hc-24)/2.15,(W-24)/2.15)));
   G0={W,H:Hh,wallH,Hc,SL,SX};
   Object.assign(wallEl.style,{height:wallH+'px'});Object.assign(counterEl.style,{top:wallH+'px'});Object.assign(work.style,{top:wallH+'px'});
   const ch=wallH*1.12,cw=ch*200/230;Object.assign(custEl.style,{width:cw+'px',height:ch+'px',right:(W*.02)+'px',top:Math.max(0,wallH-ch*.9)+'px'});

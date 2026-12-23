@@ -113,6 +113,7 @@ const css=`
 .rm-hanger .cl{display:flex;justify-content:center;gap:4%;margin-top:-2px}
 .rm-hanger .cl img{width:46%;height:auto;max-height:90px;object-fit:contain;filter:drop-shadow(0 3px 2px rgba(91,58,41,.2))}
 .rm-toto{position:absolute;left:52%;bottom:7%;width:31%;transform:translateX(-50%);z-index:5}
+@media ${M.Shell.LAND}{.rm-toto{width:min(38%,54vh)}}
 .rm-toto svg{width:100%;height:auto;display:block;overflow:visible}
 .rm-basket{position:absolute;left:76%;bottom:4%;width:118px;height:118px;transform:translateX(-50%);border:0;background:none;padding:22px 14px 6px;z-index:7;border-radius:50%}
 .rm-basket svg{width:100%;height:100%;display:block}

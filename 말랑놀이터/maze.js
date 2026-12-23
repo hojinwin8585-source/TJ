@@ -136,6 +136,7 @@ const css=`
 .mz-tray{flex:none;height:clamp(120px,21vh,172px);display:flex;align-items:center;justify-content:center;gap:14px;border-radius:26px;padding:6px 10px;
   background:color-mix(in srgb,var(--paper) 78%,var(--bg));box-shadow:0 4px 10px rgba(91,74,66,.1)}
 .mz-card{width:clamp(${FOOT}px,30vw,134px);height:calc(100% - 4px);min-height:${FOOT}px;max-height:150px;border:0;border-radius:24px;background:var(--paper);padding:8px;box-shadow:0 4px 0 rgba(91,74,66,.14);transition:transform .15s}
+@media ${M.Shell.LAND}{.mz-tray{background:none;box-shadow:none}}
 .mz-card:active{transform:translateY(3px)}
 .mz-card svg{display:block;width:100%;height:100%}
 .mz-card.dim svg{opacity:.38;filter:grayscale(.6)}
@@ -170,11 +171,14 @@ const cumOf=pts=>{const c=[0];for(let i=1;i<pts.length;i++)c.push(c[i-1]+Math.hy
 const key=(c,r)=>c+','+r;
 const SPEED=()=>SPEED_RATIO*W;
 
+/* landscape: the same maze lying down (bottom → left, top → right), so the lanes stay wide and never touch */
+const layDef=d=>{const q=([c,r])=>[d.rows-1-r,c];return Object.assign({},d,{cols:d.rows,rows:d.cols,start:q(d.start),goal:q(d.goal),keyAt:d.keyAt?q(d.keyAt):undefined,E:d.E.map(e=>Object.assign({},e,{p:e.p.map(q)}))})};
+const footS=()=>st&&st.lay?140:FOOT;
 function build(){
-  const def=LV[st.lv],mir=st.mirror,cols=def.cols,rows=def.rows;
-  LW=Math.min(Math.ceil(LANE_RATIO*innerWidth)+1,Math.round(W*.26));
-  const px=(W-2*PAD_X-LW)/(cols-1),py=(H-PAD_T-PAD_B-LW)/(rows-1);
-  const X=c=>PAD_X+LW/2+(mir?cols-1-c:c)*px,Y=r=>PAD_T+LW/2+r*py;
+  const def=st.lay?layDef(LV[st.lv]):LV[st.lv],mir=st.mirror&&!st.lay,cols=def.cols,rows=def.rows;
+  LW=st.lay?Math.round(Math.min((W-52)/(1+1.35*(cols-1)),(H-60)/(1+1.35*(rows-1)),W*.2)):Math.min(Math.ceil(LANE_RATIO*innerWidth)+1,Math.round(W*.26));
+  const PX=st.lay?26:PAD_X,PT=st.lay?52:PAD_T,px=(W-2*PX-LW)/(cols-1),py=(H-PT-PAD_B-LW)/(rows-1);
+  const X=c=>PX+LW/2+(mir?cols-1-c:c)*px,Y=r=>PT+LW/2+r*py;
   const nodes={},edges=[],used=new Set();
   const nd=(c,r)=>{const k=key(mir?cols-1-c:c,r);if(!nodes[k])nodes[k]={id:k,c:mir?cols-1-c:c,r,x:X(c),y:Y(r),es:[]};return nodes[k]};
   def.E.forEach((d,i)=>{
@@ -194,8 +198,8 @@ function build(){
   edges.forEach(e=>{if(e.w){const b=def.E[e.i].blk;if(!(e.id in st.reason))st.reason[e.id]=b==null?null:b==='rand'?pick(['cat','puddle','bar']):b;e.reason=st.reason[e.id];
     if(e.reason){e.blkS=e.len*.8;e.stopS=Math.max(26,e.blkS-LW*.8)}else{e.blkS=null;e.stopS=Math.max(26,e.len-LW*.55)}}});
   /* free lattice points get hand-placed greenery (never a repeating pattern) */
-  const free=[];for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){const k=key(c,r);if(!used.has(k))free.push({x:PAD_X+LW/2+c*px,y:Y(r),c,r})}
-  return{nodes,edges,start,goal,free,px,py};
+  const free=[];for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){const k=key(c,r);if(!used.has(k))free.push({x:PX+LW/2+c*px,y:Y(r),c,r})}
+  return{nodes,edges,start,goal,free,px,py,cols};
 }
 const opts=n=>n.es.filter(e=>e!==n.pe&&!e.done);
 const other=(e,n)=>st.g.nodes[e.a===n.id?e.b:e.a];
@@ -218,12 +222,12 @@ function drawScene(){
     if(e.sg&&e.fruit){const p=posAt(e.p,e.cum,Math.min(e.len*.5,LW*1.0));s+=`<g transform="translate(${p.x.toFixed(1)} ${(p.y-4).toFixed(1)}) scale(${(LW/92).toFixed(2)})">${signSVG(e.fruit)}</g>`}});
   /* the goal */
   const gn=g.goal;
-  if(def.gk==='home')s+=`<g id="mz-house" class="${st.won?'mz-open':''}" transform="translate(${gn.x.toFixed(1)} ${(gn.y-12).toFixed(1)})"><g transform="scale(.86)">${D.house}</g></g>`;
+  if(def.gk==='home')s+=`<g id="mz-house" class="${st.won?'mz-open':''}" transform="translate(${gn.x.toFixed(1)} ${(gn.y-12).toFixed(1)})"><g transform="scale(${st.lay?(LW/100).toFixed(2):.86})">${D.house}</g></g>`;
   scene.setAttribute('viewBox',`0 0 ${W} ${H}`);scene.innerHTML=s;
 }
 
 /* ---------- characters (Alive) ---------- */
-const chSize=()=>({w:Math.round(Math.min(TOTO_W,LW*1.18)),h:Math.round(Math.min(TOTO_W,LW*1.18)*230/200)});
+const chSize=()=>{const w=st&&st.lay?LW:Math.min(TOTO_W,LW*1.18);return{w:Math.round(w),h:Math.round(w*230/200)}};
 function mkChar(kind,cls){
   const d=document.createElement('div');d.className='mz-ch '+(cls||'');
   d.innerHTML=`<div class="mz-ani">${A.animal(kind,'idle')}</div>`;stage.appendChild(d);return d;
@@ -233,7 +237,7 @@ let faceDir=1;
 function setToto(x,y,dx,bob){if(dx!=null&&Math.abs(dx)>.5)faceDir=dx<0?-1:1;st.tx=x;st.ty=y;placeCh(toto,x,y,faceDir,bob)}
 function layoutChars(){
   const g=st.g,n=st.cur;placeCh(toto,n.x,n.y,faceDir,0);st.tx=n.x;st.ty=n.y;
-  if(friendEl){const gn=g.goal;placeCh(friendEl,gn.x,gn.y,gn.c>=(LV[st.lv].cols-1)/2?-1:1,0);
+  if(friendEl){const gn=g.goal;placeCh(friendEl,gn.x,gn.y,gn.c>=(g.cols-1)/2?-1:1,0);
     const hb=stage.querySelector('.mz-hide');if(hb){const {w,h}=chSize();hb.style.cssText=`left:${(gn.x-w*.62).toFixed(0)}px;top:${(gn.y-h*.6+h*.5).toFixed(0)}px;width:${(w*1.24).toFixed(0)}px;height:${(w*.9).toFixed(0)}px`}}
 }
 
@@ -287,7 +291,7 @@ function showFeet(){
   const best=bestOpt(list);st.best=best;
   list.forEach(o=>{const b=document.createElement('button');b.className='mz-foot'+(list.length===1?' solo':'')+(o.e.w&&st.tried.has(o.e.id)?' tried':'');
     b.dataset.edge=o.e.id;b.dataset.node=o.node.id;b.dataset.ok=o===best?'1':o.e.w?'0':'1';b.setAttribute('aria-label','발자국');
-    b.style.left=Math.max(0,Math.min(W-FOOT,o.x-FOOT/2)).toFixed(1)+'px';b.style.top=Math.max(0,Math.min(H-FOOT,o.y-FOOT/2)).toFixed(1)+'px';b.innerHTML=footSVG(o.ang);feetEl.appendChild(b)});
+    const F=footS();b.style.width=b.style.height=F+'px';b.style.left=Math.max(0,Math.min(W-F,o.x-F/2)).toFixed(1)+'px';b.style.top=Math.max(0,Math.min(H-F,o.y-F/2)).toFixed(1)+'px';b.innerHTML=footSVG(o.ang);feetEl.appendChild(b)});
 }
 feetEl.addEventListener('click',e=>{const b=e.target.closest('.mz-foot');if(!b||!st||st.busy||st.phase!=='idle')return;actx();goEdge(st.g.edges.find(x=>x.id===b.dataset.edge),st.cur,null)});
 function hint(fork){
@@ -448,7 +452,7 @@ function size(){const r=stage.getBoundingClientRect();W=Math.round(r.width);H=Ma
 function newRound(){
   L.begin();G.stop();clearChars();tr=null;
   const lv=level(),def=LV[lv];size();
-  st={lv,mirror:Math.random()<.5,phase:'idle',busy:false,hasKey:false,carrots:0,tried:new Set(),reason:{},signs:{},target:null,won:false,seed:(Math.random()*997)|0,friend:pick(FRIENDS),opts:[],best:null};
+  st={lv,lay:M.Shell.wide(),mirror:Math.random()<.5,phase:'idle',busy:false,hasKey:false,carrots:0,tried:new Set(),reason:{},signs:{},target:null,won:false,seed:(Math.random()*997)|0,friend:pick(FRIENDS),opts:[],best:null};
   st.g=build();st.cur=st.g.start;
   /* picture signs: the forks, in the order they come */
   if(lv===4){

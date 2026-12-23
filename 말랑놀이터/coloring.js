@@ -252,6 +252,7 @@ const css=`
 .co-tray{display:flex;align-items:center;justify-content:center;gap:12px}
 .co-tray .sh-cards{transition:padding .2s}
 .co-tray.co-st .sh-cards{justify-content:flex-start;padding-right:${Math.max(FOOT,96)+10}px;box-sizing:border-box}
+@media ${M.Shell.LAND}{.co-tray.co-st .sh-cards{padding-right:0}}
 .co-tray .sh-card{transition:transform .2s,box-shadow .2s}
 .co-tray .sh-card.co-sel{transform:translateY(-8px);box-shadow:0 10px 0 rgba(91,74,66,.12),0 0 0 6px color-mix(in srgb,${PAL.butter||'#F0D58A'} 85%,#fff)}
 .co-tray .sh-card.co-wig{animation:cowig .6s ease-in-out}

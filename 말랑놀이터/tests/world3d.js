@@ -1,4 +1,4 @@
-/* 3D 마을 홈 검사: node tests/world3d.js — 밀기, 건물 8개 들어갔다 나오기, 기차 5칸, 세로로 돌리면 예전 홈, 어른 단추 */
+/* 3D 마을 홈 검사: node tests/world3d.js — 밀기, 건물 9개 들어갔다 나오기, 기차 5칸, 세로로 돌리면 예전 홈, 어른 단추 */
 const {chromium}=require('playwright');const path=require('path');
 let bad=0;const ok=(n,c,i)=>{if(!c)bad++;console.log((c?'통과':'실패')+' | '+n+(i?' | '+i:''))};
 (async()=>{
@@ -15,7 +15,7 @@ let bad=0;const ok=(n,c,i)=>{if(!c)bad++;console.log((c?'통과':'실패')+' | '
   const x1=await p.evaluate(()=>ML.T3.G.camLook.x);ok('옆으로 밀면 마을이 흐르고, 놀이로 잘못 들어가지 않음',x1-x0>4&&await cur()==='home',x0.toFixed(1)+' → '+x1.toFixed(1));
   const names=await p.evaluate(()=>({h:ML.W3D.houses,w:ML.W3D.wagons}));
   for(let i=0;i<names.h.length+names.w.length;i++){const id=names.h[i]||names.w[i-names.h.length];
-    await p.evaluate(x=>ML.W3D.look(x),i<names.h.length?i*7:55+3.3*(i-names.h.length)+1.3);await p.waitForTimeout(450);
+    await p.evaluate(x=>ML.W3D.look(x),i<names.h.length?i*7:(names.h.length-1)*7+6+3.3*(i-names.h.length)+1.3);await p.waitForTimeout(450);
     const at=await p.evaluate(k=>ML.W3D.spot(k),id),inside=at&&at[0]>60&&at[0]<1120&&at[1]>60&&at[1]<780;if(inside)await tap(...at);
     await p.waitForFunction(k=>ML.current()===k,id,{timeout:9000}).catch(()=>{});const got=await cur();
     if(got===id){await p.waitForTimeout(250);await p.locator('#'+id+' [data-go="home"]').first().click();await p.waitForTimeout(700)}

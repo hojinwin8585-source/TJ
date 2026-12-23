@@ -389,6 +389,10 @@ const css=`
 .cl-show span{height:100%;aspect-ratio:.9;border-radius:22px;background:var(--paper);padding:8px;box-shadow:0 3px 10px rgba(91,74,66,.1)}
 .cl-show span svg{width:100%;height:100%}
 .cl-ic .al-lid{opacity:0}
+@media ${M.Shell.LAND}{
+.cl-tray .cl-rod,.cl-tray .cl-hook{display:none}
+#${id}:has(.cl-show)>.cl-tray{display:none}
+}
 `;
 const stEl=document.createElement('style');stEl.textContent=css;document.head.appendChild(stEl);
 const HOOK=`<svg viewBox="0 0 30 24"><path d="M15 22V12Q15 4 21 4Q26 4 26 9" stroke="#9C8670" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 22L15 14L28 22" stroke="#9C8670" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -418,7 +422,7 @@ function size(){
   const h=Math.round(Math.min(Hh*.9,W*.86*VBH/VBW)),w=Math.round(h*VBW/VBH);Object.assign(dollEl.style,{width:w+'px',height:h+'px'});
   layoutMates();if(S&&S.pr)prLayout();
 }
-function layoutMates(){const r=stR();if(!r.width)return;const W=r.width,Hh=r.height,bw=Math.round(Math.max(112,Math.min(W*.31,Hh*.3))),gap=(W-3*bw)/4;
+function layoutMates(){const r=stR();if(!r.width)return;const W=r.width,Hh=r.height,bw=Math.round(Math.max(112,Math.min(W*.31,Hh*(M.Shell.wide()?.4:.3)))),gap=(W-3*bw)/4;
   matesEl.querySelectorAll('.cl-mate').forEach((b,i)=>Object.assign(b.style,{left:(gap+i*(bw+gap))+'px',width:bw+'px',height:Math.round(bw*2.1)+'px'}))}
 
 /* ---------- drawing ---------- */

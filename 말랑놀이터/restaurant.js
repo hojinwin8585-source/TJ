@@ -659,8 +659,9 @@ div.rs-bub .bb2 svg{width:100%;height:100%;display:block;overflow:visible}
 `;
 const stEl=document.createElement('style');stEl.textContent=css;document.head.appendChild(stEl);
 /* P16: the screen and its header come from the common shell (ML.Shell.screen): same back picture, size and place on every screen */
+const ROOM=()=>M.Shell.backdrop({wall:'#EFF1E6',tile:'#DCE4CF',wood:'#D3AD86',floor:'#E3D0B8'},['#A9CFA0','#F0D58A','#E8A0AE','#A7CFE8','#F2B48C']);
 const sec=M.Shell.screen(id,{title:'식당',headClass:'rs-head',backClass:'rs-back',stripClass:'rs-strip',stripId:'rsStrip',after:'<div class="rsstars" id="rsStars"></div>',body:`<div class="rs-stage" id="rsStage">
-<div class="rs-lobby" id="rsLobby" hidden><div class="rs-lbg">${LOBBY_BG}</div></div><div class="rs-wall" id="rsWall">${WALL}</div><div class="rs-counter" id="rsCounter"></div>
+<div class="rs-lobby" id="rsLobby" hidden><div class="rs-lbg">${LOBBY_BG}${ROOM()}</div></div><div class="rs-wall" id="rsWall">${WALL}${ROOM()}</div><div class="rs-counter" id="rsCounter"></div>
 <div class="rs-cust" id="rsCust"></div><div class="rs-cfx" id="rsCfx"></div><div class="rs-bub" id="rsBub" hidden></div><div class="rs-work" id="rsWork"></div><div class="rs-fx" id="rsFx"></div></div><div class="rs-tray" id="rsTray"></div>`}).sec;
 const $=s=>sec.querySelector(s);
 const stage=$('#rsStage'),stripEl=$('#rsStrip'),tray=$('#rsTray'),lobbyEl=$('#rsLobby'),wallEl=$('#rsWall'),counterEl=$('#rsCounter'),custEl=$('#rsCust'),cfxEl=$('#rsCfx'),bubEl=$('#rsBub'),work=$('#rsWork'),fxEl=$('#rsFx');
@@ -779,70 +780,71 @@ const PCOL={drop:'#9FD0EE'};
 function mkIt(name,html,cls){const d=document.createElement('div');d.className='rs-it hide '+(cls||'');d.dataset.n=name;d.innerHTML=html;work.appendChild(d);E[name]=d;return d}
 function setIt(n,q){const el=E[n];if(!el)return;if(!q){el.classList.add('hide');return}Object.assign(el.style,{left:(q[0]-q[2]/2)+'px',top:(q[1]-q[3]/2)+'px',width:q[2]+'px',height:q[3]+'px'});el.classList.remove('hide')}
 const showView=v=>{if(S)S.view=v;lobbyEl.hidden=v!=='lobby';[wallEl,counterEl,custEl,cfxEl,work].forEach(e=>{e.style.visibility=v==='lobby'?'hidden':''});if(v==='lobby')bubEl.hidden=true};
+let KW=1;   // landscape: size caps grow with the counter
 function LAY(){
   const {W,Hc}=G0,r={},ph=phase,m=S.menu;
   if(ph==='enter')return r;
   if(m==='burger'||m==='pasta')return LAY2(W,Hc,ph,m,r);
-  const pw=Math.min(W*.4,170),plate=[W-pw/2-6,Hc-pw*.32-6,pw,pw*.64];
+  const pw=Math.min(W*.4,170*KW),plate=[W-pw/2-6,Hc-pw*.32-6,pw,pw*.64];
   if(m==='toast'){
-    if(ph==='serve'){const w=Math.min(W*.64,Hc*.9,250);r.plate=[W-w/2-8,Hc-w*.32-10,w,w*.64];return r}
+    if(ph==='serve'){const w=Math.min(W*.64,Hc*.9,250*KW);r.plate=[W-w/2-8,Hc-w*.32-10,w,w*.64];return r}
     r.plate=plate;
-    if(ph==='pick:bread'||ph==='toastIn'||ph==='toastPop'||ph==='enter'){const tw=Math.min(W*.58,Hc*.7,300),th=tw*190/220;r.toaster=[tw/2+10,Math.min(Hc-th/2-8,Hc*.58),tw,th];
-      if(ph!=='toastPop'&&S.board>0){const bw=Math.max(140,Math.min(W*.38,160));r.board=[W-bw/2-6,Math.max(bw*.42,Hc*.3),bw,bw*130/160]}}
-    else if(ph==='pick:egg'||ph==='crack'||ph==='fry'||ph==='flip'){const w=Math.min(W*.82,(Hc-20)*300/210,400),h=w*210/300;r.pan=[w/2+4,Math.max(h/2+Math.min(90,Hc*.2),Hc-pw*.64-h/2+20),w,h];
+    if(ph==='pick:bread'||ph==='toastIn'||ph==='toastPop'||ph==='enter'){const tw=Math.min(W*.58,Hc*.7,300*KW),th=tw*190/220;r.toaster=[tw/2+10,Math.min(Hc-th/2-8,Hc*.58),tw,th];
+      if(ph!=='toastPop'&&S.board>0){const bw=Math.max(140,Math.min(W*.38,160*KW));r.board=[W-bw/2-6,Math.max(bw*.42,Hc*.3),bw,bw*130/160]}}
+    else if(ph==='pick:egg'||ph==='crack'||ph==='fry'||ph==='flip'){const w=Math.min(W*.82,(Hc-20)*300/210,400*KW),h=w*210/300;r.pan=[w/2+4,Math.max(h/2+Math.min(90,Hc*.2),Hc-pw*.64-h/2+20),w,h];
       if(ph==='pick:egg'||ph==='crack'){const ew=Math.max(110,Math.min(124,w*.34)),[px,py]=[r.pan[0]-w/2+PAN_C[0]/300*w,r.pan[1]-h/2+PAN_C[1]/210*h];r.egg=[px,Math.max(ew*.6,py-h*.42-ew*.3),ew,ew*1.2]}}
-    else if(ph==='pick:fruit'||ph==='wash'||ph==='plateFruit'){const w=Math.min(W*.74,Hc*1.2,340),h=w*170/260;r.bowl=[w/2+8,Math.min(Hc*.42+h*.1,Hc-pw*.64-h/2+30),w,h]}
+    else if(ph==='pick:fruit'||ph==='wash'||ph==='plateFruit'){const w=Math.min(W*.74,Hc*1.2,340*KW),h=w*170/260;r.bowl=[w/2+8,Math.min(Hc*.42+h*.1,Hc-pw*.64-h/2+30),w,h]}
   }else{
-    if(ph==='serve'){const w=Math.min(W*.6,Hc*.9,240);r.basket=[W-w/2-8,Hc-w*75/220-10,w,w*150/220];return r}
-    if(ph==='pick:chicken'||ph==='coat'||ph==='enter'){const w=Math.min(W*.94,Hc*1.5,420),h=w*170/300;r.dish=[W/2,Hc*.56,w,h];const cs=Math.max(84,Math.min(w*.3,140));
+    if(ph==='serve'){const w=Math.min(W*.6,Hc*.9,240*KW);r.basket=[W-w/2-8,Hc-w*75/220-10,w,w*150/220];return r}
+    if(ph==='pick:chicken'||ph==='coat'||ph==='enter'){const w=Math.min(W*.94,Hc*1.5,420*KW),h=w*170/300;r.dish=[W/2,Hc*.56,w,h];const cs=Math.max(84,Math.min(w*.3,140*KW));
       [[.27,.4],[.5,.32],[.73,.42],[.5,.6]].forEach((p,i)=>{if(S.cp[i]==='dish')r['c'+i]=[W/2-w/2+p[0]*w,Hc*.56-h/2+p[1]*h,cs,cs]})}
-    else if(ph==='drop'||ph==='lift'){const dw=Math.max(170,Math.min(W*.44,200)),w=Math.min(ph==='drop'?W-dw-14:W*.6,Hc*.82,300),h=w*210/260;r.pot=[w/2+6,Hc*.56,w,h];
+    else if(ph==='drop'||ph==='lift'){const dw=Math.max(170,Math.min(W*.44,200*KW)),w=Math.min(ph==='drop'?W-dw-14:W*.6,Hc*.82,300*KW),h=w*210/260;r.pot=[w/2+6,Hc*.56,w,h];
       if(ph==='drop'){const dh=dw*130/200;r.sdish=[W-dw/2-4,Hc*.3,dw,dh];const cs=Math.max(70,dw*.46);[[.3,.36],[.7,.36],[.3,.66],[.7,.66]].forEach((p,i)=>{if(S.cp[i]==='dish')r['c'+i]=[W-dw-4+p[0]*dw,Hc*.3-dh/2+p[1]*dh,cs,cs]})}
-      else{const bw=Math.min(W*.42,180);r.basket=[W-bw/2-4,Hc-bw*150/220/2-6,bw,bw*150/220]}}
-    else if(ph==='fry2'){const w=Math.min(W*.86,Hc*1.05,380),h=w*210/260;r.pot=[W/2,Hc*.55,w,h]}
+      else{const bw=Math.min(W*.42,180*KW);r.basket=[W-bw/2-4,Hc-bw*150/220/2-6,bw,bw*150/220]}}
+    else if(ph==='fry2'){const w=Math.min(W*.86,Hc*1.05,380*KW),h=w*210/260;r.pot=[W/2,Hc*.55,w,h]}
   }
   return r;
 }
 /* burger and pasta stations (counter units; every touch target stays ≥ 110 px) */
 function LAY2(W,Hc,ph,m,r){
-  const IS=Math.max(112,Math.min(W*.31,124));
+  const IS=Math.max(112,Math.min(W*.31,124*KW));
   if(m==='burger'){
     const B=S.bg,stk=['stack','pick:sauce','drizzle','lid'].includes(ph);
-    if(ph==='serve'){const w=Math.min(W*.62,Hc*.64,240);r.bplate=[W-w/2-6,Hc-w/2-4,w,w];return r}
-    if((B.ready.length||B.readyOn)&&!stk){const w=Math.min(W*.36,140);r.ready=[w/2+4,w*.3+6,w,w*.6]}
-    if(['pick:bun','slice','tear','cut'].includes(ph)){const w=Math.min(W*.96,(Hc-100)*300/190,400),h=w*190/300;if(B.board||ph==='pick:bun')r.bboard=[W/2,Math.min(Hc-h/2-4,Math.max(100+h/2,Hc*.6)),w,h]}
-    else if(['patty','press','flipP','melt'].includes(ph)){const w=Math.min(W*.94,(Hc-112)*300/210,400),h=w*210/300;r.grill=[W/2,Hc-h/2-4,w,h];
+    if(ph==='serve'){const w=Math.min(W*.62,Hc*.64,240*KW);r.bplate=[W-w/2-6,Hc-w/2-4,w,w];return r}
+    if((B.ready.length||B.readyOn)&&!stk){const w=Math.min(W*.36,140*KW);r.ready=[w/2+4,w*.3+6,w,w*.6]}
+    if(['pick:bun','slice','tear','cut'].includes(ph)){const w=Math.min(W*.96,(Hc-100)*300/190,400*KW),h=w*190/300;if(B.board||ph==='pick:bun')r.bboard=[W/2,Math.min(Hc-h/2-4,Math.max(100+h/2,Hc*.6)),w,h]}
+    else if(['patty','press','flipP','melt'].includes(ph)){const w=Math.min(W*.94,(Hc-112)*300/210,400*KW),h=w*210/300;r.grill=[W/2,Hc-h/2-4,w,h];
       if(B.dish){const dw=Math.min(184,Math.max(174,W*.46)),dh=dw*130/200;r.pdish=[W-dw/2-4,dh/2+4,dw,dh]}}
-    else if(ph==='wash2'){const w=Math.min(W*.86,(Hc-100)*260/170,360),h=w*170/260;r.lbowl=[W/2,Math.min(Hc-h/2-6,Hc*.62),w,h]}
-    else if(stk){const w=Math.min(W*.64,Hc*.6,240);r.bplate=[W/2,Hc-w/2-2,w,w];
+    else if(ph==='wash2'){const w=Math.min(W*.86,(Hc-100)*260/170,360*KW),h=w*170/260;r.lbowl=[W/2,Math.min(Hc-h/2-6,Hc*.62),w,h]}
+    else if(stk){const w=Math.min(W*.64,Hc*.6,240*KW);r.bplate=[W/2,Hc-w/2-2,w,w];
       const spots=[[.17,.15],[.5,.13],[.83,.15],[.15,.45],[.85,.45]];
       STACK.forEach((k,i)=>{if(B.layers.includes(k))return;const sp=spots[B.order[i]];r['st_'+k]=[Math.min(W-IS/2-2,Math.max(IS/2+2,W*sp[0])),Math.max(IS/2+2,Hc*sp[1]+IS*.1),IS,IS]})}
     return r;
   }
   const P=S.ps,side=S.sideId;
-  if(ph==='serve'){const w=Math.min(W*.62,240),h=w*180/260;r.pplate=[w/2+10,Hc-h/2-6,w,h];
-    if(side==='salad'){const sw=Math.max(162,Math.min(W*.46,176)),sh=sw*170/240;r.sbowl=[W-sw/2-6,Hc-h-sh/2+18,sw,sh]}else{const gw=Math.max(116,Math.min(W*.32,122)),gh=gw*200/120;r.glass=[W-gw/2-14,Hc-h-gh/2+40,gw,gh]}return r}
-  if(['pick:noodle','boil','noodles','stir'].includes(ph)){const w=Math.min(W*.88,(Hc-24)*280/240,350),h=w*240/280;r.stove=[W/2,Hc-h/2-4,w,h];
+  if(ph==='serve'){const w=Math.min(W*.62,240*KW),h=w*180/260;r.pplate=[w/2+10,Hc-h/2-6,w,h];
+    if(side==='salad'){const sw=Math.max(162,Math.min(W*.46,176*KW)),sh=sw*170/240;r.sbowl=[W-sw/2-6,Hc-h-sh/2+18,sw,sh]}else{const gw=Math.max(116,Math.min(W*.32,122*KW)),gh=gw*200/120;r.glass=[W-gw/2-14,Hc-h-gh/2+40,gw,gh]}return r}
+  if(['pick:noodle','boil','noodles','stir'].includes(ph)){const w=Math.min(W*.88,(Hc-24)*280/240,350*KW),h=w*240/280;r.stove=[W/2,Hc-h/2-4,w,h];
     if(P.ndish>0){const dw=Math.min(184,Math.max(174,W*.46)),dh=dw*130/200;r.ndish=[W-dw/2-4,dh/2+4,dw,dh]}}
-  else if(ph==='drain'){const w=Math.min(W*.58,220),h=w*240/280;if(!P.potGone)r.stove=[w/2+6,h/2+6,w,h];const cw=Math.min(W*.7,270),ch=cw*170/240;r.colander=[W-cw/2-6,Hc-ch/2-6,cw,ch]}
-  else if(['pick:psauce','sauceP','toss'].includes(ph)){const w=Math.min(W*.94,(Hc-60)*300/210,390),h=w*210/300;r.ppan=[w/2+2,Hc-h/2-4,w,h];
-    if(ph==='toss'&&P.inColander&&!P.inPan){const cw=Math.min(W*.46,170),ch=cw*170/240;r.colander=[W-cw/2-4,ch/2+4,cw,ch]}}
-  else if(ph==='twirl'||ph==='sprinkle'){const w=Math.min(W*.96,(Hc-70)*260/180,400),h=w*180/260;r.pplate=[W/2,Hc-h/2-4,w,h];
-    if(ph==='twirl'){const pw=Math.min(W*.42,160),phh=pw*210/300;r.ppan=[pw/2+4,phh/2+4,pw,phh]}}
-  else if(ph==='juice'){const w=Math.min(W*.66,(Hc-20)*200/220,260),h=w*220/200;r.juicer=[W/2,Hc-h/2-6,w,h]}
-  else if(ph==='pour'){const w=Math.min(W*.5,190),h=w*220/200;r.juicer=[W-w/2-8,h/2+18,w,h];const gw=Math.min(W*.36,140),gh=gw*200/120;r.glass=[gw/2+30,Hc-gh/2-6,gw,gh]}
-  else if(ph==='chopS'){const w=Math.min(W*.9,340),h=w*150/300;r.sboard=[W/2,h/2+6,w,h];const bw=Math.min(W*.74,280),bh=bw*170/240;r.sbowl=[W/2,Hc-bh/2-6,bw,bh]}
-  else if(ph==='tossS'){const bw=Math.min(W*.92,(Hc-40)*240/170,380),bh=bw*170/240;r.sbowl=[W/2,Hc-bh/2-6,bw,bh]}
+  else if(ph==='drain'){const w=Math.min(W*.58,220*KW),h=w*240/280;if(!P.potGone)r.stove=[w/2+6,h/2+6,w,h];const cw=Math.min(W*.7,270*KW),ch=cw*170/240;r.colander=[W-cw/2-6,Hc-ch/2-6,cw,ch]}
+  else if(['pick:psauce','sauceP','toss'].includes(ph)){const w=Math.min(W*.94,(Hc-60)*300/210,390*KW),h=w*210/300;r.ppan=[w/2+2,Hc-h/2-4,w,h];
+    if(ph==='toss'&&P.inColander&&!P.inPan){const cw=Math.min(W*.46,170*KW),ch=cw*170/240;r.colander=[W-cw/2-4,ch/2+4,cw,ch]}}
+  else if(ph==='twirl'||ph==='sprinkle'){const w=Math.min(W*.96,(Hc-70)*260/180,400*KW),h=w*180/260;r.pplate=[W/2,Hc-h/2-4,w,h];
+    if(ph==='twirl'){const pw=Math.min(W*.42,160*KW),phh=pw*210/300;r.ppan=[pw/2+4,phh/2+4,pw,phh]}}
+  else if(ph==='juice'){const w=Math.min(W*.66,(Hc-20)*200/220,260*KW),h=w*220/200;r.juicer=[W/2,Hc-h/2-6,w,h]}
+  else if(ph==='pour'){const w=Math.min(W*.5,190*KW),h=w*220/200;r.juicer=[W-w/2-8,h/2+18,w,h];const gw=Math.min(W*.36,140*KW),gh=gw*200/120;r.glass=[gw/2+30,Hc-gh/2-6,gw,gh]}
+  else if(ph==='chopS'){const w=Math.min(W*.9,340*KW),h=w*150/300;r.sboard=[W/2,h/2+6,w,h];const bw=Math.min(W*.74,280*KW),bh=bw*170/240;r.sbowl=[W/2,Hc-bh/2-6,bw,bh]}
+  else if(ph==='tossS'){const bw=Math.min(W*.92,(Hc-40)*240/170,380*KW),bh=bw*170/240;r.sbowl=[W/2,Hc-bh/2-6,bw,bh]}
   return r;
 }
 function lay(){if(!S||!G0.W||S.view!=='work')return;const R=LAY();Object.keys(E).forEach(n=>setIt(n,R[n]))}
 function layoutLobby(){
-  if(!S||S.view!=='lobby')return;const r=lobbyEl.getBoundingClientRect(),W=r.width,Hh=r.height,bw=Math.round(Math.max(112,Math.min(W*.3,150))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);
+  if(!S||S.view!=='lobby')return;const r=lobbyEl.getBoundingClientRect(),W=r.width,Hh=r.height,bw=M.Shell.lobbyW(W,Hh,Math.round(Math.max(112,Math.min(W*.3,150)))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);
   lobbyEl.querySelectorAll('.rs-lc').forEach((b,i)=>Object.assign(b.style,{left:(gap+i*(bw+gap))+'px',bottom:Math.round(Hh*.05)+'px',width:bw+'px',height:bh+'px'}));
 }
 function layout(){
   const r=stR(),W=r.width,Hh=r.height;if(!W||!Hh)return;
-  const wallH=Math.round(Math.max(96,Math.min(Hh*.27,Hh-400))),Hc=Hh-wallH;G0={W,H:Hh,wallH,Hc};
+  const wallH=Math.round(Math.max(96,Math.min(Hh*.27,Hh-400))),Hc=Hh-wallH;G0={W,H:Hh,wallH,Hc};KW=M.Shell.capK(Hc);
   Object.assign(wallEl.style,{height:wallH+'px'});Object.assign(counterEl.style,{top:wallH+'px'});Object.assign(work.style,{top:wallH+'px'});
   const ch=wallH*1.12,cw=ch*200/230,sm={l:W-W*.02-cw,t:Math.max(0,wallH-ch*.9),w:cw,h:ch},bh=Hh*BIG_R,bw=bh*200/230,bg={l:W*.04,t:Math.max(4,Hh*.06),w:bw,h:bh};
   const big=!!(S&&S.custBig),c=big?bg:sm,box={width:c.w+'px',height:c.h+'px',left:c.l+'px',top:c.t+'px'};Object.assign(custEl.style,box);Object.assign(cfxEl.style,box);

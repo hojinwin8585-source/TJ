@@ -119,6 +119,7 @@ const css=`
 .dk-wall{left:0;right:0;top:0;height:34%;pointer-events:none}
 .dk-wall svg,.dk-counter svg{width:100%;height:100%;display:block}
 .dk-counter{left:0;right:0;top:34%;bottom:0;pointer-events:none;background:linear-gradient(180deg,#E9D6BC,#E2C9A8);border-top:4px solid ${OL}}
+@media ${M.Shell.LAND}{.dk-wall{height:28%}.dk-counter{top:28%}}
 .dk-rack{pointer-events:none;z-index:2}
 .dk-rack svg{width:100%;height:100%;display:block;overflow:visible}
 .dk-bin{pointer-events:none;z-index:2}
@@ -296,6 +297,8 @@ const inRect=(e,r,m=0)=>e.clientX>=r.left-m&&e.clientX<=r.right+m&&e.clientY>=r.
 
 /* ---------- layout: header 72px · stage · tray 18~22% of the screen ---------- */
 function slotsFor(n,w,h){
+  if(M.Shell.wide()){const c=n<=4?n:Math.ceil(n/2),R=n<=4?1:2,s=Math.min(w/c*.86,h/R*.88,420),gx=(w-c*s)/(c+1),gy=(h-R*s)/(R+1);   // landscape: one long row
+    return Array.from({length:n},(_,i)=>({x:gx+(s+gx)*(i%c),y:gy+(s+gy)*Math.floor(i/c),s}))}
   if(n<=2){const s=Math.min(w/2*.9,h*.9,176),g=(w-n*s)/(n+1);return Array.from({length:n},(_,i)=>({x:g+(s+g)*i,y:(h-s)/2,s}))}
   const s=Math.min(w/2*.88,h/2*.92),gx=(w-2*s)/3,gy=(h-2*s)/3;
   return Array.from({length:n},(_,i)=>{const c=i%2,r=Math.floor(i/2),alone=(n===3&&i===2);return{x:alone?(w-s)/2:gx+(s+gx)*c,y:gy+(s+gy)*r,s}});
@@ -304,13 +307,13 @@ function size(){
   const sh=sec.clientHeight;if(!sh)return;
   const pad=20,gaps=12,trMin=sh*TRAY_R[0],trMax=sh*TRAY_R[1],want=sh*(TRAY_R[0]+(TRAY_R[1]-TRAY_R[0])*.75);
   tray.style.height=Math.round(Math.min(trMax,Math.max(trMin,want,sh-pad-HEAD_PX-gaps-sh*STAGE_R[1])))+'px';
-  const r=stR(),W=r.width,Hh=r.height;if(!W)return;const wallH=Hh*.34;
+  const r=stR(),W=r.width,Hh=r.height;if(!W)return;const WD=M.Shell.wide(),wallH=Hh*(WD?.28:.34);
   const ch=Math.min(wallH*.98,W*.36*230/200),cw=ch*200/230;
   Object.assign(custEl.style,{width:cw+'px',height:ch+'px',right:(W*.03)+'px',top:(wallH-ch*.93)+'px'});
   Object.assign(bubEl.style,{right:(W*.03+cw+10)+'px',top:(wallH*.12)+'px'});
   const rw=Math.min(W*.4,wallH*.92*150/84);Object.assign(rackEl.style,{left:(W*.03)+'px',top:(wallH*.08)+'px',width:rw+'px',height:rw*84/150+'px'});
   Object.assign(binEl.style,{left:(W*.03+rw+8)+'px',top:(wallH*.55)+'px',width:'44px',height:'52px'});
-  const fz=110,sy=wallH+fz*.6,sh2=Hh-sy-8,sx=W*.03,sw=W*.94;Object.assign(G0,{W,H:Hh,wallH,sx,sy,sw,sh:sh2});
+  const fz=Math.round(110*(M.Shell.wide()?Math.max(1,Math.min(1.5,Hh/520)):1)),sy=wallH+fz*.6,sh2=Hh-sy-8,sx=W*.03,sw=W*.94;Object.assign(G0,{W,H:Hh,wallH,sx,sy,sw,sh:sh2});
   Object.assign(sinkEl.style,{left:sx+'px',top:sy+'px',width:sw+'px',height:sh2+'px'});
   Object.assign(faucetEl.style,{width:fz+'px',height:fz+'px',left:(W/2-fz*.28)+'px',top:(wallH-fz*.4)+'px'});
   Object.assign(bottleEl.style,{width:fz+'px',height:fz+'px',left:(W*.04)+'px',top:(wallH-fz*.4)+'px'});

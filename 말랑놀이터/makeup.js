@@ -381,6 +381,7 @@ const css=`
 .mk-show{display:flex;gap:10px;align-items:flex-end;justify-content:center;height:100%;padding:8px 0;pointer-events:none}
 .mk-show span{height:78%;aspect-ratio:1;border-radius:26px;background:var(--paper);padding:10px;box-shadow:0 3px 10px rgba(91,74,66,.1)}
 .mk-show span svg{width:100%;height:100%}
+@media ${M.Shell.LAND}{#${id}:has(.mk-show)>.mk-tray{display:none}}
 `;
 const stEl=document.createElement('style');stEl.textContent=css;document.head.appendChild(stEl);
 
@@ -420,7 +421,7 @@ function size(){
   layoutSeats();
 }
 function layoutSeats(){
-  const r=lobbyEl.getBoundingClientRect();if(!r.width)return;const W=r.width,Hh=r.height,bw=Math.round(Math.max(112,Math.min(W*.37,Hh*.34,220))),gap=(W-3*bw)/4;
+  const r=lobbyEl.getBoundingClientRect();if(!r.width)return;const W=r.width,Hh=r.height,bw=Math.round(M.Shell.wide()?Math.min(W*.29,Hh*.46):Math.max(112,Math.min(W*.37,Hh*.34,220))),gap=(W-3*bw)/4;
   seatsEl.querySelectorAll('.mk-seat').forEach((b,i)=>Object.assign(b.style,{left:(gap+i*(bw+gap))+'px',width:bw+'px',height:Math.round(bw*1.42)+'px',zIndex:i===1?2:1,bottom:i===1?'2%':'7%'}));
 }
 
@@ -526,7 +527,7 @@ function showLobby(o={}){
   const R=o.result;stars(R?R.filled-1:undefined);
   if(R)L.later(()=>{const pr=PRG();if(pr)pr.fillStars($('#mkStars'),R.filled);LOG.push('star:'+R.filled)},400);
   if(R&&R.up){L.later(()=>levelUp(R.level),1600)}
-  showcase();
+  showcase();if(M.Shell.wide())size();   // the empty column has just closed
   L.onEnd(lobbyAliveOff);
   L.later(()=>{say('누구를 예쁘게 해 줄까? 친구를 콕 눌러 봐!','Who should we make pretty? Tap a friend!');
     G.start({type:'tap',at:()=>{const b=seatsEl.querySelector('.mk-seat:nth-child(2) .mk-mini');if(!b)return[sec.clientWidth/2,sec.clientHeight/2];const r=b.getBoundingClientRect();return secXY(r.left+r.width/2,r.top+r.height*.5)}})},R?2400:300);

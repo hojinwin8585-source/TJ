@@ -193,6 +193,119 @@ function placeBG(kind){
   return `<svg viewBox="0 0 100 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><filter id="${id}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-color="#5B3A29" flood-opacity=".18"/></filter></defs>${s}</svg>`;
 }
 
+/* ============================== landscape (tablet) ==============================
+   thin header · big stage on the left · tray = right-hand column of big cards. Everything here is inside LAND, portrait is untouched. */
+const LAND='(orientation:landscape) and (min-width:700px)';
+const landMQ=window.matchMedia?window.matchMedia(LAND):{matches:false};
+const wide=()=>!!landMQ.matches;
+/* width of one waiting customer in a shop front (portrait: the old size) */
+const lobbyW=(W,H,old)=>wide()?Math.round(Math.max(96,Math.min(W*.27,H*.46))):old;
+/* how much the fixed px caps of a kitchen layout may grow (portrait: 1) */
+const capK=h=>wide()?Math.max(1,Math.min(1.7,h/390)):1;
+/* a stage that changes width (the tray column appears) → the games' own resize layout runs once more */
+const stageRO=window.ResizeObserver?new ResizeObserver(es=>{
+  let go=false;es.forEach(e=>{const w=Math.round(e.contentRect.width),h=Math.round(e.contentRect.height),o=e.target._lsz;e.target._lsz=w&&h?[w,h]:null;if(o&&w&&h&&(o[0]!==w||o[1]!==h))go=true});
+  if(go&&wide())window.dispatchEvent(new Event('resize'));
+}):null;
+function markWide(sec){
+  const st=sec.querySelector(':scope>.sh-stage,:scope>[class*="-stage"]'),tr=sec.querySelector(':scope>.sh-tray,:scope>[class*="-tray"]');if(!st)return;
+  sec.classList.add('ls');st.classList.add('ls-stage');if(tr)tr.classList.add('ls-tray');if(stageRO)stageRO.observe(st);
+}
+/* the place pictures again, drawn for a wide screen */
+function wideBG(kind){
+  const id='shwb'+(++_bg),L=d=>`<g filter="url(#${id})">${d}</g>`;
+  const cloud=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" fill="#FBF9F4"><circle cx="-26" r="20"/><circle cx="6" cy="-12" r="28"/><circle cx="38" r="20"/><rect x="-46" width="104" height="20" rx="10"/></g>`;
+  const tree=(x,y,k,c)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-8" y="-12" width="16" height="44" rx="6" fill="#B89878"/><path d="M0-94L44-10H-44Z" fill="${c}"/><path d="M0-126L32-62H-32Z" fill="${c}"/></g>`;
+  const bloom=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect x="-2" width="4" height="22" fill="#7FA978"/>${[0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*9).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*9).toFixed(1)}" r="8" fill="${c}"/>`).join('')}<circle r="5.5" fill="#F4D58A"/></g>`;
+  let s='';
+  if(kind==='kitchen')s=`<rect width="1160" height="740" fill="#F1E1D1"/>`+L(`<rect x="60" y="46" width="250" height="150" rx="18" fill="#DDEBF0"/><path d="M185 46V196M60 121H310" stroke="#F6EEE2" stroke-width="10"/>`)+L(`<rect x="780" y="120" width="320" height="18" rx="8" fill="#D9BD9C"/><rect x="810" y="62" width="46" height="58" rx="12" fill="#E9B7A6"/><rect x="880" y="50" width="52" height="70" rx="12" fill="#A9CFA0"/><rect x="956" y="70" width="46" height="50" rx="12" fill="#F2DDA0"/><rect x="1026" y="58" width="46" height="62" rx="12" fill="#A7CFE8"/>`)+L(`<rect y="560" width="1160" height="180" fill="#E2C9AE"/><rect y="544" width="1160" height="26" rx="6" fill="#EFE2D0"/>`);
+  else if(kind==='forest')s=`<rect width="1160" height="740" fill="#DCEBF0"/>`+L(cloud(230,90,1.3)+cloud(860,70,1))+L(`<path d="M0 330Q290 230 600 300T1160 270V740H0Z" fill="#B9D3B0"/>`)+L(`<path d="M0 470Q340 390 700 450T1160 420V740H0Z" fill="#9CC293"/>`+tree(80,440,1.5,'#8DB585')+tree(1080,420,1.7,'#7FA978'))+L(`<path d="M0 640Q390 590 760 630T1160 620V740H0Z" fill="#86B27E"/>`+bloom(200,660,'#E9B7A6')+bloom(560,676,'#EBC9A0')+bloom(980,664,'#E9B7A6'));
+  else if(kind==='sea')s=`<rect width="1160" height="740" fill="#DDEBF2"/>`+L(cloud(860,90,1.3)+`<circle cx="190" cy="110" r="52" fill="#F2DDA0"/>`)+L(`<path d="M0 300Q290 270 580 300T1160 290V740H0Z" fill="#A9CBDA"/>`)+L(`<path d="M1010 270V200L1070 262Z" fill="#FBF9F4"/><path d="M960 276H1080L1058 312H982Z" fill="#D9928A"/>`)+L(`<path d="M0 440Q260 410 520 440T1160 430V740H0Z" fill="#8EBBCF"/>`)+L(`<path d="M0 620Q390 570 760 610T1160 590V740H0Z" fill="#EADCC2"/><circle cx="1000" cy="668" r="18" fill="#E8C7B8"/><path d="M200 690q24-38 48 0q-24 18-48 0z" fill="#E9B7A6"/>`);
+  else if(kind==='hill')s=`<rect width="1160" height="740" fill="#E4E4F2"/>`+L(cloud(250,96,1.2)+cloud(900,120,1))+L(`<path d="M0 480Q580 180 1160 480V740H0Z" fill="#C9D8B4"/>`)+L(`<path d="M0 610Q350 550 720 590T1160 570V740H0Z" fill="#A9C79A"/>`+bloom(150,640,'#C3B4E6')+bloom(1020,630,'#E9B7A6'))+L(`<g fill="none" stroke="#B6A5DA" stroke-width="9" stroke-linecap="round"><path d="M120 250V170L176 156V236"/><path d="M1040 290V206"/></g><g fill="#B6A5DA"><ellipse cx="108" cy="252" rx="17" ry="13"/><ellipse cx="164" cy="238" rx="17" ry="13"/><ellipse cx="1028" cy="292" rx="17" ry="13"/></g>`);
+  else s=`<rect width="1160" height="740" fill="#EFE0EA"/>`+L(`<rect y="540" width="1160" height="200" fill="#E3CDB6"/>`);
+  return `<svg class="sh-w" viewBox="0 0 1160 740" preserveAspectRatio="xMidYMid slice"><defs><filter id="${id}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#5B3A29" flood-opacity=".16"/></filter></defs>${s}</svg>`;
+}
+/* one shop room for the food shops, landscape only: tiled wall, window, shelf of jars, wooden counter, floor.
+   c: {wall,tile,wood,floor,awn} · jars: colours. In a wall strip (work view) the upper part shows. */
+function backdrop(c,jars){
+  c=Object.assign({wall:'#F5EADD',tile:'#EADCCB',wood:'#D9B68C',floor:'#E8D6BF',awn:C.rose},c||{});jars=jars||[C.rose,C.butter,C.sage,C.sky,C.peach];
+  const id='shbd'+(++_bg),grid=[];for(let r=0;r<6;r++)for(let i=0;i<13;i++)grid.push(`<rect x="${i*96-(r%2)*48+4}" y="${r*62+10}" width="88" height="54" rx="9"/>`);
+  const jar=(x,k,i)=>`<rect x="${x-24}" y="${i%2?118:104}" width="48" height="${i%2?66:80}" rx="13" fill="${k}"/><rect x="${x-19}" y="${i%2?106:92}" width="38" height="15" rx="6" fill="#C98C5C"/><rect x="${x-15}" y="${i%2?130:118}" width="8" height="34" rx="4" fill="#fff" opacity=".55"/>`;
+  return `<svg class="sh-bd" viewBox="0 0 1160 740" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><defs><filter id="${id}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#5B3A29" flood-opacity=".18"/></filter></defs>
+  <rect width="1160" height="740" fill="${c.wall}"/><g fill="${c.tile}" opacity=".55">${grid.join('')}</g>
+  <g filter="url(#${id})"><rect x="452" y="40" width="256" height="164" rx="20" fill="#FFFDF9"/></g><rect x="466" y="54" width="228" height="136" rx="12" fill="#D6E9F2"/><path d="M466 190V160Q520 130 580 156T694 150V190Z" fill="#B9D3B0"/><circle cx="650" cy="86" r="17" fill="#F2DDA0"/><path d="M580 54V190M466 122H694" stroke="#FFFDF9" stroke-width="9"/>
+  <g filter="url(#${id})"><rect x="50" y="184" width="340" height="18" rx="8" fill="${c.wood}"/>${jars.slice(0,5).map((k,i)=>jar(88+i*66,k,i)).join('')}</g>
+  <g filter="url(#${id})"><rect y="386" width="1160" height="196" fill="${c.wood}"/><rect y="366" width="1160" height="36" rx="10" fill="color-mix(in srgb,${c.wood} 62%,#fff)"/></g><g fill="color-mix(in srgb,${c.wood} 78%,#fff)" opacity=".8">${[0,1,2,3,4].map(i=>`<rect x="${26+i*226}" y="424" width="204" height="134" rx="16"/>`).join('')}</g>
+  <rect y="580" width="1160" height="160" fill="${c.floor}"/><path d="M0 582H1160M0 640H1160M180 582L120 740M520 582L500 740M860 582L890 740" stroke="#5B3A29" stroke-opacity=".12" stroke-width="4" fill="none"/></svg>`;
+}
+stEl.textContent+=`
+.sh-bg>svg.sh-w,.sh-bd{display:none!important}
+@media ${LAND}{
+.sh-bg>svg:not(.sh-w){display:none!important}.sh-bg>svg.sh-w{display:block!important;width:100%;height:100%}
+.sh-bd{display:block!important;position:absolute;inset:0;width:100%!important;height:100%!important}
+#app{--lh:66px;--lc:clamp(84px,calc((100vh - 116px) / 3 - 14px),176px);--lt:calc(var(--lc) + 32px)}
+#app .screen{padding-block:6px;gap:6px}
+#app .screen>.sh-head{height:var(--lh)}
+#app .sh-start{top:78px;bottom:6px}
+/* frame */
+#app .screen.ls{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:var(--lh) minmax(0,1fr);gap:6px 0}
+#app .screen.ls>.sh-head{grid-column:1/-1}
+#app .screen.ls>.ls-stage{grid-column:1;grid-row:2;height:auto;min-width:0}
+#app .screen.ls>.ls-tray{grid-column:2;grid-row:2;width:var(--lt);height:auto!important;min-height:0;margin-left:10px;padding:4px 0;box-sizing:border-box;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:visible}
+/* cards in the column: big squares */
+#app .ls-tray .sh-cards{flex-direction:column;gap:14px;width:auto}
+#app .ls-tray .sh-card,#app .ls-tray>[class$="-card"],#app .ls-tray>[class*="-card "],#app .ls-tray>[class*="-tool "],#app .ls-tray>[class$="-tool"],#app .ls-tray>.sh-tool,#app .ls-tray .piece{
+  flex:0 1 auto;width:var(--lc);height:var(--lc);min-width:0;max-width:none;min-height:0;max-height:none;aspect-ratio:auto;box-sizing:border-box;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+#app .ls-tray .sh-next{width:min(var(--lc),128px);height:min(var(--lc),128px)}
+#app .ls-tray .sh-finish{position:static}
+/* nothing to pick yet (shop front) → no column, the stage takes the full width */
+#app .screen.ls:has(.pz-lobby:not([hidden]),.bk-lobby:not([hidden]),.rs-lobby:not([hidden]),.ic-lobby:not([hidden]))>.ls-tray:empty{display:none}
+#app .ls-tray>.ln-numcard{width:var(--lc)!important;height:var(--lc)!important;box-sizing:border-box;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+/* start cards, place tiles */
+#app .sh-start .sh-cards{gap:28px}
+#app .sh-start .sh-card{flex:0 0 auto;width:min(27vw,46vh);max-width:none;padding:24px;border-radius:40px}
+#app .sh-start .sh-cards .sh-next{width:min(16vw,26vh);height:min(16vw,26vh);padding:26px}
+#app .sh-tiles{left:18px;right:18px;top:16px;bottom:20px;gap:18px}
+#app .sh-tiles.sh-paged{right:166px}
+#app .sh-tiles[data-n="1"]{grid-template:1fr/minmax(0,1fr)}#app .sh-tiles[data-n="2"]{grid-template:1fr/1fr 1fr}#app .sh-tiles[data-n="3"]{grid-template:1fr/1fr 1fr 1fr}
+#app .sh-tiles .tile{max-height:none;min-width:0;min-height:0;border-radius:36px;--ti:calc((100vh - 130px) / 2 * .66)}
+#app .sh-tiles[data-n="1"] .tile,#app .sh-tiles[data-n="2"] .tile{--ti:min(30vw,54vh)}#app .sh-tiles[data-n="3"] .tile{--ti:min(24vw,50vh);height:78%}
+#app .sh-tiles .tile .ic{font-size:calc(var(--ti) / 1.45);line-height:1;max-height:none;max-width:none}
+#app .sh-tiles .tile .ic.jb-ic>svg,#app .sh-tiles .tile .ic.cl-ic>svg{width:1.45em!important;height:1.4em!important}
+#app .sh-tiles .tile .ic.jb-ic>svg{height:1.05em!important;margin-bottom:.36em}
+#app .sh-tiles .tile[data-go="xmashouse"] .ic>svg{width:.98em;height:1.45em}
+#app .sh-place .sh-finish{right:18px;bottom:20px;width:130px;height:130px}
+/* the older screens (index.html, play2.js) */
+#app #draw{display:grid;grid-template-columns:minmax(0,1fr) 196px;grid-template-rows:var(--lh) minmax(0,1fr);gap:6px 12px}
+#draw>.sh-head{grid-column:1/-1}
+#draw>#drawCanvas{grid-row:2;height:100%}
+#draw>.tools{grid-row:2;grid-column:2;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto minmax(0,1fr);gap:12px;place-items:center;align-content:center}
+#draw>.tools .round{width:min(84px,11vh);height:min(84px,11vh)}
+#draw>.tools #drawClear{grid-column:1/-1;grid-row:3}
+#draw>.tools .palette{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:min(12px,1.2vh) 14px;overflow:visible;padding:6px;place-items:center;align-content:center;flex:none}
+#draw>.tools .swatch{width:min(80px,9.6vh);height:min(80px,9.6vh)}
+#words>.wcard{flex-direction:column}
+#words .wemo{font-size:min(38vw,46vh)}
+#words .wko{font-size:min(9vw,13vh)}#words .wen{font-size:min(6vw,8vh)}
+#words>.wnav{position:absolute;left:28px;right:28px;top:50%;height:0;z-index:3;justify-content:space-between;pointer-events:none}
+#words>.wnav .round{width:112px;height:112px;font-size:48px;pointer-events:auto}
+#words>.wnav .dots{visibility:hidden}
+#animals .animal-grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+#animals .critter .emo{font-size:104px}
+#animals .animal-grid.find{grid-template-columns:repeat(auto-fit,minmax(220px,min(30vw,340px)))}
+#animals .find .critter .emo{font-size:min(22vw,30vh)}
+#animals .critter .nm{font-size:24px}
+#sounds .sgrid{gap:14px;grid-auto-rows:calc((100vh - 134px) / 3)}
+#sounds .stile{aspect-ratio:auto;height:100%}
+#sounds .stile .ic{font-size:min(11vw,15vh)}#sounds .stile b{font-size:18px}
+#videos .vlist{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-content:start}
+#videos .vcard{min-height:calc((100vh - 170px) / 4);padding:14px 22px}
+#videos .vcard .vi{width:min(120px,14vh);height:min(120px,14vh);border-radius:28px;font-size:min(68px,8vh)}
+#videos .vcard .vt b{font-size:24px}
+}
+`;
+
+
 /* ============================== the registry ============================== */
 const REG={};
 function register(id,o){REG[id]=Object.assign({id,place:PLACE_OF[id]||null},REG[id]||{},o||{})}
@@ -225,6 +338,7 @@ function screen(id,o={}){
     stage=document.createElement('div');stage.className='sh-stage'+(o.stageClass?' '+o.stageClass:'');if(o.stageId)stage.id=o.stageId;if(o.stage)stage.innerHTML=o.stage;sec.appendChild(stage);
     if(o.tray!==false){tray=document.createElement('div');tray.className='sh-tray'+(o.trayClass?' '+o.trayClass:'');if(o.trayId)tray.id=o.trayId;if(typeof o.tray==='string')tray.innerHTML=o.tray;sec.appendChild(tray)}
   }
+  markWide(sec);
   (o.parent||document.getElementById('app')).appendChild(sec);
   register(id,{title:o.title||'',kind:o.kind||'game'});
   return{sec,head:hd.h,back:hd.back,strip:hd.strip,right:hd.right,stage,tray};
@@ -282,7 +396,7 @@ function start(sec,items,onPick,o={}){
   const host=typeof sec==='string'?document.getElementById(sec):sec;if(!host)return{close(){}};
   host.querySelectorAll(':scope > .sh-start').forEach(x=>x.remove());
   const ov=document.createElement('div');ov.className='sh-start';
-  const pk=PLACE_OF[host.id];if(pk&&PLACE_BG[pk])ov.innerHTML=`<div class="sh-bg">${placeBG(PLACE_BG[pk])}</div>`;
+  const pk=PLACE_OF[host.id];if(pk&&PLACE_BG[pk])ov.innerHTML=`<div class="sh-bg">${placeBG(PLACE_BG[pk])}${wideBG(PLACE_BG[pk])}</div>`;
   const close=()=>ov.remove();
   ov.appendChild(cards(items,(it,b)=>{setTimeout(()=>{close();onPick&&onPick(it)},260)},{}));
   host.appendChild(ov);
@@ -312,14 +426,16 @@ function place(key,o={}){
   const S2=screen(id,{title:P.ko,kind:'place',backGo:'home',stageClass:'sh-place',stageId:id+'Stage',tray:false,
     steps:pages>1?Array.from({length:pages},(_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'',stripClass:'sh-dots'});
   register(id,{kind:'place',place:key});
-  const stage=S2.stage;stage.innerHTML=`<div class="sh-bg">${placeBG(PLACE_BG[key])}</div><div class="sh-tiles"></div>`;
+  const stage=S2.stage;stage.innerHTML=`<div class="sh-bg">${placeBG(PLACE_BG[key])}${wideBG(PLACE_BG[key])}</div><div class="sh-tiles"></div>`;
   const grid=stage.querySelector('.sh-tiles');
   games.forEach(g=>grid.appendChild(tileFor(g)));
   let page=0;
   function show(){
     [...grid.children].forEach((t,i)=>{t.hidden=Math.floor(i/PER_PAGE)!==page});
+    grid.dataset.n=String(Math.min(PER_PAGE,games.length-page*PER_PAGE));   // landscape: 1–3 tiles in one row, 4 = 2×2
     S2.strip.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===page));
   }
+  if(pages>1)grid.classList.add('sh-paged');
   if(pages>1)stage.appendChild(finish(I.next,()=>{page=(page+1)%pages;show()},{cls:'sh-pagearrow'}));
   show();
   M.games[id]={enter:()=>{page=0;show();say(`${P.ko}에 왔어요! 무엇을 할까?`,`Welcome to the ${P.en}!`)}};
@@ -388,7 +504,7 @@ function reward(strip,x,y,then){
   return()=>{if(done)return;done=true;clearTimeout(t);f.remove()};
 }
 
-M.Shell={steps,basket,reward,STRIP_MAX,screen,adopt,cards,tool,finish,start,place,has,route,backOf,art,ICON:I,placeBG,
+M.Shell={steps,basket,reward,STRIP_MAX,screen,adopt,cards,tool,finish,start,place,has,route,backOf,art,ICON:I,placeBG,LAND,wide,capK,lobbyW,backdrop,
   get places(){return PLACES},get placeOf(){return Object.assign({},PLACE_OF)},get retired(){return Object.assign({},RETIRED)},
   get screens(){return Object.keys(REG).map(k=>Object.assign({},REG[k]))},
   sizes:{head:HEAD_PX,back:BACK_PX,card:CARD_PX,tool:TOOL_PX,tile:TILE_PX,perPage:PER_PAGE,maxCards:MAX_CARDS}};

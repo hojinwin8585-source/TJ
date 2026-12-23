@@ -240,6 +240,7 @@ const css=`
 .rt-curl,.rt-curr{position:absolute;top:0;bottom:0;width:52%;background:#E8A0AE;border:3px solid ${OL};transition:transform .4s}
 .rt-curl{left:0;transform-origin:0 50%;transform:scaleX(var(--co,1))}
 .rt-curr{right:0;transform-origin:100% 50%;transform:scaleX(var(--co,1))}
+@media ${M.Shell.LAND}{.rt-win{width:30%}}
 .rt-toto{z-index:3;left:50%;transform:translateX(-50%);aspect-ratio:200/230;pointer-events:none;transition:top .6s ease-in-out,height .6s ease-in-out}
 .rt-toto>div{position:absolute;inset:0}
 .rt-toto svg{width:100%;height:100%;display:block;overflow:visible}

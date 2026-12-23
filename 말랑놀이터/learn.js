@@ -28,6 +28,7 @@ const css=`
 .ln-tray{display:flex;align-items:center;justify-content:center;gap:12px}
 .ln-fx{position:absolute;z-index:30;pointer-events:none;width:30px;height:30px;margin:-15px 0 0 -15px}
 .ln-fx svg{display:block;width:100%;height:100%}
+@media ${M.Shell.LAND}{#app #trace.ls>.ls-tray{display:none}}
 .ln-numcard{flex:none;height:min(100%,150px);aspect-ratio:1;border-radius:50%;background:var(--paper);display:grid;place-items:center;padding:14px;box-shadow:0 5px 0 rgba(91,74,66,.14)}
 .ln-numcard svg{width:100%;height:100%;display:block;overflow:visible}
 .ln-numcard.pop svg{animation:lnpop .5s cubic-bezier(.3,1.5,.5,1)}
@@ -158,6 +159,10 @@ function geo(){
   const W=stage.clientWidth,H=stage.clientHeight,n=st.n,jh=Math.round(H*.42),jw=Math.round(jh*200/220);
   const jar={w:jw,h:jh,x:Math.round((W-jw)/2),y:H-jh-6,k:jw/200};
   const ay=8,ah=jar.y-ay-22,cols=n<=2?n:n===3?2:n===4?2:3,rows=Math.ceil(n/cols),gap=6,aw=W-12;
+  if(M.Shell.wide()){   // landscape: the jellies sit on both sides of the friend, never on the face
+    const side=(W-(jar.y-28)*200/230)/2,R=Math.floor(n/2),s=Math.max(60,Math.min(180,n>2?side/2-12:side-36,n>4?(ah-10)/2/1.08:ah*.8)),pos=[],base=jar.y-14-s*.54;
+    [[n-R,side/2],[R,W-side/2]].forEach(([m,cx])=>{for(let i=0;i<m;i++){const top=m===3&&i===2;pos.push({x:m===1||top?cx:cx+(i?1:-1)*(s/2+5),y:top?base-s*1.08-6:base})}});
+    return{W,H,jar,s,pos,plateY:jar.y-14}}
   const s=Math.max(60,Math.min(190,(aw-gap*(cols-1))/cols,(ah-gap*(rows-1))/rows/1.08));
   const pos=[];let i=0;
   for(let r=0;r<rows;r++){const inRow=Math.min(cols,n-r*cols),rw=inRow*s+(inRow-1)*gap;
@@ -316,8 +321,8 @@ const bgSVG=(W,H)=>`<svg class="ln-bg" viewBox="0 0 ${W} ${H}" preserveAspectRat
 let st=null;const LOG=[];
 
 function geo(){
-  const W=stage.clientWidth,H=stage.clientHeight,n=st.set.length,cols=n<=2?1:2,rows=Math.ceil(n/cols),gap=14,padX=26,padY=22;
-  const cap=n===1?Math.min(W-40,H*.66):260;
+  const W=stage.clientWidth,H=stage.clientHeight,n=st.set.length,WD=M.Shell.wide(),cols=WD?(n===4?2:Math.min(n,3)):n<=2?1:2,rows=Math.ceil(n/cols),gap=14,padX=26,padY=22;
+  const cap=n===1?Math.min(W-40,H*.66):WD?H*.52:260;
   const s=Math.max(70,Math.min(cap,(W-padX*2-gap*(cols-1))/cols,(H-padY*2-gap*(rows-1))/rows));
   const pos=[];for(let i=0;i<n;i++){const r=Math.floor(i/cols),inRow=Math.min(cols,n-r*cols),rw=inRow*s+(inRow-1)*gap,c=i%cols;
     pos.push({x:(W-rw)/2+c*(s+gap)+s/2,y:(H-(rows*s+(rows-1)*gap))/2+r*(s+gap)+s/2})}
@@ -497,10 +502,10 @@ function project(x,y,s0,s1){ // nearest point of the road between fractions s0..
 }
 const pathD=pts=>'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
 let chEl=null,chAl=null,bushEl=null,picEl=null,roadProg=null,faceDir=1;
-function chSize(){return Math.round(Math.min(110,Math.max(84,st.lw*1.45)))}
+function chSize(){return M.Shell.wide()?Math.round(Math.min(st.H*.27,st.lw*1.5,200)):Math.round(Math.min(110,Math.max(84,st.lw*1.45)))}
 function build(){
   const W=stage.clientWidth,H=stage.clientHeight;st.W=W;st.H=H;
-  const lw=Math.max(Math.round(W*WIDTH_R),64);st.lw=lw;
+  const lw=Math.max(Math.round(M.Shell.wide()?Math.min(W*WIDTH_R,H*.2):W*WIDTH_R),64);st.lw=lw;
   st.pts=route(st.lv,W,H);st.cum=cumOf(st.pts);
   const d=pathD(st.pts),e=st.pts[st.pts.length-1],s0=st.pts[0];
   stage.innerHTML=meadowSVG(W,H)+`<svg class="ln-bg" id="trRoad" viewBox="0 0 ${W} ${H}" style="z-index:1">

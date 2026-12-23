@@ -167,8 +167,9 @@ const css=`
 `;
 const stEl=document.createElement('style');stEl.textContent=css;document.head.appendChild(stEl);
 /* P16: the screen and its header come from the common shell (ML.Shell.screen): same back picture, size and place on every screen */
+const ROOM=()=>M.Shell.backdrop({wall:'#F3ECF5',tile:'#E4D8EA',wood:'#E3B9C6',floor:'#EBDDE4'},['#E8A0AE','#A9DCCB','#F2DDA0','#C3B4E6','#A7CFE8']);
 const sec=M.Shell.screen(id,{title:'아이스크림 가게',headClass:'ic-head',backClass:'ic-back',stripClass:'ic-strip',stripId:'icStrip',body:`<div class="ic-stage" id="icStage">
-<div class="ic-lobby" id="icLobby" hidden><div class="ic-lbg">${LOBBY_BG}</div></div><div class="ic-wall" id="icWall">${WALL}</div><div class="ic-counter" id="icCounter"></div>
+<div class="ic-lobby" id="icLobby" hidden><div class="ic-lbg">${LOBBY_BG}${ROOM()}</div></div><div class="ic-wall" id="icWall">${WALL}${ROOM()}</div><div class="ic-counter" id="icCounter"></div>
 <div class="ic-cust" id="icCust"></div><div class="ic-cfx" id="icCfx"></div><div class="ic-bub" id="icBub" hidden></div><div class="ic-work" id="icWork"></div><div class="ic-fx" id="icFx"></div></div><div class="ic-tray" id="icTray"></div>`}).sec;
 const $=s=>sec.querySelector(s);
 const stage=$('#icStage'),stripEl=$('#icStrip'),tray=$('#icTray'),lobbyEl=$('#icLobby'),wallEl=$('#icWall'),counterEl=$('#icCounter'),custEl=$('#icCust'),cfxEl=$('#icCfx'),bubEl=$('#icBub'),work=$('#icWork'),fxEl=$('#icFx');
@@ -255,24 +256,27 @@ function fly(html,from,to,s0,s1,ms,then,o={}){
 function mkIt(name,html,cls){const d=document.createElement('div');d.className='ic-it hide '+(cls||'');d.dataset.n=name;d.innerHTML=html;work.appendChild(d);E[name]=d;return d}
 function setIt(n,q){const el=E[n];if(!el)return;if(!q){el.classList.add('hide');return}Object.assign(el.style,{left:(q[0]-q[2]/2)+'px',top:(q[1]-q[3]/2)+'px',width:q[2]+'px',height:q[3]+'px'});el.classList.remove('hide')}
 const showView=v=>{if(S)S.view=v;lobbyEl.hidden=v!=='lobby';[wallEl,counterEl,custEl,cfxEl,work].forEach(e=>{e.style.visibility=v==='lobby'?'hidden':''});if(v==='lobby')bubEl.hidden=true};
+let KW=1;   // landscape: size caps grow with the counter
 function LAY(){
   const {W,Hc}=G0,r={},ph=phase,nt=S.tubs.length;
   const big=ph==='sprinkle'||ph==='cherry'||ph==='serve'||ph==='cone';
   if(big){const h=Math.min(Hc*.94,W*.9*1.5),w=h*200/300;r.treat=[W/2,Hc/2+4,w,h];return r}
   const th=Math.min(Hc*.62,(W*.36)*1.5),tw=th*200/300;r.treat=[W-tw/2-8,Hc-th/2-6,tw,th];
-  if(ph==='tub'||ph==='enter'){const w=Math.max(112,Math.min((W-8)/nt-8,150)),h=w*165/160,gap=(W-nt*w)/(nt+1);
+  if((ph==='tub'||ph==='enter')&&M.Shell.wide()){const fw=W-tw-24,w=Math.min(fw/nt-12,Hc*.62,150*KW),h=w*165/160,gap=(fw-nt*w)/(nt+1);
+    S.tubs.forEach((f,i)=>{r['tub'+i]=[gap+w/2+i*(w+gap),Hc*.54,w,h]});return r}
+  if(ph==='tub'||ph==='enter'){const w=Math.max(112,Math.min((W-8)/nt-8,150*KW)),h=w*165/160,gap=(W-nt*w)/(nt+1);
     S.tubs.forEach((f,i)=>{r['tub'+i]=[gap+w/2+i*(w+gap),Math.max(h/2+6,Math.min(Hc*.3,Hc-th-h/2-14)),w,h]})}
-  else{const w=Math.min(W-tw-30,Hc*.85,320),h=w*165/160;r['tub'+S.tubI]=[10+w/2,Math.max(h/2+10,Hc*.48),w,h]}
+  else{const w=Math.min(W-tw-30,Hc*.85,320*KW),h=w*165/160;r['tub'+S.tubI]=[10+w/2,Math.max(h/2+10,Hc*.48),w,h]}
   return r;
 }
 function lay(){if(!S||!G0.W||S.view!=='work')return;const R=LAY();Object.keys(E).forEach(n=>setIt(n,R[n]));placeBall()}
 function layoutLobby(){
-  if(!S||S.view!=='lobby')return;const r=lobbyEl.getBoundingClientRect(),W=r.width,Hh=r.height,bw=Math.round(Math.max(112,Math.min(W*.3,150))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);
+  if(!S||S.view!=='lobby')return;const r=lobbyEl.getBoundingClientRect(),W=r.width,Hh=r.height,bw=M.Shell.lobbyW(W,Hh,Math.round(Math.max(112,Math.min(W*.3,150)))),gap=(W-3*bw)/4,bh=Math.round(bw*1.32);
   lobbyEl.querySelectorAll('.ic-lc').forEach((b,i)=>Object.assign(b.style,{left:(gap+i*(bw+gap))+'px',bottom:Math.round(Hh*.05)+'px',width:bw+'px',height:bh+'px'}));
 }
 function layout(){
   const r=stR(),W=r.width,Hh=r.height;if(!W||!Hh)return;
-  const wallH=Math.round(Math.max(96,Math.min(Hh*.27,Hh-400))),Hc=Hh-wallH;G0={W,H:Hh,wallH,Hc};
+  const wallH=Math.round(Math.max(96,Math.min(Hh*.27,Hh-400))),Hc=Hh-wallH;G0={W,H:Hh,wallH,Hc};KW=M.Shell.capK(Hc);
   Object.assign(wallEl.style,{height:wallH+'px'});Object.assign(counterEl.style,{top:wallH+'px'});Object.assign(work.style,{top:wallH+'px'});
   const ch=wallH*1.12,cw=ch*200/230,box={width:cw+'px',height:ch+'px',right:(W*.02)+'px',top:Math.max(0,wallH-ch*.9)+'px'};Object.assign(custEl.style,box);Object.assign(cfxEl.style,box);
   const bs=Math.min(72,wallH*.66);Object.assign(bubEl.style,{width:bs+'px',height:bs+'px',right:(W*.02+cw+6)+'px',top:(wallH*.1)+'px'});

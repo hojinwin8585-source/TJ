@@ -715,8 +715,8 @@ cc.addEventListener('pointermove',e=>{if(!cdrag)return;const w=cc.getBoundingCli
 $('#cropZoom').addEventListener('input',e=>{crop.z=+e.target.value;drawCrop()});
 $('#cropCancel').onclick=()=>{$('#cropper').hidden=true};
 $('#cropSave').onclick=()=>{
-  const out=document.createElement('canvas');out.width=out.height=256;const o=out.getContext('2d'),r=cropRect(256);
-  o.fillStyle='#FFFFFF';o.fillRect(0,0,256,256);o.drawImage(crop.img,r.x,r.y,r.w,r.h);
+  const out=document.createElement('canvas');out.width=out.height=512;const o=out.getContext('2d'),r=cropRect(512);
+  o.fillStyle='#FFFFFF';o.fillRect(0,0,512,512);o.drawImage(crop.img,r.x,r.y,r.w,r.h);
   const data=out.toDataURL('image/jpeg',.85);
   const slot=photoTarget==='hero'?CAST.hero:(photoTarget==='mom'||photoTarget==='dad')?CAST.family[photoTarget]:(CAST.friends[photoTarget]=CAST.friends[photoTarget]||{});
   const prev=slot.photo;slot.photo=data;if(!saveCast())slot.photo=prev;
@@ -1644,5 +1644,13 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 <script src="coloring.js"></script>
 <script src="hub.js"></script>
 <script src="gate.js"></script>
+<script src="three.bundle.js"></script>
+<script src="stage3d.js"></script>
+<script src="cast3d.js"></script>
+<script src="g3d-care.js"></script>
+<script src="g3d-play.js"></script>
+<script src="g3d-learn.js"></script>
+<script src="g3d-story.js"></script>
+<script src="world3d.js"></script>
 </body>
 </html>

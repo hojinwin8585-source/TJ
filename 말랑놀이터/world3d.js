@@ -1,5 +1,5 @@
 /* 말랑 놀이터 3D 마을 (ML.W3D) — 태블릿 가로에서 홈 화면을 대신합니다.
-   길을 옆으로 밀면 건물 8개가 지나가고, 건물을 콕 하면 문이 열리며 그 놀이로 들어갑니다. 끝에는 예전 놀이로 가는 꼬마 기차가 서 있습니다.
+   길을 옆으로 밀면 건물 9개가 지나가고, 건물을 콕 하면 문이 열리며 그 놀이로 들어갑니다. 끝에는 예전 놀이로 가는 꼬마 기차가 서 있습니다.
    세로(휴대폰)이거나 3D를 못 쓰는 기기에서는 예전 홈이 그대로 나옵니다. 장면 대본: 설계/3D/놀이작가.md 1번 */
 (()=>{
 'use strict';
@@ -32,13 +32,18 @@ const pane=(to,x,y,z,k=1,c='#CFEAF5')=>{const o=S.group([x,y,z],to);o.scale.setS
 const body=(to,w,h,c,d=3)=>S.box(w,h,d,clay(c),[0,h/2,0],{to,round:.35});
 const played=id=>{try{const i=M.Progress.get(id);return i.level>1||i.clears>0}catch(e){return false}};
 
-/* ============================== the eight houses ============================== */
+/* ============================== the nine houses ============================== */
 const HOUSE=[
  {id:'pizza3d',say:['피자 가게!','Pizza!'],pal:'bear',build(g,o){body(o,4.6,3,'#FBE3C0');o.door=door(o,'#E8766D',[0,0,1.55]);pane(o,-1.6,1.8,1.55,.85);pane(o,1.6,1.8,1.55,.85);
     const r=S.group([0,3.1,0],o);const tri=s=>{s.moveTo(-3,0);s.quadraticCurveTo(0,-.55,3,0);s.lineTo(.2,3.2);s.quadraticCurveTo(0,3.4,-.2,3.2);s.lineTo(-3,0)};const m=S.cookie('pzroof',tri,2.6,clay('#FBCF62',{rough:.4}),[0,.1,-1.3],{to:r});S.tube([[-3,.12,1.5],[-1.5,-.18,1.62],[0,-.26,1.66],[1.5,-.18,1.62],[3,.12,1.5]],.34,clay('#E5AE6B'),{to:r});
     [[-1.2,.85],[.9,.7],[-.1,1.75]].forEach(([x,y])=>S.cyl(.38,.38,.14,clay('#E5605A'),[x,y,1.42],{to:r,r:[PI/2,0,0]}));[[.1,.8],[.55,1.55],[-1.95,.45]].forEach(([x,y])=>S.ball(1,clay('#7DB86B'),[x,y,1.42],{to:r,s:[.2,.12,.06]}));C.face(r,1.2,1.5,1.6);
     S.box(.7,1.4,.7,clay('#E79A7B'),[2,5.2,-.6],{to:o,round:.1});const ch=S.group([2,6.1,-.6],o);g.every(()=>{if(o.visible&&Math.random()<.018)g.puff('heart',ch,{n:1,size:.22,v:[.1,.9,0],life:2.6})})},
   left(g,o,a){const p=C.plate(.7);p.position.set(.8,.05,2.9);o.add(p);const s=S.cookie('slice',s=>{s.moveTo(-.4,0);s.lineTo(.4,0);s.lineTo(0,.8);s.closePath()},.1,clay('#FBCF62'),[.8,.16,3.2],{to:o,r:[-PI/2,0,0]});a.mood('happy')}},
+ {id:'mermaid3d',say:['인어공주 만나자!',"Let's meet the mermaid!"],pal:'mermaid',build(g,o){body(o,4.4,2.8,'#BFE6E2');o.door=door(o,'#F28CB0',[0,0,1.55]);for(const s of[-1,1]){S.ball(.62,clay('#FFFBF3'),[1.55*s,1.75,1.42],{to:o,s:[1,1,.2]});S.ball(.47,clay('#9AD8EA',{rough:.12,env:1.3}),[1.55*s,1.75,1.5],{to:o,s:[1,1,.2],cast:false})}
+    const k=S.group([0,2.75,.1],o),m=clay('#F7A9BC'),n=clay('#FCD0DA');for(let i=0;i<9;i++){const a=(i/8-.5)*2.5;S.ball(1,i%2?n:m,[Math.sin(a)*1.55,Math.cos(a)*1.35+.35,0],{to:k,s:[.52,1.55,.95],r:[0,0,-a]})}S.ball(1,m,[0,.1,.1],{to:k,s:[2.1,.4,1.2]});S.ball(.5,clay('#FFFFFF',{rough:.08,env:1.6}),[0,.75,1.1],{to:k});C.face(k,.75,1.6,1.5);
+    const w=S.ball(1,clay('#7CCBE0',{rough:.08,env:1.3}),[2.5,.03,3.1],{to:o,s:[1.75,.07,1],cast:false});S.ball(1,clay('#F6E7C4'),[2.5,.0,3.1],{to:o,s:[2,.07,1.2],cast:false});S.ball(1,clay('#C9BFB4'),[2.7,.2,2.85],{to:o,s:[.75,.42,.55]});
+    g.every(()=>{if(o.visible&&Math.random()<.025)g.puff('bubble',k,{n:1,size:rnd(.2,.36),spread:1.6,v:[0,1,.2],life:3})})},
+  left(g,o){const s=M.S3.starfish(g,.75);s.o.position.set(-2.4,0,3);o.add(s.o)}},
  {id:'bath3d',say:['목욕하자!','Bath time!'],pal:'dog',build(g,o){body(o,4.6,2.9,'#CFEAF5');o.door=door(o,'#6FB7E3',[0,0,1.55]);pane(o,-1.6,1.75,1.55,.85);pane(o,1.6,1.75,1.55,.85);
     const t=S.group([0,3,0],o);S.lathe('rooftub',[[0,0],[1.7,0],[2.3,.5],[2.6,1.5],[2.75,1.6],[2.6,1.7],[2.4,1.55],[2.1,.6],[0,.4]],clay('#FFFDF9',{rough:.25}),[0,.15,0],{to:t,s:[1,1,.66]});for(const x of[-1.4,1.4])S.ball(.32,clay('#F6CB5C',{rough:.25}),[x,.1,.8],{to:t});
     for(let i=0;i<11;i++){const a=i/11*PI*2;S.ball(rnd(.42,.72),clay('#FFFFFF',{rough:.5}),[Math.cos(a)*1.7,1.85+rnd(-.1,.2),Math.sin(a)*1],{to:t})}S.ball(.9,clay('#FFFFFF',{rough:.5}),[0,2.1,0],{to:t});
@@ -92,6 +97,7 @@ function build(g){
   HOUSE.forEach((H,i)=>{const o=S.group([FIRST+i*GAP,0,0],g.scene);H.build(g,o);o.H=H;o.i=i;o.userData.mid=[0,2.2,1.6];
     const x=o.position.x;let a;
     if(H.pal==='doll'){a=C.doll(g,{});a.root.scale.setScalar(.78);a.root.position.set(x+2.1,0,2.75);dressUp(a)}
+    else if(H.pal==='mermaid'){a=M.S3.mermaid(g,{at:[x+2.65,1.35,2.95],s:.62});a.crown(2);a.mood('happy')}
     else a=C.animal(g,H.pal,{at:[x+(i%2?-1.95:1.95),0,2.8],s:.62,ry:i%2?.25:-.25,quiet:true,own:H.id==='bath3d'});
     H.extra&&H.extra(g,o,a);if(played(H.id))H.left&&H.left(g,o,a);else H.before&&H.before(g,o,a);
     o.pal=a;g.houses.push(o);g.spots.push(o);

@@ -107,6 +107,7 @@ const css=`
 #${id} .xm-held{width:150px;height:150px;padding:14px;border-radius:50%;background:radial-gradient(circle,#FFF6DA 0,#FFF6DA 55%,rgba(255,246,218,0) 72%)}
 #${id} .xm-trayStars .mlp-star{width:40px;height:40px}
 #${id} .xm-trayStars{display:flex;gap:10px;margin-right:110px}
+@media ${M.Shell.LAND}{#${id} .xm-trayStars{margin:0}}
 .sh-tiles .tile[data-go="xmashouse"] .ic>svg{width:1.25em;height:1.85em}
 `;
 const stEl=document.createElement('style');stEl.textContent=css;document.head.appendChild(stEl);

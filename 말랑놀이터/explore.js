@@ -56,6 +56,13 @@ const css=`
 .ex-ask .ex-bub{flex:1;height:100%;border-radius:30px;background:#F6EEE0;display:grid;place-items:center;padding:14px 12px;position:relative;margin-left:6px;box-sizing:border-box;overflow:hidden}
 .ex-ask .ex-bub:before{content:"";position:absolute;left:-9px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:#F6EEE0;border-left:0}
 .ex-ask .ex-bub svg{position:absolute;left:12px;top:12px;width:calc(100% - 24px);height:calc(100% - 24px);display:block;overflow:visible}
+@media ${M.Shell.LAND}{
+#app .ls-tray>.ex-ask{width:var(--lt);height:min(74%,460px);max-width:none;flex:none;flex-direction:column;padding:16px;gap:14px;box-sizing:border-box}
+.ex-ask .ex-bub{order:0;flex:1 1 0;width:100%;height:auto;min-height:0;margin:0}
+.ex-ask .ex-bub:before{left:50%;top:auto;bottom:-14px;margin:0 0 0 -11px;border:11px solid transparent;border-top-color:#F6EEE0;border-bottom:0}
+.ex-ask .ex-who{order:1;width:100%;height:42%;aspect-ratio:auto}
+#app .ls-tray>.ex-card{width:var(--lc);height:var(--lc);aspect-ratio:auto;padding:16px}
+}
 .ex-ask .ex-bub svg.pop{animation:expop .5s cubic-bezier(.3,1.5,.5,1)}
 @keyframes expop{0%{transform:scale(.55)}100%{transform:scale(1)}}
 `;
@@ -247,9 +254,9 @@ const ICO=k=>ITEMS[k].svg();
 const ar=k=>ITEMS[k].vb[1]/ITEMS[k].vb[0];
 
 function layoutCells(P){
-  const rows=P.n<=4?2:3,cells=[];for(let r=0;r<rows;r++)for(let c=0;c<2;c++)cells.push([c,r]);
+  const WD=M.Shell.wide(),rows=WD?2:P.n<=4?2:3,cols=WD?Math.max(2,Math.ceil(P.n/2)):2,cells=[];for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)cells.push([c,r]);
   /* 3 things on a 2×2 board: any one corner stays free, but never a whole row */
-  return{rows,cells:shuf(cells).slice(0,P.n)};
+  return{rows,cols,cells:shuf(cells).slice(0,P.n)};
 }
 function build(){
   const W=stage.clientWidth,H=stage.clientHeight,sc=SCENES[st.scene];st.W=W;st.H=H;
@@ -262,8 +269,8 @@ function build(){
   placeAll();
 }
 function placeAll(){
-  const W=stage.clientWidth,H=stage.clientHeight,P=st.P,rows=st.rows,cw=W/2,ch=H/rows;st.W=W;st.H=H;
-  const s=Math.max(FOOT,Math.min(P.cap,cw-8,ch-8));st.s=s;
+  const W=stage.clientWidth,H=stage.clientHeight,P=st.P,rows=st.rows,cw=W/(st.cols||2),ch=H/rows;st.W=W;st.H=H;
+  const s=Math.max(FOOT,Math.min(M.Shell.wide()?Math.min(H*.39,cw*.8):P.cap,cw-8,ch-8));st.s=s;
   st.items.forEach(o=>{
     const w=s,h=Math.min(ch-4,s*ar(o.k));
     const x=(o.c+.5)*cw+o.jx*Math.max(0,(cw-w)/2-4)*.8,y=(o.r+.5)*ch+o.jy*Math.max(0,(ch-h)/2-2)*.8;
@@ -288,8 +295,8 @@ function newRound(){
   L.begin();G.stop();
   const lv=lvOf(id),P=LV[lv-1],sc=SCENES[scene];
   const keys=shuf(sc.items).slice(0,P.n),asks=shuf(keys).slice(0,P.asks);
-  const{rows,cells}=layoutCells(P),covers=new Set(shuf(keys.map((_,i)=>i)).slice(0,P.cover));
-  st={lv,P,scene,rows,keys,asks,at:0,wrong:0,phase:'find',target:asks[0],items:keys.map((k,i)=>({k,c:cells[i][0],r:cells[i][1],jx:Math.random()*2-1,jy:Math.random()*2-1,
+  const{rows,cols,cells}=layoutCells(P),covers=new Set(shuf(keys.map((_,i)=>i)).slice(0,P.cover));
+  st={lv,P,scene,rows,cols,keys,asks,at:0,wrong:0,phase:'find',target:asks[0],items:keys.map((k,i)=>({k,c:cells[i][0],r:cells[i][1],jx:Math.random()*2-1,jy:Math.random()*2-1,
     cover:covers.has(i)?sc.cover[rand(sc.cover.length)]:'',found:false}))};
   LOG.push('round:'+scene+':'+asks.join(','));
   S.stars();build();renderStrip();renderTray();
@@ -398,6 +405,7 @@ const css2=`
 .rh-ring.demo{border-color:${PAL.butter}}
 @keyframes rhring{0%{transform:scale(.55);opacity:.55}100%{transform:scale(1.25);opacity:0}}
 .rh-line{position:relative;width:min(94%,380px);height:min(100%,112px);flex:none}
+@media ${M.Shell.LAND}{.rh-line{width:min(58vh,460px);height:112px;transform:rotate(90deg)}}
 .rh-line .rh-track{position:absolute;left:0;right:0;top:50%;height:16px;margin-top:-8px;border-radius:8px;background:#EBDDCB;box-shadow:inset 0 2px 0 rgba(91,74,66,.12)}
 .rh-lamp{position:absolute;top:50%;width:var(--lw,54px);height:var(--lw,54px);margin:calc(var(--lw,54px) / -2) 0 0 calc(var(--lw,54px) / -2);border-radius:50%;background:#F6EEE0;border:4px solid ${OL};box-sizing:border-box;box-shadow:0 4px 0 rgba(91,74,66,.16);transition:background .2s,transform .2s}
 .rh-lamp.demo{background:${PAL.butter};transform:scale(1.18)}
@@ -420,7 +428,7 @@ let st=null,inst='drum',lastPat=-1,fr=[],frAl=[],first=true;const LOG=[];
 function play(d,lv){const f=NOTES[d||0];if(inst==='drum')SND.drum(lv===4?d:0);else if(inst==='tamb')SND.tamb();else SND.bell(lv===4?f*2:784)}
 function build(){
   const W=stage.clientWidth,H=stage.clientHeight;st.W=W;st.H=H;
-  const fh=Math.min(H*.3,150),fw=fh*200/230,floor=H*.56;
+  const WD=M.Shell.wide(),fh=WD?Math.min(H*.44,W*.3):Math.min(H*.3,150),fw=fh*200/230,floor=H*.56;
   stage.innerHTML=`<svg class="ex-bg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="rhwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBEFE2"/><stop offset="1" stop-color="#F3DDCB"/></linearGradient><linearGradient id="rhfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBCFA6"/><stop offset="1" stop-color="#DDB784"/></linearGradient><linearGradient id="rhspot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient></defs>
     <rect width="${W}" height="${H}" fill="url(#rhwall)"/>
     <path d="M${W*.34} 0H${W*.66}L${W*.95} ${floor}H${W*.05}Z" fill="url(#rhspot)" opacity=".5"/>
@@ -434,7 +442,7 @@ function build(){
   fr=cast.map(([k,x,fy,sc])=>{const w=fw*sc,h=fh*sc,d=document.createElement('div');d.className='rh-fr';d.style.cssText=`left:${(W*x-w/2).toFixed(1)}px;top:${(fy-h).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px`;
     d.innerHTML=`<div class="rh-in">${friend(k,'happy')}</div>`;stage.appendChild(d);return d});
   frAl.forEach(a=>{try{a&&a.detach()}catch(e){}});frAl=fr.map((d,i)=>attachAlive(d.firstChild,cast[i][0]));
-  const isz=Math.min(210,W*.62,H*.44),el=document.createElement('div');el.className='rh-inst '+inst;el.id='rhInst';
+  const isz=WD?H*.43:Math.min(210,W*.62,H*.44),el=document.createElement('div');el.className='rh-inst '+inst;el.id='rhInst';
   el.style.cssText=`left:${((W-isz)/2).toFixed(1)}px;top:${(H*.78-isz/2).toFixed(1)}px;width:${isz.toFixed(1)}px;height:${isz.toFixed(1)}px`;
   el.innerHTML=INST[inst].svg();stage.appendChild(el);st.el=el;st.isz=isz;
 }
@@ -578,7 +586,7 @@ function frAdd(W,shelfY,fh){
   frAl.forEach(a=>{try{a&&a.detach()}catch(e){}});frAl=frs.map((d,i)=>attachAlive(d.firstChild,frKinds[i]));
 }
 function build(){
-  const W=stage.clientWidth,H=stage.clientHeight,shelfY=H*.33,fh=Math.min(shelfY-10,140);st.W=W;st.H=H;
+  const W=stage.clientWidth,H=stage.clientHeight,shelfY=H*.33,fh=Math.min(shelfY-10,M.Shell.wide()?320:140);st.W=W;st.H=H;
   stage.innerHTML=bgSVG(W,H,shelfY);frAdd(W,shelfY,fh);bars=[];
   const zx=12,zy=shelfY+H*.065,zw=W-24,zh=H-zy-12;st.zone={x:zx,y:zy,w:zw,h:zh};
   if(inst==='xylo')buildXylo(zx,zy,zw,zh);else if(inst==='drum')buildDrum(zx,zy,zw,zh);else buildBells(zx,zy,zw,zh);

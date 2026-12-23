@@ -664,6 +664,14 @@ const css=`
 .jb-hen.peck>svg{animation:jbpeck .6s ease-in-out;transform-origin:30% 90%}
 @keyframes jbpeck{0%,100%{transform:none}30%{transform:rotate(-14deg) translateY(4%)}55%{transform:rotate(-4deg)}75%{transform:rotate(-14deg) translateY(4%)}}
 .jb-wrap svg,.jb-spot svg{width:100%;height:100%;overflow:visible}
+@media ${M.Shell.LAND}{
+.jb-world{left:var(--jx,0);right:auto;width:var(--jw,100%)}
+.jb-mirror{right:calc(var(--jx,0px) + 2%);width:calc(var(--jw,100%) * .36);transform:translateX(300%)}
+.jb-car{right:calc(var(--jx,0px) + 1%);width:calc(var(--jw,100%) * .8);transform:translateX(200%)}.jb-car.out{transform:translateX(-260%)}
+.jb-toolpic{flex:none;width:var(--lc);height:var(--lc);max-width:none;box-sizing:border-box}
+.jb-card.slide,.jb-card.out{transform:translateX(130%)}
+#app .screen.ls:has(.jb-show)>.ls-tray{display:none}
+}
 `;
 const stEl=document.createElement('style');stEl.textContent=css;document.head.appendChild(stEl);
 
@@ -715,14 +723,15 @@ function size(){
   placeDoll();
 }
 function placeDoll(){
-  const r=stR(),W=r.width,H=r.height;if(!W||!S)return;const m=S.dollMode||'center';
+  const r=stR(),H=r.height;let W=r.width;if(!W||!S)return;const m=S.dollMode||'center';
+  const wd=M.Shell.wide(),jx=wd?Math.max(0,(W-H*1.05)/2):0;if(wd){W-=jx*2;stage.style.setProperty('--jx',jx+'px');stage.style.setProperty('--jw',W+'px')}   // landscape: the scene plays in a centred box
   let h,left,bottom=H*.02;
   if(m==='side'){h=H*.52;left=-W*.04}
   else if(m==='ask'){h=Math.min(H*.56,W*.5*VBH/VBW);left=-W*.03}
   else if(m==='left'){h=Math.min(H*.74,W*.6*VBH/VBW);left=W*.0}
   else if(m==='mirror'){h=Math.min(H*.8,W*.66*VBH/VBW);left=W*.02}
   else{h=Math.min(H*.9,W*.86*VBH/VBW);left=(W-h*VBW/VBH)/2}
-  Object.assign(dollEl.style,{height:Math.round(h)+'px',width:Math.round(h*VBW/VBH)+'px',left:Math.round(left)+'px',bottom:Math.round(bottom)+'px'});
+  Object.assign(dollEl.style,{height:Math.round(h)+'px',width:Math.round(h*VBW/VBH)+'px',left:Math.round(left+jx)+'px',bottom:Math.round(bottom)+'px'});
 }
 
 /* ---------- drawing ---------- */
