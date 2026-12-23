@@ -167,8 +167,8 @@ const TOL=.01;   // measuring tolerance on the height ratios
       const scr=document.getElementById(g),o={g,shown:!!scr&&!scr.hidden,reg:!!(window.ML.Shell&&window.ML.Shell.has(g)),head:null,back:null,right:0,toggles:[],tabs:[],hints:[]};if(!o.shown)return o;
       const vis=e=>{if(!e)return false;const r=e.getBoundingClientRect();if(!r.width||!r.height||r.bottom<0||r.top>innerHeight)return false;
         for(let x=e;x&&x!==document.body;x=x.parentElement){if(x.hidden)return false;const cs=getComputedStyle(x);if(cs.display==='none'||cs.visibility==='hidden'||+cs.opacity===0)return false}return true};
-      const hd=scr.querySelector(':scope > .sh-head');if(hd)o.head=Math.round(hd.getBoundingClientRect().height);
-      const bk=[...scr.querySelectorAll(':scope > .sh-head .sh-back')].find(vis);if(bk){const b=bk.getBoundingClientRect();o.back=[Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)];o.backSvg=!!bk.querySelector('svg')&&!(bk.textContent||'').trim()}
+      o.t3=scr.classList.contains('t3');const hd=scr.querySelector(':scope > .sh-head');if(hd)o.head=Math.round(hd.getBoundingClientRect().height);
+      const bk=[...scr.querySelectorAll(o.t3?':scope > .t3-back':':scope > .sh-head .sh-back')].find(vis);if(bk){const b=bk.getBoundingClientRect();o.back=[Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)];o.backSvg=!!bk.querySelector('svg')&&!(bk.textContent||'').trim()}
       if(hd)o.right=[...hd.querySelectorAll('.sh-right button')].filter(vis).length;
       const sw=innerWidth,top=(hd?hd.getBoundingClientRect().bottom:90)+4;
       /* text toggles: a segmented control anywhere, or a button with letters in the top right (the header band, where the old toggles sat) */
@@ -179,9 +179,10 @@ const TOL=.01;   // measuring tolerance on the height ratios
       /* text hint lines */
       [...scr.querySelectorAll('.hint, .khint, p')].filter(vis).forEach(e=>{const t=(e.textContent||'').trim();if(t)o.hints.push(t.slice(0,18))});
       return o},[g,HEAD]);
-    if(r.back&&!ref)ref=r.back;
+    if(r.back&&!ref&&!r.t3)ref=r.back;
     const lack=[];
     if(!r.shown)lack.push('열리지 않음');
+    else if(r.t3){/* 3D 놀이: 화면 가득한 무대라 머리줄이 없음. 뒤로 가기는 그림이고 충분히 커야 함 */if(!r.back)lack.push('뒤로 가기 없음');else{if(Math.min(r.back[2],r.back[3])<lim.back)lack.push('뒤로 가기 작음');if(!r.backSvg)lack.push('뒤로 가기가 그림이 아님')}}
     else{if(!r.reg)lack.push('ML.Shell 아님');if(r.head==null)lack.push('공통 머리줄 없음');else if(Math.abs(r.head-HEAD)>1)lack.push(`머리줄 ${r.head}px`);
       if(!r.back)lack.push('뒤로 가기 없음');else{if(ref&&r.back.some((v,i)=>Math.abs(v-ref[i])>1))lack.push(`뒤로 가기 ${r.back.join(',')} ≠ ${ref.join(',')}`);if(Math.min(r.back[2],r.back[3])<lim.back)lack.push('뒤로 가기 작음');if(!r.backSvg)lack.push('뒤로 가기가 그림이 아님')}
       if(r.right>1)lack.push(`오른쪽 그림 버튼 ${r.right}개`);if(r.toggles.length)lack.push('글자 전환 버튼 '+r.toggles.length);if(r.tabs.length)lack.push('단계 탭 '+r.tabs.length);if(r.hints.length)lack.push('글자 안내 줄 '+r.hints.length)}

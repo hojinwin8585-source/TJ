@@ -89,11 +89,10 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
   ok('2) 물줄기가 닿은 불만 작아짐 (1번 불만 줄고 2·3번은 그대로)',part[0].lv>0&&part[1].lv===0&&part[2].lv===0,part.map(x=>x.lv).join(' / '));
   await touch('touchStart',[f[0].aim]);for(let k=0;k<6;k++){await touch('touchMove',[[f[0].aim[0]+k,f[0].aim[1]]]);await W(60)}await shot('firefighter_4mission_mid');
   for(let k=0;k<30;k++){await touch('touchMove',[[f[0].aim[0]+Math.cos(k)*5,f[0].aim[1]+Math.sin(k)*5]]);await W(60)}await touch('touchEnd',[]);await W(300);
+  /* 하나를 다 꺼도 끝나지 않음. (손가락을 가만히 대고 있으면 가까운 불부터 차례로 꺼짐: 터치상담 '대고 있으면 나아감') */
+  s=await st();ok('2) 첫 불만 끄면 나머지가 남아서 아직 안 끝남',s.ms.fires[0].out&&s.ms.fires.some(x=>!x.out)&&s.mstep===0&&s.toolDone===false,s.ms.fires.map(x=>x.lv+(x.out?'(꺼짐)':'')).join(' / ')+' step='+s.mstep);
   await hold(f[1].aim,2600);await W(300);
-  /* third fire halfway */
-  await hold(f[2].aim,500);await W(1500);s=await st();
-  ok('2) 2곳을 끄고 3번째를 반만 끄면 아직 안 끝남',s.ms.fires[0].out&&s.ms.fires[1].out&&!s.ms.fires[2].out&&s.mstep===0&&s.toolDone===false,s.ms.fires.map(x=>x.lv+(x.out?'(꺼짐)':'')).join(' / ')+' step='+s.mstep);
-  await hold(f[2].aim,2600);await W(1400);s=await st();
+  if(!(await st()).ms.fires[2].out)await hold(f[2].aim,2600);await W(1400);s=await st();
   ok('2) 3곳을 다 끄면 끝나고 다음 일(고양이 구하기)',s.ms.fires.every(x=>x.out)&&s.mstep===1,s.ms.fires.map(x=>x.lv).join(' / ')+' step='+s.mstep);
   await check('cat');await shot('firefighter_5cat');
   await tap(...s.ms.cat);await W(400);s=await st();ok('지붕 위 고양이를 콕 → 사다리로 구함',s.log.includes('cat'),'');
@@ -173,7 +172,7 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
     else if(job==='mail'){for(let k=0;k<3;k++){s=await st();const b=s.ms.boxes.find(x=>x.k===s.ms.letter);await tap(...b.pt);await W(1100)}await waitFor(()=>window.ML.__jb().ms.sub==='ride',null,6000);await W(800);
       for(let k=0;k<3;k++){s=await st();await tap(...s.ms.bike);await W(800)}await waitFor(()=>window.ML.__jb().ms.sub==='deliver',null,6000);await W(500);s=await st();await tap(...s.ms.houses.find(h=>h.k===s.ms.parcel).pt)}
     else if(job==='farmer'){for(const sub of ['dig','seed']){await waitFor(sub=>window.ML.__jb().ms.sub===sub,sub,8000);for(let k=0;k<3;k++){s=await st();const want=sub==='dig'?'flat':'hole';const sp=s.ms.spots.find(x=>x.st===want);if(!sp)break;await tap(...sp.pt);await W(650)}}
-      await waitFor(()=>window.ML.__jb().ms.sub==='water',null,8000);await W(2400);for(let i=0;i<3;i++){s=await st();await holdUntil(s.ms.spots[i].pt,i=>window.ML.__jb().ms.spots[i].g>=1||window.ML.__jb().ms.sub!=='water',i,7000)}
+      await waitFor(()=>window.ML.__jb().ms.sub==='water',null,8000);await W(2400);for(let i=0;i<3;i++){s=await st();if(s.ms.sub!=='water')break;if(s.ms.spots[i].g>=1)continue;await holdUntil(s.ms.spots[i].pt,i=>window.ML.__jb().ms.spots[i].g>=1||window.ML.__jb().ms.sub!=='water',i,7000)}
       await waitFor(()=>window.ML.__jb().ms.sub==='pull',null,8000);for(let k=0;k<3;k++){s=await st();const sp=s.ms.spots.find(x=>x.st==='carrot');if(!sp)break;await tap(...sp.pt);await W(1100)}
       await waitFor(()=>window.ML.__jb().ms.sub==='feed',null,9000);await W(900);for(let k=0;k<3;k++){s=await st();await tap(...s.ms.hen);await W(900)}await waitFor(()=>!!window.ML.__jb().ms.egg,null,5000);s=await st();await tap(...s.ms.egg)}
     else if(job==='vet'){await holdUntil(s.ms.chest,()=>window.ML.__jb().mstep===1,null,12000);await waitFor(()=>window.ML.__jb().ms.sub==='wrap',null,6000);await W(400);for(let k=0;k<3;k++){s=await st();await tap(...s.ms.paw);await W(700)}
@@ -218,7 +217,7 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
   await hold(s.ms.spots[0].pt,700);s=await st();
   ok('7) 농부: 물이 닿은 곳만 싹이 자람 (1번만 자라고 2 · 3번은 그대로)',s.ms.spots[0].g>0&&s.ms.spots[1].g===0&&s.ms.spots[2].g===0,s.ms.spots.map(x=>x.g).join(' / '));
   await touch('touchStart',[s.ms.spots[1].pt]);for(let k=0;k<6;k++){await touch('touchMove',[[s.ms.spots[1].pt[0]+k,s.ms.spots[1].pt[1]]]);await W(60)}await shot('farmer_5water');await touch('touchEnd',[]);
-  for(let i=0;i<3;i++){s=await st();await holdUntil(s.ms.spots[i].pt,i=>window.ML.__jb().ms.spots[i].g>=1||window.ML.__jb().ms.sub!=='water',i,7000)}
+  for(let i=0;i<3;i++){s=await st();if(s.ms.sub!=='water')break;if(s.ms.spots[i].g>=1)continue;await holdUntil(s.ms.spots[i].pt,i=>window.ML.__jb().ms.spots[i].g>=1||window.ML.__jb().ms.sub!=='water',i,7000)}
   await waitFor(()=>window.ML.__jb().ms.sub==='pull',null,8000);await W(400);s=await st();await check('farm pull');await shot('farmer_6carrots');
   ok('7) 농부: 물을 다 주면 당근 3개가 자람',s.ms.spots.every(x=>x.st==='carrot'),s.ms.spots.map(x=>x.st).join(','));
   for(let k=0;k<3;k++){s=await st();const sp=s.ms.spots.find(x=>x.st==='carrot');if(!sp)break;await tap(...sp.pt);await W(1200)}

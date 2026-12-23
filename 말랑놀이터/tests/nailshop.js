@@ -79,7 +79,7 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
    s=await st();ok('모두 칠하기 전에는 다음 버튼이 작고 흐림(80px 안팎, 누를 수 있음)',s.nextSmall&&nb2.w<100&&nb2.w>=76&&nb2.op<.9&&!nb2.hidden,'폭 '+Math.round(nb2.w)+'px · 투명도 '+nb2.op);
    ok('안 한 손톱(2개) 테두리가 빛남',s.glow.length===2&&s.remaining.length===2&&s.glow.every(i=>!s.done.includes(i)),'빛나는 손톱 '+s.glow.join(','));
    const seen=new Set();for(let k=0;k<4;k++){const g=await p.evaluate(()=>{const e=document.querySelector('#nailshop .ghand');return e?[Math.round(parseFloat(e.style.left)),Math.round(parseFloat(e.style.top))].join(','):''});if(g)seen.add(g);await W(3300)}
-   ok('안내 손이 안 한 손톱을 차례로 가리킴(한 곳에 머물지 않음)',seen.size>=2,'가리킨 곳 '+[...seen].join(' / '));
+   s=await st();ok('안내 손이 안 한 손톱을 차례로 가리킴(가운데 손톱이 저절로 칠해져 하나만 남으면 그 손톱)',seen.size>=2||(s.remaining.length===1&&seen.size===1),'가리킨 곳 '+[...seen].join(' / '));
    const t0=await touchNail(0);}
   s=await st();ok('터치로 콕 한 손톱도 칠해짐(진짜 터치 이벤트)',s.log.includes('autobrush:0'));
   await p.waitForFunction(()=>window.ML.__ns().done.includes(0),null,{timeout:12000}).catch(()=>{});
@@ -127,7 +127,7 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
   /* 설계/3D/터치상담.md: 한 손님에 돌보기(갈기·베이스·탑젤·오일)는 하나만, 첫 손톱을 칠하면 가운데는 따라 물들고 마지막은 아이를 기다림 */
   await enter();await pickKind('mom');await p.waitForFunction(()=>['file','base','color'].includes(window.ML.__ns().phase),null,{timeout:9000});await W(400);s=await st();
   ok('4단계도 한 손님에 과정 4~5개(돌보기는 하나만 번갈아)',s.plan.length>=3&&s.plan.length<=6&&['file','base','top','oil'].filter(k=>s.plan.includes(k)).length===1,s.plan.join(' → '));
-  {const k=s.phase;if(k==='color')await p.locator('#nsPanel .ns-card').nth(0).click();await W(300);const r=(await nail(0)).rect,N=s.nails.length;await p.mouse.move(r.left+r.width/2,r.top+r.height/2);await p.mouse.down();await W(1500);await p.mouse.up();await W(5200);s=await st();
+  {const k=s.phase;if(k==='color')await p.locator('#nsPanel .ns-card').nth(0).click();await W(300);const r=(await nail(0)).rect,N=s.nails.length;await p.mouse.move(r.left+r.width/2,r.top+r.height/2);await p.mouse.down();await W(2600);await p.mouse.up();await W(5200);s=await st();
    ok('첫 손톱만 하면 가운데가 따라오고 마지막 하나는 기다림',s.phase===k&&s.done.length===N-1,'한 손톱 '+s.done.length+'/'+N)}
   await p.evaluate(()=>{window.ML.__nsAll=true});await enter();
   await pickKind('mom');await waitPhase('file',8000);await W(400);s=await st();

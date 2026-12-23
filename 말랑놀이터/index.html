@@ -316,6 +316,7 @@ input{font-family:inherit}
 /* ---------- modals ---------- */
 .modal{position:fixed;inset:0;background:var(--veil);display:grid;place-items:center;z-index:60;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+#cropper{z-index:120}   /* 어른 설정 위에 열림 */
 .sheet{background:var(--paper);border-radius:30px;padding:22px;width:100%;max-width:540px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:14px}
 .sheet.center{align-items:center;text-align:center}
 .sheet h3{margin:0;font-weight:400;font-size:28px}

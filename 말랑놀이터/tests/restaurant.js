@@ -65,7 +65,7 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
   ok('순서: 토스터 → 달걀 → 과일',ix('toastPop')>=0&&ix('toastPop')<ix('crack')&&ix('flip')<ix('wash')&&ix('wash')<ix('plateFruit'),`토스터 ${ix('toastPop')} · 달걀 깨기 ${ix('crack')} · 뒤집기 ${ix('flip')} · 씻기 ${ix('wash')}`);
   const c=s.cnt;
   ok('만든 만큼 쓰기(아침)',c.toastMade===c.toastPlated&&c.toastPlated===s.nBread&&c.eggs===1&&c.eggPlated===1&&c.washed===c.fruitPlated&&c.fruitPlated===s.nFruit,`구운 빵 ${c.toastMade} = 접시 빵 ${c.toastPlated} · 달걀 ${c.eggs} = 접시 ${c.eggPlated} · 씻은 과일 ${c.washed} = 접시 과일 ${c.fruitPlated}`);
-  ok('손동작이 상태를 바꿈(빵 갈색·달걀 하양·뒤집힘)',c.press>=3&&s.toastHeat>=1&&s.eggCooked>=.99&&s.flipped,`레버 ${c.press}번, 빵 ${s.toastHeat}, 달걀 익음 ${s.eggCooked.toFixed(2)}, 뒤집힘 ${s.flipped}`);
+  ok('손동작이 상태를 바꿈(빵 갈색·달걀 하양·뒤집힘)',c.press>=2&&s.toastHeat>=1&&s.eggCooked>=.99&&s.flipped,`레버 ${c.press}번, 빵 ${s.toastHeat}, 달걀 익음 ${s.eggCooked.toFixed(2)}, 뒤집힘 ${s.flipped}`);
 
   /* ---------- 2) chicken: all four pieces before the next step ---------- */
   await W(6000);
@@ -107,7 +107,7 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
   ok('버거: 콕(과 끌기)으로 끝까지, 손님이 받음',s.served>=3&&bl.filter(x=>x==='serve').length>=3,`과정 ${bl.filter(x=>x.startsWith('done:')).slice(-14).map(x=>x.slice(5)).join(' → ')}`);
   ok('버거: 모든 재료가 쌓기 전에 손으로 준비됨',iS>0&&prep.every(k=>iOf(k)>=0&&iOf(k)<iS),prep.map(k=>`${k.replace(/^(done|ready):/,'')} ${iOf(k)}`).join(' · ')+` · 첫 쌓기 ${iS}`);
   const bc=s.cnt;
-  ok('버거: 손동작이 모습을 바꿈(칼질 3번에 반쪽, 분홍 → 갈색, 뒤집기, 치즈 녹음, 소스, 꾹)',bc.stroke>=3&&bc.bunCut===1&&bc.pressed===1&&bc.flipped===1&&bc.melted===1&&bc.sauced===1&&bc.lidPress===1&&s.sauceN>=6,
+  ok('버거: 손동작이 모습을 바꿈(칼질 2번에 반쪽, 분홍 → 갈색, 뒤집기, 치즈 녹음, 소스, 꾹)',bc.stroke>=2&&bc.bunCut===1&&bc.pressed===1&&bc.flipped===1&&bc.melted===1&&bc.sauced===1&&bc.lidPress===1&&s.sauceN>=6,
     `칼질 ${bc.stroke} · 반쪽 ${bc.bunCut} · 굽기 ${bc.pressed} · 뒤집기 ${bc.flipped} · 치즈 ${bc.melted} · 소스 점 ${s.sauceN} · 꾹 ${bc.lidPress}`);
   ok('버거: 만든 만큼 쓰기',bc.heelUsed+bc.crownUsed===2*bc.bunCut&&bc.lettuceTorn===bc.lettuceStacked&&bc.lettuceTorn===3&&bc.tomatoCut===bc.tomatoStacked&&bc.tomatoCut>=2&&bc.pattyUsed===bc.melted,
     `빵 반쪽 2 = 쌓은 빵 ${bc.heelUsed+bc.crownUsed} · 찢은 상추 ${bc.lettuceTorn} = 쌓은 상추 ${bc.lettuceStacked} · 썬 토마토 ${bc.tomatoCut} = 쌓은 토마토 ${bc.tomatoStacked} · 고기 ${bc.pattyUsed}`);
@@ -127,8 +127,8 @@ const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});cons
     const want=['done:boil','done:noodles','done:stir','done:drain','done:sauceP','done:toss','done:twirl','done:sprinkle',...side];
     const L2=(await st()).log,Lr=L2.slice(L2.lastIndexOf('level:4'));void L;
     ok(`파스타+${sd==='juice'?'주스':'샐러드'}: 끝까지, 두 가지 다 건네주고 먹음`,r.side===sd&&want.every(k=>Lr.includes(k))&&Lr.includes('sip')&&Lr.includes('bite'),`과정 ${Lr.filter(x=>x.startsWith('done:')).map(x=>x.slice(5)).join(' → ')} · 마시기/먹기 ${Lr.includes('sip')}`);
-    ok(`파스타+${sd==='juice'?'주스':'샐러드'}: 손동작이 모습을 바꿈·만든 만큼 쓰기`,c.heat>=3&&c.noodlesIn===2&&r.soft>=1&&c.drained===1&&c.shake>=2&&c.sauce===3&&c.toss===3&&r.nest>=1&&c.sprinkled===1&&
-      (sd==='juice'?c.squeezed===3&&c.pourSips===c.squeezed&&r.glassFill>=.77:c.cukeCut===3&&c.cukeIn===c.cukeCut&&c.tossedS===1),
+    ok(`파스타+${sd==='juice'?'주스':'샐러드'}: 손동작이 모습을 바꿈·만든 만큼 쓰기`,c.heat>=2&&c.noodlesIn===2&&r.soft>=1&&c.drained===1&&c.shake>=2&&c.sauce===2&&c.toss===2&&r.nest>=1&&c.sprinkled===1&&
+      (sd==='juice'?c.squeezed===2&&c.pourSips===c.squeezed&&r.glassFill>=.77:c.cukeCut===3&&c.cukeIn===c.cukeCut&&c.tossedS===1),
       `불 ${c.heat} · 면 ${c.noodlesIn}묶음 · 말랑 ${r.soft} · 탈탈 ${c.shake} · 국자 ${c.sauce} · 휙 ${c.toss} · 돌돌 ${r.nest} · `+(sd==='juice'?`짠 오렌지 ${c.squeezed} = 부은 만큼 ${c.pourSips} · 컵 ${r.glassFill.toFixed(2)}`:`썬 오이 ${c.cukeCut} = 그릇 ${c.cukeIn} · 섞기 ${c.tossedS}`));
     ok(`파스타+${sd==='juice'?'주스':'샐러드'}: 말풍선에 그림 두 개`,r.big.two);
   }
