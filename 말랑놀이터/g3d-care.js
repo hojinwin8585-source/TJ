@@ -423,7 +423,7 @@ T.game('dress3d',{name:'드레스 공방',en:'Dress workshop',max:5,look:{sky:['
   }
 });
 function ballroom(g){
-  if(M.BG){g.scene.environmentIntensity=.5;M.BG.back(g,'ball',{z:-8,k:.86,y:-.2});M.BG.floor(g,'#FBEBDD','#EFD2C8');M.BG.rays(g,5,'#FFF1C8',{fan:1,a:.2,gap:3})}else{
+  if(M.BG){g.scene.environmentIntensity=.5;M.BG.back(g,'hall',{z:-8,k:.62});M.BG.floor(g,'#F6DDE8','#E9C6DB');M.BG.rays(g,5,'#FFF1C8',{fan:1,a:.2,gap:3})}else{
   const r=C.room(g,{wall:'#8D83C9',floor:['#F0D6B8','#E9CBA9'],lower:'#F8EFE6',lowerH:1.1,z:-5.4,skirt:'#F6CB5C'});g.scene.environmentIntensity=.5;
   for(const x of[-6.6,-3.4,3.4,6.6]){S.cyl(.34,.4,7.4,clay('#FFF8EE',{rough:.4}),[x,3.7,-4.6],{to:g.scene});S.ring(.42,.12,gold(),[x,6.6,-4.6],{to:g.scene,r:[PI/2,0,0]});S.ring(.46,.14,gold(),[x,1.2,-4.6],{to:g.scene,r:[PI/2,0,0]})}
   C.windowBox(g.scene,[0,4.7,-5.2],{w:4.2,h:4.6,night:true,curtain:'#E58FA6',frame:'#F6CB5C'});}

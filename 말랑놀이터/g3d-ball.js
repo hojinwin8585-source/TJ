@@ -98,7 +98,7 @@ async g=>{let d,p,win,cur,let1;
 
 /* 2. 드레스 만들기 — 노란 별 */
 async g=>{let d,p,ma,cloth,rolls,cat,box;
-  await B.scene(g,()=>{const b=B.back(g,'ball');b.material.color.set('#FFF6FA');B.floor(g,'#F6DDE8','#E9C6DB');B.rays(g,3,'#FFF3D6',{fan:1,a:.2});carpet(g,'#C9A5E6',5.4);
+  await B.scene(g,()=>{B.back(g,'hall',{k:M.PIC&&M.PIC.hall?.76:1});B.floor(g,'#F6DDE8','#E9C6DB');B.rays(g,3,'#FFF3D6',{fan:1,a:.2});carpet(g,'#C9A5E6',5.4);
     pedestal(g,-5.6,-1.6,1.1);const st=P3.display('dress',P3.DRESS[6]);st.scale.setScalar(1.35);st.position.set(-5.6,1.25,-1.6);g.scene.add(st);pedestal(g,5.9,-1.8,1.4);const hh=P3.display('crown',P3.CROWN[0]);hh.scale.setScalar(1.2);hh.position.set(5.9,1.7,-1.8);g.scene.add(hh);vase(g,-7.6,1,1);vase(g,7.7,.8,1,['#9CCDF2','#FFFDF7','#F59BB8']);
     /* the sewing machine: a gentle face, a big wheel, a needle */
     const tb=S.group([-1.7,0,0],g.scene);S.box(5,.26,2.2,white(),[0,1.5,0],{to:tb,round:.12});S.box(5.05,.1,2.25,gold(),[0,1.34,0],{to:tb,round:.05});for(const s of[-1,1])S.lathe('mleg',[[.1,0],[.16,.4],[.1,.9],[.2,1.6],[0,1.65]],gold(),[2*s,0,.5],{to:tb,s:[1.3,.86,1.3]});
@@ -120,7 +120,7 @@ async g=>{let d,p,ma,cloth,rolls,cat,box;
 
 /* 3. 마법의 숲 — 분홍 별 */
 async g=>{let d,p,buds,bun,tr;
-  await B.scene(g,()=>{B.back(g,'forest');C.ground(g,'#93CB86');B.rays(g,4,'#FFFBD2',{a:.24});B.drift(g,'mote',{n:22});S.cyl(6.4,6.8,.06,clay('#D9E8A8',{rough:1,rim:0}),[0,.0,1],{to:g.scene,cast:false,s:[1.3,1,.62]});
+  await B.scene(g,()=>{B.back(g,'wood',{k:M.PIC&&M.PIC.wood?.84:1});C.ground(g,M.PIC&&M.PIC.wood?'#DCE38E':'#93CB86');B.rays(g,4,'#FFFBD2',{a:.24});B.drift(g,'mote',{n:22});S.cyl(6.4,6.8,.06,clay('#D9E8A8',{rough:1,rim:0}),[0,.0,1],{to:g.scene,cast:false,s:[1.3,1,.62]});
     /* the old hollow tree on the right */
     tr=S.group([5.6,0,-1.6],g.scene);S.lathe('oldt',[[2.3,0],[1.6,.5],[1.3,1.6],[1.25,3.6],[1.5,5.2],[0,5.4]],clay('#B08663',{rough:.95}),[0,0,0],{to:tr});for(const[x,z]of[[-1.7,.7],[1.5,.9],[.2,1.8]])S.ball(1,clay('#B08663',{rough:.95}),[x,.15,z],{to:tr,s:[.8,.32,.5]});[[0,6.4,0,2.3],[-1.9,5.6,.3,1.6],[1.9,5.7,.2,1.7],[-.8,7.6,0,1.6],[1.1,7.4,.1,1.5]].forEach(([x,y,z,q],i)=>S.ball(q,clay(i%2?'#A5DBA0':'#86C98E'),[x,y,z],{to:tr}));S.ball(1,clay('#5E4436',{rim:0}),[-.2,2.5,1.02],{to:tr,s:[.78,.9,.36],cast:false});S.ring(.86,.14,clay('#C69A72'),[-.2,2.5,1.22],{to:tr,s:[.94,1.08,1]});tr.hole=S.group([-.2,2.5,1.4],tr);tr.userData.mid=[-.2,2.5,1.4];
     for(const[x,z,k,c]of[[-7.4,-2.4,1.6,'#F58CA6'],[-6.3,-3.4,1.1,'#B99AF0'],[2.4,-4.6,.9,'#F8B45E'],[-3.4,-5,.8,'#F58CA6']]){const m=S.group([x,0,z],g.scene);S.lathe('mst',[[.42,0],[.3,.5],[.34,1.2],[0,1.25]],clay('#FFF6E8'),[0,0,0],{to:m});S.lathe('mcap',[[1.15,0],[1.05,.45],[.6,.92],[0,1.1]],clay(c,{rough:.4}),[0,1.05,0],{to:m});for(let i=0;i<6;i++){const a=i*1.05;S.ball(1,white(),[Math.cos(a)*.78,1.72,Math.sin(a)*.78],{to:m,s:[.18,.1,.18],cast:false})}m.scale.setScalar(k);g.react(m,()=>{snd.plop();g.squash(m)})}
@@ -179,7 +179,7 @@ async g=>{let d,p,sn,door,ice,sc,L,pic,st;
 
 /* 6. 무도회와 별꽃 */
 async g=>{let d,p,L,fr;
-  await B.scene(g,()=>{B.back(g,'ball');B.floor(g,'#FBEBDD','#EFD2C8');B.rays(g,5,'#FFF1C8',{fan:1,a:.24,gap:3});carpet(g,'#DE6F8E',4.6);B.drift(g,'petal',{n:16});const ch=S.group([0,8.3,-2.4],g.scene);for(const[r,y,n]of[[2,0,12],[1.2,.75,8]]){S.ring(r,.08,gold(),[0,y,0],{to:ch,r:[PI/2,0,0]});for(let i=0;i<n;i++){const a=i/n*PI*2;S.ball(.15,clay('#FFF3C9',{glow:'#FFDF9A',glowI:.8}),[Math.cos(a)*r,y+.24,Math.sin(a)*r],{to:ch,cast:false});S.ball(1,clay('#EAF7FF',{alpha:.7,rough:.05,env:2}),[Math.cos(a)*r,y-.32,Math.sin(a)*r],{to:ch,s:[.07,.14,.07],cast:false})}}g.upd.add(()=>{ch.rotation.y=g.t*.1});
+  await B.scene(g,()=>{B.back(g,'hall',{k:M.PIC&&M.PIC.hall?.76:1});B.floor(g,'#F6DDE8','#E9C6DB');B.rays(g,5,'#FFF1C8',{fan:1,a:.24,gap:3});carpet(g,'#DE6F8E',4.6);B.drift(g,'petal',{n:16});const ch=S.group([0,8.3,-2.4],g.scene);if(M.PIC&&M.PIC.hall)ch.visible=false;for(const[r,y,n]of[[2,0,12],[1.2,.75,8]]){S.ring(r,.08,gold(),[0,y,0],{to:ch,r:[PI/2,0,0]});for(let i=0;i<n;i++){const a=i/n*PI*2;S.ball(.15,clay('#FFF3C9',{glow:'#FFDF9A',glowI:.8}),[Math.cos(a)*r,y+.24,Math.sin(a)*r],{to:ch,cast:false});S.ball(1,clay('#EAF7FF',{alpha:.7,rough:.05,env:2}),[Math.cos(a)*r,y-.32,Math.sin(a)*r],{to:ch,s:[.07,.14,.07],cast:false})}}g.upd.add(()=>{ch.rotation.y=g.t*.1});
     for(const x of[-6.9,6.9])pedestal(g,x,-1.6,1.3);for(const x of[-6.9,6.9]){const v=vase(g,x,-1.6,1);v.position.y=1.3}
     d=princess(g,{at:[0,0,-6.5],s:1.15,gown:true});fr=[C.animal(g,'bunny',{at:[-5.2,0,.2],s:.74,ry:.45}),C.animal(g,'cat',{at:[5.2,0,.2],s:.74,ry:-.45}),C.animal(g,'bear',{at:[3,0,-2.6],s:.8,ry:-.2})];p=bird(g,.8);p.o.position.set(-3.4,5.4,-1)});
   await g.wait(.3);M.tone(784,.2,'triangle',.12);M.tone(1047,.4,'triangle',.12,.2);await g.tell('빠밤! 별이 공주님이 오셨어요!','Ta-da! Here comes Princess Star!',1.2);await d.walk([0,0,.4],3.4);d.wave(2);cheer(g,fr);await g.wait(.9);fr.forEach(f=>f.mood('happy'));
