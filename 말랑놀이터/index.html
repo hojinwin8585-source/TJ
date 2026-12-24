@@ -502,7 +502,7 @@ body{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 82%
     <div class="row"><span>말하는 언어</span><div class="seg" id="setLang"><button data-v="both">한국어+영어</button><button data-v="ko">한국어</button><button data-v="en">English</button></div></div>
     <div id="gateRows" style="display:contents"></div>
     <div class="row"><span>소리</span><div class="seg" id="setSound"><button data-v="1">켜기</button><button data-v="0">끄기</button></div></div>
-    <div class="row"><span>배경음</span><div class="seg" id="setBgm"><button data-v="everyday">동요</button><button data-v="christmas">크리스마스</button><button data-v="off">끔</button></div></div>
+    <div class="row"><span>배경음</span><div class="seg" id="setBgm"><button data-v="place">장소마다</button><button data-v="everyday">동요</button><button data-v="christmas">크리스마스</button><button data-v="off">끔</button></div></div>
     <div class="row" id="xmasSuggest" hidden><span>크리스마스 배경음으로 바꿀까요?<br><small>홈 화면도 크리스마스로 바뀌어요.</small></span><div class="seg"><button data-v="yes">바꾸기</button><button data-v="no">그대로</button></div></div>
     <div class="row"><span>드라이기 소리</span><div class="seg" id="setDryer"><button data-v="0">끔</button><button data-v="0.5">작게</button><button data-v="1">보통</button></div></div>
     <div class="row"><span>목소리</span><button class="btn small alt" id="openVoicePick">목소리 고르기</button></div>
@@ -593,17 +593,22 @@ const sfx={
 };
 /* ---------- background music: nursery tunes from config.sound.bgm (music-box tone, WebAudio) ---------- */
 const BGM=(()=>{
-  let on=false,timer=0,next=0,si=0,ni=0,gain=null,notes=[],key='',jingle=false,beatAt=0;
+  let on=false,timer=0,next=0,si=0,ni=0,gain=null,notes=[],key='',jingle=false,beatAt=0,was;
   const B=()=>(CFG.sound&&CFG.sound.bgm)||{sets:{}};
   const SC=[0,2,4,5,7,9,11],mf=m=>440*Math.pow(2,(m-69)/12);
   function parse(str){return str.trim().split(/\s+/).map(t=>{const m=/^(\.?)(\d+)(-*)$/.exec(t);if(!m)return null;const d=+m[2],len=Math.pow(2,m[3].length);
     if(d===0)return{rest:true,len};const k=d-1,midi=72+SC[k%7]+12*Math.floor(k/7)-(m[1]?12:0);return{f:mf(midi),len}}).filter(Boolean)}
-  function setKey(){const b=B();key=S.bgmSet||b.selected||'everyday';const set=b.sets&&b.sets[key];notes=set&&set.songs?set.songs.map(x=>parse(x.notes)):[];si=0;ni=0;beatAt=0;jingle=!!(set&&/종/.test(set.instrument||''))}
+  function setKey(){const b=B();key=S.bgmSet||b.selected||'everyday';const set=b.sets&&b.sets[key==='place'?'everyday':key];notes=set&&set.songs?set.songs.map(x=>parse(x.notes)):[];si=0;ni=0;beatAt=0;jingle=!!(set&&/종/.test(set.instrument||''))}
   function bell(f,t,d,v){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(gain);o.start(t);o.stop(t+d+.05)}
   function tick(){
     if(!on||!ac)return;
     const b=B(),beat=60/(b.tempoBpm||84);
-    while(notes.length&&next<ac.currentTime+.35){
+    /* '장소마다': 3D 화면에서는 그 장소의 곡(tune3d.js). null = 음악 없는 놀이, undefined = 3D 가 아님(동요) */
+    const TU=key==='place'&&window.ML&&ML.TUNE,mood=TU?TU.mood():undefined;let hush=false;
+    if(TU&&mood!==was){was=mood;si=ni=beatAt=0;next=Math.max(next>ac.currentTime+1?0:next,ac.currentTime+.5);if(!mood)TU.reset()}
+    if(mood)next=TU.play(ac,gain,next,mood);else if(mood===null)hush=true;
+    if(TU&&TU.hushed)hush=true;
+    while(mood===undefined&&notes.length&&next<ac.currentTime+.35){
       const song=notes[si],n=song[ni],d=n.len*beat;
       if(!n.rest){bell(n.f,next,Math.min(2.2,d*1.4+.5),.9);bell(n.f*3,next,.25,.08);
         /* sets.christmas.instrument '오르골 + 작은 종소리': a small, soft bell (high, a little inharmonic) on the first note of every bar */
@@ -612,11 +617,11 @@ const BGM=(()=>{
       next+=d;ni++;
       if(ni>=song.length){ni=0;beatAt=0;si=(si+1)%notes.length;next+=(b.gapBetweenSongsMs||6000)/1000}
     }
-    const duck=VOICE.speaking()?(b.duckWhileSpeaking||.3):1;
+    const duck=hush?.0001:VOICE.speaking()?(b.duckWhileSpeaking||.3):1;
     gain.gain.setTargetAtTime(duck*(b.volume||.12)*((CFG.sound&&CFG.sound.master)||.8),ac.currentTime,.15);
   }
   return{
-    start(){if(on)return;const a=actx();if(!a||a.state!=='running')return;setKey();if(!notes.length)return;gain=a.createGain();gain.gain.value=.0001;gain.connect(a.destination);next=a.currentTime+.3;on=true;timer=setInterval(tick,90)},
+    start(){if(on)return;const a=actx();if(!a||a.state!=='running')return;setKey();if(!notes.length)return;gain=a.createGain();gain.gain.value=.0001;gain.connect(a.destination);next=a.currentTime+.3;was=0;on=true;timer=setInterval(tick,90)},
     stop(){if(!on)return;on=false;clearInterval(timer);const g=gain;if(g&&ac){g.gain.setTargetAtTime(.0001,ac.currentTime,.25);setTimeout(()=>{try{g.disconnect()}catch(e){}},1500)}},
     setSet(k){S.bgmSet=k;store.set('mallang_settings',S);const w=on;this.stop();if(w)setTimeout(()=>bgmSync(),300)},
     get on(){return on},get key(){return key}
@@ -1656,6 +1661,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 <script src="pic-wood.js"></script>
 <script src="pic-hall.js"></script>
 <script src="pic-park.js"></script>
+<script src="tune3d.js"></script>
 <script src="scene3d.js"></script>
 <script src="g3d-story.js"></script>
 <script src="g3d-ball.js"></script>
@@ -1665,6 +1671,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 <script src="pantry3d.js"></script>
 <script src="g3d-park.js"></script>
 <script src="g3d-ride.js"></script>
+<script src="g3d-uni.js"></script>
 <script src="world3d.js"></script>
 </body>
 </html>

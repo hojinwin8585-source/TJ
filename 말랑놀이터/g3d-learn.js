@@ -7,7 +7,7 @@ const {S,SHAPE,clay,TH,V3,snd,lerp,clamp}=T,PI=Math.PI,rnd=(a,b)=>a+Math.random(
 const KO=['','하나','둘','셋','넷','다섯'],EN=['','One','Two','Three','Four','Five'];
 const CNT=['','한 개','두 개','세 개','네 개','다섯 개'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-function meadow(g){C.ground(g,'#AFD893');C.hill(g.scene,-10,-13,12,6,'#BFE2A6');C.hill(g.scene,7,-15,15,7,'#B2D99A');[[-7,8.6,-8,.9],[5,9.4,-9,1.1]].forEach(([x,y,z,k],i)=>{const c=C.cloud(k);c.position.set(x,y,z);g.scene.add(c);g.react(c,()=>{snd.squish();g.squash(c)});g.upd.add((dt,t)=>{c.position.x=x+Math.sin(t*.12+i)*1.4})});
+function meadow(g,pic){if(!(M.BG&&M.BG.out(g,pic||'wood'))){C.ground(g,'#AFD893');C.hill(g.scene,-10,-13,12,6,'#BFE2A6');C.hill(g.scene,7,-15,15,7,'#B2D99A')}[[-7,8.6,-8,.9],[5,9.4,-9,1.1]].forEach(([x,y,z,k],i)=>{const c=C.cloud(k);c.position.set(x,y,z);g.scene.add(c);g.react(c,()=>{snd.squish();g.squash(c)});g.upd.add((dt,t)=>{c.position.x=x+Math.sin(t*.12+i)*1.4})});
   for(let i=0;i<12;i++){const f=C.flower(['#F7A6AE','#FFFDF7','#FBD35E','#C9B5F0'][i%4],1.2);f.position.set(-9+i*1.65,0,i%2?-3.4-rnd(0,1):4.2+rnd(0,.6));g.scene.add(f)}}
 
 /* ============================== 과일 바구니 세기 ============================== */
@@ -53,7 +53,7 @@ T.game('count3d',{name:'과일 세기',en:'Count the fruit',max:5,look:{sky:['#A
 /* ============================== 모양 블록 집 ============================== */
 const SH={circle:['동그라미','Circle'],square:['네모','Square'],tri:['세모','Triangle']};
 T.game('shapes3d',{name:'모양 집 짓기',en:'Shape house',max:5,look:{sky:['#AEDCF0','#F0F3E6'],shadow:10},
-  build(g){meadow(g);g.toto=C.animal(g,'bunny',{at:[5.5,0,-.2],s:.8,ry:-.45});g.view([.2,5,16.6],[0,3.1,0],0)},
+  build(g){meadow(g,'castle');g.toto=C.animal(g,'bunny',{at:[5.5,0,-.2],s:.8,ry:-.45});g.view([.2,5,16.6],[0,3.1,0],0)},
   async play(g,lv){
     const bear=C.animal(g,C.pickNew('tenant',['bear','cat','dog']),{at:[-4.2,0,2],s:.86,ry:.4}),nm={bear:'곰',cat:'고양이',dog:'강아지'}[bear.kind],nmE={bear:'Bear',cat:'Kitty',dog:'Puppy'}[bear.kind];
     const h=S.group([.6,0,-1.2],g.scene);const wm=clay('#D9D4CC',{own:1,rough:.9}),rm=clay('#CFC9C1',{own:1,rough:.9});
@@ -109,7 +109,7 @@ async function perform(g,o,k,n=0){(voice[k]||snd.sparkle)();const a=o.userData.a
   const y=o.position.y;if(['car','bus','train','firetruck','boat'].includes(k)){const x=o.position.x;(o.userData.thing.userData.wheels||[]).forEach(w=>g.tw(w.rotation,{z:w.rotation.z-9},.9));await g.tw(o.position,{x:x+.7},.4);return g.tw(o.position,{x},.5)}
   if(k==='plane'||k==='cloud'||k==='star'){await g.tw(o.position,{y:y+.9},.45,'out');return g.tw(o.position,{y},.5)}if(n%2){return g.tw(o.rotation,{y:o.rotation.y+PI*2},.8)}await g.tw(o.position,{y:y+.6},.2,'out');await g.tw(o.position,{y},.3,'bounce');return g.squash(o)}
 T.game('words3d',{name:'깜짝 선물 낱말',en:'Surprise words',max:5,look:{sky:['#F8E6D2','#FDF6EC']},
-  build(g){C.room(g,{wall:'#F9E9D2',lower:'#DDEBD3',lowerH:1.8,floor:['#E6C096','#DFB688'],z:-4.2});C.windowBox(g.scene,[-4.4,5.7,-4],{w:2.6,h:2.4,curtain:'#A8CFA0'});S.cyl(4.6,4.6,.08,clay('#F7C9C0',{rough:1}),[0,.04,1.2],{to:g.scene,cast:false});S.cyl(3.7,3.7,.1,clay('#FFF3E4',{rough:1}),[0,.05,1.2],{to:g.scene,cast:false});
+  build(g){C.room(g,{wall:'#F9E9D2',lower:'#DDEBD3',lowerH:1.8,floor:['#E6C096','#DFB688'],z:-4.2});C.windowBox(g.scene,[-4.4,5.3,-4],{w:2.8,h:2.5,curtain:'#A8CFA0',art:M.PIC&&M.PIC.castle?'castle':'garden'});C.garland(g.scene,{y:8.3});S.cyl(4.6,4.6,.08,clay('#F7C9C0',{rough:1}),[0,.04,1.2],{to:g.scene,cast:false});S.cyl(3.7,3.7,.1,clay('#FFF3E4',{rough:1}),[0,.05,1.2],{to:g.scene,cast:false});
     g.shelfO=C.shelf(g.scene,[2.6,4.9,-3.5],7);g.shelfO.userData.mid=[0,.7,0];g.toto=C.animal(g,'bunny',{at:[-5.7,0,-.3],s:.82,ry:.45});g.view([0,5.2,16],[0,2.9,0],0);
     /* friends met before still sit on the shelf */
     const met=(M.store.get('mallang_3d_met',[])||[]).slice(-3);met.forEach((k,i)=>{const o=make(g,k,.5);o.position.set(.5+i*2.1,4.98,-3.4);o.userData.old=1;g.react(o,()=>{const w=find(k);g.say(w[0]+'!',w[1]+'!');perform(g,o,k,1)});(g.olds=g.olds||[]).push(o)})},
@@ -145,7 +145,7 @@ M.W3=W;
 /* every note is one of 도 레 미 솔 라, so anything the child plays fits. A new small tune. */
 const TUNE=[[523,1],[587,1],[659,2],[784,1],[659,1],[587,2],[523,1],[659,1],[784,1],[880,1],[784,3],[0,1],[880,1],[784,1],[659,2],[587,1],[659,1],[784,2],[659,1],[587,1],[523,1],[587,1],[523,3],[0,1]];
 T.game('band3d',{name:'동물 음악대',en:'Animal band',max:5,look:{sky:['#F6C9A8','#FBE4C8','#F6EBD8'],sun:0xFFE0B8,shadow:10},
-  build(g){C.ground(g,'#B4CF94');C.hill(g.scene,-9,-12,12,6,'#C2D9A2');C.hill(g.scene,8,-13,14,7,'#B6D096');[[-8.4,-3,1.1],[8.6,-3.2,1.2],[-10,1,.9],[10.4,.6,1]].forEach(([x,z,k])=>{const t=C.pine(k*1.5);t.position.set(x,0,z);g.scene.add(t);g.react(t,()=>{snd.whoosh();g.squash(t)})});
+  build(g){if(!(M.BG&&M.BG.out(g,'park',{k:.9}))){C.ground(g,'#B4CF94');C.hill(g.scene,-9,-12,12,6,'#C2D9A2');C.hill(g.scene,8,-13,14,7,'#B6D096')}[[-8.4,-3,1.1],[8.6,-3.2,1.2],[-10,1,.9],[10.4,.6,1]].forEach(([x,z,k])=>{const t=C.pine(k*1.5);t.position.set(x,0,z);g.scene.add(t);g.react(t,()=>{snd.whoosh();g.squash(t)})});
     S.cyl(6.4,6.7,.6,clay('#D9A878'),[0,.3,-.4],{to:g.scene});S.cyl(6.1,6.1,.1,clay('#fff',{map:C.planks('#F0CFA2','#EAC596')}),[0,.63,-.4],{to:g.scene,cast:false});S.ring(6.45,.14,clay('#C08E60'),[0,.58,-.4],{to:g.scene,r:[PI/2,0,0]});
     for(const s of[-1,1]){S.cyl(.2,.24,6.4,clay('#C98A62'),[5.6*s,3.4,2.3],{to:g.scene})}S.cyl(.14,.14,11.6,clay('#C98A62'),[0,6.6,2.3],{to:g.scene,r:[0,0,PI/2]});for(let i=0;i<9;i++)S.ball(.2,clay(['#F7A6AE','#FBD35E','#9CCBEA','#B9D99B'][i%4],{glow:'#FFD27A',glowI:.18}),[-4.8+i*1.2,6.2-Math.sin(i/8*PI)*.5,2.4],{to:g.scene,cast:false});
     g.cur=[-1,1].map(s=>{const o=S.group([5.4*s,3.4,2.5],g.scene);for(let i=0;i<10;i++)S.caps(.34,5.2,clay(i%2?'#E58F8F':'#EE9F9B'),[-s*i*.6,0,(i%2)*.14],{to:o});return o});

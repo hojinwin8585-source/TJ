@@ -8,7 +8,7 @@ const {S,SHAPE,clay,tex,TH,V3,snd,lerp,clamp}=T,{FOOD,food,norm,bake,josa,cap}=K
 const shuf=a=>a.slice().sort(()=>Math.random()-.5),G0=()=>new TH.Group(),gone=(g,l)=>l.forEach(o=>g.tw(o.scale,{x:.01,y:.01,z:.01},.3,'in').then(()=>{o.visible=false}));
 const TUNE=[523,659,784,659,587,698,880,698,659,784,1047,784,698,587,523,0];
 /* 놀이기구가 도는 동안의 오르골 가락 */
-const music=(g,gap=.26)=>{let t=0,i=0;return g.every(dt=>{t+=dt;if(t<gap)return;t=0;const f=TUNE[i++%TUNE.length];if(f)M.tone(f,.32,'triangle',.07);if(i%4===1)M.tone(f?f/2:262,.4,'sine',.05)})};
+const music=(g,gap=.26)=>{let t=0,i=0;return g.every(dt=>{if(M.TUNE)M.TUNE.hush();t+=dt;if(t<gap)return;t=0;const f=TUNE[i++%TUNE.length];if(f)M.tone(f,.32,'triangle',.07);if(i%4===1)M.tone(f?f/2:262,.4,'sine',.05)})};
 /* 받침대에 달린 큰 출발 단추 */
 function starter(g,p,c='#F0506A'){const o=S.group(p,g.scene),gold=clay('#F6CB5C',{rough:.25,metal:.3,env:1.2});S.cyl(.8,.95,1.3,clay('#FFFDF7',{rough:.3}),[0,.65,0],{to:o});S.cyl(.86,.86,.16,gold,[0,1.3,0],{to:o});const cp=S.ball(1,clay(c,{rough:.18,env:1.2,glow:c,glowI:.25}),[0,1.4,0],{to:o,s:[.66,.4,.66]});bake(o,[cp]);o.cap=cp;o.userData.mid=[0,1.4,.3];o.press=()=>{g.tw(cp.scale,{y:.16},.1).then(()=>g.tw(cp.scale,{y:.4},.35,'back'));snd.up();M.tone(988,.2,'triangle',.14);M.tone(1319,.4,'triangle',.12,.12)};g.pop(o);return o}
 const go=async(g,b,line)=>{await g.tap(b,{near:300,line:line||['빨간 단추를 콕! 출발!','Press the button! Go!']});b.press()};

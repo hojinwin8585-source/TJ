@@ -129,7 +129,7 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
   /* ---------- 5. parent settings: 동요 / 크리스마스 / 끔, the home theme ---------- */
   await fresh();await go('home',1000);
   const seg=await p.evaluate(()=>[...document.querySelectorAll('#setBgm button')].map(b=>b.textContent.trim()));
-  ok('어른 설정 배경음: 동요 / 크리스마스 / 끔',seg.join('/')==='동요/크리스마스/끔',seg.join('/'));
+  ok('어른 설정 배경음: 장소마다 / 동요 / 크리스마스 / 끔',seg.join('/')==='장소마다/동요/크리스마스/끔',seg.join('/'));
   await p.evaluate(()=>{document.getElementById('settings').hidden=false});await W(200);
   await p.click('#setBgm button[data-v="christmas"]');await W(200);
   if(SHOT){await p.screenshot({path:path.join(SHOT,'settings_bgm.png')})}

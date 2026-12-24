@@ -232,6 +232,8 @@ function windowBox(to,p,o={}){
   if(o.curtain){const m=clay(o.curtain);for(const s of [-1,1])for(let i=0;i<4;i++)S.caps(.15,h*.95,m,[s*(fw/2+.28-i*.17),-.02,.24+(i%2)*.06],{to:w});S.cyl(.06,.06,fw+1.2,clay('#C59A6C'),[0,h/2+.3,.26],{to:w,r:[0,0,PI/2]})}
   return w;
 }
+/* 벽에 거는 줄 장식: 깃발(flag) 또는 꼬마전구(lamp). 두 번 늘어지는 줄 */
+function garland(to,o={}){const s=S.group([0,o.y||7.5,o.z||-3.8],to),n=o.n||17,w=o.w||18,cs=RAIN.map(r=>r[0]);for(let i=0;i<n;i++){const k=i/(n-1),x=(k-.5)*w,y=-Math.abs(Math.sin(k*PI*(o.dip||2)))*.75;S.ball(.05,clay('#FFFBF3'),[x,y+.02,0],{to:s,cast:false});if(o.lamp)S.ball(1,clay(cs[i%7],{glow:cs[i%7],glowI:.4,rough:.3}),[x,y-.2,.06],{to:s,s:[.16,.22,.16],cast:false});else S.cookie('tri',q=>SHAPE.tri(q),.2,clay(cs[i%7]),[x,y-.36,0],{to:s,s:[.4,.42,.3],r:[0,0,PI]})}return s}
 function shelf(to,p,w=3,items=[]){const s=S.group(p,to);S.box(w,.16,.8,clay('#D3A274'),[0,0,0],{to:s,round:.06});for(const x of [-w*.38,w*.38])S.box(.14,.34,.5,clay('#C08E60'),[x,-.22,-.05],{to:s,round:.05});items.forEach((f,i)=>{const o=f();o.position.set(-w/2+w*(i+.5)/items.length,.08+(o.userData.sy||0),0);s.add(o)});return s}
 const jar=(c,lid='#E9D8BE',k=1)=>()=>{const o=g0();S.cyl(.26*k,.24*k,.55*k,clay(c,{rough:.25}),[0,.28*k,0],{to:o});S.cyl(.28*k,.28*k,.12*k,clay(lid),[0,.6*k,0],{to:o});return o};
 const plant=(k=1)=>()=>{const o=g0();S.cyl(.26*k,.2*k,.36*k,clay('#E79A7B'),[0,.18*k,0],{to:o});for(let i=0;i<6;i++){const a=i/6*PI*2;S.ball(1,clay('#8FC485'),[Math.cos(a)*.17*k,.55*k,Math.sin(a)*.17*k],{to:o,s:[.12*k,.28*k,.12*k],r:[Math.sin(a)*.5,0,-Math.cos(a)*.5]})}return o};
@@ -279,5 +281,5 @@ function fabName(v){const f=[...GLIT,...PAL].find(q=>q[0].toLowerCase()===String
 /* pick with memory: never the same twice in a row */
 const last={};const pickNew=(k,a)=>{let v;do v=a[Math.random()*a.length|0];while(a.length>1&&v===last[k]);last[k]=v;return v};
 
-M.C3={fab,rain,fabOK,fabName,PAL,RAIN,GLIT,animal,doll,THING,cloud,tree,pine,flower,fireTruck,room,windowBox,shelf,jar,plant,plate,table,ground,hill,planks,tiles,stripes,face,wheel,leaf,pickNew,KIND,INK};
+M.C3={garland,fab,rain,fabOK,fabName,PAL,RAIN,GLIT,animal,doll,THING,cloud,tree,pine,flower,fireTruck,room,windowBox,shelf,jar,plant,plate,table,ground,hill,planks,tiles,stripes,face,wheel,leaf,pickNew,KIND,INK};
 })();

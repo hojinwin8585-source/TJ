@@ -347,7 +347,7 @@ function game(id,def){
         while(g.alive){
           const lv=M.__t3Level||M.Progress.get(id).level;g.level=lv;g.round++;
           await def.play(g,lv);if(!g.alive)return;
-          const r=M.Progress.clear(id);if(def.story&&!M.__t3Level){M.Progress.set(id,lv%def.max+1);r.up=r.full=false}   // 이야기 놀이: 단계 = 다음 편
+          if(M.TUNE)M.TUNE.cheer();const r=M.Progress.clear(id);if(def.story&&!M.__t3Level){M.Progress.set(id,lv%def.max+1);r.up=r.full=false}   // 이야기 놀이: 단계 = 다음 편
           g.finished=(g.finished||0)+1;M.__t3Done=(M.__t3Done||0)+1;
           await new Promise(res=>{stopAfter=M.Progress.after(id,r,{starsEl,host:sec,thing:null,then:res})});
           if(r.up){snd.sparkle();await g.tell('우와! 새로운 것이 생겼어!','Wow! Something new!',1.6)}
