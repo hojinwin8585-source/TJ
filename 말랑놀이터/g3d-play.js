@@ -10,7 +10,17 @@ const TOPY=1.5;   // table top
 const TOP={
   tomato:{ko:'토마토',en:'Tomato',mk(){const o=new TH.Group();S.cyl(.27,.27,.1,clay('#EE6055',{rough:.35}),[0,.05,0],{to:o});for(let i=0;i<5;i++){const a=i/5*PI*2;S.ball(1,clay('#FBD98A'),[Math.cos(a)*.14,.1,Math.sin(a)*.14],{to:o,s:[.05,.02,.035],cast:false})}return o}},
   mushroom:{ko:'버섯',en:'Mushroom',mk(){const o=new TH.Group();S.ball(1,clay('#F3DEC4'),[0,.09,-.07],{to:o,s:[.27,.09,.2]});S.box(.17,.12,.26,clay('#FFF6E8'),[0,.07,.14],{to:o,round:.05});return o}},
-  pepper:{ko:'피망',en:'Pepper',mk(){const o=new TH.Group();const m=clay('#7CC46E',{rough:.35});for(let i=0;i<5;i++){const a=i/5*PI*2;S.ball(.11,m,[Math.cos(a)*.18,.07,Math.sin(a)*.18],{to:o,s:[1,.7,1]})}S.ring(.18,.075,m,[0,.07,0],{to:o,r:[PI/2,0,0]});return o}}
+  pepper:{ko:'피망',en:'Pepper',mk(){const o=new TH.Group();const m=clay('#7CC46E',{rough:.35});for(let i=0;i<5;i++){const a=i/5*PI*2;S.ball(.11,m,[Math.cos(a)*.18,.07,Math.sin(a)*.18],{to:o,s:[1,.7,1]})}S.ring(.18,.075,m,[0,.07,0],{to:o,r:[PI/2,0,0]});return o}},
+  corn:{ko:'옥수수',en:'Corn',mk(){const o=new TH.Group();for(let i=0;i<8;i++){const a=i*2.4,r=.05+i*.026;S.ball(1,clay(i%2?'#FBD04E':'#F9C23A',{rough:.4}),[Math.cos(a)*r,.07,Math.sin(a)*r],{to:o,s:[.085,.07,.07],r:[0,a,0],cast:false})}return o}},
+  sausage:{ko:'소시지',en:'Sausage',mk(){const o=new TH.Group();for(const[x,z]of[[-.13,.05],[.14,-.04]]){S.cyl(.17,.17,.1,clay('#D9705C',{rough:.35}),[x,.06,z],{to:o});S.cyl(.14,.14,.105,clay('#EE9A88',{rough:.4}),[x,.062,z],{to:o,cast:false})}return o}},
+  pineapple:{ko:'파인애플',en:'Pineapple',mk(){const o=new TH.Group();for(let i=0;i<3;i++){const a=i/3*PI*2;S.box(.2,.13,.17,clay('#FBD35E',{rough:.35}),[Math.cos(a)*.15,.08,Math.sin(a)*.15],{to:o,round:.05,r:[0,-a,0]})}return o}},
+  shrimp:{ko:'새우',en:'Shrimp',mk(){const o=new TH.Group();for(let i=0;i<6;i++){const a=PI*1.1-i*.62,r=.115-i*.011;S.ball(1,clay(i%2?'#F79A7E':'#FBC1AE',{rough:.4}),[Math.cos(a)*.18,.08,-Math.sin(a)*.18],{to:o,s:[r,r*.9,r],cast:false})}S.ball(1,clay('#F0775C'),[.16,.07,.2],{to:o,s:[.09,.04,.1]});return o}},
+  onion:{ko:'양파',en:'Onion',mk(){const o=new TH.Group();for(const[r,y]of[[.26,.05],[.17,.07],[.08,.08]])S.ring(r,.04,clay(r>.2?'#C9A5DE':'#F6EAFB',{rough:.35}),[0,y,0],{to:o,r:[PI/2,0,0]});return o}},
+  broccoli:{ko:'브로콜리',en:'Broccoli',mk(){const o=new TH.Group();S.caps(.07,.14,clay('#B5D698'),[0,.07,.14],{to:o,r:[PI/2,0,0]});for(const[x,z,r]of[[0,-.08,.15],[-.14,0,.12],[.14,0,.12],[0,.02,.13]])S.ball(r,clay('#5FA65A',{rough:.9}),[x,.1,z],{to:o});return o}},
+  egg:{ko:'달걀',en:'Egg',mk(){const o=new TH.Group();S.ball(1,clay('#FFFDF7',{rough:.4}),[0,.05,0],{to:o,s:[.29,.06,.24]});S.ball(1,clay('#F9BE45',{rough:.25}),[.02,.09,0],{to:o,s:[.13,.06,.13],cast:false});return o}},
+  eggplant:{ko:'가지',en:'Eggplant',mk(){const o=new TH.Group();for(const[x,z]of[[-.12,.06],[.14,-.05]]){S.cyl(.18,.18,.09,clay('#7A55A6',{rough:.3}),[x,.05,z],{to:o});S.cyl(.145,.145,.095,clay('#F3EBD2'),[x,.052,z],{to:o,cast:false})}return o}},
+  potato:{ko:'감자',en:'Potato',mk(){const o=new TH.Group();for(let i=0;i<3;i++)S.box(.42,.11,.12,clay('#FBE08A',{rough:.5}),[0,.07+(i===1?.04:0),(i-1)*.14],{to:o,round:.04,r:[0,(i-1)*.25,0]});return o}},
+  strawberry:{ko:'딸기',en:'Strawberry',mk(){const o=new TH.Group();for(const[x,z,q]of[[-.13,.03,.3],[.14,-.02,-.4]]){const h=S.group([x,.05,z],o);h.rotation.y=q;S.cookie('sbs',s=>{s.moveTo(0,-.19);s.bezierCurveTo(-.24,.02,-.14,.18,0,.14);s.bezierCurveTo(.14,.18,.24,.02,0,-.19)},.05,clay('#EC5F66',{rough:.35}),[0,0,0],{to:h,r:[-PI/2,0,0],s:.85})}return o}}
 };
 const SAUCE='#E0523F',DOUGH='#F7E3BE';
 T.game('pizza3d',{name:'피자 가게',en:'Pizza shop',max:5,look:{sky:['#FBE6CC','#FFF6E8'],ground:0xF0C9A0},
@@ -37,7 +47,7 @@ T.game('pizza3d',{name:'피자 가게',en:'Pizza shop',max:5,look:{sky:['#FBE6CC
     const toto=C.animal(g,'bunny',{at:[lv>=5?-4.8:.4,.25,-1.6],s:.9,ry:lv>=5?.4:0});const all=[bear,...others,toto];all.forEach(a=>{a.root.userData.gy=.25});bear.mood('sad');
     /* the tummy rumbles */
     const rum=g.every(()=>{const k=(g.t%2.2);bear.body.position.x=k<.5?Math.sin(g.t*40)*.03:0;if(k<.5&&!rum.d){rum.d=1;snd.slide(110,80,.4,.12,'triangle')}else if(k>.5)rum.d=0});
-    await g.tap(bear.root,{line:['곰이 배고파! 피자 줄까?','Bear is hungry! Pizza?']});rum();bear.body.position.x=0;bear.mood('happy');bear.clap();toto.hop();await g.tell('피자 만들자!',"Let's make pizza!",1.3);bear.mood('idle');
+    await g.tell('곰이 배고파! 피자 줄까?','Bear is hungry! Pizza?',1.5);rum();bear.body.position.x=0;bear.mood('happy');bear.clap();toto.hop();await g.tell('피자 만들자!',"Let's make pizza!",1.3);bear.mood('idle');
     g.view([-.1,6.6,10.6],[-.1,1.9,.7]);
     /* dough */
     const pz=S.group([cx,Y,cz],g.scene);const dm=clay(DOUGH,{own:1,rough:.7});const dough=S.ball(1,dm,[0,.5,0],{to:pz,s:.62});dough.userData.base=null;const crust=S.lathe('crust',[[0,0],[.9,0],[1,.06],[1,.15],[.92,.2],[.84,.12],[0,.1]],dm,[0,0,0],{to:pz});crust.visible=false;pz.userData.mid=[0,.3,0];await g.pop(pz);
@@ -63,12 +73,16 @@ T.game('pizza3d',{name:'피자 가게',en:'Pizza shop',max:5,look:{sky:['#FBE6CC
     await g.hold(cb,1,{line:['꾹~ 치즈 눈이 온다!','Press! Cheese snow!'],press:()=>g.fly(cb,[cx+.9,Y+2.1,cz-.2],.35,.3).then(()=>{cb.rotation.z=1.1}),off:()=>{},on:k=>{while(cheese.length<k*64){const a=rnd(0,PI*2),r=Math.sqrt(Math.random())*1.35,x=Math.cos(a)*r,z=Math.sin(a)*r;if(!inside(x*1.12,z*1.12))continue;const c=S.box(.3,.07,.07,clay(cheese.length%2?'#FBD873':'#FFE9A3',{rough:.5}),[x,2.2+Math.random(),z],{to:pz,round:.03,r:[0,rnd(0,3),0],cast:false});cheese.push(c);g.tw(c.position,{y:.29+Math.random()*.05},.5,'in');if(cheese.length%6===0)snd.noise(.05,3000,1,.04)}}});
     g.scene.remove(cb);S.box(.26,.06,.06,clay('#FBD873'),[0,.02,1.09],{to:bear.head,round:.02,r:[0,.3,.5]});bear.mood('wow');snd.giggle();await g.wait(.5);
     /* toppings */
-    const kinds=lv===1?['tomato']:lv===2?['tomato','mushroom']:['tomato','mushroom','pepper'],per=lv===1?3:lv>=5?1:2;const placed=[];g.view([-.1,7,10],[-.1,1.8,1.1]);
-    const bowls=kinds.map((k,i)=>{const o=S.group([kinds.length===1?3.2:kinds.length===2?(i?3.2:-3.6):[-3.7,3.1,3.6][i],Y,kinds.length===3?[1.9,2.75,.9][i]:2],g.scene);S.lathe('bowl',[[0,0],[.4,0],[.75,.3],[.86,.6],[.78,.6],[.62,.28],[0,.12]],clay(['#F8CDAF','#CFE3C2','#CFE0F3'][i],{rough:.3}),[0,0,0],{to:o});for(let j=0;j<per;j++){const t=TOP[k].mk();t.userData.k=k;t.scale.setScalar(1.35);t.position.set(o.position.x+(j-(per-1)/2)*.42,Y+.55+j*.05,o.position.z+rnd(-.1,.1));t.rotation.x=.35;g.scene.add(t);t.userData.mid=[0,.1,0];placed.push(t)}g.pop(o);return o});
+    /* the child opens the fridge and picks: one kind or many (what was bought at the market is there too) */
+    const got=await M.PT.visit(g,{at:[-11.4,0,-1.9],keys:['tomato','mushroom','paprika','corn','sausage','pineapple','shrimp','onion','broccoli','egg','eggplant','potato','strawberry'],min:[1,1,2,2,3][lv-1],max:5,tap:false,back:false,c:'#F6B8A8',pick:['피자에 무엇을 올릴까? 골라 봐!','What goes on the pizza?']});gone2(g,[g.basketO,g.fridgeO.stool]);
+    const kinds=got.map(k=>k==='paprika'?'pepper':k),per=kinds.length===1?3:kinds.length<=3?2:1;const placed=[];g.view([-.1,7,10],[-.1,1.8,1.1]);
+    const bowls=kinds.map((k,i)=>{const o=S.group([kinds.length===1?3.2:kinds.length===2?(i?3.2:-3.6):[-3.7,3.1,3.6,-3.3,-3.2][i],Y,kinds.length>=3?[1.9,2.75,.9,.5,3.2][i]:2],g.scene);S.lathe('bowl',[[0,0],[.4,0],[.75,.3],[.86,.6],[.78,.6],[.62,.28],[0,.12]],clay(['#F8CDAF','#CFE3C2','#CFE0F3','#F9E0A8','#E3D3F3'][i],{rough:.3}),[0,0,0],{to:o});for(let j=0;j<per;j++){const t=TOP[k].mk();t.userData.k=k;t.scale.setScalar(1.35);t.position.set(o.position.x+(j-(per-1)/2)*.42,Y+.55+j*.05,o.position.z+rnd(-.1,.1));t.rotation.x=.35;g.scene.add(t);t.userData.mid=[0,.1,0];placed.push(t)}g.pop(o);return o});
     let left=placed.slice(),first=true,note=0;const tops=[],slots=[[-.7,-.3],[.65,-.4],[0,.6],[-.62,.52],[.75,.35],[0,-.75]].map(([x,z])=>{const q=Math.min(1,RAD(Math.atan2(z,x))*.72/Math.hypot(x,z));return[x*q,z*q]});
     const land=async item=>{left=left.filter(x=>x!==item);const s=slots.shift(),to=pz.localToWorld(new V3(s[0],.32,s[1]));await g.fly(item,to,.28,.5);item.rotation.set(0,rnd(0,3),0);pz.attach(item);tops.push(item);g.squash(pz,.05);snd.squish();M.tone([523,587,659,784,880,1047][note++%6],.2,'triangle',.12)};
     while(left.length){const {item}=await g.drag(left,pz,{quiet:!first,line:['피자에 올려 줘!','Put them on!'],hint:left[0]});first=false;const t=TOP[item.userData.k];g.say(t.ko+' 쏙!',t.en+'!');await land(item);
-      const same=left.filter(x=>x.userData.k===item.userData.k);const go=kinds.length===1?same.slice(0,Math.max(0,same.length-1)):same;for(const o of go){o.position.y+=.1;await land(o)}}
+      const same=left.filter(x=>x.userData.k===item.userData.k);let go=kinds.length===1?same.slice(0,Math.max(0,same.length-1)):same;for(const o of go){o.position.y+=.1;await land(o)}
+      /* the middle kinds hop on by themselves; the last one is the child's again */
+      while(new Set(left.map(o=>o.userData.k)).size>1){const o=left[0],w=TOP[o.userData.k];g.say(w.ko+'!',w.en+'!');for(const q of left.filter(x=>x.userData.k===o.userData.k)){q.position.y+=.1;await land(q)}await g.wait(.25)}}
     faceOn(g,pz,true);
     await g.wait(.5);bowls.forEach(b=>g.tw(b.position,{y:-2},.5,'in'));
     /* oven */
@@ -76,9 +90,9 @@ T.game('pizza3d',{name:'피자 가게',en:'Pizza shop',max:5,look:{sky:['#FBE6CC
     await g.drag(pz,mouth,{near:300,line:['화덕에 쏙!','Into the oven!'],hint:pz});await g.fly(pz,mouth,.55,1);await g.tw(pz.scale,{x:.62,y:.62,z:.62},.25);await g.fly(pz,g.oven.localToWorld(new V3(0,1.2,.9)),.4,.1);g.door.visible=true;g.pop(g.door);snd.thud();
     g.say('노릇노릇 구워져라!','Bake, bake!');{const bk={k:0},on=k=>{g.hole.material.emissiveIntensity=.2+k*.9;snd.noise(.05,300,1,.02);dm.color.set(DOUGH).lerp(new TH.Color('#E9A85C'),k);if(Math.random()<.1)g.puff('steam',g.oven.localToWorld(new V3(0,5.4,0)),{n:1,size:.3,life:1.6,grow:1})};const st=g.every(()=>on(bk.k));g.react(g.door,()=>{snd.plop();g.squash(g.door,.08);g.puff('heart',g.oven.localToWorld(new V3(0,3.4,2)),{n:2,size:.16})});await g.tw(bk,{k:1},1.8,'lin');on(1);st();g.unreact(g.door)}
     cheese.forEach(c=>{c.material=clay('#FBCF62',{rough:.3});g.tw(c.scale,{x:1.25,y:.6,z:2.2},.4)});
-    M.tone(1319,.8,'sine',.14);if(lv>=3)await g.tap(g.door,{near:220,line:['땡! 문을 콕 열자!','Ding! Open it!']});else await g.tell('땡! 다 됐다!','Ding! Ready!',.8);await g.tw(g.door.scale,{x:.01,y:.01,z:.01},.25);g.door.visible=false;g.tw(g.hole.material,{emissiveIntensity:.12},.8);
+    M.tone(1319,.8,'sine',.14);await g.tell('땡! 다 됐다!','Ding! Ready!',.8);await g.tw(g.door.scale,{x:.01,y:.01,z:.01},.25);g.door.visible=false;g.tw(g.hole.material,{emissiveIntensity:.12},.8);
     await g.fly(pz,mouth,.35,.1);g.tw(pz.scale,{x:1,y:1,z:1},.4);await g.fly(pz,[cx,Y,cz],.7,1.4);g.view([-.1,6.4,11],[-.1,2.1,.5]);const steam=g.every(()=>{if(Math.random()<.06)g.puff('steam',pz.position.clone().setY(Y+.4),{n:1,spread:.8,size:.22,life:1.5,grow:.8})});
-    if(lv===2){for(let i=0;i<1;i++){await g.tap(pz,{near:240,line:['앗 뜨거워! 후~ 콕!','Hot! Blow!']});snd.wind();g.puff('heart',pz.position.clone().setY(Y+.6),{n:3,spread:.8,size:.16,v:[0,1.4,0]})}}steam();
+    if(lv===2){for(let i=0;i<1;i++){await g.tell('앗 뜨거워! 후~','Hot! Blow!',.8);snd.wind();g.puff('heart',pz.position.clone().setY(Y+.6),{n:3,spread:.8,size:.16,v:[0,1.4,0]})}}steam();
     /* cut in three (at level 1 it comes already cut) */
     if(lv>=2){const wh=new TH.Group();S.cyl(.42,.42,.06,clay('#D8DCE2',{rough:.15,env:1.2}),[0,0,0],{to:wh,r:[PI/2,0,0]});S.caps(.09,.8,clay('#E8766D'),[.55,.55,0],{to:wh,r:[0,0,-.8]});wh.position.set(3,Y+.7,2);g.add(wh);g.pop(wh);
       await g.rub(pz,1.5,{tool:wh,toolOff:[0,.42,.1],radius:1.5,line:['쓱, 잘라 보자!','Cut it!'],on:()=>{wh.children[0].rotation.y+=.4;snd.noise(.05,2400,2,.04)}});g.scene.remove(wh)}
@@ -99,6 +113,7 @@ T.game('pizza3d',{name:'피자 가게',en:'Pizza shop',max:5,look:{sky:['#FBE6CC
     all.forEach(a=>{a.mood('happy');a.dance(true)});g.joy(new V3(0,4.6,0));await g.tell('냠냠! 고마워! 최고야!','Yum yum! Thank you!',3);all.forEach(a=>a.dance(false));await g.wait(.4);
   }
 });
+const gone2=(g,l)=>l.forEach(o=>o&&g.tw(o.scale,{x:.01,y:.01,z:.01},.3,'in').then(()=>{o.visible=false}));
 /* outline of a pizza as [x,z] points, and its radius in any direction */
 function edge(k){const a=[];for(let j=0;j<=60;j++){const t=j/60*PI*2;if(k==='heart')a.push([1.68*Math.pow(Math.sin(t),3),-(1.38*Math.cos(t)-.54*Math.cos(2*t)-.22*Math.cos(3*t)-.1*Math.cos(4*t))]);else{const r=k==='flower'?1.4+.2*Math.cos(t*5):1.62;a.push([Math.cos(t)*r,Math.sin(t)*r])}}return a}
 function radius(k){if(k==='circle')return()=>1.56;if(k==='flower')return a=>1.4+.2*Math.cos(a*5);const E=edge(k);return a=>{const dx=Math.cos(a),dz=Math.sin(a);let best=.6;for(let i=0;i<E.length-1;i++){const [x1,z1]=E[i],[x2,z2]=E[i+1],ex=x2-x1,ez=z2-z1,d=dx*ez-dz*ex;if(Math.abs(d)<1e-6)continue;const t=(x1*ez-z1*ex)/d,u=(x1*dz-z1*dx)/d;if(t>0&&u>=0&&u<=1)best=Math.max(best,t)}return Math.min(best,1.75)}}

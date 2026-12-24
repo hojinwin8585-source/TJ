@@ -13,8 +13,23 @@ const guest=(g,k,at,s=1,o={})=>{const a=C.animal(g,k,Object.assign({at,s},o));a.
 async function bite(g,a,o){for(let i=0;i<3;i++){const s=o.scale.x;await a.eat();await g.tw(o.scale,{x:s*.72,y:s*.72,z:s*.72},.15,'in')}o.visible=false}
 
 /* ============================== 아이스크림 가게 ============================== */
-const FLAVOR=[['#F7B3C2','딸기','Strawberry'],['#FFF1CC','바닐라','Vanilla'],['#A8764F','초콜릿','Chocolate'],['#A9DDC0','민트','Mint'],['#C9B2EA','포도','Grape'],['#9FD3EF','소다','Soda']];
-function scoop(c){const o=new TH.Group(),m=clay(c,{rough:.78});S.ball(.62,m,[0,.3,0],{to:o,s:[1,.88,1]});for(let i=0;i<10;i++){const a=i/10*PI*2;S.ball(.17+.05*(i%3),m,[Math.cos(a)*.53,.06+(i%2)*.03,Math.sin(a)*.53],{to:o})}o.userData.mid=[0,.3,0];return o}
+/* [색, 한글, 영어, 알갱이 색, 물결 색, 이름표 그림] */
+const FLAVOR=[['#F7B3C2','딸기','Strawberry','#E5505A',null,'strawberry'],['#FFF1CC','바닐라','Vanilla',null,null,'milk'],['#A8764F','초콜릿','Chocolate','#5E3E30',null,'cookie'],['#A9DDC0','민트 초코','Mint chocolate','#5E3E30',null,'lettuce'],['#C9B2EA','포도','Grape','#8E6BC4',null,'grapes'],['#9FD3EF','소다','Soda','#FFFFFF','#FFFFFF','clam'],['#FBC465','오렌지','Orange',null,'#FFF1CC','orange'],['#FBE38A','바나나','Banana',null,'#A8764F','banana'],['#F58A93','수박','Watermelon','#4A3630',null,'watermelon'],['#FBC9A8','복숭아','Peach','#F58A93',null,'peach'],['#F6D27A','꿀','Honey',null,'#E3A03A','honey'],['#D9B48C','쿠키','Cookie','#6A4636','#FFF1CC','cookie'],['#F7B3C2','무지개','Rainbow',null,null,null],['#F5EBA0','레몬','Lemon',null,'#FFFFFF','lemon'],['#FFF3E8','치즈','Cheese','#F6C95C','#F7B3C2','cheese']];
+/* f: 맛 한 줄(FLAVOR). 알갱이와 물결, 무지개까지 */
+function scoop(c,f){const o=new TH.Group(),rb=f&&f[1]==='무지개',m=clay(c,{rough:.78}),rm=i=>rb?clay(['#F7A8B8','#FBC98A','#FBE88F','#A9DDA8','#9FD3EF','#C9B2EA'][i%6],{rough:.78}):m;S.ball(.62,m,[0,.3,0],{to:o,s:[1,.88,1]});for(let i=0;i<10;i++){const a=i/10*PI*2;S.ball(.17+.05*(i%3),rm(i),[Math.cos(a)*.53,.06+(i%2)*.03,Math.sin(a)*.53],{to:o})}
+  if(rb)for(let k=0;k<6;k++){const y=.16+k*.125,q=.6*Math.sqrt(Math.max(0,1-Math.pow((y-.3)/.56,2)));S.ring(q,.055,rm(k+1),[0,y,0],{to:o,r:[PI/2+.12,0,0],cast:false})}
+  if(f&&f[3])for(let i=0;i<16;i++){const a=i*2.4,y=.12+.68*(i/16),q=.6*Math.sqrt(Math.max(0,1-Math.pow((y-.3)/.55,2)));S.ball(.055,clay(f[3],{rough:.4}),[Math.cos(a)*q,y,Math.sin(a)*q],{to:o,cast:false})}
+  if(f&&f[4])S.tube(Array.from({length:18},(_,i)=>{const a=i*.62,y=.1+i/17*.72,q=.615*Math.sqrt(Math.max(0,1-Math.pow((y-.3)/.56,2)));return[Math.cos(a)*q,y,Math.sin(a)*q]}),.045,clay(f[4],{rough:.6}),{to:o,cast:false});
+  o.userData.mid=[0,.3,0];return o}
+/* 진열장 한 칸: 네모난 통에 물결치며 담긴 아이스크림과 이름표 */
+function pan(f){const o=new TH.Group(),rb=f[1]==='무지개',m=clay(f[0],{rough:.8});S.box(1.36,.5,1.16,clay('#E6EBF2',{rough:.2,metal:.3,env:1.2}),[0,-.1,0],{to:o,round:.12});S.box(1.2,.4,1,m,[0,.06,0],{to:o,round:.14});
+  for(let i=0;i<4;i++){const q=rb?clay(['#F7A8B8','#FBE88F','#A9DDA8','#9FD3EF'][i],{rough:.8}):m;S.ball(1,q,[-.42+i*.28,.26+(i%2)*.06,(i%2)*.1-.05],{to:o,s:[.24,.2,.46],r:[0,.35,0]})}
+  if(f[4])S.tube(Array.from({length:12},(_,i)=>[-.5+i*.09,.46+Math.sin(i*1.4)*.03,Math.sin(i*1.9)*.3]),.05,clay(f[4],{rough:.6}),{to:o,cast:false});
+  if(f[3])for(let i=0;i<14;i++){const a=i*2.4,q=Math.sqrt(i/14);S.ball(.055,clay(f[3],{rough:.4}),[Math.cos(a)*q*.52,.42-q*.08,Math.sin(a)*q*.4],{to:o,cast:false})}
+  if(f[5]&&M.PT){const t=M.PT.food(f[5],.62);t.position.set(.34,.62,-.32);o.add(t)}else if(rb)for(let i=0;i<4;i++)S.arc(.3-i*.055,.03,PI,clay(['#F0607F','#FBD35E','#7CCB84','#6FB7E3'][i]),[.3,.5,-.34],{to:o,cast:false});
+  if(M.PT)M.PT.bake(o);o.f=f;o.userData.mid=[0,.25,.2];return o}
+/* 아이스크림 주걱 */
+function scooper(){const o=new TH.Group(),st=clay('#DDE2EA',{rough:.12,metal:.45,env:1.6});S.lathe('scbowl',[[0,-.52],[.3,-.44],[.5,-.2],[.56,.06],[.5,.06],[.44,-.16],[.26,-.37],[0,-.44]],st,[0,0,0],{to:o});S.caps(.075,.6,st,[.72,.2,0],{to:o,r:[0,0,-1.1]});S.caps(.14,.75,clay('#F2789A',{rough:.25,env:1}),[1.4,.55,0],{to:o,r:[0,0,-1.1]});return o}
 function cone(){const o=new TH.Group();S.lathe('icone',[[0,-1.35],[.09,-1.3],[.58,-.05],[.6,.06],[.5,.08],[0,.02]],clay('#E8B873',{rough:.8}),[0,0,0],{to:o});for(let i=0;i<3;i++)S.ring(.2+i*.14,.028,clay('#C98F4E'),[0,-.98+i*.32,0],{to:o,r:[PI/2,0,0],cast:false});for(let i=0;i<8;i++){const a=i/8*PI*2;S.tube([[Math.cos(a)*.09,-1.28,Math.sin(a)*.09],[Math.cos(a+.35)*.61,-.02,Math.sin(a+.35)*.61]],.024,clay('#C98F4E'),{to:o,cast:false})}return o}
 function cup(){const o=new TH.Group();S.lathe('icup',[[0,-.75],[.42,-.75],[.66,-.02],[.72,.05],[.62,.06],[.5,-.1],[0,-.1]],clay('#9CCBEA',{rough:.35}),[0,0,0],{to:o});S.ring(.66,.05,clay('#FFFDF7'),[0,.02,0],{to:o,r:[PI/2,0,0]});C.face(o,-.36,.56,.8);return o}
 T.game('ice3d',{name:'아이스크림 가게',en:'Ice cream shop',max:5,look:{sky:['#E3D8F4','#FFF1F0']},
@@ -32,15 +47,21 @@ T.game('ice3d',{name:'아이스크림 가게',en:'Ice cream shop',max:5,look:{sk
     /* cone or cup */
     const bases=[cone(),cup()].map((o,i)=>{o.position.set(-1+i*2.2,TOP+(i?.78:1.38),2.7);g.add(o);g.pop(o,1);o.i=i;o.userData.mid=[0,-.4,.3];return o});
     const base=await g.tap(bases,{line:['콘에 담을까, 컵에 담을까?','A cone or a cup?']});g.say(base.i?'컵!':'콘!',base.i?'A cup!':'A cone!');bases.filter(b=>b!==base).forEach(b=>g.tw(b.scale,{x:.01,y:.01,z:.01},.3,'in').then(()=>g.scene.remove(b)));
-    const X=0,by=TOP+(base.i?.8:1.36);const st=S.group([X,TOP,1.9],g.scene);if(!base.i){S.cyl(.62,.75,.14,clay('#C98A62'),[0,.07,0],{to:st});S.ring(.36,.07,clay('#C98A62'),[0,.75,0],{to:st,r:[PI/2,0,0]});for(const q of[-1,1])S.caps(.05,.66,clay('#C98A62'),[.36*q,.42,0],{to:st})}g.pop(st);g.fly(base,[X,by,1.9],.5,.8);a.look=base;toto.look=base;
-    g.view([0,5.6,11.6],[0,2.5,.8]);
-    /* tubs */
-    const n=[1,2,3,3,3][lv-1],fl=FLAVOR.slice(0,lv<=2?3:6).sort(()=>Math.random()-.5).slice(0,3);
-    const tubs=fl.map((f,i)=>{const o=S.group([0,TOP,2.4],g.scene);if(i===1)o.position.set(3.1,TOP,2.9);if(i===2)o.position.set(1.6,TOP,3.2);if(i===0)o.position.set(-3.1,TOP,2.9);S.lathe('tub1',[[0,0],[.68,0],[.82,.9],[.86,.96],[.76,.96],[.7,.7],[0,.7]],clay('#FFFDF9',{rough:.35}),[0,0,0],{to:o});S.cyl(.8,.74,.24,clay(f[0]),[0,.45,0],{to:o});S.ball(1,clay(f[0],{rough:.8}),[0,.84,0],{to:o,s:[.74,.3,.74]});for(let k=0;k<5;k++)S.ball(.2,clay(f[0],{rough:.8}),[Math.cos(k*1.3)*.45,.98,Math.sin(k*1.3)*.45],{to:o});g.pop(o);o.f=f;o.userData.mid=[0,.7,.4];return o});
+    const X=0,by=TOP+(base.i?.8:1.36),SX=4.05,st=S.group([SX,TOP,2.1],g.scene);if(!base.i){S.cyl(.62,.75,.14,clay('#C98A62'),[0,.07,0],{to:st});S.ring(.36,.07,clay('#C98A62'),[0,.75,0],{to:st,r:[PI/2,0,0]});for(const q of[-1,1])S.caps(.05,.66,clay('#C98A62'),[.36*q,.42,0],{to:st})}g.pop(st);g.fly(base,[SX,by,2.1],.5,.8);a.look=base;toto.look=base;
+    /* 진열장: 여덟 가지 맛이 두 줄로 */
+    const cs=S.group([-.95,TOP,2.05],g.scene),wh=clay('#FFFFFF',{rough:.25});S.box(7.4,.5,3.2,wh,[0,.2,0],{to:cs,round:.16});S.box(7.42,.2,3.22,clay('#F59BB8',{rough:.3}),[0,.08,0],{to:cs,round:.08});S.box(6.9,.3,2.8,clay('#D9F1FF',{glow:'#CDEBFF',glowI:.3}),[0,.36,0],{to:cs,round:.08,cast:false});for(const q of[-1,1])S.box(.14,1.1,3,wh,[3.62*q,.75,0],{to:cs,round:.06});S.box(7.3,.95,.07,clay('#E9F8FF',{alpha:.3,rough:.05,env:2}),[0,.95,-1.5],{to:cs,round:.03,cast:false});S.box(7.4,.12,.2,clay('#F59BB8',{rough:.3}),[0,1.46,-1.5],{to:cs,round:.05});
+    const sf=k=>k.sort(()=>Math.random()-.5),fl=sf(FLAVOR.slice()).slice(0,8),tubs=fl.map((f,i)=>{const o=pan(f);o.position.set(-2.55+(i%4)*1.7,.52+(i<4?.34:0),i<4?-.72:.68);o.rotation.x=.2;cs.add(o);return o});g.pop(cs);
+    g.view([.15,7.7,12.4],[.15,2.5,.9]);const n=[1,2,3,3,3][lv-1];
+    const REST=[3.55,TOP+.62,3.9],sc=scooper();sc.position.set(...REST);g.add(sc);g.pop(sc);
     await g.wait(.5);const pile=S.group([0,.02,0],base);const balls=[];
-    for(let i=0;i<n;i++){const t=await g.tap(tubs,{near:200,quiet:i>0,line:['무슨 맛 줄까? 콕!','Which flavor? Tap!']});g.say(t.f[1]+'!',t.f[2]+'!');g.squash(t,.12);snd.squish();const s=scoop(t.f[0]);s.position.copy(t.position).add(new V3(0,1,0));s.scale.setScalar(.2);g.add(s);g.tw(s.scale,{x:1-.1*i,y:1-.1*i,z:1-.1*i},.4,'back');await g.fly(s,[X,by+.05+i*.78,1.9],.6,1.5);pile.attach(s);balls.push(s);snd.plop();g.squash(s,.16);a.hop(1,.25);await g.wait(.25)}
+    for(let i=0;i<n;i++){const t=await g.tap(tubs,{near:130,quiet:i>0,hint:tubs[4+i],line:['무슨 맛 줄까? 골라 봐!','Which flavor? Pick one!']});g.say(t.f[1]+'!',t.f[2]+'!');g.squash(t,.1);snd.squish();const tp=cs.localToWorld(t.position.clone()).add(new V3(0,.62,.1));
+      const s=scoop(t.f[0],t.f),K=1-.1*i;s.scale.setScalar(.01);sc.add(s);s.position.set(0,-.12,0);sc.rotation.z=0;await g.fly(sc,tp,.4,.7);
+      /* 첫 번째는 아이가 직접 쓱쓱 퍼요. 다음부터는 주걱이 알아서 */
+      if(i===0)await g.rub([t],1.5,{tool:sc,keepTool:true,toolOff:[0,.45,.1],near:240,radius:.55,line:['주걱으로 쓱쓱 퍼 보자!','Scoop, scoop!'],on:(q,k)=>{s.scale.setScalar(Math.max(.01,k*K));sc.rotation.z=Math.sin(g.t*12)*.22;snd.squish();if(Math.random()<.15)g.puff('spark',tp,{n:1,size:.08})}});
+      else{g.tw(s.scale,{x:K,y:K,z:K},.55);await g.tw(sc.rotation,{z:.5},.25);snd.squish();await g.tw(sc.rotation,{z:0},.3)}
+      const to=new V3(SX,by+.05+i*.78,2.1);await g.fly(sc,to.clone().add(new V3(0,.75,0)),.5,1);g.scene.attach(s);g.tw(sc.rotation,{z:1.1},.2);g.tw(sc.position,{x:SX+.9,y:to.y+1.3},.3);await g.fly(s,to,.22,.05);s.rotation.set(0,s.rotation.y,0);pile.attach(s);balls.push(s);snd.plop();g.squash(s,.16);a.hop(1,.25);g.tw(sc.rotation,{z:0},.3);g.fly(sc,REST,.4,.4);await g.wait(.35)}
     const topS=balls[balls.length-1],topY=()=>topS.getWorldPosition(new V3()).add(new V3(0,.75*topS.scale.y,0));
-    tubs.forEach(t=>g.tw(t.position,{z:-6,y:0},.6,'in').then(()=>g.scene.remove(t)));
+    g.tw(sc.position,{x:9,y:7},.5,'in');g.tw(cs.position,{x:-13},.7,'in').then(()=>g.scene.remove(cs));g.tw(st.position,{x:X},.7);await g.tw(base.position,{x:X},.7);
     const hi=n*.45;g.view([0,5.7+hi,11.8+hi*1.6],[0,2.5+hi*.75,.8]);
     /* syrup: hold, it runs down */
     if(lv>=2){const syc=rndOf(['#7A4A34','#E8616B','#F2B544']),bt=S.group([2.3,TOP+1.7+n*.45,2.2],g.scene),m=clay(syc,{rough:.2,env:1});S.cyl(.42,.42,1,m,[0,.5,0],{to:bt});S.cone(.3,.5,clay('#FFFDF7'),[0,-.22,0],{to:bt,r:[PI,0,0]});S.cyl(.44,.44,.14,clay('#FFFDF7'),[0,1.05,0],{to:bt});bt.rotation.z=.5;C.face(bt,.55,.43,.8);g.pop(bt);
@@ -54,7 +75,7 @@ T.game('ice3d',{name:'아이스크림 가게',en:'Ice cream shop',max:5,look:{sk
     await g.tell('와! 완성이야!','Wow! All done!',1.1);
     /* give, eat, cream on the nose */
     await g.drag(base,a.head,{line:[`${NAME[kind][0]}에게 주자!`.replace('곰에게','곰에게'),'Give it!']});const mo=a.head.getWorldPosition(new V3()).add(new V3(.55,-1.15,1.25));await g.fly(base,mo,.45,.5);a.look=null;g.tw(base.scale,{x:.8,y:.8,z:.8},.3);await bite(g,a,base);
-    S.ball(1,clay(balls[balls.length-1].children[0].material.color.getStyle?fl[0][0]:fl[0][0],{rough:.8}),[.02,-.02,1.02],{to:a.head,s:[.17,.13,.1],cast:false});a.mood('happy');snd.giggle();await g.tell('코에 묻었다! 하하!','On your nose! Haha!',1.6);g.puff('spark',a.head,{n:6,size:.12});g.joy(new V3(-2.6,4.4,0));toto.clap();a.spin(.9);await g.tell('시원하고 맛있어! 고마워!','Cool and yummy! Thank you!',2.2);
+    S.ball(1,clay('#'+balls[balls.length-1].children[0].material.color.getHexString(),{rough:.8}),[.02,-.02,1.02],{to:a.head,s:[.17,.13,.1],cast:false});a.mood('happy');snd.giggle();await g.tell('코에 묻었다! 하하!','On your nose! Haha!',1.6);g.puff('spark',a.head,{n:6,size:.12});g.joy(new V3(-2.6,4.4,0));toto.clap();a.spin(.9);await g.tell('시원하고 맛있어! 고마워!','Cool and yummy! Thank you!',2.2);
   }
 });
 function rndOf(a){return a[Math.random()*a.length|0]}
@@ -139,5 +160,5 @@ T.game('nail3d',{name:'네일숍',en:'Nail shop',max:5,look:{sky:['#F3DDF0','#FF
   }
 });
 function bottle(c,k){return()=>{const o=new TH.Group();if(c==='RAIN')C.RAIN.slice().reverse().forEach((r,i)=>S.cyl((.471-i*.0086)*k,(.48-i*.0086)*k,.1*k,clay(r[0],{rough:.12,env:1.2}),[0,(.06+i*.1)*k,0],{to:o}));else S.cyl(.42*k,.48*k,.7*k,c[0]==='g'?C.fab(c):clay(c,{rough:.12,env:1.2}),[0,.36*k,0],{to:o});S.cyl(.2*k,.2*k,.14*k,clay('#FFFDF7'),[0,.76*k,0],{to:o});S.cyl(.17*k,.23*k,.7*k,clay('#5B4A62',{rough:.3}),[0,1.16*k,0],{to:o});if(k>.8)C.face(o,.38,.46,.85);return o}}
-M.S5={cone,cup,scoop,bottle,FLAVOR,counter,guest,bite,NAME,TOP};
+M.S5={pan,scooper,cone,cup,scoop,bottle,FLAVOR,counter,guest,bite,NAME,TOP};
 })();

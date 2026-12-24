@@ -352,6 +352,7 @@ function game(id,def){
           await new Promise(res=>{stopAfter=M.Progress.after(id,r,{starsEl,host:sec,thing:null,then:res})});
           if(r.up){snd.sparkle();await g.tell('우와! 새로운 것이 생겼어!','Wow! Something new!',1.6)}
           await g.wait(.8);
+          if(def.next&&!M.__t3Level){const to=await def.next(g,lv);if(!g.alive)return;if(to&&GAMES[to]){veil.classList.remove('off');await g.wait(.5);if(g.alive)M.go(to);return}}   // 이어지는 놀이로 (시장 → 냉장고 요리 …)
           veil.classList.remove('off');await g.wait(.6);
           /* a fresh stage for the next round */
           if(!g.alive)return;M.games[id].exit();M.games[id].enter();return;

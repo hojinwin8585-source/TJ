@@ -13,6 +13,7 @@ const KIND={
   cat:{c:'#F6B25C',in:'#FFD9C2',belly:'#FFEBD0',nose:'#E9808B',stripe:'#DD8B3A'},
   dog:{c:'#FBF3E6',in:'#A8754B',belly:'#FFFFFF',nose:'#4A342B',patch:'#A8754B'},
   duck:{c:'#FBDD74',in:'#F6A64A',belly:'#FFF0B5',nose:'#F39A3E'},
+  koala:{c:'#B9BFCC',in:'#F6CBD6',belly:'#EEF0F5',nose:'#4F5468'},
   pig:{c:'#F8B9BE',in:'#F29AA5',belly:'#FFD6D8',nose:'#EE8C9A'}
 };
 function animal(g,kind,o={}){
@@ -25,6 +26,7 @@ function animal(g,kind,o={}){
   for(const s of [-1,1]){
     const e=S.group([0,0,0],head);ears.push(e);
     if(kind==='bunny'){e.position.set(.42*s,.78,0);e.rotation.z=-.16*s;S.caps(.24,.95,fur,[0,.62,0],{to:e,s:[1,1,.66]});S.caps(.13,.72,mIn,[0,.62,.11],{to:e,s:[1,1,.5],cast:false})}
+    else if(kind==='koala'){e.position.set(.98*s,.42,0);S.ball(.46,fur,[0,.04,0],{to:e,s:[1,1,.5]});S.ball(.3,mIn,[0,.02,.13],{to:e,s:[1,1,.5],cast:false})}
     else if(kind==='bear'){e.position.set(.72*s,.68,0);S.ball(.34,fur,[0,.06,0],{to:e,s:[1,1,.6]});S.ball(.21,mIn,[0,.06,.12],{to:e,s:[1,1,.5],cast:false})}
     else if(kind==='cat'){e.position.set(.6*s,.66,0);e.rotation.z=-.34*s;S.lathe('catear',[[.4,0],[.34,.22],[.2,.5],[.08,.66],[0,.69]],fur,[0,0,0],{to:e,s:[1,1,.6]});S.lathe('catear2',[[.24,0],[.2,.14],[.1,.34],[0,.44]],mIn,[0,.08,.13],{to:e,s:[1,1,.5],cast:false})}
     else if(kind==='dog'){e.position.set(.86*s,.52,.05);e.rotation.z=.2*s;S.ball(1,mIn,[.1*s,-.46,0],{to:e,s:[.27,.58,.2]})}
