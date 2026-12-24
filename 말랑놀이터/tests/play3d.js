@@ -1,9 +1,9 @@
 /* 3D 놀이 끝까지 하기: node tests/play3d.js [놀이,놀이] [방식]
-   28개 놀이 × 5단계(인어공주는 7편, 별빛 무도회는 6편)를 손가락(CDP 터치)으로 끝까지 해 봅니다. 방식: normal(시키는 대로) · tap(콕만) · rub(쓱쓱만) · thumb(왼손 엄지를 가장자리에 댄 채).
+   30개 놀이 × 5단계(인어공주는 7편, 별빛 무도회는 6편)를 손가락(CDP 터치)으로 끝까지 해 봅니다. 방식: normal(시키는 대로) · tap(콕만) · rub(쓱쓱만) · thumb(왼손 엄지를 가장자리에 댄 채).
    그리는 일은 끄고(ML.__t3NoDraw) 시간은 4배로 돌려 빨리 봅니다. 한 판의 터치 수가 설계/3D/터치상담.md의 한도를 넘지 않는지도 봅니다. */
 const {chromium}=require('playwright');const path=require('path');
 const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=3d';
-const ALL=['claw3d','market3d','cook3d','ball3d','pizza3d','bath3d','princess3d','fire3d','count3d','shapes3d','words3d','band3d','mermaid3d','dress3d','ice3d','hair3d','nail3d','cake3d','burger3d','tidy3d','day3d','doctor3d','maze3d','farm3d','paint3d','dance3d','xmas3d','face3d'];
+const ALL=['ride3d','pair3d','claw3d','market3d','cook3d','ball3d','pizza3d','bath3d','princess3d','fire3d','count3d','shapes3d','words3d','band3d','mermaid3d','dress3d','ice3d','hair3d','nail3d','cake3d','burger3d','tidy3d','day3d','doctor3d','maze3d','farm3d','paint3d','dance3d','xmas3d','face3d'];
 const games=(process.argv[2]&&process.argv[2]!=='all')?process.argv[2].split(','):ALL,modes=(process.argv[3]||'normal,tap,rub,thumb').split(',');
 const MAX=[0,11,13,14,15,16,16,16];   // 터치상담 1번 표 + 여유 2
 (async()=>{
