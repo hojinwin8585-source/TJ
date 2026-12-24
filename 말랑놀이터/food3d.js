@@ -104,13 +104,13 @@ async function chop(g,o,kn,opt={}){const p=o.position.clone(),l=slices(o.k,opt.s
   if(kn)await g.tw(kn.position,{x:p.x-l.W/2*k0,y:top+.55,z:p.z+.35},.16);
   const lean=(q,i)=>{if(q.loose){g.tw(q.position,{y:p.y+.02},.2);g.tw(q.rotation,{y:i*1.3},.25);return}const last=i===n-1&&!HOW[o.k].hollow,R=l.H*k0,gap=Math.min(R*.5,((opt.fit||9)-R)/(n-1)),x=p.x+(i-(n-1)/2)*gap;g.tw(q.position,{x:last?x+R*.12:x,y:p.y+R*.2+i*.012,z:p.z+(i%2?.05:-.03)*R},.28,'out');g.tw(q.rotation,{z:last?-1.22:1.2,y:0},.28,'out')};
   for(let i=0;i<n;i++){if(kn){const x=p.x+(-l.W/2+l.W*(i+1)/n)*k0;await g.tw(kn.position,{x,y:top+.4},.05);await g.tw(kn.position,{y:p.y+.34},.06,'in');snd.noise(.05,1900,2,.09);if(i%2===0)snd.thud();lean(pcs[i],i);await g.tw(kn.position,{y:top+.5},.05)}else lean(pcs[i],i)}
-  await g.wait(.22);return pcs}
+  await g.wait(.22);pcs.H=l.H*k0;pcs.W=l.W*k0;return pcs}
 /* 위에서 본 한 조각(자른 면이 위). 틀은 한 번만 만들고 나눠 씁니다 */
 const TPL=new Map();
 function piece(k,size=.6,thin=1){if(!TPL.has(k)){const o=G0();if(k==='kernel'){const r=rng(5);for(let i=0;i<9;i++){const a=i*2.4,q=Math.sqrt(i/9)*.42,h=S.group([Math.cos(a)*q,.1+(i%3)*.02,Math.sin(a)*q],o);h.rotation.set((r()-.5)*1.2,a,(r()-.5)*1.2);S.ball(1,clay(i%2?'#FBD04E':'#F9C234',{rough:.22,env:1.1}),[0,0,0],{to:h,s:[.13,.1,.115]});S.ball(1,clay('#FFF3C8',{rough:.4}),[-.09,0,0],{to:h,s:[.06,.055,.06],cast:false})}}
     else if(k==='rings'){for(const[r,w,c]of[[.46,.055,'#B467A6'],[.45,.045,'#F6E3F3'],[.31,.05,'#C586BC'],[.3,.04,'#FBF0F9'],[.16,.045,'#D3A0CC']])S.ring(r,w,clay(c,{rough:.25,env:1}),[0,r===.45||r===.3?.085:.06,0],{to:o,r:[PI/2,0,0]})}
     else if(k==='sausage'||k==='grape'){o.add(disc('sausage',.5,.16));o.children[0].position.y=.08}
-    else if(HOW[k]){const l=slices(k,1),q=l[/mushroom|strawberry/.test(k)?Math.floor(l.length/2):Math.floor((l.length-1)/2)],h=G0();h.add(q);q.position.set(0,0,0);h.rotation.z=PI/2;h.scale.setScalar(1/l.H);h.position.y=q.w/l.H/2;o.add(h)}
+    else if(HOW[k]){const l=slices(k,1),q=l[/mushroom|strawberry/.test(k)?Math.floor(l.length/2):Math.floor((l.length-1)/2)],h=G0();h.add(q);q.position.set(0,0,0);h.rotation.z=PI/2;const tk=Math.min(1,.24*l.H/q.w);h.scale.set(tk/l.H,1/l.H,1/l.H);h.position.y=q.w*tk/l.H/2;o.add(h)}
     else{const l=loose(k,1);o.add(l[0]);l[0].position.set(0,0,0);l[0].scale.setScalar(1.7)}
     bake(o);TPL.set(k,o)}const o=TPL.get(k).clone();o.scale.set(size,size*thin,size);o.k=k;return o}
 /* 도마와 칼, 작은 그릇이 있는 자리. ks 를 하나씩 진짜로 썰어 그릇에 담고, 재료마다 조각 묶음(k 가 붙은 Group)을 돌려줍니다 */
