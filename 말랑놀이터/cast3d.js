@@ -72,9 +72,9 @@ function actor(g,root,p){
   const a=Object.assign({root,moodName:'idle',busy:0,look:null,dancing:false,offset:Math.random()*9,asleep:false},p);
   let blink=1+Math.random()*3,blinkT=0,chew=0,talk=0,lx=0,ly=0,lz=0;const by=p.bodyG.position.y;
   const setEye=k=>p.eyes.forEach(e=>{e.scale.y=k});
-  a.mood=m=>{a.moodName=m;const arc=m==='happy'||m==='yum'||m==='sleep';p.eyes.forEach(e=>{e.visible=!arc});p.arcs.forEach(e=>{e.visible=arc;e.rotation.z=m==='sleep'?PI:0});
+  a.mood=m=>{a.moodName=m;const arc=(m==='happy'&&!p.openEyes)||m==='yum'||m==='sleep';p.eyes.forEach(e=>{e.visible=!arc});p.arcs.forEach(e=>{e.visible=arc;e.rotation.z=m==='sleep'?PI:0});
     p.brows.forEach((b,i)=>{b.visible=m==='sad';b.rotation.z=PI/2+(i?-.35:.35)});
-    if(p.mouth){const open=m==='happy'||m==='wow'||m==='ah';p.mouth.visible=open;p.smile.visible=!open;p.smile.rotation.x=0;p.smile.scale.y=m==='sad'?-1:1;const k=m==='ah'?1.7:m==='wow'?1.15:.95;p.mouth.scale.set(m==='wow'?.8*k:k,k,1)}
+    if(p.mouth){const grin=m==='happy'&&p.openEyes,open=(m==='happy'&&!grin)||m==='wow'||m==='ah';p.mouth.visible=open;p.smile.visible=!open;p.smile.rotation.x=0;p.smile.scale.set(grin?1.45:1,m==='sad'?-1:grin?1.45:1,1);const k=m==='ah'?1.7:m==='wow'?1.15:.95;p.mouth.scale.set(m==='wow'?.8*k:k,k,1)}
     return a};
   a.hop=async(n=1,h=.7)=>{a.busy++;for(let i=0;i<n;i++){await g.tw(p.bodyG.scale,{x:1.08,y:.88,z:1.08},.1,'out');snd.up();g.tw(p.bodyG.scale,{x:.95,y:1.08,z:.95},.16,'out');
       g.tw(p.armL.rotation,{z:-2.2},.2);g.tw(p.armR.rotation,{z:2.2},.2);await g.tw(root.position,{y:(root.userData.gy||0)+h},.22,'out');g.tw(p.armL.rotation,{z:p.armL.userData.rest},.3);g.tw(p.armR.rotation,{z:p.armR.userData.rest},.3);await g.tw(root.position,{y:root.userData.gy||0},.2,'in');
@@ -115,30 +115,41 @@ function actor(g,root,p){
 /* ============================== the princess doll ============================== */
 /* sockets: root(발) torso head crown hairBack handR back feet — every dress and ornament hangs on one of these */
 const SKIN='#FFDCC4';
+/* a painted eye: lashes, a shaded iris with two lights. Drawn once per colour, worn as a slightly bent patch */
+const eyeTex=(c,s)=>tex('eye'+c+s,256,256,(x,w,h)=>{x.clearRect(0,0,w,h);x.save();if(s<0){x.translate(w,0);x.scale(-1,1)}
+  const shape=()=>{x.beginPath();x.moveTo(34,132);x.bezierCurveTo(52,52,178,34,214,104);x.bezierCurveTo(222,176,176,222,124,220);x.bezierCurveTo(70,216,40,178,34,132)};
+  shape();x.fillStyle='#FFFFFF';x.fill();x.save();shape();x.clip();
+  const g=x.createLinearGradient(0,60,0,222);g.addColorStop(0,'#2A1518');g.addColorStop(.5,c);g.addColorStop(1,'#F6C08A');x.fillStyle=g;x.beginPath();x.ellipse(126,136,74,86,0,0,PI*2);x.fill();x.lineWidth=7;x.strokeStyle='#2E1C1A';x.stroke();
+  x.fillStyle='#1E1113';x.beginPath();x.ellipse(126,134,36,48,0,0,PI*2);x.fill();x.globalAlpha=.5;x.fillStyle='#FFFFFF';x.beginPath();x.ellipse(128,196,38,14,0,0,PI*2);x.fill();x.globalAlpha=1;
+  const sh=x.createLinearGradient(0,48,0,112);sh.addColorStop(0,'rgba(60,30,50,.55)');sh.addColorStop(1,'rgba(60,30,50,0)');x.fillStyle=sh;x.fillRect(0,40,256,80);x.restore();
+  x.fillStyle='#FFFFFF';x.beginPath();x.ellipse(158,100,21,25,0,0,PI*2);x.fill();x.beginPath();x.arc(101,172,11,0,PI*2);x.fill();
+  x.strokeStyle='#2B1714';x.lineCap='round';x.lineWidth=17;x.beginPath();x.moveTo(30,130);x.bezierCurveTo(50,50,178,30,218,102);x.stroke();
+  x.lineWidth=11;for(const[a,b,q,d]of[[214,98,246,76],[203,80,232,50],[184,64,204,32]]){x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(q-6,b,q,d);x.stroke()}
+  x.lineWidth=5;x.strokeStyle='rgba(120,70,60,.6)';x.beginPath();x.moveTo(52,62);x.bezierCurveTo(90,28,150,20,186,38);x.stroke();x.restore()});
+const eyeGeo=(()=>{let q;return()=>{if(q)return q;q=new TH.PlaneGeometry(.46,.46,6,6);const a=q.attributes.position;for(let i=0;i<a.count;i++)a.setZ(i,-(a.getX(i)**2+a.getY(i)**2)*.72);q.computeVertexNormals();return q}})();
 function doll(g,o={}){
   const root=new TH.Group(),sk=clay(o.skin||SKIN,{rim:.35}),ink=clay('#33231D',{rough:.18,env:1.4,rim:0}),white=clay('#FFFFFF',{rough:.3,glow:'#FFFFFF',glowI:.35,rim:0}),slip=clay('#FFFFFF');
   const bodyG=S.group([0,0,0],root);
   const legs=[-1,1].map(s=>{const l=S.group([.21*s,1.15,0],root);S.caps(.13,.72,sk,[0,-.5,0],{to:l});const f=S.group([0,-1.02,.06],l);const toe=S.ball(1,sk,[0,0,.03],{to:f,s:[.14,.1,.22]});f.userData.bare=toe;l.userData.foot=f;return l});
   /* the body itself is a white under-dress: whatever happens to the dress on top, she is never undressed */
   const body=S.lathe('torso',[[0,-.1],[.3,-.1],[.35,0],[.31,.3],[.27,.5],[.33,.8],[.31,.9],[.24,.96],[0,.96]],slip,[0,1.15,0],{to:bodyG,s:[1,1,.8]});S.lathe('chest',[[.2,.8],[.3,.86],[.29,.98],[.14,1.1],[0,1.12]],sk,[0,0,0],{to:body});
-  const slipG=S.group([0,0,0],bodyG);S.lathe('slip',[[.0,.9],[.3,.88],[.33,.7],[.28,.42],[.5,-.1],[.56,-.16],[.5,-.16]],slip,[0,1.15,0],{to:slipG,s:[1,1,.86]});
-  S.cyl(.11,.13,.24,sk,[0,2.3,0],{to:bodyG});
-  const head=S.group([0,2.98,0],bodyG);S.ball(1,sk,[0,0,0],{to:head,s:[.72,.7,.66]});
+  const slipG=S.group([0,0,0],bodyG);{const sm=clay('#FBE3EC',{rough:.7});S.lathe('slip',[[.0,.98],[.27,.96],[.35,.8],[.3,.42],[.5,-.1],[.68,-.62],[.62,-.63]],sm,[0,1.15,0],{to:slipG,s:[1,1,.86]});for(const s of[-1,1])S.ball(.17,sm,[.31*s,2.06,0],{to:slipG});for(let i=0;i<14;i++){const a=i/14*PI*2;S.ball(.07,slip,[Math.cos(a)*.66,.54,Math.sin(a)*.57],{to:slipG,cast:false})}}
+  S.cyl(.1,.13,.3,sk,[0,2.28,0],{to:bodyG});
+  const head=S.group([0,2.9,0],bodyG);head.scale.setScalar(.84);{const q=new TH.SphereGeometry(1,40,28),a=q.attributes.position;for(let i=0;i<a.count;i++){const y=a.getY(i),k=y<0?1-.2*Math.pow(-y,1.5):1;a.setX(i,a.getX(i)*k)}q.computeVertexNormals();T.mesh(q,sk,[0,0,0],{to:head,s:[.71,.71,.66]})}
   for(const s of [-1,1])S.ball(.11,sk,[.7*s,-.08,0],{to:head});
   const eyes=[],arcs=[];
-  for(const s of [-1,1]){const e=S.group([.26*s,-.05,.6],head);e.rotation.y=.38*s;eyes.push(e);S.ball(1,ink,[0,0,0],{to:e,s:[.095,.125,.055],cast:false});S.ball(1,clay('#8A5A3C',{rough:.2,rim:0}),[0,-.035,.03],{to:e,s:[.06,.06,.032],cast:false});S.ball(.036,white,[.03,.05,.055],{to:e,cast:false});S.ball(.018,white,[-.03,-.05,.06],{to:e,cast:false});
-    for(const k of [0,1])S.caps(.012,.07,ink,[(.09+k*.0)*s,.09-k*.05,.02],{to:e,r:[0,0,-(.9+k*.3)*s],cast:false});
+  for(const s of [-1,1]){const e=S.group([.265*s,-.05,.585],head);e.rotation.y=.38*s;eyes.push(e);const em=new TH.Mesh(eyeGeo(),new TH.MeshStandardMaterial({map:eyeTex(o.eye||'#8A5636',s),transparent:true,roughness:.25,envMapIntensity:.5,emissive:'#FFFFFF',emissiveIntensity:.1,emissiveMap:eyeTex(o.eye||'#8A5636',s),polygonOffset:true,polygonOffsetFactor:-2}));em.position.set(.012*s,.0,.075);e.add(em);
     const a=S.arc(.095,.022,PI,ink,[.26*s,-.05,.63],{to:head,r:[0,.38*s,0],cast:false});a.visible=false;arcs.push(a);
-    S.ball(1,clay('#FF9DAA',{alpha:.7,rim:0}),[.42*s,-.24,.5],{to:head,s:[.11,.07,.04],r:[0,.7*s,0],cast:false})}
-  const brows=[-1,1].map(s=>{const b=S.caps(.018,.12,clay('#7A5238'),[.26*s,.16,.63],{to:head,r:[0,.38*s,PI/2],cast:false});return b});
-  S.ball(1,sk,[0,-.16,.67],{to:head,s:[.045,.035,.04],cast:false});
-  const smile=S.group([0,-.25,.63],head);S.arc(.075,.017,PI,clay('#C75767'),[0,0,0],{to:smile,r:[-.15,0,PI],cast:false});
+    S.ball(1,clay('#FF9DAA',{alpha:.7,rim:0}),[.43*s,-.27,.49],{to:head,s:[.12,.07,.035],r:[0,.7*s,0],cast:false})}
+  const brows=[-1,1].map(s=>{const b=S.caps(.016,.13,clay('#7A5238'),[.27*s,.2,.615],{to:head,r:[0,.38*s,PI/2],cast:false});return b});
+  S.ball(1,sk,[0,-.18,.655],{to:head,s:[.034,.028,.035],cast:false});
+  const smile=S.group([0,-.27,.625],head);S.ball(1,clay('#EE8C97',{rough:.3}),[0,-.074,-.004],{to:smile,s:[.055,.02,.015],cast:false});S.arc(.075,.017,PI,clay('#C75767'),[0,0,0],{to:smile,r:[-.15,0,PI],cast:false});
   const mouth=S.group([0,-.3,.6],head);S.ball(1,clay('#A8434F'),[0,0,0],{to:mouth,s:[.1,.09,.06],cast:false});mouth.visible=false;
   const arm=s=>{const a=S.group([.31*s,2.08,0],bodyG);S.caps(.095,.6,sk,[.12*s,-.4,0],{to:a,r:[0,0,.3*s]});S.ball(.125,sk,[.24*s,-.78,.02],{to:a});a.userData.rest=.18*s;a.rotation.z=.18*s;const h=S.group([.26*s,-.84,.08],a);a.userData.hand=h;return a};
   const armL=arm(-1),armR=arm(1);
-  const socket={dress:S.group([0,1.15,0],bodyG),hair:S.group([0,0,0],head),crown:S.group([0,.62,0],head),back:S.group([0,1.75,-.3],bodyG),handR:armR.userData.hand,handL:armL.userData.hand,feet:legs.map(l=>l.userData.foot)};
+  const socket={dress:S.group([0,1.15,0],bodyG),hair:S.group([0,0,0],head),crown:S.group([0,.74,0],head),back:S.group([0,1.75,-.3],bodyG),handR:armR.userData.hand,handL:armL.userData.hand,feet:legs.map(l=>l.userData.foot)};
   root.scale.setScalar(o.s||1);if(o.at)root.position.set(...o.at);g.scene.add(root);root.userData.mid=[0,2,0];
-  const a=actor(g,root,{kind:'doll',body,bodyG,head,ears:null,eyes,arcs,brows:brows,smile,mouth,armL,armR,legL:legs[0],legR:legs[1],tail:null});
+  const a=actor(g,root,{openEyes:true,kind:'doll',body,bodyG,head,ears:null,eyes,arcs,brows:brows,smile,mouth,armL,armR,legL:legs[0],legR:legs[1],tail:null});
   const m0=a.mood;a.mood=m=>{m0(m);brows.forEach(b=>{b.visible=true;b.rotation.z=PI/2})};
   a.socket=socket;a.slip=slipG;a.legs=legs;return a;
 }
@@ -214,7 +225,7 @@ function room(g,o={}){
 }
 function windowBox(to,p,o={}){
   const w=S.group(p,to),fw=o.w||2.4,h=o.h||2.4,fr=clay(o.frame||'#FFFBF3');
-  S.box(fw,h,.12,new TH.MeshBasicMaterial({map:tex('win'+(o.night?1:0),128,128,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);if(o.night){g.addColorStop(0,'#5D6AA6');g.addColorStop(1,'#C9A9CF')}else{g.addColorStop(0,'#A9DBF2');g.addColorStop(1,'#EAF7F5')}c.fillStyle=g;c.fillRect(0,0,W,H);if(!o.night){c.fillStyle='#fff';[[36,40,13],[52,34,16],[70,42,12]].forEach(q=>{c.beginPath();c.arc(...q,0,7);c.fill()});c.fillStyle='#A5D39A';c.beginPath();c.arc(30,150,52,0,7);c.arc(100,158,56,0,7);c.fill()}else{c.fillStyle='#FFF0B8';[[30,30],[80,22],[104,60],[52,70]].forEach(q=>{c.beginPath();c.arc(...q,2.4,0,7);c.fill()})}})}),[0,0,-.06],{to:w,cast:false,recv:false,round:.02});
+  const BG=M.BG;if(BG){const nm=o.night?'night':(o.art||'garden');S.box(fw,h,.12,new TH.MeshBasicMaterial({toneMapped:false,map:tex('winp'+nm+(fw/h).toFixed(1),512,Math.round(512*h/fw),(c,W,H)=>{const q=document.createElement('canvas');q.width=2048;q.height=704;BG.ART[nm](q.getContext('2d'));const sh=560,sw=sh*W/H,cx=nm==='garden'?1130:nm==='night'?700:1024;c.drawImage(q,cx-sw/2,704-sh,sw,sh,0,0,W,H)})}),[0,0,0],{to:w,cast:false,round:.02})}else S.box(fw,h,.12,new TH.MeshBasicMaterial({map:tex('win'+(o.night?1:0),128,128,(c,W,H)=>{const g=c.createLinearGradient(0,0,0,H);if(o.night){g.addColorStop(0,'#5D6AA6');g.addColorStop(1,'#C9A9CF')}else{g.addColorStop(0,'#A9DBF2');g.addColorStop(1,'#EAF7F5')}c.fillStyle=g;c.fillRect(0,0,W,H);if(!o.night){c.fillStyle='#fff';[[36,40,13],[52,34,16],[70,42,12]].forEach(q=>{c.beginPath();c.arc(...q,0,7);c.fill()});c.fillStyle='#A5D39A';c.beginPath();c.arc(30,150,52,0,7);c.arc(100,158,56,0,7);c.fill()}else{c.fillStyle='#FFF0B8';[[30,30],[80,22],[104,60],[52,70]].forEach(q=>{c.beginPath();c.arc(...q,2.4,0,7);c.fill()})}})}),[0,0,-.06],{to:w,cast:false,recv:false,round:.02});
   const t=.18;S.box(fw+t*2,t,.3,fr,[0,h/2,0],{to:w});S.box(fw+t*2+.2,t*1.2,.5,fr,[0,-h/2,.08],{to:w});S.box(t,h,.3,fr,[-fw/2,0,0],{to:w});S.box(t,h,.3,fr,[fw/2,0,0],{to:w});S.box(.1,h,.2,fr,[0,0,0],{to:w});S.box(fw,.1,.2,fr,[0,0,0],{to:w});
   if(o.curtain){const m=clay(o.curtain);for(const s of [-1,1])for(let i=0;i<4;i++)S.caps(.15,h*.95,m,[s*(fw/2+.28-i*.17),-.02,.24+(i%2)*.06],{to:w});S.cyl(.06,.06,fw+1.2,clay('#C59A6C'),[0,h/2+.3,.26],{to:w,r:[0,0,PI/2]})}
   return w;

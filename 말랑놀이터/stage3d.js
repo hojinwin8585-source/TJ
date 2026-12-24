@@ -89,6 +89,14 @@ const S={
   /* flat cookie-like shape with round edges */
   cookie:(key,draw,depth,m,p,o)=>mesh(geo('e'+key+depth,()=>{const s=new TH.Shape();draw(s);const g=new TH.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:4,curveSegments:20});g.translate(0,0,-depth/2);return g}),m,p,o),
   tube:(pts,r,m,o)=>mesh(new TH.TubeGeometry(new TH.CatmullRomCurve3(pts.map(q=>new V3(...q))),28,r,10),m,null,o),
+  /* a lock of hair: a tube that is flat, thick in the middle and pointed at the end. r = widest half width */
+  lock:(pts,r,m,o={})=>{const n=o.n||16,k=8,c=new TH.CatmullRomCurve3(pts.map(q=>new V3(...q))),g=new TH.TubeGeometry(c,n,1,k),a=g.attributes.position,uv=g.attributes.uv,p=new V3(),v=new V3(),out=new V3(),root=o.root==null?.55:o.root,tip=o.tip==null?.06:o.tip;
+    for(let i=0;i<=n;i++){const t=i/n;c.getPointAt(t,p);const f=r*(t<.45?root+(1-root)*Math.sin(t/.45*Math.PI/2):tip+(1-tip)*Math.cos((t-.45)/.55*Math.PI/2));out.set(p.x,0,p.z).normalize();for(let j=0;j<=k;j++){const q=i*(k+1)+j;v.set(a.getX(q),a.getY(q),a.getZ(q)).sub(p);const d=v.dot(out);v.addScaledVector(out,-d*(1-(o.flat||.55)));v.multiplyScalar(f);a.setXYZ(q,p.x+v.x,p.y+v.y,p.z+v.z);uv.setXY(q,j/k,t)}}
+    g.computeVertexNormals();return mesh(g,m,null,o)},
+  /* a skirt with soft folds: like a lathe, but the cloth waves more and more towards the hem */
+  pleat:(key,pts,m,p,o={})=>mesh(geo('pl'+key,()=>{if(pts[0][1]>pts[pts.length-1][1])pts=pts.slice().reverse();const N=132,c=new TH.CatmullRomCurve3(pts.map(q=>new V3(q[0],q[1],0))),K=26,g=new TH.LatheGeometry(c.getPoints(K).map(q=>new TH.Vector2(Math.max(.001,q.x),q.y)),N),a=g.attributes.position,lo=pts[0][1],hi=pts[pts.length-1][1],F=o.folds||13;
+    for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),r0=Math.hypot(x,z),op=o.open?o.open(y):0,ph=op+(Math.atan2(x,z)+Math.PI*2)%(Math.PI*2)*(1-op/Math.PI)+((i/(K+1)|0)===N?(Math.PI*2-op*2):0),th=Math.PI/2-ph,k=Math.pow(Math.max(0,(hi-y)/(hi-lo)),1.15),w=1+k*(o.amp||.06)*(Math.cos(th*F)+.35*Math.cos(th*F*2+1.1)*.6);a.setXYZ(i,Math.sin(ph)*r0*w,y+k*k*.035*Math.cos(th*F),Math.cos(ph)*r0*w)}
+    g.computeVertexNormals();return g}),m,p,o),
   group:(p,to)=>{const g=new TH.Group();if(p)g.position.set(...p);if(to)to.add(g);return g}
 };
 const SHAPE={
@@ -176,7 +184,7 @@ function addFX(g){
     const n=o.n||6,p=g.world(at,new V3());
     for(let i=0;i<n;i++){
       let it=pool.find(x=>!x.on&&x.kind===kind);
-      if(!it){if(pool.length>150)return;it={kind,m:kinds[kind](),v:new V3()};pool.push(it);g.scene.add(it.m)}
+      if(!it){if(pool.length>150)return;it={kind,m:kinds[kind](),v:new V3()};it.m.userData.fx=1;pool.push(it);g.scene.add(it.m)}
       const sp=o.spread==null?.4:o.spread,vv=o.v||[0,1.2,0],vs=o.vs==null?.9:o.vs;
       it.on=true;it.m.visible=true;it.age=-(o.stagger||0)*i;it.life=(o.life||1.3)*(.8+Math.random()*.4);it.s=(o.size||.12)*(.6+Math.random()*.8);it.g=o.grav||0;it.grow=o.grow||0;it.spin=(Math.random()-.5)*2;
       it.m.position.set(p.x+(Math.random()-.5)*2*sp,p.y+(Math.random()-.5)*2*sp,p.z+(Math.random()-.5)*2*sp*(o.flat==null?1:o.flat));

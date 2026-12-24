@@ -241,5 +241,5 @@ function night(g,y){
   row.innerHTML='<span>아기 사진<br><small style="opacity:.7">인어공주 이야기 끝에 나와요. 이 기기 안에만 저장돼요.</small></span><div style="display:flex;gap:8px;align-items:center"><i class="bp-pic" style="display:none;width:52px;height:52px;border-radius:50%;background:#eee center/cover"></i><button class="btn ghost bp-pick">사진 고르기</button><button class="btn ghost bp-del">빼기</button></div>';sh.insertBefore(row,h4);
   const pic=row.querySelector('.bp-pic'),del=row.querySelector('.bp-del'),sync=()=>{const p=hero().photo;pic.style.display=p?'block':'none';pic.style.backgroundImage=p?`url(${p})`:'';del.style.display=p?'':'none'};
   row.querySelector('.bp-pick').onclick=()=>M.pickPhoto('hero',sync);let sure=0;del.onclick=()=>{if(Date.now()-sure>4000){sure=Date.now();del.textContent='한 번 더 누르면 빼요';setTimeout(()=>{del.textContent='빼기'},4000);return}sure=0;del.textContent='빼기';hero().photo=null;M.saveCast();sync()};sync();new MutationObserver(sync).observe(document.getElementById('settings'),{attributes:true,attributeFilter:['hidden']})})();
-M.S3={mermaid,jara,king,palace,turtle,crab,starfish,fish,clam,coral,TAILS,tail:()=>mem().tail||TAILS[0][0]};
+M.S3={frame,photoTex,hero,mermaid,jara,king,palace,turtle,crab,starfish,fish,clam,coral,TAILS,tail:()=>mem().tail||TAILS[0][0]};
 })();
