@@ -87,6 +87,6 @@ async function scene(g,fn,o={}){const v=g.sec&&g.sec.querySelector('.t3-veil');i
   const r=await fn();if(g.placed){await g.wait(.1);if(v)v.classList.add('off');await g.wait(.45)}g.placed=true;return r}
 /* 바깥 놀이의 땅과 손그림 배경. 카메라가 옆으로 가면 그림도 조금 늦게 따라옵니다. 그림이 없으면 false(부르는 쪽이 언덕을 그림) */
 const LAND={castle:'#D2DF7C',wood:'#DCE38E',park:'#C9B4E6'};
-function out(g,k,o={}){if(!PICT(k))return false;const gr=C.ground(g,o.c||LAND[k]);if(o.gx)gr.position.x=o.gx;const b=back(g,k,{z:o.z==null?-20:o.z,k:o.k||.95,y:o.y||0}),f=o.follow==null?.86:o.follow;g.upd.add(()=>{b.position.x=(o.x||0)+g.camLook.x*f});return b}
-M.BG={ART,back,out,floor,rays,drift,scene,base};
+function out(g,k,o={}){if(!PICT(k))return false;const gr=C.ground(g,o.c||LAND[k]);if(o.gx){gr.position.x=o.gx;gr.scale.x=Math.max(1,(o.gx*2+90)/120)}const b=back(g,k,{z:o.z==null?-20:o.z,k:o.k||.95,y:o.y||0}),f=o.follow==null?.86:o.follow;g.upd.add(()=>{b.position.x=(o.x||0)+g.camLook.x*f});return b}
+M.BG={ART,back,out,floor,rays,drift,scene,base,K:{W,H,rng,lg,sky,glow,cloud,hills,tree,pine,dots,beams,blooms,stars}};
 })();

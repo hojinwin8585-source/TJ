@@ -8,6 +8,7 @@ const KO=['','하나','둘','셋','넷','다섯'],EN=['','One','Two','Three','Fo
 const CNT=['','한 개','두 개','세 개','네 개','다섯 개'];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function meadow(g,pic){if(!(M.BG&&M.BG.out(g,pic||'wood'))){C.ground(g,'#AFD893');C.hill(g.scene,-10,-13,12,6,'#BFE2A6');C.hill(g.scene,7,-15,15,7,'#B2D99A')}[[-7,8.6,-8,.9],[5,9.4,-9,1.1]].forEach(([x,y,z,k],i)=>{const c=C.cloud(k);c.position.set(x,y,z);g.scene.add(c);g.react(c,()=>{snd.squish();g.squash(c)});g.upd.add((dt,t)=>{c.position.x=x+Math.sin(t*.12+i)*1.4})});
+  if(M.BG&&M.BG.lush){M.BG.lush(g,{back:[-3.8,-6.6],front:[4.6,5.8],x0:-13,x1:13,seed:pic?21:8,fly:3});return}
   for(let i=0;i<12;i++){const f=C.flower(['#F7A6AE','#FFFDF7','#FBD35E','#C9B5F0'][i%4],1.2);f.position.set(-9+i*1.65,0,i%2?-3.4-rnd(0,1):4.2+rnd(0,.6));g.scene.add(f)}}
 
 /* ============================== 과일 바구니 세기 ============================== */

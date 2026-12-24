@@ -88,7 +88,7 @@ T.game('photo3d',{name:'사진 낱말카드',en:'Photo word cards',max:5,look:{s
     const f=await g.tap(seen,{near:170,hint:seen[(Math.random()*seen.length)|0],line:['제일 좋은 사진은 뭐야?','Which one do you like best?']});gone(g,seen.filter(o=>o!==f));g.tw(f.position,{x:0,y:4.4,z:.9},.6);g.tw(f.scale,{x:1,y:1,z:1},.6,'back');g.tw(f.rotation,{z:0},.4);await word(g,f.c);
     toto.mood('happy');toto.dance(true);g.joy(new V3(0,5.6,2.4));g.puff('heart',f,{n:10,size:.22,spread:2.2});await K.earn(g,f,toto.head,1);await g.tell('사진 놀이 끝! 정말 잘 봤어!','All done! Great looking!',2)}
 });
-M.S12={camera,load};
+M.S12={camera,load,pack,card,word,free,gone,find:(n,i)=>(P.packs[n]||[]).find(c=>c.i===i)};
 /* ---------- 부모 설정의 사진 출처 ---------- */
 const btn=document.getElementById('openPhotoCredit');
 if(btn)btn.onclick=async()=>{const m=document.createElement('div');m.className='modal';m.style.zIndex=130;const s=document.createElement('div');s.className='sheet';const h=document.createElement('h3');h.textContent='사진 출처';const p=document.createElement('p');p.className='hint';p.textContent='불러오는 중…';const ul=document.createElement('ul');ul.style.cssText='max-height:55vh;overflow:auto;font-size:14px;line-height:1.5;text-align:left;padding-left:18px;word-break:break-word';const b=document.createElement('button');b.className='btn alt';b.textContent='닫기';b.onclick=()=>m.remove();s.append(h,p,ul,b);m.append(s);document.body.appendChild(m);

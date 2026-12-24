@@ -50,7 +50,7 @@ T.game('uni3d',{name:'무지개 유니콘',en:'Rainbow unicorn',max:5,look:{sky:
   build(g){M.BG.base(g)},
   async play(g,lv){
     const B=M.BG,old=load(),bd=Math.random()*BODY.length|0;let u,toto,fr=[];
-    const meadow=()=>{B.back(g,'castle',{z:-17,k:.7});C.ground(g,'#D2DF7C');const q=S.group([0,0,0],g.scene);for(let i=0;i<12;i++){const f=C.flower(C.RAIN[i%7][0],1.9);f.position.set(-9.4+i*1.7,0,-3.2-(i%2)*.8);q.add(f)}K.bake(q);B.drift(g,'petal',{n:10})};
+    const meadow=()=>{B.back(g,'castle',{z:-17,k:.7});C.ground(g,'#D2DF7C');if(B.lush)B.lush(g,{back:[-3.6,-6.4],front:[5.2,6.2],fhole:[[-5.4,5.8]],x0:-13,x1:13,seed:17,fly:4});B.drift(g,'petal',{n:10})};
     const friends=(z=-1.6)=>old.slice(-2).map((l,i)=>unicorn(g,{look:l,s:.62,at:[i?7.2:-7.4,0,z],ry:i?-.5:.5}));
     await B.scene(g,()=>{meadow();u=unicorn(g,{look:[GREY,GREY,GREY,-1,-1,bd],at:[.4,0,0],s:1.2,ry:.35});u.mood(true);toto=C.animal(g,'bunny',{at:[-4.3,0,1.6],s:.8,ry:.5});toto.look=u.hd;fr=friends()},{eye:[0,4.8,14.6],look:[0,2.7,0]});
     await g.tap(u.o,{near:320,line:['아기 유니콘이야! 색을 잃어버렸대.','A baby unicorn! It lost its colors.']});snd.giggle();u.hop(1,.3);await g.tell('우리가 예쁘게 꾸며 주자!','Let us make it sparkle!',1.2);
