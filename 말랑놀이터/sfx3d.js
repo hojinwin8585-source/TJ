@@ -14,7 +14,7 @@ function load(a,k){if(B[k])return Promise.resolve(B[k]);if(W[k])return W[k];cons
   return W[k]=new Promise((ok,no)=>{const p=a.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no)}).then(b=>B[k]=b).catch(()=>null)}
 const log=(k,w)=>{if(M.__sfxLog)M.__sfxLog.push([k,w||''])};
 /* 한 번 내기. v 크기(0~1), rate 높낮이, at 몇 초 뒤, gap 같은 소리 사이 최소 ms */
-const TONAL=/^(honk|coin|register|doorbell|twinkle|magic|harp|tada|correct|ovenbell|whistle|laugh2?|sneeze|snore|hen|sheep|frog)$/;
+const TONAL=/^(honk|coin|register|doorbell|twinkle|magic|harp|tada|correct|ovenbell|whistle|sneeze|snore|hen|sheep|frog)$/;
 function play(k,o={}){if(Array.isArray(k))k=pick(k);if(!FX.D[k])return false;const n=now();if(n-(last[k]||0)<(o.gap==null?70:o.gap))return true;last[k]=n;log(k,o.why);const a=ac();if(!a)return true;if(live>13)return true;
   const at=a.currentTime+(o.at||0),v=(o.v==null?.6:o.v)*talk();live++;setTimeout(()=>{live--},900);
   load(a,k).then(b=>{if(!b)return;const s=a.createBufferSource(),g=a.createGain();s.buffer=b;s.playbackRate.value=(o.rate||1)*(TONAL.test(k)?1:rnd(.95,1.06));g.gain.value=v;s.connect(g);g.connect(out(a));s.start(Math.max(at,a.currentTime))});return true}
@@ -93,11 +93,14 @@ const RULE=[
   [/꾹/,{h:'grow'}],[/쓱/,{r:'polish'}]
 ];
 /* 이어지는 소리의 한 토막만 콕에 쓸 때, 또는 두 소리를 겹칠 때 */
+/* 웃음 대신 맑은 실로폰 소리 "또로롱". 사람 목소리를 흉내 낸 웃음은 어색해서 쓰지 않습니다 */
+let chT=0,chN=0;const CH=[[784,988,1175],[880,1047,1319],[659,784,988]];
+function chime(why){const n=now();log('chime',why);if(n-chT<450)return true;chT=n;CH[chN++%3].forEach((f,i)=>{M.tone(f,.3,'sine',.075,i*.075);M.tone(f*4,.07,'sine',.014,i*.075)});return true}
 const SPECIAL={none:()=>{},swish1:o=>{play('swish',{v:.45,why:o});play('pop2',{v:.45,at:.12})},choose:o=>{play(POP,{v:.55,why:o});play('correct',{v:.26,at:.05})},sew1:o=>play('machine',{v:.5,why:o}),comb1:o=>play('fabric',{v:.4,why:o}),sprinkle1:o=>play('jingle',{v:.3,rate:1.3,why:o}),whisk1:o=>play('pan',{v:.4,why:o}),
-  grow1:o=>{play('grow',{v:.4,rate:1.4,why:o});play('twinkle',{v:.3,at:.3})},hihi:o=>play(['hihi','hehe'],{v:.4,why:o}),munch:o=>{play(['munch','bite'],{v:.6,why:o})},laugh:o=>play(['laugh','laugh2'],{v:.4,why:o})};
+  grow1:o=>{play('grow',{v:.4,rate:1.4,why:o});play('twinkle',{v:.3,at:.3})},hihi:o=>chime(o),munch:o=>{play(['munch','bite'],{v:.6,why:o})},laugh:o=>chime(o)};
 let lastLine='';
 function find(type,o){if(o&&o.sfx)return typeof o.sfx==='string'?o.sfx:o.sfx[type];const l=(o&&o.line&&o.line[0])||(o&&o.line?'':lastLine);if(!l)return null;lastLine=l;for(const[re,m]of RULE)if(m[type]&&re.test(l))return m[type];return null}
-const V={knock:.7,splash:.6,heartbeat:.9,shutter:.6,chop1:.6,machine:.42,laugh:.4,magic:.42,tada:.4,harp:.4,twinkle:.42,fairy:.4,coin:.55,munch:.6,fridge:.7,swoosh:.5,sizzle:.42,boil:.45,shower:.34,scrub:.42,sprinkle:.38,dryer:.3,blender:.3,sew:.34,teeth:.5,comb:.45,paint:.45,polish:.38,spread:.45,whisk:.42,squeeze:.42,sweep:.42,fire:.45,blow:.55,grow:.38,bubbles:.5,crinkle:.55,dough:.55};
+const V={knock:.7,splash:.6,heartbeat:.9,shutter:.6,chop1:.6,machine:.42,magic:.42,tada:.4,harp:.4,twinkle:.42,fairy:.4,coin:.55,munch:.6,fridge:.7,swoosh:.5,sizzle:.42,boil:.45,shower:.34,scrub:.42,sprinkle:.38,dryer:.3,blender:.3,sew:.34,teeth:.5,comb:.45,paint:.45,polish:.38,spread:.45,whisk:.42,squeeze:.42,sweep:.42,fire:.45,blow:.55,grow:.38,bubbles:.5,crinkle:.55,dough:.55};
 const go=(k,why)=>SPECIAL[k]?SPECIAL[k](why):play(k,{v:V[k]||.55,why});
 /* 손동작 하나가 끝났을 때 (t 콕, d 놓기) */
 function act(type,o){const k=find(type,o);if(k)go(k,type);else play(type==='d'?'put':POP,{v:.55,why:type+' 기본 '+((o&&o.line&&o.line[0])||lastLine)})}
@@ -105,19 +108,19 @@ function act(type,o){const k=find(type,o);if(k)go(k,type);else play(type==='d'?'
 function during(type,o){const k=find(type,o)||(type==='h'?'grow':'polish');return loop(k,{v:V[k]||.45,why:type+(find(type,o)?'':' 기본 '+((o&&o.line&&o.line[0])||'')),rest:k==='chop1'?.12:k==='step'?.14:0})}
 
 /* ---------- 원래 쓰던 짧은 소리들도 새 소리로 ---------- */
-const O=Object.assign({},snd),busy=()=>now()-loopAt<160;let gig=0,mun=0;
+const O=Object.assign({},snd),busy=()=>now()-loopAt<160;
 Object.assign(snd,{
   fx:(k,o)=>play(k,o),roll:(g,k,sec,v)=>{const l=loop(k,{v:v||.4}),t0=g.t,s=g.every(()=>{if(g.t-t0>sec)s();else l.on()})},
   noise:(d,...a)=>{if(d<=.1&&busy())return;O.noise(d,...a)},
   squish:()=>{if(!busy())play('dough',{v:.42,gap:170,rate:1.15})},bubble:()=>{if(!busy())play('bubblepop',{v:.32,gap:110,rate:rnd(.8,1.5)})},
   water:()=>{if(!busy())play(['splash','drip'],{v:.42,gap:260})},wind:()=>{if(!busy())play('blow',{v:.35,gap:420})},splash:()=>{if(!busy())play('splash',{v:.5,gap:260})},
   plop:()=>play(POP,{v:.5}),up:()=>play('pick',{v:.42}),whoosh:()=>play('swoosh',{v:.45,gap:200}),thud:()=>play('land',{v:.7,gap:60}),
-  giggle:()=>{play(gig++%4===3?['laugh','laugh2']:['hehe','hihi'],{v:gig%4===0?.34:.42,gap:600})},munch:()=>{play(['munch','bite','munch'],{v:.6,gap:300});if(mun++%2)play('mmm',{v:.34,at:.8,gap:900})},
-  oh:()=>play('oops',{v:.4}),sparkle:()=>play(['twinkle','twinkle','fairy'],{v:.42,gap:180})});
+  giggle:()=>chime(''),munch:()=>{play(['munch','bite','munch'],{v:.6,gap:300});},
+  oh:()=>play('pop2',{v:.4,rate:.8}),sparkle:()=>play(['twinkle','twinkle','fairy'],{v:.42,gap:180})});
 
 /* ---------- 말에 어울리는 소리 ---------- */
-const SAY=[[/^땡|띵!|띵동/,'ovenbell',.5],[/에취/,'sneeze',.45],[/쿨쿨|잘 자|코~/,'snore',.3],[/짜잔|완성!|다 됐다!/,'tada',.32],[/냠냠|맛있|달콤/,'mmm',.36],[/^와[!,~ ]|우와|멋지|예쁘다/,'wow',.34],[/야호|만세|신난다|최고/,'yay',.34],[/하하|히히|간지/,'laugh',.36],
-  [/풍덩|첨벙/,'splash',.6],[/칙칙|폭폭/,'whistle',.36],[/앗 |이런|어머/,'oops',.3],[/쪽!|사랑/,'pop3',.4],[/출발!/,'slidewhistle',.26],[/꿀꺽|시원하/,'gulp',.6],[/개굴|개구리/,'frog',.3],[/메에/,'sheep',.4],[/꼬꼬/,'hen',.4]];
+const SAY=[[/^땡|띵!|띵동/,'ovenbell',.5],[/에취/,'sneeze',.45],[/쿨쿨|잘 자|코~/,'snore',.3],[/짜잔|완성!|다 됐다!/,'tada',.32],[/^와[!,~ ]|우와|멋지|예쁘다/,'twinkle',.26],[/야호|만세|신난다|최고/,'harp',.26],
+  [/풍덩|첨벙/,'splash',.6],[/칙칙|폭폭/,'whistle',.36],[/쪽!|사랑/,'pop3',.4],[/출발!/,'slidewhistle',.26],[/꿀꺽|시원하/,'gulp',.6],[/개굴|개구리/,'frog',.3],[/메에/,'sheep',.4],[/꼬꼬/,'hen',.4]];
 const mute=/\?$/;
 if(M.say&&!M.say.__fx){const say=M.say;M.say=function(ko,en,q){try{if(typeof ko==='string'&&!mute.test(ko)&&T.on&&T.on())for(const[re,k,v]of SAY)if(re.test(ko)){play(k,{v,at:.05,gap:1500,why:'말'});break}}catch(e){}return say.apply(this,arguments)};M.say.__fx=1}
 
@@ -129,6 +132,6 @@ function stage(g){const pop=g.pop,fly=g.fly,puff=g.puff;let pt=0,ft=0,ut={};
   const PF={star:['twinkle',.16],spark:['fairy',.14],bubble:['bubbles',.24],foam:['bubbles',.2],drop:['drip',.24],leaf:['fabric',.14],flour:['fabric',.16],note:['harp',.12]};
   g.puff=(k,at,o)=>{const p=PF[k],n=now();if(p&&(!o||(o.n||6)>2)&&n-(ut[k]||0)>900&&!busy()){ut[k]=n;play(p[0],{v:p[1],gap:400})}return puff(k,at,o)}}
 /* 자주 쓰는 소리는 첫 손길 때 미리 풀어 둠 */
-const warm=()=>{removeEventListener('pointerdown',warm,true);setTimeout(()=>{const a=ac();if(a)['pop1','pop2','pop3','put','pick','twinkle','swish','correct','hihi','land','dough','munch'].forEach((k,i)=>setTimeout(()=>load(a,k),i*40))},60)};addEventListener('pointerdown',warm,true);
+const warm=()=>{removeEventListener('pointerdown',warm,true);setTimeout(()=>{const a=ac();if(a)['pop1','pop2','pop3','put','pick','twinkle','swish','correct','land','dough','munch'].forEach((k,i)=>setTimeout(()=>load(a,k),i*40))},60)};addEventListener('pointerdown',warm,true);
 M.SFX={play,loop,act,during,stage,find,names:Object.keys(FX.D),RULE,ready:ks=>{const a=ac();if(a)ks.forEach(k=>load(a,k))}};
 })();

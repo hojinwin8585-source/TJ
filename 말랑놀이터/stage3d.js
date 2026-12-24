@@ -161,7 +161,8 @@ function newStage(look={}){
   /* say and leave time to hear it */
   const talking=()=>{try{return M.S.sound&&window.ML_VOICE&&ML_VOICE.speaking()}catch(e){return false}};g.talking=talking;
   /* 아이가 듣고 볼 틈: 글자 수만큼은 꼭 기다리고, 아직 말하는 중이면 조금 더(많아야 1.6초) */
-  g.tell=(ko,en,min)=>{M.say(ko,en||'');return g.wait(Math.max(min||0,Math.min(3.4,.9+ko.length*.11))).then(async()=>{for(let i=0;i<8&&talking();i++)await g.wait(.2)})};
+  /* 말하고 잠깐 기다림. 아이가 화면을 콕 하면 바로 다음으로 넘어갑니다(빠르기는 아이가 정함) */
+  g.tell=(ko,en,min)=>new Promise(res=>{M.say(ko,en||'');const t0=g.t,W=Math.max((min||0)*.68,Math.min(2.1,.55+ko.length*.075));let ok=false;const skip=()=>{if(g.t-t0>Math.max(.6,W*.4))fin()},fin=()=>{if(ok)return;ok=true;if(g.skip===skip)g.skip=null;res()};g.skip=skip;g.wait(W).then(async()=>{for(let i=0;i<4&&!ok&&talking();i++)await g.wait(.15);fin()})});
   addFX(g);addHands(g);if(M.SFX)M.SFX.stage(g);
   return g;
 }
@@ -224,6 +225,7 @@ function bindInput(){
     try{canvas.setPointerCapture(e.pointerId)}catch(_){}
     P={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),last:performance.now(),moved:0};G.hand.touch();G.idle=0;
     const s=G.step;let used=false;if(s&&G.t-s.t0<.3)used=true;                       // a hurried double tap must not skip the next step
+    else if(!s&&G.skip){G.skip();loose(P)}
     else if(s&&s.down){used=s.down(P);if(!used&&!loose(P)){G.miss=(G.miss||0)+1;if(s.missed)s.missed(P,G.miss)}else if(!used)G.miss=(G.miss||0)+.34}
     else loose(P)});
   canvas.addEventListener('pointermove',e=>{if(!P||e.pointerId!==P.id||!G)return;P.moved+=Math.hypot(e.clientX-P.x,e.clientY-P.y);P.dx=e.clientX-P.x;P.dy=e.clientY-P.y;P.x=e.clientX;P.y=e.clientY;P.last=performance.now();G.idle=0;if(G.step&&G.step.move)G.step.move(P);if(G.onMove)G.onMove(P)});
@@ -252,27 +254,30 @@ function addHands(g){
   g.tap=(objs,o={})=>new Promise(res=>{const list=Array.isArray(objs)?objs:[objs];const done=(h)=>{end();M.SFX?M.SFX.act('t',o):snd.plop();res(h);return true};
     begin({type:'tap',line:o.line,quiet:o.quiet,pts:()=>list,hintAt:()=>o.hint||list.find(vis),down:p=>{const h=under(list,p.x,p.y,o.near);return h?done(h.o):false},missed:(p,n)=>{if(n>=3&&list.length===1)done(list[0])}})});
   /* 꾹: 손은 1초 안에 떼도 되고, 보글보글·지글지글은 눈으로 볼 만큼(o.time초) 이어집니다. 세 번 콕 해도 됩니다 */
-  g.hold=(obj,sec,o={})=>new Promise(res=>{let k=0,want=0,down=false,over=false;const list=Array.isArray(obj)?obj:[obj];sec=Math.min(sec,1);const TM=Math.max(sec,o.time||2.3),lp=M.SFX&&M.SFX.during('h',o);
+  g.hold=(obj,sec,o={})=>new Promise(res=>{let k=0,want=0,down=false,over=false;const list=Array.isArray(obj)?obj:[obj];sec=Math.min(sec,1);const TM=Math.max(sec*.9,(o.time||2.3)*.62),lp=M.SFX&&M.SFX.during('h',o);
     const stop=g.every(dt=>{if(lp&&(down||k<want)&&!over)lp.on();if(down)want=Math.min(1,want+dt/sec*.7);if(k>=want){return}k=Math.min(want,k+dt/TM);o.on&&o.on(k,dt);if(k>=1&&!over){over=true;stop();end();o.off&&o.off();res()}});
     const press=()=>{down=true;want=Math.min(1,Math.max(want,k)+.36);o.press&&!press.n++&&o.press();return true};press.n=0;
     begin({type:'hold',line:o.line,pts:()=>list,hintAt:()=>o.hint||list[0],down:p=>under(list,p.x,p.y,o.near)?press():false,move:p=>{if(p.moved>40){p.moved=0;if(down)want=Math.min(1,want+.1)}},up:()=>{if(down){down=false;o.off&&o.off()}},missed:(p,n)=>{if(n>=3)press()}})});
-  /* 쓱쓱: 아이 손이 움직인 만큼만 나아갑니다. 아무리 빨라도 o.time초(기본 2.6)는 걸려서 바뀌는 모습이 보입니다.
-     콕 한 번 = 도구가 스스로 조금(35%). o.stir: 그릇 안에서 국자가 손을 따라 돌고, on 의 다섯째 값으로 돈 각도를 줌. 콕 = 한 바퀴 */
-  g.rub=(obj,need,o={})=>new Promise(res=>{let done=0,down=false,lastP=null,over=false,bank=0,lastH=null;const list=Array.isArray(obj)?obj:[obj],TM=o.time||2.6;const lp=M.SFX&&M.SFX.during('r',o);let mv=0;const T=o.tool,home=T&&T.position.clone(),hr=T&&T.rotation.clone();
+  /* 쓱쓱: 아이 손이 움직인 만큼만 나아갑니다. 아무리 빨라도 o.time×.6초(기본 1.6)는 걸려서 바뀌는 모습이 보입니다.
+     콕 한 번 = 도구가 스스로 조금(35%), 그 뒤에는 멈춰서 기다림. o.stir: 그릇 안에서 국자가 손을 따라 돌고, on 의 다섯째 값으로 돈 각도를 줌. 콕 = 한 바퀴 */
+  g.rub=(obj,need,o={})=>new Promise(res=>{let done=0,down=false,lastP=null,over=false,bank=0,lastH=null;const list=Array.isArray(obj)?obj.slice():[obj],TM=(o.time||2.6)*.6,EA=o.each,pr=new Map();const lp=M.SFX&&M.SFX.during('r',o);let mv=0;const T=o.tool,home=T&&T.position.clone(),hr=T&&T.rotation.clone();
     const put=(p,snap)=>{if(!T)return;const f=o.toolOff||[0,.1,.55];tmpA.set(p.x+f[0],p.y+f[1],p.z+f[2]);if(snap)g.tw(T.position,{x:tmpA.x,y:tmpA.y,z:tmpA.z},.12,'out');else{for(const w of g.tweens)if(w.o===T.position)g.tweens.delete(w);T.position.copy(tmpA)}};
     const fin=()=>{if(over)return;over=true;stop();down=false;if(T&&!o.keepTool){g.tw(T.position,{x:home.x,y:home.y,z:home.z},.5);g.tw(T.rotation,{x:hr.x,y:hr.y,z:hr.z},.5)}o.off&&o.off();end();res()};
-    const more=(d,q,m,h,da)=>{if(m>.004||d>0)mv=g.t;done=Math.min(need,done+d);o.on&&o.on(q,done/need,m,h,da||0);if(done>=need-1e-6)fin()};
+    const more=(d,q,m,h,da)=>{if(m>.004||d>0)mv=g.t;
+      /* o.each: 여러 개를 하나씩. 손이 닿은 그것만 나아가고, 다 되면 멈춰서 다음 것을 만질 때까지 기다림 */
+      if(EA){const ob=h&&h.o;if(!ob||!list.includes(ob))return;const v=Math.min(need,(pr.get(ob)||0)+d);pr.set(ob,v);o.on&&o.on(q,v/need,m,h,0);if(v>=need-1e-6){list.splice(list.indexOf(ob),1);bank=burst=0;lastP=lastH=null;EA(ob);if(!list.length)fin()}return}
+      done=Math.min(need,done+d);o.on&&o.on(q,done/need,m,h,da||0);if(done>=need-1e-6)fin()};
     const ctr=()=>center(list[0]).clone(),RS=o.radius||1.1,turn=(a,b)=>{const c=ctr(),u=Math.atan2(b.z-c.z,b.x-c.x)-Math.atan2(a.z-c.z,a.x-c.x);return Math.atan2(Math.sin(u),Math.cos(u))};
-    const at=p=>{const h=under(list,p.x,p.y,o.stir?260:150);if(o.stir){if(!h&&!down)return null;const c=ctr(),q=onPlane(p.x,p.y,c.clone());if(!q)return null;q.y=c.y;if(q.distanceTo(c)>RS)q.sub(c).setLength(RS).add(c);return{q,h}}if(!h)return null;let q=h.p;if(h.near){q=onPlane(p.x,p.y,center(h.o).clone());if(!q)return null;const c=center(h.o).clone(),r=o.radius||1.1;if(q.distanceTo(c)>r)q=c.add(q.sub(c).setLength(r))}return{q,h}};
-    const step=p=>{const a=at(p);if(!a)return;const d=lastP?lastP.distanceTo(a.q):0,da=o.stir&&lastP&&d?turn(lastP,a.q):0;lastP=a.q.clone();lastH=a.h;put(a.q,!d);bank=Math.min(need*.22,bank+Math.min(d,.9));more(0,a.q,d,a.h,da)};
-    let burst=0;const stop=g.every(dt=>{if(over)return;if(lp&&mv&&g.t-mv<.16)lp.on();if(burst>0&&lastP){const x=Math.min(burst,need*dt/TM);burst-=x;if(o.stir){const c=ctr(),w=Math.atan2(lastP.z-c.z,lastP.x-c.x)+x/need*18,r=Math.max(RS*.6,Math.hypot(lastP.x-c.x,lastP.z-c.z));lastP=new V3(c.x+Math.cos(w)*r,c.y,c.z+Math.sin(w)*r);put(lastP);more(x,lastP,x,lastH,x/need*18)}else more(x,lastP,x,lastH)}else if(bank>0&&lastP){const x=Math.min(bank,need*dt/TM);bank-=x;more(x,lastP,0,lastH)}else if(down&&lastP&&!o.stir)more(need*dt*.14,lastP,0,lastH)});
-    begin({type:'rub',line:o.line,pts:()=>T?[...list,T]:list,hintAt:()=>o.hint||list[0],down:p=>{const h=under(T?[...list,T]:list,p.x,p.y,150);if(!h)return false;down=true;lastP=null;o.press&&o.press();if(h.o===T){lastP=center(list[0]).clone();put(lastP,true)}else step(p);return true},
-      move:p=>{if(down)step(p)},up:p=>{if(down&&!over&&p.moved<24)burst=Math.min(need*.7,burst+need*.35);down=false;o.off&&o.off()},missed:(p,n)=>{if(n>=3){lastP=center(list[0]).clone();put(lastP,true);burst+=need*.35}}})});
-  /* 쓱싹: 아이가 손을 한 번 그을 때마다(또는 콕 할 때마다) 딱 한 번씩. n번 하면 끝. 저절로는 절대 나아가지 않습니다. o.on(i,n) 이 끝나야 다음 번이 됩니다 */
+    const at=p=>{const h=under(list,p.x,p.y,o.stir?260:EA&&!fresh?44:150);if(o.stir){if(!h&&!down)return null;const c=ctr(),q=onPlane(p.x,p.y,c.clone());if(!q)return null;q.y=c.y;if(q.distanceTo(c)>RS)q.sub(c).setLength(RS).add(c);return{q,h}}if(!h)return null;let q=h.p;if(h.near){q=onPlane(p.x,p.y,center(h.o).clone());if(!q)return null;const c=center(h.o).clone(),r=o.radius||1.1;if(q.distanceTo(c)>r)q=c.add(q.sub(c).setLength(r))}return{q,h}};
+    const step=p=>{const a=at(p);if(!a){if(EA)lastP=null;return}if(EA&&lastH&&lastH.o!==a.h.o){lastP=null;bank=0}const d=lastP?lastP.distanceTo(a.q):0,da=o.stir&&lastP&&d?turn(lastP,a.q):0;lastP=a.q.clone();lastH=a.h;put(a.q,!d);bank=Math.min(need*(EA?.2:.12),bank+Math.min(d,.9));more(0,a.q,d,a.h,da)};
+    let burst=0,fresh=false;const stop=g.every(dt=>{if(over)return;if(lp&&mv&&g.t-mv<.16)lp.on();if(burst>0&&lastP){const x=Math.min(burst,need*dt/TM);burst-=x;if(o.stir){const c=ctr(),w=Math.atan2(lastP.z-c.z,lastP.x-c.x)+x/need*18,r=Math.max(RS*.6,Math.hypot(lastP.x-c.x,lastP.z-c.z));lastP=new V3(c.x+Math.cos(w)*r,c.y,c.z+Math.sin(w)*r);put(lastP);more(x,lastP,x,lastH,x/need*18)}else more(x,lastP,x,lastH)}else if(bank>0&&lastP){const x=Math.min(bank,need*dt/TM);bank-=x;more(x,lastP,0,lastH)}else if(down&&lastP&&!o.stir)more(need*dt*.14,lastP,0,lastH)});
+    begin({type:'rub',line:o.line,pts:()=>T?[...list,T]:list,hintAt:()=>o.hint||list[0],down:p=>{const h=under(T?[...list,T]:list,p.x,p.y,150);if(!h)return false;down=true;lastP=null;o.press&&o.press();if(h.o===T){lastP=center(list[0]).clone();put(lastP,true)}else{fresh=true;step(p);fresh=false}return true},
+      move:p=>{if(down)step(p)},up:p=>{if(down&&!over&&p.moved<24)burst=Math.max(burst,need*(EA?.5:.35));down=false;o.off&&o.off()},missed:(p,n)=>{if(n>=3){lastP=center(list[0]).clone();lastH={o:list[0],p:lastP};put(lastP,true);burst=Math.max(burst,need*(EA?.5:.35))}}})});
+  /* 쓱싹: 아이가 손을 한 번 그을 때마다(또는 콕 할 때마다) 딱 한 번씩. 길게 한 번 그어도 한 번. n번 하면 끝. 저절로는 절대 나아가지 않습니다. o.on(i,n) 이 끝나야 다음 번이 됩니다 */
   g.strokes=(obj,n,o={})=>new Promise(res=>{const list=Array.isArray(obj)?obj:[obj];let i=0,q=0,busy=false,over=false,down=false,acc=0,lx=0,ly=0;
-    const run=async()=>{if(busy||over||!q)return;busy=true;q--;await o.on(i++,n);busy=false;if(over)return;if(i>=n){over=true;end();res()}else run()},add=()=>{if(i+q<n&&q<1){q++;run()}};
+    const run=async()=>{if(busy||over||!q)return;busy=true;q--;await o.on(i++,n);busy=false;acc=0;if(over)return;if(i>=n){over=true;end();res()}else run()},add=()=>{if(i+q<n&&q<1){q++;run()}};
     begin({type:'rub',strokes:n,line:o.line,quiet:o.quiet,pts:()=>list,hintAt:()=>o.hint||list[0],down:p=>{if(!under(list,p.x,p.y,o.near||260))return false;down=true;acc=0;lx=p.x;ly=p.y;add();return true},
-      move:p=>{if(!down)return;acc+=Math.hypot(p.x-lx,p.y-ly);lx=p.x;ly=p.y;if(acc>(o.px||90)&&q<1){acc=0;add()}},up:()=>{down=false},missed:(p,m)=>{if(m>=3)add()}})});
+      move:p=>{if(!down)return;acc+=Math.hypot(p.x-lx,p.y-ly);lx=p.x;ly=p.y;if(!busy&&acc>(o.px||90)){acc=0;add()}},up:()=>{down=false},missed:(p,m)=>{if(m>=3)add()}})});
   /* 끌어다 놓기: items → targets. match(item,target) optional. Returns {item,target}. Being near is enough; let go elsewhere → it floats back.
      One tap on the item carries it over by itself. Let go too early → it waits right there, nearer to the goal */
   g.drag=(items,targets,o={})=>new Promise(res=>{const its=Array.isArray(items)?items:[items],tg=Array.isArray(targets)?targets:[targets],okFor=(i,t)=>!o.match||o.match(i,t);
@@ -313,7 +318,7 @@ function frame(now){
   const s=g.sway;fitStep(g,dt);const c=g.camPos,l=g.camLook,k=g.fit;g.cam.position.set(l.x+(c.x-l.x)*k+Math.sin(g.t*.23)*.18*s,l.y+(c.y-l.y)*k+Math.sin(g.t*.31)*.07*s,l.z+(c.z-l.z)*k);g.cam.lookAt(g.camLook);
   if(M.__t3NoDraw||window.__t3NoDraw){g.scene.updateMatrixWorld();g.cam.updateMatrixWorld()}else R.render(g.scene,g.cam);
   /* a slow tablet gets fewer pixels, not fewer frames */
-  if(real>.034)slow++;else slow=Math.max(0,slow-2);if(slow>45&&ratio>.8&&!M.__t3Ratio){ratio=Math.max(.8,ratio*.82);R.setPixelRatio(ratio);size();slow=0}
+  if(real>.034)slow++;else slow=Math.max(0,slow-2);if(slow>45&&ratio>.8&&!M.__t3Ratio){ratio=Math.max(.8,ratio*.82);R.setPixelRatio(ratio);size();slow=0;if(!M.__t3NoDraw&&!window.__t3NoDraw)R.render(g.scene,g.cam)/* 크기를 바꾸면 화면이 비므로 바로 다시 그림 */}
 }
 function open(el,look){
   init();close();host=el;el.appendChild(canvas);G=newStage(look);size();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);return G;
@@ -361,7 +366,8 @@ function game(id,def){
           await new Promise(res=>{stopAfter=M.Progress.after(id,r,{starsEl,host:sec,thing:null,then:res})});
           if(r.up){snd.sparkle();await g.tell('우와! 새로운 것이 생겼어!','Wow! Something new!',1.6)}
           await g.wait(.8);
-          if(def.next&&!M.__t3Level){const to=await def.next(g,lv);if(!g.alive)return;if(to&&GAMES[to]){veil.classList.remove('off');await g.wait(.5);if(g.alive)M.go(to);return}}   // 이어지는 놀이로 (시장 → 냉장고 요리 …)
+          /* 한 판이 끝나면 저절로 또 시작하지 않습니다. 이어서 할지 다른 놀이로 갈지 아이가 고르고, 안 고르면 마을로 */
+          if(!M.__t3Level&&(def.next||M.PT)){const to=await(def.next?def.next(g,lv):M.PT.after(g,id,def.story));if(!g.alive)return;if(to==='home'||to&&GAMES[to]){veil.classList.remove('off');await g.wait(.5);if(g.alive)M.go(to);return}}
           veil.classList.remove('off');await g.wait(.6);
           /* a fresh stage for the next round */
           if(!g.alive)return;M.games[id].exit();M.games[id].enter();return;
@@ -377,5 +383,5 @@ M.T3={TU,on,under,center:o=>center(o).clone(),supported,open,close,game,games:GA
   get G(){return G},get canvas(){return canvas},
   /* what the hand should do right now, in page pixels (used by the automatic player in tests/) */
   probe(){if(!G)return null;const s=G.step,r=canvas.getBoundingClientRect(),f=o=>{if(!o)return null;const c=G.screen(center(o));return[c[0]+r.left,c[1]+r.top]};
-    return{id:G.id,level:G.level,round:G.round,finished:G.finished||0,type:s&&!(G.t-s.t0<.35)?(s.drag?'drag':s.type):null,at:s?f(s.hintAt()):null,to:s&&s.goalAt?f(s.goalAt()):null,t:G.t,calls:R.info.render.calls,tris:R.info.render.triangles}}};
+    return{id:G.id,level:G.level,round:G.round,finished:G.finished||0,type:s&&!(G.t-s.t0<.35)?(s.drag?'drag':s.type):null,at:s?f(s.hintAt()):null,to:s&&s.goalAt?f(s.goalAt()):null,t:G.t,t0:s?s.t0:null,calls:R.info.render.calls,tris:R.info.render.triangles}}};
 })();

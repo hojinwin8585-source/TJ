@@ -151,24 +151,12 @@ const list=[];          // attached characters
 const LOG=[];           // big moments: {who,name,t0,t1}
 let uid=0,hidden=document.hidden;
 
-/* ---------------- short voice sounds (WebAudio): 키득 · 아~ · 히히 · 우와 · 에취 ---------------- */
-/* a soft voice-like tone: a buzzy source through two vowel filters (formants) */
-function vowel(a,t,dur,f0,f1,F,vol){
-  const o=a.createOscillator(),g=a.createGain(),out=a.createGain();o.type='sawtooth';
-  o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f1,t+dur);
-  F.forEach(([fq,q,v,fq2])=>{const b=a.createBiquadFilter();b.type='bandpass';b.frequency.setValueAtTime(fq,t);if(fq2)b.frequency.linearRampToValueAtTime(fq2,t+dur);b.Q.value=q;const gg=a.createGain();gg.gain.value=v;o.connect(b);b.connect(gg);gg.connect(g)});
-  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+Math.min(.05,dur*.3));g.gain.setValueAtTime(vol,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  g.connect(out);out.connect(a.destination);o.start(t);o.stop(t+dur+.05);
-}
-const I=[[300,6,1],[2300,10,.7]],A=[[800,5,1],[1200,7,.6]];   // vowel formants: 'i', 'a'
+/* ---------------- short sounds (WebAudio): 키득 · 아~ · 히히 · 우와 · 에취 ---------------- */
 function sound(name){
   const a=M.actx&&M.actx();if(!a||!M.S||!M.S.sound)return false;const t=a.currentTime+.01,v=.09;
-  if(name==='giggle')[0,1,2].forEach(k=>vowel(a,t+k*.13,.09,560+k*40,600+k*40,I,v));
-  else if(name==='hehe')[0,1].forEach(k=>vowel(a,t+k*.2,.14,470,430,I,v));
-  else if(name==='aah')vowel(a,t,.8,330,280,A,v*.9);
-  else if(name==='wow')vowel(a,t,.65,290,400,[[330,6,1,800],[800,8,.5,1200]],v);
-  else if(name==='achoo'){vowel(a,t,.16,420,520,A,v*.8);vowel(a,t+.2,.22,600,380,[[2600,2,1],[4200,3,.6]],v*.6)}
-  else return false;
+  /* 사람 목소리를 흉내 내면 어색해서 맑은 실로폰 소리로 냅니다 */
+  const N={giggle:[784,988,1175],hehe:[659,784],aah:[587,784],wow:[523,659,784],achoo:[988,523]}[name];if(!N)return false;
+  N.forEach((f,k)=>{const o=a.createOscillator(),g=a.createGain(),s=t+k*.09;o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.linearRampToValueAtTime(v,s+.008);g.gain.exponentialRampToValueAtTime(.0001,s+.3);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+.34)});
   return true;
 }
 

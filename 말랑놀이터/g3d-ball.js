@@ -210,5 +210,5 @@ T.game('ball3d',{name:'별빛 무도회 이야기',en:'The star ball story',max:
   build(g){B.base(g);g.view([0,4.6,16.4],[0,3.2,0],0)},
   async play(g,lv){const ch=clamp(lv|0||1,1,STORY.length);g.chapter=ch;await STORY[ch-1](g)}
 });
-M.S7={princess,bird,baby,pony,carriage,snowman,lamp};
+M.BALL={princess,bird,baby,pony,carriage,snowman,lamp};
 })();
