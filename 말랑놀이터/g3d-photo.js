@@ -54,7 +54,7 @@ T.game('photo3d',{name:'사진 낱말카드',en:'Photo word cards',max:5,look:{s
     if(!P.index.length){toto.mood('wow');await g.tell('사진을 못 가져왔어. 조금 있다가 다시 해 보자!','No photos yet. Let us try again later!',2.6);return}
     const st=Object.assign({page:0,at:{}},M.store.get(KEY,null)||{}),PG=Math.ceil(P.index.length/3);
     /* 주제 고르기: 대표 사진 셋과 다음 화살표 */
-    const go=arrow(g,[4.05,1.25,1.9]);go.visible=false;toto.wave(2);let th=null,doors=[];
+    const go=arrow(g,[3.85,1.4,1.5]);go.visible=false;toto.wave(2);let th=null,doors=[];
     for(let first=true;!th;first=false){const l=P.index.slice(st.page*3,st.page*3+3);doors=await Promise.all(l.map(([k,ko,en])=>card({p:P.covers[k],a:4/3},2.85,2.15,['#FFFDF7','#FFFDF7','#FFFDF7'][0],ko)));
       doors.forEach((o,i)=>{o.th=l[i];o.position.set((i-(l.length-1)/2)*3.4,4.5,.6);o.rotation.z=(i-1)*-.03;g.scene.add(o);g.pop(o,1,.35+i*.08)});if(!go.visible)g.pop(go);snd.whoosh();
       const h=await g.tap([...doors,go],{near:170,hint:doors[(Math.random()*doors.length)|0],quiet:!first,line:['무슨 사진을 볼까?','What shall we look at?']});
