@@ -104,7 +104,7 @@ T.game('hair3d',{name:'동물 미용실',en:'Pet hair salon',max:5,look:{sky:['#
 const POL=[['#F07FA0','분홍','Pink'],['#E5605A','빨강','Red'],['#F6B63F','노랑','Yellow'],['#6FB7E3','파랑','Blue'],['#8DC77F','초록','Green'],['#B08AE0','보라','Purple'],['#F8953F','주황','Orange'],['#4A5FB5','남색','Indigo'],['#A5E3CB','민트','Mint'],['#A6DAF5','하늘색','Sky blue']];
 const shuf=a=>a.slice().sort(()=>Math.random()-.5),GL=C.GLIT.filter(f=>/^g#/.test(f[0]));
 /* six to choose from: three plain, two sparkling, and the rainbow */
-const six=l=>shuf([...shuf(l).slice(0,3),...shuf(GL).slice(0,2),['RAIN','무지개','Rainbow']]);const sixPos=i=>[-4+i*1.6,0,i%5?.35:0];
+const six=l=>shuf([...shuf(l).slice(0,3),...shuf(GL).slice(0,2),['RAIN','무지개','Rainbow']]);const sixPos=i=>[-3.55+i*1.42,0,i%5?.35:0];
 const FUR={bear:['#C98F5E','#EBCBA4'],cat:['#F6B25C','#FFEBD0'],dog:['#F7E9D6','#FFDCC4'],bunny:['#FFFDFA','#FFC9D2']};
 T.game('nail3d',{name:'네일숍',en:'Nail shop',max:5,look:{sky:['#F3DDF0','#FFF6EE']},
   build(g){

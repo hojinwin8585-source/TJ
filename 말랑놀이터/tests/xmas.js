@@ -166,7 +166,7 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
     return{nov:a,dec:b,again:c,jan:d,nextYear:e,set:M.S.bgmSet||'',bgm:M.S.bgm}});
   ok('권하기: 12-01~01-05 에만, 한 철에 한 번, 스스로 바꾸지 않음',!sug.nov&&sug.dec&&!sug.again&&!sug.jan&&sug.nextYear&&sug.set!=='christmas',JSON.stringify(sug));
   await p.evaluate(()=>{localStorage.removeItem('mallang_xmas_suggested');document.getElementById('settings').hidden=false});await W(150);
-  await p.evaluate(()=>window.ML.xmasSuggest('2026-12-10T10:00:00'));await W(100);
+  await p.evaluate(()=>{localStorage.removeItem('mallang_xmas_suggested');window.ML.xmasSuggest('2026-12-10T10:00:00')});await W(100);   // in December opening the settings already asked once by itself
   if(SHOT)await p.screenshot({path:path.join(SHOT,'settings_suggest.png')});
   await p.click('#xmasSuggest button[data-v="yes"]').catch(()=>{});
   const yes=await p.evaluate(()=>({set:window.ML.S.bgmSet,hidden:document.getElementById('xmasSuggest').hidden}));
