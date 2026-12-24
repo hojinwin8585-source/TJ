@@ -30,7 +30,7 @@ function loop(k,o={}){if(Array.isArray(k))k=pick(k);const v=o.v==null?.5:o.v;let
 /* ---------- 안내말 → 소리. t 콕, d 끌어다 놓기, h 꾹, r 쓱쓱 (앞에 있는 것이 먼저) ---------- */
 const POP=['pop1','pop2','pop3'];
 const RULE=[
-  [/조각을/,{t:'cardflip'}],[/꼬르륵/,{t:'hihi'}],[/무슨|어떤|어느|골라|어디로|제일 좋은/,{t:'choose'}],[/창문/,{t:'open'}],[/톡톡 닦자/,{r:'fabric'}],[/물을 뿌려/,{r:'shower',h:'shower'}],[/멈춰/,{t:'honk'}],
+  [/하나 더! 이쪽/,{d:'plop'}],[/훌러덩/,{t:'swoosh'}],[/맛을 볼까/,{d:'gulp'}],[/접시에.*담아/,{d:'pan'}],[/돌돌 굴리/,{r:'sizzle'}],[/보글보글 삶/,{r:'boil',h:'boil'}],[/뒤집개로 볶/,{r:'sizzle'}],[/조각을/,{t:'cardflip'}],[/꼬르륵/,{t:'hihi'}],[/무슨|어떤|어느|골라|어디로|제일 좋은/,{t:'choose'}],[/창문/,{t:'open'}],[/톡톡 닦자/,{r:'fabric'}],[/물을 뿌려/,{r:'shower',h:'shower'}],[/멈춰/,{t:'honk'}],
   [/끄자!$/,{t:'snap'}],[/침대로 데려/,{d:'fabric'}],[/파랑새|구름/,{t:'twinkle',h:'magic'}],[/길을 따라/,{r:'step'}],[/부풀/,{h:'grow',t:'grow',r:'grow'}],
   [/치카|이를 닦/,{r:'teeth',t:'bubbles',d:'bubbles'}],
   [/썰/,{t:'slice',r:'chop1',h:'chop1'}],

@@ -6,6 +6,8 @@ const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=3d';
 const ALL=['pasta3d','safari3d','photo3d','gem3d','uni3d','ride3d','pair3d','claw3d','market3d','cook3d','ball3d','pizza3d','bath3d','princess3d','fire3d','count3d','shapes3d','words3d','band3d','mermaid3d','dress3d','ice3d','hair3d','nail3d','cake3d','burger3d','tidy3d','day3d','doctor3d','maze3d','farm3d','paint3d','dance3d','xmas3d','face3d'];
 const games=(process.argv[2]&&process.argv[2]!=='all')?process.argv[2].split(','):ALL,modes=(process.argv[3]||'normal,tap,rub,thumb').split(',');
 const MAX=[0,11,13,14,15,16,16,16];   // 터치상담 1번 표 + 여유 2
+/* 요리와 네일은 부모 의견에 따라 썰기·젓기·올리기를 아이가 직접 하므로 더 많습니다 */
+const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|princess3d|dress3d)$/;
 (async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   const jobs=[];for(const m of modes)for(const g of games)for(const l of (g==='mermaid3d'?[1,2,3,4,5,6,7]:g==='ball3d'?[1,2,3,4,5,6]:m==='normal'?[1,2,3,4,5]:[1,3,5]))jobs.push([g,l,m]);
@@ -19,18 +21,18 @@ const MAX=[0,11,13,14,15,16,16,16];   // 터치상담 1번 표 + 여유 2
     const T=(type,pts)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:pts});
     if(extra.length){await p.waitForTimeout(500);await T('touchStart',extra)}
     const t0=Date.now();let n=0,done=false,last=null;const log=[];
-    while(Date.now()-t0<45000){
+    while(Date.now()-t0<75000){
       await p.waitForTimeout(80);const s=await p.evaluate(()=>{const q=ML.T3.probe();return Object.assign({cur:ML.current()},q,{finished:ML.__t3Done||0})});
       if(s.cur!==id){errs.push('놀이에서 나감: '+s.cur);break}if(s.finished){done=true;break}if(!s.type||!s.at)continue;
       const [x,y]=s.at;n++;log.push(s.type);const f=(a,b)=>{last={x:Math.round(a),y:Math.round(b),id:1};return[...extra,last]};
       await T('touchStart',f(x,y));
-      if(mode==='rub'||(mode!=='tap'&&s.type==='rub')){for(let i=1;i<=14;i++){await T('touchMove',f(x+Math.sin(i*1.7)*80,y+Math.cos(i*1.2)*60));await p.waitForTimeout(12)}
+      if(mode==='rub'||(mode!=='tap'&&s.type==='rub')){/* 쓱쓱은 아이처럼 다 될 때까지(많아야 3초쯤) 문지릅니다 */const long=s.type==='rub'?110:14;for(let i=1;i<=long;i++){await T('touchMove',f(x+Math.sin(i*1.7)*80,y+Math.cos(i*1.2)*60));await p.waitForTimeout(12);if(i%6===0&&s.type==='rub'&&await p.evaluate(t=>{const q=ML.T3.probe();return !q||q.t0!==t},s.t0))break}
         if(s.type==='drag'&&s.to)await T('touchMove',f(s.to[0],s.to[1]))}
       else if(mode!=='tap'&&s.type==='drag'&&s.to){for(let i=1;i<=4;i++){await T('touchMove',f(x+(s.to[0]-x)*i/4,y+(s.to[1]-y)*i/4));await p.waitForTimeout(12)}}
       else if(mode!=='tap'&&s.type==='hold')await p.waitForTimeout(420);
       await T('touchEnd',extra.length?[last]:[]);await p.waitForTimeout(s.type==='rub'||s.type==='hold'?150:40);
     }
-    const lim=mode==='normal'?MAX[lv]:99,over=n>lim;if(!done||errs.length||over){bad++;console.log('X',id,lv+'단계',mode,done?'끝':'못 끝냄','터치',n,over?'(한도 '+lim+' 넘음)':'',[...new Set(errs)].slice(0,3).join(' | '),done?'':log.slice(-5).join(','))}
+    const lim=mode==='normal'?MAX[lv]+(COOK.test(id)?7:0):99,over=n>lim;if(!done||errs.length||over){bad++;console.log('X',id,lv+'단계',mode,done?'끝':'못 끝냄','터치',n,over?'(한도 '+lim+' 넘음)':'',[...new Set(errs)].slice(0,3).join(' | '),done?'':log.slice(-5).join(','))}
     else{ok++;console.log('O',id,lv+'단계',mode,'터치',n,((Date.now()-t0)/1000).toFixed(0)+'초')}
     await cx.close();
   }

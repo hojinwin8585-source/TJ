@@ -159,7 +159,9 @@ function newStage(look={}){
   g.screen=o=>{const v=g.world(o,tmpA).project(cam),r=canvas.getBoundingClientRect();return[(v.x+1)/2*r.width,(1-v.y)/2*r.height]};
   g.say=(ko,en,q)=>M.say(ko,en||'',q);
   /* say and leave time to hear it */
-  g.tell=(ko,en,min)=>{M.say(ko,en||'');return g.wait(min==null?Math.min(3.2,.7+ko.length*.09):min)};
+  const talking=()=>{try{return M.S.sound&&window.ML_VOICE&&ML_VOICE.speaking()}catch(e){return false}};g.talking=talking;
+  /* 아이가 듣고 볼 틈: 글자 수만큼은 꼭 기다리고, 아직 말하는 중이면 조금 더(많아야 1.6초) */
+  g.tell=(ko,en,min)=>{M.say(ko,en||'');return g.wait(Math.max(min||0,Math.min(3.4,.9+ko.length*.11))).then(async()=>{for(let i=0;i<8&&talking();i++)await g.wait(.2)})};
   addFX(g);addHands(g);if(M.SFX)M.SFX.stage(g);
   return g;
 }
@@ -239,7 +241,7 @@ function addHands(g){
   const begin=(s)=>{g.step=s;s.t0=g.t;g.miss=Math.max(0,Math.floor((g.miss||0)-1));const L=s.line;
     const at=()=>{const a=s.hintAt();if(!a)return[-200,-200];const c=g.screen(center(a));return c};
     g.hand.start({type:s.type==='tap'?'tap':s.type==='hold'?'hold':s.type==='rub'?'scrub':'tap',at,ko:L&&L[0],en:L&&L[1],after:2600});
-    if(L&&!s.quiet)M.say(L[0],L[1]||'')};
+    if(L&&!s.quiet)M.say(L[0],L[1]||'',g.talking())};   // 앞말이 아직 나오는 중이면 끊지 않고 이어서
   const end=()=>{g.step=null;g.hand.stop();glow(null)};
   /* a calm bob on what to touch (one thing at a time) */
   let gl=null;const glow=o=>{if(gl&&gl!==o)gl.userData.glowY=0;gl=o};
@@ -249,21 +251,28 @@ function addHands(g){
   /* 콕: returns the touched object. o.keep: list to choose from; wrong touches just wobble */
   g.tap=(objs,o={})=>new Promise(res=>{const list=Array.isArray(objs)?objs:[objs];const done=(h)=>{end();M.SFX?M.SFX.act('t',o):snd.plop();res(h);return true};
     begin({type:'tap',line:o.line,quiet:o.quiet,pts:()=>list,hintAt:()=>o.hint||list.find(vis),down:p=>{const h=under(list,p.x,p.y,o.near);return h?done(h.o):false},missed:(p,n)=>{if(n>=3&&list.length===1)done(list[0])}})});
-  /* 꾹: sec seconds in all; every press also counts, so tapping three times works as well. Nothing is ever lost */
-  g.hold=(obj,sec,o={})=>new Promise(res=>{let k=0,want=0,down=false,over=false;const list=Array.isArray(obj)?obj:[obj];sec=Math.min(sec,1);const lp=M.SFX&&M.SFX.during('h',o);
-    const stop=g.every(dt=>{if(lp&&(down||k<want)&&!over)lp.on();if(down)want=Math.max(want,Math.min(1,k+dt/sec+.02));if(k>=want){return}k=Math.min(want,k+dt/sec);o.on&&o.on(k,dt);if(k>=1&&!over){over=true;stop();end();o.off&&o.off();res()}});
+  /* 꾹: 손은 1초 안에 떼도 되고, 보글보글·지글지글은 눈으로 볼 만큼(o.time초) 이어집니다. 세 번 콕 해도 됩니다 */
+  g.hold=(obj,sec,o={})=>new Promise(res=>{let k=0,want=0,down=false,over=false;const list=Array.isArray(obj)?obj:[obj];sec=Math.min(sec,1);const TM=Math.max(sec,o.time||2.3),lp=M.SFX&&M.SFX.during('h',o);
+    const stop=g.every(dt=>{if(lp&&(down||k<want)&&!over)lp.on();if(down)want=Math.min(1,want+dt/sec*.7);if(k>=want){return}k=Math.min(want,k+dt/TM);o.on&&o.on(k,dt);if(k>=1&&!over){over=true;stop();end();o.off&&o.off();res()}});
     const press=()=>{down=true;want=Math.min(1,Math.max(want,k)+.36);o.press&&!press.n++&&o.press();return true};press.n=0;
     begin({type:'hold',line:o.line,pts:()=>list,hintAt:()=>o.hint||list[0],down:p=>under(list,p.x,p.y,o.near)?press():false,move:p=>{if(p.moved>40){p.moved=0;if(down)want=Math.min(1,want+.1)}},up:()=>{if(down){down=false;o.off&&o.off()}},missed:(p,n)=>{if(n>=3)press()}})});
-  /* 쓱쓱: need = world length to rub. A tap gives 35%, just resting the finger also goes on. The tool follows the finger */
-  g.rub=(obj,need,o={})=>new Promise(res=>{let done=0,down=false,lastP=null,over=false;const list=Array.isArray(obj)?obj:[obj];const lp=M.SFX&&M.SFX.during('r',o);let mv=0;const T=o.tool,home=T&&T.position.clone(),hr=T&&T.rotation.clone();
+  /* 쓱쓱: 아이 손이 움직인 만큼만 나아갑니다. 아무리 빨라도 o.time초(기본 2.6)는 걸려서 바뀌는 모습이 보입니다.
+     콕 한 번 = 도구가 스스로 조금(35%). o.stir: 그릇 안에서 국자가 손을 따라 돌고, on 의 다섯째 값으로 돈 각도를 줌. 콕 = 한 바퀴 */
+  g.rub=(obj,need,o={})=>new Promise(res=>{let done=0,down=false,lastP=null,over=false,bank=0,lastH=null;const list=Array.isArray(obj)?obj:[obj],TM=o.time||2.6;const lp=M.SFX&&M.SFX.during('r',o);let mv=0;const T=o.tool,home=T&&T.position.clone(),hr=T&&T.rotation.clone();
     const put=(p,snap)=>{if(!T)return;const f=o.toolOff||[0,.1,.55];tmpA.set(p.x+f[0],p.y+f[1],p.z+f[2]);if(snap)g.tw(T.position,{x:tmpA.x,y:tmpA.y,z:tmpA.z},.12,'out');else{for(const w of g.tweens)if(w.o===T.position)g.tweens.delete(w);T.position.copy(tmpA)}};
     const fin=()=>{if(over)return;over=true;stop();down=false;if(T&&!o.keepTool){g.tw(T.position,{x:home.x,y:home.y,z:home.z},.5);g.tw(T.rotation,{x:hr.x,y:hr.y,z:hr.z},.5)}o.off&&o.off();end();res()};
-    const more=(d,q,m,h)=>{if(m>.004)mv=g.t;done=Math.min(need,done+d);o.on&&o.on(q,done/need,m,h);if(done>=need)fin()};
-    const at=p=>{const h=under(list,p.x,p.y,150);if(!h)return null;let q=h.p;if(h.near){q=onPlane(p.x,p.y,center(h.o).clone());if(!q)return null;const c=center(h.o).clone(),r=o.radius||1.1;if(q.distanceTo(c)>r)q=c.add(q.sub(c).setLength(r))}return{q,h}};
-    const step=p=>{const a=at(p);if(!a)return;const d=lastP?lastP.distanceTo(a.q):0;lastP=a.q.clone();put(a.q,!d);more(Math.min(d,.9),a.q,d,a.h)};
-    let burst=0;const stop=g.every(dt=>{if(over)return;if(lp&&mv&&g.t-mv<.16)lp.on();if(burst>0&&lastP){const x=Math.min(burst,need*dt*1.6);burst-=x;more(x,lastP,x)}if(down&&lastP&&!over)more(need*dt*.6,lastP,0)});
+    const more=(d,q,m,h,da)=>{if(m>.004||d>0)mv=g.t;done=Math.min(need,done+d);o.on&&o.on(q,done/need,m,h,da||0);if(done>=need-1e-6)fin()};
+    const ctr=()=>center(list[0]).clone(),RS=o.radius||1.1,turn=(a,b)=>{const c=ctr(),u=Math.atan2(b.z-c.z,b.x-c.x)-Math.atan2(a.z-c.z,a.x-c.x);return Math.atan2(Math.sin(u),Math.cos(u))};
+    const at=p=>{const h=under(list,p.x,p.y,o.stir?260:150);if(o.stir){if(!h&&!down)return null;const c=ctr(),q=onPlane(p.x,p.y,c.clone());if(!q)return null;q.y=c.y;if(q.distanceTo(c)>RS)q.sub(c).setLength(RS).add(c);return{q,h}}if(!h)return null;let q=h.p;if(h.near){q=onPlane(p.x,p.y,center(h.o).clone());if(!q)return null;const c=center(h.o).clone(),r=o.radius||1.1;if(q.distanceTo(c)>r)q=c.add(q.sub(c).setLength(r))}return{q,h}};
+    const step=p=>{const a=at(p);if(!a)return;const d=lastP?lastP.distanceTo(a.q):0,da=o.stir&&lastP&&d?turn(lastP,a.q):0;lastP=a.q.clone();lastH=a.h;put(a.q,!d);bank=Math.min(need*.22,bank+Math.min(d,.9));more(0,a.q,d,a.h,da)};
+    let burst=0;const stop=g.every(dt=>{if(over)return;if(lp&&mv&&g.t-mv<.16)lp.on();if(burst>0&&lastP){const x=Math.min(burst,need*dt/TM);burst-=x;if(o.stir){const c=ctr(),w=Math.atan2(lastP.z-c.z,lastP.x-c.x)+x/need*18,r=Math.max(RS*.6,Math.hypot(lastP.x-c.x,lastP.z-c.z));lastP=new V3(c.x+Math.cos(w)*r,c.y,c.z+Math.sin(w)*r);put(lastP);more(x,lastP,x,lastH,x/need*18)}else more(x,lastP,x,lastH)}else if(bank>0&&lastP){const x=Math.min(bank,need*dt/TM);bank-=x;more(x,lastP,0,lastH)}else if(down&&lastP&&!o.stir)more(need*dt*.14,lastP,0,lastH)});
     begin({type:'rub',line:o.line,pts:()=>T?[...list,T]:list,hintAt:()=>o.hint||list[0],down:p=>{const h=under(T?[...list,T]:list,p.x,p.y,150);if(!h)return false;down=true;lastP=null;o.press&&o.press();if(h.o===T){lastP=center(list[0]).clone();put(lastP,true)}else step(p);return true},
-      move:p=>{if(down)step(p)},up:p=>{if(down&&!over&&p.moved<24)burst+=need*.35;down=false;o.off&&o.off()},missed:(p,n)=>{if(n>=3){lastP=center(list[0]).clone();put(lastP,true);burst+=need*.35}}})});
+      move:p=>{if(down)step(p)},up:p=>{if(down&&!over&&p.moved<24)burst=Math.min(need*.7,burst+need*.35);down=false;o.off&&o.off()},missed:(p,n)=>{if(n>=3){lastP=center(list[0]).clone();put(lastP,true);burst+=need*.35}}})});
+  /* 쓱싹: 아이가 손을 한 번 그을 때마다(또는 콕 할 때마다) 딱 한 번씩. n번 하면 끝. 저절로는 절대 나아가지 않습니다. o.on(i,n) 이 끝나야 다음 번이 됩니다 */
+  g.strokes=(obj,n,o={})=>new Promise(res=>{const list=Array.isArray(obj)?obj:[obj];let i=0,q=0,busy=false,over=false,down=false,acc=0,lx=0,ly=0;
+    const run=async()=>{if(busy||over||!q)return;busy=true;q--;await o.on(i++,n);busy=false;if(over)return;if(i>=n){over=true;end();res()}else run()},add=()=>{if(i+q<n&&q<1){q++;run()}};
+    begin({type:'rub',strokes:n,line:o.line,quiet:o.quiet,pts:()=>list,hintAt:()=>o.hint||list[0],down:p=>{if(!under(list,p.x,p.y,o.near||260))return false;down=true;acc=0;lx=p.x;ly=p.y;add();return true},
+      move:p=>{if(!down)return;acc+=Math.hypot(p.x-lx,p.y-ly);lx=p.x;ly=p.y;if(acc>(o.px||90)&&q<1){acc=0;add()}},up:()=>{down=false},missed:(p,m)=>{if(m>=3)add()}})});
   /* 끌어다 놓기: items → targets. match(item,target) optional. Returns {item,target}. Being near is enough; let go elsewhere → it floats back.
      One tap on the item carries it over by itself. Let go too early → it waits right there, nearer to the goal */
   g.drag=(items,targets,o={})=>new Promise(res=>{const its=Array.isArray(items)?items:[items],tg=Array.isArray(targets)?targets:[targets],okFor=(i,t)=>!o.match||o.match(i,t);
