@@ -61,6 +61,7 @@ function clay(color,o={}){
     transparent:o.alpha!=null&&o.alpha<1,opacity:o.alpha==null?1:o.alpha,side:o.side||TH.FrontSide,emissive:o.glow||0,emissiveIntensity:o.glowI==null?1:o.glowI,map:o.map||null,depthWrite:!(o.alpha<.6)});
   rim(m,o.rim==null?.42:o.rim);if(key)MATS.set(key,m);return m;
 }
+const TU={value:0};   // one clock for all twinkling cloth
 const TEX=new Map();
 function tex(key,w,h,draw,rx=1,ry=1){
   const k=key+rx+','+ry;if(TEX.has(k))return TEX.get(k);
@@ -287,7 +288,7 @@ function fitStep(g,dt){const s=g.step;if(!s||!s.pts)return;let m=0;for(const o o
 function frame(now){
   raf=requestAnimationFrame(frame);if(!G||document.hidden)return;
   let dt=(now-last)/1000;last=now;if(dt<=0)return;const real=dt;dt=Math.min(dt,.25)*(M.__t3Speed||1);
-  const g=G;g.t+=dt;
+  const g=G;g.t+=dt;TU.value=g.t%600;
   for(const h of [...g.timers]){h.left-=dt;if(h.left<=0){g.timers.delete(h);h.f()}}
   for(const w of [...g.tweens]){w.t+=dt;if(w.t<0)continue;if(!w.from){w.from={};for(const k in w.to)w.from[k]=w.o[k]}
     const k=Math.min(1,w.t/w.d),e=w.e(k);for(const p in w.to)w.o[p]=w.from[p]===undefined?w.to[p]:lerp(w.from[p],w.to[p],e);if(k>=1){g.tweens.delete(w);w.r()}}
@@ -339,7 +340,7 @@ function game(id,def){
           const lv=M.__t3Level||M.Progress.get(id).level;g.level=lv;g.round++;
           await def.play(g,lv);if(!g.alive)return;
           const r=M.Progress.clear(id);if(def.story&&!M.__t3Level){M.Progress.set(id,lv%def.max+1);r.up=r.full=false}   // 이야기 놀이: 단계 = 다음 편
-          g.finished=(g.finished||0)+1;
+          g.finished=(g.finished||0)+1;M.__t3Done=(M.__t3Done||0)+1;
           await new Promise(res=>{stopAfter=M.Progress.after(id,r,{starsEl,host:sec,thing:null,then:res})});
           if(r.up){snd.sparkle();await g.tell('우와! 새로운 것이 생겼어!','Wow! Something new!',1.6)}
           await g.wait(.8);
@@ -354,7 +355,7 @@ function game(id,def){
   };
 }
 
-M.T3={on,under,center:o=>center(o).clone(),supported,open,close,game,games:GAMES,clay,tex,S,SHAPE,snd,E,V3,TH,mesh,geo,clamp,lerp,
+M.T3={TU,on,under,center:o=>center(o).clone(),supported,open,close,game,games:GAMES,clay,tex,S,SHAPE,snd,E,V3,TH,mesh,geo,clamp,lerp,
   get G(){return G},get canvas(){return canvas},
   /* what the hand should do right now, in page pixels (used by the automatic player in tests/) */
   probe(){if(!G)return null;const s=G.step,r=canvas.getBoundingClientRect(),f=o=>{if(!o)return null;const c=G.screen(center(o));return[c[0]+r.left,c[1]+r.top]};

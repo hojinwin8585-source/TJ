@@ -1,12 +1,12 @@
 /* 말랑 놀이터 3D 마을 (ML.W3D) — 태블릿 가로에서 홈 화면을 대신합니다.
-   길을 옆으로 밀면 건물 9개가 지나가고, 건물을 콕 하면 문이 열리며 그 놀이로 들어갑니다. 끝에는 예전 놀이로 가는 꼬마 기차가 서 있습니다.
+   길을 옆으로 밀면 건물 9개가 지나가고, 건물을 콕 하면 문이 열리며 그 놀이로 들어갑니다. 끝에 선 꼬마 기차의 다섯 칸은 다섯 동네(요리·꾸미기·배움·노래·토토네)로 갑니다.
    세로(휴대폰)이거나 3D를 못 쓰는 기기에서는 예전 홈이 그대로 나옵니다. 장면 대본: 설계/3D/놀이작가.md 1번 */
 (()=>{
 'use strict';
 const M=window.ML,T=M&&M.T3,C=M&&M.C3;if(!T||!C)return;
 const {S,SHAPE,clay,TH,V3,snd,lerp,clamp}=T,PI=Math.PI,rnd=(a,b)=>a+Math.random()*(b-a);
 const home=document.getElementById('home'),old={enter:M.games.home.enter,exit:M.games.home.exit};
-const GAP=7,FIRST=0;let mode=null,keepX=0,leaving=false,lastHi=0;
+const GAP=7,FIRST=0;let mode=null,keepX=0,mainX=0,leaving=false,lastHi=0;
 
 const css=`
 #home.w3on>*:not(.w3host):not(.home-top){display:none!important}
@@ -86,9 +86,44 @@ const WAGON=[{go:'zone-cook',c:'#F7B08A',say:['맛있는 놀이!','Yummy plays!'
  {go:'zone-music',c:'#B9D99B',say:['노래하자!',"Let's sing!"],it:g=>{const o=new TH.Group();['#EE7C77','#F6A04A','#FBD35E','#8DC77F','#6FB7E3'].forEach((c,i)=>S.box(.3,1.5-i*.18,.16,clay(c),[-.76+i*.38,1.05,0],{to:o,round:.06}));for(const y of[.7,1.4])S.box(2.1,.1,.1,clay('#C98A62'),[0,y,-.1],{to:o});return o}},
  {go:'zone-myroom',c:'#CDB6E6',say:['토토네 방!',"Toto's room!"],it:g=>{const o=C.THING.bed();o.scale.setScalar(1.05);o.position.y=.35;const w=new TH.Group();w.add(o);return w}}].filter(w=>document.getElementById(w.go));
 
+/* ============================== the four little towns the train goes to ============================== */
+const roof=(o,c,y=3)=>S.cookie('gable',s=>{s.moveTo(-2.7,0);s.lineTo(2.7,0);s.lineTo(0,1.9);s.closePath()},3,clay(c),[0,y,0],{to:o});
+/* most shops: a body, a door, two windows, a striped awning and one big thing on the roof */
+function shop(o,wall,dr,aw,h=3){body(o,4.6,h,wall);o.door=door(o,dr,[0,0,1.55]);pane(o,-1.6,1.65,1.55,.82);pane(o,1.6,1.65,1.55,.82);if(aw)for(let i=0;i<7;i++)S.caps(.34,.5,clay(i%2?'#FFFDF7':aw),[-2.04+i*.68,h-.12,1.72],{to:o,r:[.9,0,0],s:[1,1,.5]});S.box(4.9,.3,3.3,clay('#FFFBF3'),[0,h+.05,0],{to:o,round:.12});return S.group([0,h+.2,0],o)}
+const HOUSE2={
+ cook:[
+ {id:'ice3d',say:['아이스크림 가게!','Ice cream!'],pal:'cat',build(g,o){const r=shop(o,'#FBE6F0','#F59BB8','#F7B3C2');const k=M.S5.cone();k.scale.setScalar(2);k.position.set(0,2.5,0);r.add(k);['#FFF1CC','#F7B3C2','#A9DDC0'].forEach((c,i)=>{const s=M.S5.scoop(c);s.scale.setScalar(2-.35*i);s.position.set(0,2.6+i*1.15,0);r.add(s);if(i===1)C.face(s,.3,.62,1.1)});S.ball(.3,clay('#E5605A',{rough:.15}),[0,6.3,0],{to:r})}},
+ {id:'cake3d',say:['생일 케이크!','Birthday cake!'],pal:'bear',build(g,o){const r=shop(o,'#FFF1D6','#D98C78','#F3B36B');[[2.2,1.1,'#F9B9C8'],[1.6,1,'#FFFBF2'],[1,.9,'#F9B9C8']].forEach(([q,h,c],i)=>{const y=i*1.02;S.cyl(q,q,h,clay(c),[0,y+h/2,0],{to:r,s:[1,1,.8]});for(let j=0;j<14;j++){const a=j/14*PI*2;S.ball(.2,clay('#FFFDF7'),[Math.cos(a)*q,y+h,Math.sin(a)*q*.8],{to:r})}});C.face(r,.6,1.78,2);for(const x of[-.4,.4]){S.cyl(.09,.09,.8,clay(x<0?'#6FB7E3':'#8DC77F'),[x,3.4,0],{to:r});S.ball(1,clay('#FFC24D',{glow:'#FF9A2E',glowI:.8}),[x,3.98,0],{to:r,s:[.11,.2,.11]})}}},
+ {id:'burger3d',say:['햄버거 가게!','Burgers!'],pal:'dog',build(g,o){const r=shop(o,'#E8F2DC','#E5605A','#8DC77F');r.scale.setScalar(2);const put=(x,y)=>{x.position.y=y;r.add(x)};put(M.S6.bun(false),0);put(M.S6.LAY.lettuce[3](),.45);S.cyl(1.2,1.2,.36,clay('#8A5A42'),[0,.68,0],{to:r});put(M.S6.LAY.cheese[3](),.93);put(M.S6.LAY.tomato[3](),1.08);put(M.S6.bun(true),1.2)}}],
+ salon:[
+ {id:'dress3d',say:['드레스 공방!','Dress workshop!'],pal:'doll',build(g,o){const r=shop(o,'#E3F2EF','#8CC8EC','#A5E3CB');const d=M.P3.display('dress',M.P3.DRESS[17]);d.scale.setScalar(1.75);d.position.set(0,2.15,.1);r.add(d);[['#F58CB4',-1.9],['#57A8E8',1.9]].forEach(([c,x])=>{S.cyl(.5,.42,.7,clay('#FFFDF7'),[x,.35,.5],{to:r});S.cyl(.42,.42,.08,C.fab('g'+c),[x,.71,.5],{to:r});const q=S.group([x,0,0],r);C.face(q,.35,.98,1)})}},
+ {id:'hair3d',say:['동물 미용실!','Pet hair salon!'],pal:'dog',build(g,o){const r=shop(o,'#DDF0E4','#B79AE6','#CDB6EE');const h=S.group([0,1.6,0],r);S.ball(1.5,clay('#FFF3E4'),[0,-.2,0],{to:h});C.face(h,-.35,1.36,2.6);for(let i=0;i<15;i++){const a=i*2.4,y=.4+(i/15)*1.3,q=Math.sqrt(Math.max(.1,3-y*y));S.ball(.68,clay('#F7B3CB',{rough:1}),[Math.cos(a)*q*.95,y,Math.min(.75,Math.sin(a)*q*.9)],{to:h})}const b=M.P3.bow('g#F7C948');b.scale.setScalar(2.4);b.position.set(1,1.5,1.1);h.add(b)}},
+ {id:'nail3d',say:['네일숍!','Nail shop!'],pal:'bunny',build(g,o){const r=shop(o,'#F3E6F8','#F07FA0','#F59BB8');['#6FB7E3','RAIN','#F7C948'].forEach((c,i)=>{const b=M.S5.bottle(i===2?'g#F7C948':c,i===1?2.3:1.7)();b.position.set((i-1)*1.75,0,i===1?.1:.3);r.add(b)})}},
+ {id:'face3d',say:['예쁘게 꾸미자!','Beauty time!'],pal:'doll',build(g,o){const r=shop(o,'#FCE4EA','#D98BB0','#F9C6D0');S.cookie('mirh',s=>SHAPE.heart(s,2.5),.2,C.fab('g#F7C948'),[0,2.3,0],{to:r,s:.92});S.cookie('mirh2',s=>SHAPE.heart(s,2.2),.1,clay('#D5EDF5',{rough:.05,env:1.7}),[0,2.3,.18],{to:r,s:.92,cast:false});C.face(r,2.5,.32,3)}},
+ {id:'princess3d',say:['예쁜 옷!','Dress up!'],pal:'mermaid',same:1}],
+ school:[
+ {id:'maze3d',say:['숲속 길!','Forest walk!'],pal:'bunny',build(g,o){const b=clay('#B98A62');S.cyl(2,2.4,4.2,b,[0,2.1,0],{to:o});for(const s of[-1,1])S.ball(1,b,[2*s,.25,.7],{to:o,s:[.9,.4,.7]});o.door=door(o,'#E8766D',[0,0,2.2]);pane(o,-1.2,2.9,1.9,.6);C.face(o,3.3,2.12,2.4);[[0,5.4,0,2],[-1.7,4.7,.2,1.5],[1.7,4.7,.2,1.5],[0,6.7,-.2,1.3]].forEach(([x,y,z,q],i)=>S.ball(q,clay(i%2?'#A5D39A':'#8FC485'),[x,y,z],{to:o}))}},
+ {id:'farm3d',say:['동물 농장!','The farm!'],pal:'pig',build(g,o){S.box(4.8,3.2,3,clay('#E58078'),[0,1.6,0],{to:o,round:.15});o.door=door(o,'#FFF8EC',[0,0,1.55]);S.cookie('barn',s=>{s.moveTo(-2.5,0);s.lineTo(2.5,0);s.lineTo(1.7,1.5);s.lineTo(0,2.3);s.lineTo(-1.7,1.5);s.closePath()},3,clay('#C96159'),[0,3.15,0],{to:o,s:[1.1,1.1,1]});C.face(o,4.3,1.62,2.4);const c=C.THING.cow();c.position.set(3.2,0,.9);c.scale.setScalar(.75);o.add(c);S.cyl(.8,.8,1.2,clay('#F2CE74',{rough:1}),[-3,.8,.8],{to:o,r:[0,0,PI/2]})}},
+ {id:'paint3d',say:['색칠하자!',"Let's paint!"],pal:'bear',build(g,o){const r=shop(o,'#FFF6E4','#6FB7E3',null);S.cookie('palet',s=>{s.absellipse(0,0,2.6,1.75,0,PI*2)},.3,clay('#E3B889'),[0,1.8,0],{to:r});C.RAIN.forEach((c,i)=>{const a=PI*(1.08-i*.193);S.ball(1,clay(c[0],{rough:.2,env:1}),[Math.cos(a)*1.95,1.9+Math.sin(a)*1.12,.25],{to:r,s:[.38,.36,.16]})});C.face(r,1.35,.24,2.2);S.caps(.12,2.6,clay('#D9A06B'),[2.2,2.6,.4],{to:r,r:[0,0,-.7]});S.ball(1,C.fab('gR'),[1.1,1.65,.45],{to:r,s:[.26,.4,.22],r:[0,0,-.7]})}}],
+ music:[
+ {id:'dance3d',say:['춤추자!',"Let's dance!"],pal:'cat',build(g,o){S.box(5,4,3,clay('#D9B6E3'),[0,2,0],{to:o,round:.3});o.door=door(o,'#F6A04A',[0,0,1.55]);for(const s of[-1,1])for(let i=0;i<3;i++)S.caps(.3,3,clay(i%2?'#EE8CA4':'#F6A5B8'),[s*(1.25+i*.5),1.9,1.62],{to:o});for(let i=0;i<8;i++)S.ball(1,clay(i%2?'#EE8CA4':'#F6A5B8'),[-2.4+i*.69,3.8,1.6],{to:o,s:[.46,.5,.25]});S.cookie('star',s=>SHAPE.star(s),.25,C.fab('g#F7C948'),[0,5.3,.2],{to:o,s:1.5});C.face(o,5.25,.52,2.4)}},
+ {id:'band3d',same:1}],
+ myroom:[
+ {id:'xmas3d',say:['크리스마스!','Christmas!'],pal:'bear',build(g,o){body(o,4.4,2.6,'#C98A62');for(let i=0;i<4;i++)S.caps(.32,3.9,clay(i%2?'#D9A078':'#CF9468'),[0,.4+i*.62,1.32],{to:o,r:[0,0,PI/2]});o.door=door(o,'#E5605A',[0,0,1.75]);const t=S.group([0,2.6,0],o);[[2.6,1.9,.95,'#6DB187'],[2,1.7,2.1,'#7DBE94'],[1.3,1.5,3.1,'#8ECAA2']].forEach(([r,h,y,c],k)=>{S.cone(r,h,clay(c,{rough:.9}),[0,y,0],{to:t,s:[1,1,.8]});for(let i=0;i<9;i++){const a=i/9*PI*2+k*.3;S.ball(.2,C.fab('g'+C.RAIN[(i+k)%7][0]),[Math.cos(a)*r*.93,y-h/2+.1,Math.sin(a)*r*.76],{to:t})}});S.cookie('star',s=>SHAPE.star(s),.25,C.fab('g#F7C948'),[0,4.3,0],{to:t,s:.6});C.face(t,1,1.55,2)},extra(g,o,a){M.S7.santa(a)}},
+ {id:'tidy3d',say:['깨끗이 정리!','Clean up!'],pal:'bunny',build(g,o){const r=shop(o,'#E3EEF7','#F0A35E','#8CC8EC');S.box(3.6,1.7,2.2,clay('#F0A35E'),[0,.85,0],{to:r,round:.2});C.face(r,.85,1.14,3);const l=S.group([0,1.7,-1],r);S.box(3.8,.25,2.3,clay('#E58F4C'),[0,0,1.1],{to:l,round:.1});l.rotation.x=-1.1;[['ball',-.9],['car',.1],['star',1.05]].forEach(([k,x])=>{const t=M.S6.thing(k,1.3);t.position.set(x,2.1,.1);r.add(t)})}},
+ {id:'day3d',say:['잘 자, 잘 잤어?','Good night, good morning!'],pal:'cat',build(g,o){body(o,4.6,3,'#C9D7F2');o.door=door(o,'#7C80C4',[0,0,1.55]);pane(o,-1.6,1.7,1.55,.82,'#FFE9A8');pane(o,1.6,1.7,1.55,.82,'#FFE9A8');roof(o,'#6F7FC4');const m=C.THING.moon();m.scale.setScalar(1.25);m.position.set(-1.1,5.2,.4);o.add(m);const s=C.THING.sun();s.scale.setScalar(1.15);s.position.set(1.6,5,.2);o.add(s);for(const x of[-.9,.1,1])S.cookie('star',v=>SHAPE.star(v),.25,C.fab('g#F7C948'),[x,3.55,1.6],{to:o,s:.2})}},
+ {id:'doctor3d',say:['동물 병원!','Animal doctor!'],pal:'dog',build(g,o){const r=shop(o,'#EAF5F2','#8FD0C4',null);S.cookie('heart',s=>SHAPE.heart(s),.25,clay('#F48FA6'),[0,1.7,0],{to:r,s:[1.75,1.75,3]});S.box(.55,1.7,.2,clay('#FFFDF7'),[0,1.9,.62],{to:r,round:.08});S.box(1.7,.55,.2,clay('#FFFDF7'),[0,1.9,.62],{to:r,round:.08})}}]
+};
+Object.values(HOUSE2).forEach(l=>l.forEach((h,i)=>{if(h.same)l[i]=Object.assign({},HOUSE.find(q=>q.id===h.id),h.pal?{pal:'bunny',extra:null}:{})}));
+for(const k in HOUSE2)HOUSE2[k]=HOUSE2[k].filter(h=>T.games[h.id]);
+const book=()=>{const o=new TH.Group();for(const s of[-1,1]){S.box(1,1.2,.12,clay('#FFFDF7'),[.5*s,1,0],{to:o,round:.05,r:[-.35,-.3*s,0]});S.box(1.08,1.28,.1,clay('#6FB7E3'),[.52*s,.98,-.1],{to:o,round:.05,r:[-.35,-.3*s,0]})}S.cookie('heart',s=>SHAPE.heart(s),.25,clay('#F59BAA'),[.5,1.05,.1],{to:o,s:[.22,.22,.3],r:[-.35,-.3,0]});return o};
+const homey=()=>{const o=new TH.Group();S.box(1.5,1,1.1,clay('#FBE3C0'),[0,.75,0],{to:o,round:.1});S.cookie('minitri',s=>{s.moveTo(-.65,0);s.lineTo(.65,0);s.lineTo(0,1.05);s.closePath()},.9,clay('#EE8C82'),[0,1.25,-.05],{to:o,s:[1.55,1,1.4]});C.face(o,.78,.56,1.4);return o};
+
 /* ============================== the street ============================== */
+/* town = null: 큰 마을(집 9채와 기차). 아니면 기차가 데려간 동네: 집 2~4채와, 예전 책 놀이 칸 · 큰 마을로 돌아가는 칸 */
+let town=null;const houses=()=>town?HOUSE2[town]:HOUSE,wagons=()=>town?[{go:'home',c:'#F7B08A',say:['큰 마을로 가자!','Back to the big town!'],it:homey,back:1},{go:'zone-'+town,c:'#8CC8EC',say:['그림책 놀이!','Picture-book plays!'],it:book}]:WAGON;
 function build(g){
-  g.houses=[];g.spots=[];const END=(HOUSE.length-1)*GAP+6.2+WAGON.length*3.3+3.2;
+  const HOUSE=houses(),WAGON=wagons();g.houses=[];g.spots=[];const END=(HOUSE.length-1)*GAP+6.2+WAGON.length*3.3+3.2;
   C.ground(g,'#B4DB97').position.x=END/2;const road=S.box(END+60,.08,3.4,clay('#F3E0BE',{rough:1,rim:0}),[END/2,.02,4.3],{to:g.scene,cast:false,round:.03});for(let i=0;i<Math.ceil((END+24)/2.6);i++)S.box(1.2,.05,.16,clay('#FFFBF0',{rim:0}),[-11+i*2.6,.07,4.4],{to:g.scene,cast:false,round:.02});
   for(let i=0;i<9;i++)C.hill(g.scene,-14+i*11,-15-(i%2)*3,9+(i%3)*2,5+(i%3)*1.4,['#C5E5AC','#B7DDA0','#CDE8B8'][i%3]);
   const clouds=[];for(let i=0;i<8;i++){const c=C.cloud(1+(i%3)*.25);c.position.set(-7+i*9.6,7.7+(i%2)*.8,-8);g.scene.add(c);clouds.push(c);cycle(g,c,[()=>{snd.squish();g.squash(c,.2)},()=>{snd.water();g.puff('drop',c,{n:6,spread:.8,grav:6,size:.16,v:[0,-1,0],life:1.4});g.squash(c)},()=>{const e=[-1,1].map(s=>S.ball(.3,clay('#FFFFFF'),[.28*s,.8,0],{to:c,s:[.5,1.3,.5]}));snd.giggle();g.wait(2.2).then(()=>e.forEach(q=>c.remove(q)))}]);const x0=c.position.x;g.upd.add((dt,t)=>{c.position.x=x0+Math.sin(t*.1+i)*1.2})}
@@ -121,7 +156,7 @@ const sway=(g,t)=>g.tw(t.rotation,{z:.12},.18).then(()=>g.tw(t.rotation,{z:-.1},
 function cycle(g,o,fs){let n=0;g.react(o,()=>{fs[n%fs.length]();n++});return o}
 /* the outfit the child chose last; dress and hair are always there, also when nothing (or nonsense) was saved */
 function dressUp(d){M.P3.sockets(d);let w=M.store.get('mallang_3d_princess',null);w=Object.assign({dress:[0,0],hair:[0,0],shoes:[0,0]},w&&typeof w==='object'?w:{});
-  M.P3.CAT.forEach(([k,L])=>{const v=w[k];if(!v)return;const col=typeof v[1]==='string'&&/^#[0-9a-f]{6}$/i.test(v[1])?v[1]:undefined;const def=L[v[0]]||(k==='dress'||k==='hair'?L[0]:null);if(!def)return;M.P3.wear(d.q,k,def,col);if(k==='dress')d.slip.visible=false})}
+  M.P3.CAT.forEach(([k,L])=>{const v=w[k];if(!v)return;const col=C.fabOK(v[1])?v[1]:undefined;const def=L[v[0]]||(k==='dress'||k==='hair'?L[0]:null);if(!def)return;M.P3.wear(d.q,k,def,col);if(k==='dress')d.slip.visible=false})}
 function hi(force){const n=Date.now();if(!force&&n-lastHi<40000)return;lastHi=n;M.say('안녕! 어디 갈까?','Hi! Where to go?')}
 
 /* ============================== swipe, touch, go in ============================== */
@@ -131,7 +166,7 @@ function start(){
   build(g);let x=clamp(keepX||g.minX,g.minX,g.maxX),v=0,held=false,last=x;
   const cam=()=>{g.camPos.set(x,5.4,18.6);g.camLook.set(x,3.05,0)};cam();
   g.toto.root.position.x=x-3.4;
-  requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));g.wait(.7).then(()=>hi());
+  requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));g.wait(.7).then(()=>town?M.say({cook:'맛있는 동네야!',salon:'예쁜 동네야!',school:'배움 동네야!',music:'노래 동네야!',myroom:'토토네 동네야!'}[town],{cook:'Yummy town!',salon:'Pretty town!',school:'Learning town!',music:'Music town!',myroom:"Toto's town!"}[town]):hi());
   g.upd.add(dt=>{
     if(leaving)return;const k=worldPerPx(g);
     if(!held){x+=v*dt;v*=Math.pow(.06,dt);if(Math.abs(v)<.05)v=0;if(x<g.minX){x=lerp(x,g.minX,1-Math.pow(.002,dt));v=0}if(x>g.maxX){x=lerp(x,g.maxX,1-Math.pow(.002,dt));v=0}}
@@ -154,6 +189,7 @@ const near=(g,x)=>{let b=null,bd=1e9;for(const o of g.spots){const q=o.getWorldP
 async function enterDoor(g,o){
   if(leaving)return;leaving=true;g.hand.stop();const w=(o.H||o.W);snd.up();M.say(w.say[0],w.say[1]);g.squash(o,.09);
   const p=o.getWorldPosition(new V3());keepX=clamp(p.x,g.minX,g.maxX);
+  if(o.W&&(o.W.back||(!town&&HOUSE2[o.W.go.slice(5)]&&HOUSE2[o.W.go.slice(5)].length))){snd.noise(.3,700,1,.12);M.tone(660,.18,'sine',.1);M.tone(880,.25,'sine',.1,.2);g.toto.hop(2,.5);g.tw(g.train.position,{x:g.train.position.x+9},1.2,'in');await g.wait(.85);veil.classList.remove('off');await g.wait(.5);if(M.current()!=='home')return;if(o.W.back){town=null;keepX=mainX}else{mainX=keepX;town=o.W.go.slice(5);keepX=0}stop();start();return}
   if(o.pal){o.pal.mood&&o.pal.mood('happy');o.pal.hop&&o.pal.hop(2,.35)}
   if(o.H){if(o.door)g.tw(o.door.rotation,{y:-1.9},.6);if(o.shutter)g.tw(o.shutter.position,{y:4.6},.7);g.toto.look=o;const dx=o.H.id==='princess3d'?-.9:0;
     g.toto.walk([p.x+dx,0,2.6],9,PI);await g.wait(.25);g.view([p.x+dx,2.6,9],[p.x+dx,1.5,0],1.1)}
@@ -165,6 +201,6 @@ function stop(){T.close();home.classList.remove('w3on');host.hidden=true}
 M.games.home.enter=()=>{if(mode==='3d')stop();if(T.on()){if(mode==='2d')old.exit&&old.exit();mode='3d';try{start()}catch(e){console.error('mallang3d','home',e);stop();mode='2d';old.enter()}}else{mode='2d';old.enter()}};
 M.games.home.exit=()=>{if(mode==='3d')stop();else old.exit&&old.exit();mode=null};
 let rz=0;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(M.current()==='home'&&(T.on()?'3d':'2d')!==mode){const was=mode;if(was==='3d'){stop();mode=null}else{old.exit&&old.exit();mode=null}M.games.home.enter()}},200)});
-M.W3D={houses:HOUSE.map(h=>h.id),wagons:WAGON.map(w=>w.go),get mode(){return mode},spot(id){const g=T.G;if(!g||!g.spots)return null;const o=g.spots.find(q=>(q.H&&q.H.id===id)||(q.W&&q.W.go===id));if(!o)return null;const s=g.screen(T.center(o)),r=T.canvas.getBoundingClientRect();return[s[0]+r.left,s[1]+r.top]},look(x){keepX=x;if(M.current()==='home'){M.games.home.exit();M.games.home.enter()}},GAP};
+M.W3D={houses:HOUSE.map(h=>h.id),wagons:WAGON.map(w=>w.go),towns:Object.fromEntries(Object.entries(HOUSE2).map(([k,l])=>[k,l.map(h=>h.id)])),get town(){return town},go(t){town=t||null;keepX=0;if(M.current()==='home'){M.games.home.exit();M.games.home.enter()}},get mode(){return mode},spot(id){const g=T.G;if(!g||!g.spots)return null;const o=g.spots.find(q=>(q.H&&q.H.id===id)||(q.W&&q.W.go===id));if(!o)return null;const s=g.screen(T.center(o)),r=T.canvas.getBoundingClientRect();return[s[0]+r.left,s[1]+r.top]},look(x){keepX=x;if(M.current()==='home'){M.games.home.exit();M.games.home.enter()}},GAP};
 if(M.current()==='home'&&T.on()){mode='2d';M.games.home.enter()}
 })();
