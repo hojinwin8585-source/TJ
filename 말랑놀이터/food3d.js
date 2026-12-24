@@ -109,7 +109,7 @@ async function chop(g,o,kn,opt={}){const p=o.position.clone(),l=slices(o.k,opt.s
   const pcs=l.map((q,i)=>{const at=q.userData.at;q.position.set(p.x+at[0]*k0,p.y+at[1]*k0,p.z+at[2]*k0);q.scale.setScalar(k0);g.scene.add(q);return q});g.scene.remove(o);const n=pcs.length,top=p.y+l.H*k0;
   if(kn)await g.tw(kn.position,{x:p.x-l.W/2*k0,y:top+.55,z:p.z+.35},.16);
   const lean=(q,i)=>{if(q.loose){g.tw(q.position,{y:p.y+.02},.2);g.tw(q.rotation,{y:i*1.3},.25);return}const last=i===n-1&&!HOW[o.k].hollow,R=l.H*k0,gap=Math.min(R*.5,((opt.fit||9)-R)/(n-1)),x=p.x+(i-(n-1)/2)*gap;g.tw(q.position,{x:last?x+R*.12:x,y:p.y+R*.2+i*.012,z:p.z+(i%2?.05:-.03)*R},.28,'out');g.tw(q.rotation,{z:last?-1.22:1.2,y:0},.28,'out')};
-  for(let i=0;i<n;i++){if(kn){const x=p.x+(-l.W/2+l.W*(i+1)/n)*k0;await g.tw(kn.position,{x,y:top+.4},.05);await g.tw(kn.position,{y:p.y+.34},.06,'in');snd.noise(.05,1900,2,.09);if(i%2===0)snd.thud();lean(pcs[i],i);await g.tw(kn.position,{y:top+.5},.05)}else lean(pcs[i],i)}
+  for(let i=0;i<n;i++){if(kn){const x=p.x+(-l.W/2+l.W*(i+1)/n)*k0;await g.tw(kn.position,{x,y:top+.4},.05);await g.tw(kn.position,{y:p.y+.34},.06,'in');snd.fx(['chop1','chop2','chop3'][i%3],{v:.55,gap:50});lean(pcs[i],i);await g.tw(kn.position,{y:top+.5},.05)}else lean(pcs[i],i)}
   await g.wait(.22);pcs.H=l.H*k0;pcs.W=l.W*k0;return pcs}
 /* 위에서 본 한 조각(자른 면이 위). 틀은 한 번만 만들고 나눠 씁니다 */
 const TPL=new Map();

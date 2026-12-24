@@ -115,10 +115,10 @@ T.game('pizza3d',{name:'피자 가게',en:'Pizza shop',max:5,look:{sky:['#FBE6CC
     /* oven */
     g.view([1.4,5.4,12.6],[2,2.2,0]);const mouth=g.oven.localToWorld(new V3(0,1.25,1.7));
     await g.drag(pz,mouth,{near:300,line:['화덕에 쏙!','Into the oven!'],hint:pz});await g.fly(pz,mouth,.55,1);await g.tw(pz.scale,{x:.62,y:.62,z:.62},.25);await g.fly(pz,g.oven.localToWorld(new V3(0,1.2,.9)),.4,.1);g.door.visible=true;g.pop(g.door);snd.thud();
-    g.say('노릇노릇 구워져라!','Bake, bake!');{const bk={k:0},on=k=>{g.hole.material.emissiveIntensity=.2+k*.9;snd.noise(.05,300,1,.02);dm.color.set(DOUGH).lerp(new TH.Color('#E9A85C'),k);if(Math.random()<.1)g.puff('steam',g.oven.localToWorld(new V3(0,5.4,0)),{n:1,size:.3,life:1.6,grow:1})};const st=g.every(()=>on(bk.k));g.react(g.door,()=>{snd.plop();g.squash(g.door,.08);g.puff('heart',g.oven.localToWorld(new V3(0,3.4,2)),{n:2,size:.16})});await g.tw(bk,{k:1},1.8,'lin');on(1);st();g.unreact(g.door)}
+    g.say('노릇노릇 구워져라!','Bake, bake!');snd.roll(g,'fire',1.9,.5);{const bk={k:0},on=k=>{g.hole.material.emissiveIntensity=.2+k*.9;snd.noise(.05,300,1,.02);dm.color.set(DOUGH).lerp(new TH.Color('#E9A85C'),k);if(Math.random()<.1)g.puff('steam',g.oven.localToWorld(new V3(0,5.4,0)),{n:1,size:.3,life:1.6,grow:1})};const st=g.every(()=>on(bk.k));g.react(g.door,()=>{snd.plop();g.squash(g.door,.08);g.puff('heart',g.oven.localToWorld(new V3(0,3.4,2)),{n:2,size:.16})});await g.tw(bk,{k:1},1.8,'lin');on(1);st();g.unreact(g.door)}
     cheese.forEach(c=>{c.material=clay('#FBCF62',{rough:.3});g.tw(c.scale,{x:1.25,y:.6,z:2.2},.4)});
     /* 구워지며 녹아 퍼진 치즈, 노릇한 자국까지 */{const sh=new TH.Shape();for(let q=0;q<=60;q++){const a=q/60*PI*2,rr=RAD(a)*(.8+.035*Math.sin(a*9)+.02*Math.sin(a*17+1));sh[q?'lineTo':'moveTo'](Math.cos(a)*rr,-Math.sin(a)*rr)}const e=new TH.ExtrudeGeometry(sh,{depth:.02,bevelEnabled:true,bevelSize:.04,bevelThickness:.03,bevelSegments:3});e.rotateX(-PI/2);T.mesh(e,cm,[0,.262,0],{to:pz,cast:false})}
-    M.tone(1319,.8,'sine',.14);await g.tell('땡! 다 됐다!','Ding! Ready!',.8);await g.tw(g.door.scale,{x:.01,y:.01,z:.01},.25);g.door.visible=false;g.tw(g.hole.material,{emissiveIntensity:.12},.8);
+    await g.tell('땡! 다 됐다!','Ding! Ready!',.8);await g.tw(g.door.scale,{x:.01,y:.01,z:.01},.25);g.door.visible=false;g.tw(g.hole.material,{emissiveIntensity:.12},.8);
     await g.fly(pz,mouth,.35,.1);g.tw(pz.scale,{x:1,y:1,z:1},.4);await g.fly(pz,[cx,Y,cz],.7,1.4);g.view([-.1,6.4,11],[-.1,2.1,.5]);const steam=g.every(()=>{if(Math.random()<.06)g.puff('steam',pz.position.clone().setY(Y+.4),{n:1,spread:.8,size:.22,life:1.5,grow:.8})});
     if(lv===2){for(let i=0;i<1;i++){await g.tell('앗 뜨거워! 후~','Hot! Blow!',.8);snd.wind();g.puff('heart',pz.position.clone().setY(Y+.6),{n:3,spread:.8,size:.16,v:[0,1.4,0]})}}steam();
     /* cut in three (at level 1 it comes already cut) */
@@ -183,7 +183,7 @@ T.game('fire3d',{name:'소방차 출동',en:'Fire truck, go!',max:5,look:{sky:['
     /* helmet */
     const hel=S.group([4.4,1.2,1.6],g.scene),hm=clay('#F8C746',{rough:.3});S.lathe('helm',[[0,.62],[.42,.56],[.72,.3],[.8,0],[1.02,-.06],[1,-.12],[.72,-.1],[.7,-.02]],hm,[0,0,0],{to:hel});S.box(.18,.2,1.3,hm,[0,.5,0],{to:hel,round:.08});S.cookie('star',s=>SHAPE.star(s),.25,clay('#E5665E'),[0,.28,.72],{to:hel,s:.2,r:[-.3,0,0]});S.cyl(.8,.9,.9,clay('#D9A878'),[4.4,.45,1.6],{to:g.scene});g.pop(hel);
     const r=await g.drag(hel,[cat.head,toto.head],{line:['모자를 씌워 줘!','Put on the helmet!']});const who=r.target===cat.head?cat:toto;await g.fly(hel,who.head.localToWorld(new V3(0,.68,0)),.35,.4);who.head.attach(hel);g.tw(hel.scale,{x:1.08,y:1.08,z:1.08},.2);who.mood('happy');await who.hop(1,.4);if(who===toto){g.say('토토도 대원이야!','Toto too!')}
-    await g.tell('준비 끝!','Ready!',.8);snd.noise(1,250,1,.1);await g.tw(g.shutter.position,{y:4.6},1);g.shutter.visible=false;
+    await g.tell('준비 끝!','Ready!',.8);snd.roll(g,'motor',1,.4);await g.tw(g.shutter.position,{y:4.6},1);g.shutter.visible=false;
     await cat.walk([-.4,0,-.2],4);await g.tw(cat.root.scale,{x:.01,y:.01,z:.01},.3);cat.root.visible=false;
     /* drive: pull the truck to the right along the road */
     const drv=C.animal(g,'cat',{s:.42,quiet:true});truck.add(drv.root);drv.root.position.set(1.15,1.62,0);drv.root.rotation.y=PI/2;drv.mood('happy');{const h=hel.clone();drv.head.add(h);h.position.set(0,.68,0);h.rotation.set(0,0,0);h.scale.setScalar(1.08)}

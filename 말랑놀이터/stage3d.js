@@ -118,7 +118,7 @@ const snd=(()=>{
   function slide(f1,f2,d,v,type='sine'){const a=ok();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
     g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
   let lt={};const gap=(k,ms,f)=>{const n=performance.now();if(n-(lt[k]||0)<ms)return;lt[k]=n;f()};
-  return{noise,slide,
+  return{noise,slide,fx(){},roll(){},
     squish:()=>gap('sq',150,()=>{slide(260+Math.random()*90,150,.14,.12);noise(.1,700,1,.05)}),
     bubble:()=>gap('bu',90,()=>slide(420+Math.random()*500,900+Math.random()*700,.08,.07)),
     water:()=>gap('wa',150,()=>noise(.3,1700,.6,.06,1200)),
@@ -160,7 +160,7 @@ function newStage(look={}){
   g.say=(ko,en,q)=>M.say(ko,en||'',q);
   /* say and leave time to hear it */
   g.tell=(ko,en,min)=>{M.say(ko,en||'');return g.wait(min==null?Math.min(3.2,.7+ko.length*.09):min)};
-  addFX(g);addHands(g);
+  addFX(g);addHands(g);if(M.SFX)M.SFX.stage(g);
   return g;
 }
 
@@ -247,28 +247,28 @@ function addHands(g){
     if(g.step&&g.step.drag&&g.hand.state().on&&!P){const s=g.step,a=s.hintAt(),b=s.goalAt&&s.goalAt();if(a&&b){const c1=g.screen(center(a)),c2=g.screen(center(b)),k=(g.t%2.4)/2.4,q=k<.15?0:k>.8?1:E.io((k-.15)/.65);const el=host.querySelector('.ghand');if(el){el.style.left=lerp(c1[0],c2[0],q)+'px';el.style.top=lerp(c1[1],c2[1],q)+'px';el.style.setProperty('opacity',k>.93?'0':'')}}}});
 
   /* 콕: returns the touched object. o.keep: list to choose from; wrong touches just wobble */
-  g.tap=(objs,o={})=>new Promise(res=>{const list=Array.isArray(objs)?objs:[objs];const done=(h)=>{end();snd.plop();res(h);return true};
+  g.tap=(objs,o={})=>new Promise(res=>{const list=Array.isArray(objs)?objs:[objs];const done=(h)=>{end();M.SFX?M.SFX.act('t',o):snd.plop();res(h);return true};
     begin({type:'tap',line:o.line,quiet:o.quiet,pts:()=>list,hintAt:()=>o.hint||list.find(vis),down:p=>{const h=under(list,p.x,p.y,o.near);return h?done(h.o):false},missed:(p,n)=>{if(n>=3&&list.length===1)done(list[0])}})});
   /* 꾹: sec seconds in all; every press also counts, so tapping three times works as well. Nothing is ever lost */
-  g.hold=(obj,sec,o={})=>new Promise(res=>{let k=0,want=0,down=false,over=false;const list=Array.isArray(obj)?obj:[obj];sec=Math.min(sec,1);
-    const stop=g.every(dt=>{if(down)want=Math.max(want,Math.min(1,k+dt/sec+.02));if(k>=want){return}k=Math.min(want,k+dt/sec);o.on&&o.on(k,dt);if(k>=1&&!over){over=true;stop();end();o.off&&o.off();res()}});
+  g.hold=(obj,sec,o={})=>new Promise(res=>{let k=0,want=0,down=false,over=false;const list=Array.isArray(obj)?obj:[obj];sec=Math.min(sec,1);const lp=M.SFX&&M.SFX.during('h',o);
+    const stop=g.every(dt=>{if(lp&&(down||k<want)&&!over)lp.on();if(down)want=Math.max(want,Math.min(1,k+dt/sec+.02));if(k>=want){return}k=Math.min(want,k+dt/sec);o.on&&o.on(k,dt);if(k>=1&&!over){over=true;stop();end();o.off&&o.off();res()}});
     const press=()=>{down=true;want=Math.min(1,Math.max(want,k)+.36);o.press&&!press.n++&&o.press();return true};press.n=0;
     begin({type:'hold',line:o.line,pts:()=>list,hintAt:()=>o.hint||list[0],down:p=>under(list,p.x,p.y,o.near)?press():false,move:p=>{if(p.moved>40){p.moved=0;if(down)want=Math.min(1,want+.1)}},up:()=>{if(down){down=false;o.off&&o.off()}},missed:(p,n)=>{if(n>=3)press()}})});
   /* 쓱쓱: need = world length to rub. A tap gives 35%, just resting the finger also goes on. The tool follows the finger */
-  g.rub=(obj,need,o={})=>new Promise(res=>{let done=0,down=false,lastP=null,over=false;const list=Array.isArray(obj)?obj:[obj];const T=o.tool,home=T&&T.position.clone(),hr=T&&T.rotation.clone();
+  g.rub=(obj,need,o={})=>new Promise(res=>{let done=0,down=false,lastP=null,over=false;const list=Array.isArray(obj)?obj:[obj];const lp=M.SFX&&M.SFX.during('r',o);let mv=0;const T=o.tool,home=T&&T.position.clone(),hr=T&&T.rotation.clone();
     const put=(p,snap)=>{if(!T)return;const f=o.toolOff||[0,.1,.55];tmpA.set(p.x+f[0],p.y+f[1],p.z+f[2]);if(snap)g.tw(T.position,{x:tmpA.x,y:tmpA.y,z:tmpA.z},.12,'out');else{for(const w of g.tweens)if(w.o===T.position)g.tweens.delete(w);T.position.copy(tmpA)}};
     const fin=()=>{if(over)return;over=true;stop();down=false;if(T&&!o.keepTool){g.tw(T.position,{x:home.x,y:home.y,z:home.z},.5);g.tw(T.rotation,{x:hr.x,y:hr.y,z:hr.z},.5)}o.off&&o.off();end();res()};
-    const more=(d,q,m,h)=>{done=Math.min(need,done+d);o.on&&o.on(q,done/need,m,h);if(done>=need)fin()};
+    const more=(d,q,m,h)=>{if(m>.004)mv=g.t;done=Math.min(need,done+d);o.on&&o.on(q,done/need,m,h);if(done>=need)fin()};
     const at=p=>{const h=under(list,p.x,p.y,150);if(!h)return null;let q=h.p;if(h.near){q=onPlane(p.x,p.y,center(h.o).clone());if(!q)return null;const c=center(h.o).clone(),r=o.radius||1.1;if(q.distanceTo(c)>r)q=c.add(q.sub(c).setLength(r))}return{q,h}};
     const step=p=>{const a=at(p);if(!a)return;const d=lastP?lastP.distanceTo(a.q):0;lastP=a.q.clone();put(a.q,!d);more(Math.min(d,.9),a.q,d,a.h)};
-    let burst=0;const stop=g.every(dt=>{if(over)return;if(burst>0&&lastP){const x=Math.min(burst,need*dt*1.6);burst-=x;more(x,lastP,x)}if(down&&lastP&&!over)more(need*dt*.6,lastP,0)});
+    let burst=0;const stop=g.every(dt=>{if(over)return;if(lp&&mv&&g.t-mv<.16)lp.on();if(burst>0&&lastP){const x=Math.min(burst,need*dt*1.6);burst-=x;more(x,lastP,x)}if(down&&lastP&&!over)more(need*dt*.6,lastP,0)});
     begin({type:'rub',line:o.line,pts:()=>T?[...list,T]:list,hintAt:()=>o.hint||list[0],down:p=>{const h=under(T?[...list,T]:list,p.x,p.y,150);if(!h)return false;down=true;lastP=null;o.press&&o.press();if(h.o===T){lastP=center(list[0]).clone();put(lastP,true)}else step(p);return true},
       move:p=>{if(down)step(p)},up:p=>{if(down&&!over&&p.moved<24)burst+=need*.35;down=false;o.off&&o.off()},missed:(p,n)=>{if(n>=3){lastP=center(list[0]).clone();put(lastP,true);burst+=need*.35}}})});
   /* 끌어다 놓기: items → targets. match(item,target) optional. Returns {item,target}. Being near is enough; let go elsewhere → it floats back.
      One tap on the item carries it over by itself. Let go too early → it waits right there, nearer to the goal */
   g.drag=(items,targets,o={})=>new Promise(res=>{const its=Array.isArray(items)?items:[items],tg=Array.isArray(targets)?targets:[targets],okFor=(i,t)=>!o.match||o.match(i,t);
     let cur=null,off=new V3(),from=null,plane=null;const posOf=t=>t.isVector3?t:center(t).clone();
-    const drop=(it,t)=>{end();snd.plop();res({item:it,target:t})};
+    const drop=(it,t)=>{end();M.SFX?M.SFX.act('d',o):snd.plop();res({item:it,target:t})};
     const parentPos=(it,w)=>it.parent&&it.parent!==g.scene?it.parent.worldToLocal(w):w;
     const hint=()=>o.hint||its.find(i=>vis(i)&&tg.some(t=>okFor(i,t)));
     begin({type:'tap',drag:true,line:o.line,quiet:o.quiet,pts:()=>[...its,...tg],hintAt:hint,goalAt:()=>{const i=hint();return i&&tg.find(t=>okFor(i,t))},
@@ -343,7 +343,7 @@ function game(id,def){
     enter(){
       veil.classList.remove('off');const g=open(sec,def.look);g.id=id;g.sec=sec;starsEl.innerHTML=M.Progress.stars(id);
       const run=async()=>{
-        await def.build(g);requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));
+        await def.build(g);if(M.RM)M.RM.deco(g);requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));
         while(g.alive){
           const lv=M.__t3Level||M.Progress.get(id).level;g.level=lv;g.round++;
           await def.play(g,lv);if(!g.alive)return;

@@ -215,11 +215,11 @@ async function enterDoor(g,o){
   if(leaving)return;leaving=true;g.hand.stop();const w=(o.H||o.W);if(g.t<showT)await g.wait(showT-g.t);   // the very first touch: the fireworks first, then in
   snd.up();M.say(w.say[0],w.say[1]);g.squash(o,.09);
   const p=o.getWorldPosition(new V3());keepX=clamp(p.x,g.minX,g.maxX);
-  if(o.W&&(o.W.back||(!town&&HOUSE2[o.W.go.slice(5)]&&HOUSE2[o.W.go.slice(5)].length))){snd.noise(.3,700,1,.12);M.tone(660,.18,'sine',.1);M.tone(880,.25,'sine',.1,.2);g.toto.hop(2,.5);g.tw(g.train.position,{x:g.train.position.x+9},1.2,'in');await g.wait(.85);veil.classList.remove('off');await g.wait(.5);if(M.current()!=='home')return;if(o.W.back){town=null;keepX=mainX}else{mainX=keepX;town=o.W.go.slice(5);keepX=0}stop();start();return}
+  if(o.W&&(o.W.back||(!town&&HOUSE2[o.W.go.slice(5)]&&HOUSE2[o.W.go.slice(5)].length))){snd.fx('whistle',{v:.45});snd.roll(g,'chug',1.5,.5);g.toto.hop(2,.5);g.tw(g.train.position,{x:g.train.position.x+9},1.2,'in');await g.wait(.85);veil.classList.remove('off');await g.wait(.5);if(M.current()!=='home')return;if(o.W.back){town=null;keepX=mainX}else{mainX=keepX;town=o.W.go.slice(5);keepX=0}stop();start();return}
   if(o.pal){o.pal.mood&&o.pal.mood('happy');o.pal.hop&&o.pal.hop(2,.35)}
-  if(o.H){if(o.door)g.tw(o.door.rotation,{y:-1.9},.6);if(o.shutter)g.tw(o.shutter.position,{y:4.6},.7);g.toto.look=o;const dx=o.H.id==='princess3d'?-.9:0;
+  if(o.H){snd.fx('open',{v:.6,at:.15});if(o.door)g.tw(o.door.rotation,{y:-1.9},.6);if(o.shutter)g.tw(o.shutter.position,{y:4.6},.7);g.toto.look=o;const dx=o.H.id==='princess3d'?-.9:0;
     g.toto.walk([p.x+dx,0,2.6],9,PI);await g.wait(.25);g.view([p.x+dx,2.6,9],[p.x+dx,1.5,0],1.1)}
-  else{snd.noise(.3,700,1,.12);g.toto.hop(2,.5);g.view([p.x,3.4,10.5],[p.x,1.7,.9],1)}
+  else{snd.fx('open',{v:.5});g.toto.hop(2,.5);g.view([p.x,3.4,10.5],[p.x,1.7,.9],1)}
   await g.wait(.75);veil.classList.remove('off');await g.wait(.5);if(M.current()==='home')M.go(o.H?o.H.id:o.W.go);
 }
 function stop(){T.close();home.classList.remove('w3on');host.hidden=true}

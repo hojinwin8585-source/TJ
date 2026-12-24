@@ -78,19 +78,19 @@ function actor(g,root,p){
     p.brows.forEach((b,i)=>{b.visible=m==='sad';b.rotation.z=PI/2+(i?-.35:.35)});
     if(p.mouth){const grin=m==='happy'&&p.openEyes,open=(m==='happy'&&!grin)||m==='wow'||m==='ah';p.mouth.visible=open;p.smile.visible=!open;p.smile.rotation.x=0;p.smile.scale.set(grin?1.45:1,m==='sad'?-1:grin?1.45:1,1);const k=m==='ah'?1.7:m==='wow'?1.15:.95;p.mouth.scale.set(m==='wow'?.8*k:k,k,1)}
     return a};
-  a.hop=async(n=1,h=.7)=>{a.busy++;for(let i=0;i<n;i++){await g.tw(p.bodyG.scale,{x:1.08,y:.88,z:1.08},.1,'out');snd.up();g.tw(p.bodyG.scale,{x:.95,y:1.08,z:.95},.16,'out');
-      g.tw(p.armL.rotation,{z:-2.2},.2);g.tw(p.armR.rotation,{z:2.2},.2);await g.tw(root.position,{y:(root.userData.gy||0)+h},.22,'out');g.tw(p.armL.rotation,{z:p.armL.userData.rest},.3);g.tw(p.armR.rotation,{z:p.armR.userData.rest},.3);await g.tw(root.position,{y:root.userData.gy||0},.2,'in');
+  a.hop=async(n=1,h=.7)=>{a.busy++;for(let i=0;i<n;i++){await g.tw(p.bodyG.scale,{x:1.08,y:.88,z:1.08},.1,'out');snd.fx('hop',{v:.34,gap:120});g.tw(p.bodyG.scale,{x:.95,y:1.08,z:.95},.16,'out');
+      g.tw(p.armL.rotation,{z:-2.2},.2);g.tw(p.armR.rotation,{z:2.2},.2);await g.tw(root.position,{y:(root.userData.gy||0)+h},.22,'out');g.tw(p.armL.rotation,{z:p.armL.userData.rest},.3);g.tw(p.armR.rotation,{z:p.armR.userData.rest},.3);await g.tw(root.position,{y:root.userData.gy||0},.2,'in');snd.fx('land',{v:.3,gap:150});
       await g.tw(p.bodyG.scale,{x:1.1,y:.86,z:1.1},.08,'out');await g.tw(p.bodyG.scale,{x:1,y:1,z:1},.24,'back')}a.busy--;return a};
   a.wave=async(n=3)=>{a.busy++;await g.tw(p.armR.rotation,{z:2.5},.25,'back');for(let i=0;i<n;i++){await g.tw(p.armR.rotation,{z:2.1},.16);await g.tw(p.armR.rotation,{z:2.75},.16)}await g.tw(p.armR.rotation,{z:p.armR.userData.rest},.3);a.busy--};
-  a.clap=async(n=4)=>{a.busy++;await Promise.all([g.tw(p.armL.rotation,{x:-1.4,z:.35},.2),g.tw(p.armR.rotation,{x:-1.4,z:-.35},.2)]);for(let i=0;i<n;i++){snd.noise(.05,1500,1,.1);await Promise.all([g.tw(p.armL.rotation,{z:.75},.09),g.tw(p.armR.rotation,{z:-.75},.09)]);await Promise.all([g.tw(p.armL.rotation,{z:.35},.12),g.tw(p.armR.rotation,{z:-.35},.12)])}
+  a.clap=async(n=4)=>{a.busy++;await Promise.all([g.tw(p.armL.rotation,{x:-1.4,z:.35},.2),g.tw(p.armR.rotation,{x:-1.4,z:-.35},.2)]);for(let i=0;i<n;i++){snd.fx('clap',{v:.3,gap:90});await Promise.all([g.tw(p.armL.rotation,{z:.75},.09),g.tw(p.armR.rotation,{z:-.75},.09)]);await Promise.all([g.tw(p.armL.rotation,{z:.35},.12),g.tw(p.armR.rotation,{z:-.35},.12)])}
     await Promise.all([g.tw(p.armL.rotation,{x:0,z:p.armL.userData.rest},.25),g.tw(p.armR.rotation,{x:0,z:p.armR.userData.rest},.25)]);a.busy--};
   a.reach=async(on=true)=>{await Promise.all([g.tw(p.armL.rotation,{x:on?-1.35:0,z:on?-.35:p.armL.userData.rest},.35,'back'),g.tw(p.armR.rotation,{x:on?-1.35:0,z:on?.35:p.armR.userData.rest},.35,'back')])};
-  a.spin=async(d=.9)=>{a.busy++;const y=root.rotation.y;await g.tw(root.rotation,{y:y+PI*2},d);root.rotation.y=y;a.busy--};
+  a.spin=async(d=.9)=>{a.busy++;snd.fx('swoosh',{v:.32,gap:300});const y=root.rotation.y;await g.tw(root.rotation,{y:y+PI*2},d);root.rotation.y=y;a.busy--};
   a.shake=async(d=.8)=>{a.busy++;const y=p.bodyG.rotation.y;for(let i=0;i<7;i++)await g.tw(p.bodyG.rotation,{y:y+(i%2?-.32:.32)*(1-i/9)},d/8,'io');await g.tw(p.bodyG.rotation,{y},.1);a.busy--};
   a.eat=async()=>{const m=a.moodName;a.mood('ah');await g.wait(.25);snd.munch();a.mood('yum');chew=1.1;await g.wait(1.1);g.puff('heart',p.head,{n:3,spread:.5,size:.13,v:[0,1,.6]});a.mood(m==='sad'?'happy':m)};
   a.sayTalk=s=>{talk=s};
-  a.walk=async(to,sp=3.2,face)=>{a.busy++;const t=new V3(...to),d=t.distanceTo(root.position),dur=Math.max(.3,d/sp),ang=Math.atan2(t.x-root.position.x,t.z-root.position.z);if(d>.15)await g.tw(root.rotation,{y:ang},.22);let on=true;
-    const stop=g.every(()=>{const k=Math.sin(g.t*11);p.legL&&(p.legL.rotation.x=k*.7,p.legR.rotation.x=-k*.7);p.armL.rotation.x=-k*.6;p.armR.rotation.x=k*.6;p.bodyG.position.y=by+Math.abs(Math.cos(g.t*11))*.16});
+  a.walk=async(to,sp=3.2,face)=>{a.busy++;let st=0;const t=new V3(...to),d=t.distanceTo(root.position),dur=Math.max(.3,d/sp),ang=Math.atan2(t.x-root.position.x,t.z-root.position.z);if(d>.15)await g.tw(root.rotation,{y:ang},.22);let on=true;
+    const stop=g.every(()=>{const k=Math.sin(g.t*11);if((k>0)!==(st>0)){st=k>0?1:-1;snd.fx('step',{v:.2,gap:130})}p.legL&&(p.legL.rotation.x=k*.7,p.legR.rotation.x=-k*.7);p.armL.rotation.x=-k*.6;p.armR.rotation.x=k*.6;p.bodyG.position.y=by+Math.abs(Math.cos(g.t*11))*.16});
     await g.tw(root.position,{x:to[0],y:to[1],z:to[2]},dur,'lin');stop();if(p.legL)p.legL.rotation.x=p.legR.rotation.x=0;p.armL.rotation.x=p.armR.rotation.x=0;p.bodyG.position.y=by;root.userData.gy=to[1];await g.tw(root.rotation,{y:face||0},.25);a.busy--};
   a.dance=v=>{a.dancing=v;if(!v){root.rotation.z=0;p.bodyG.position.y=by;g.tw(p.armL.rotation,{x:0,z:p.armL.userData.rest},.3);g.tw(p.armR.rotation,{x:0,z:p.armR.userData.rest},.3)}};
   a.tickle=()=>{if(!(M.REAL&&M.REAL.cry(p.kind,{v:.34})))snd.giggle();const m=a.moodName;a.mood('happy');g.squash(p.bodyG,.1);g.tw(p.head.rotation,{z:.22},.12).then(()=>g.tw(p.head.rotation,{z:-.18},.16)).then(()=>g.tw(p.head.rotation,{z:0},.2));g.wait(.9).then(()=>{if(a.moodName==='happy')a.mood(m)})};
@@ -223,6 +223,7 @@ function room(g,o={}){
   S.box(W,14,.4,wm,[0,6.8,z-.2],{to:r,cast:false,round:.02});
   if(o.lower)S.box(W,o.lowerH||2.4,.2,clay(o.lower,{rough:.8,rim:0}),[0,(o.lowerH||2.4)/2,z+.1],{to:r,cast:false,round:.02});
   S.box(W,.3,.34,clay(o.skirt||'#FFF9EF',{rim:0}),[0,(o.lower?(o.lowerH||2.4):.15),z+.14],{to:r,cast:false,round:.08});
+  g.roomQ={o:r,z,lh:o.lower?(o.lowerH||2.4):.15,low:!!o.lower};
   return r;
 }
 function windowBox(to,p,o={}){

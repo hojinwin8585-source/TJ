@@ -90,7 +90,7 @@ const coin=(k=1)=>{const o=G0(),m=clay('#FBC93F',{rough:.22,metal:.35,env:1.3});
 const NUM=[['',''],['하나','One'],['둘','Two'],['셋','Three'],['넷','Four'],['다섯','Five'],['여섯','Six']];
 /* n coins jump out of `from` and fly into `to`; counted aloud, one by one */
 async function earn(g,from,to,n=1){const a=g.world(from,new V3()).clone(),b=g.world(to,new V3()).clone();
-  for(let i=0;i<n;i++){const c=coin(.9);c.position.copy(a);g.add(c);const sp=g.every(dt=>{c.rotation.y+=dt*7});M.tone(988,.12,'triangle',.14);M.tone(1319,.3,'triangle',.12,.09);await g.fly(c,a.clone().add(new V3((i-(n-1)/2)*1.1,1.1,1.2)),.35,.6);g.say(NUM[i+1][0]+'!',NUM[i+1][1]+'!');await g.wait(.25);g.tw(c.scale,{x:.4,y:.4,z:.4},.55,'in');await g.fly(c,b,.55,1.2);sp();g.scene.remove(c);snd.plop();if(to.isObject3D)g.squash(to,.08);purse.add(1)}}
+  for(let i=0;i<n;i++){const c=coin(.9);c.position.copy(a);g.add(c);const sp=g.every(dt=>{c.rotation.y+=dt*7});snd.fx('coin',{v:.6});await g.fly(c,a.clone().add(new V3((i-(n-1)/2)*1.1,1.1,1.2)),.35,.6);g.say(NUM[i+1][0]+'!',NUM[i+1][1]+'!');await g.wait(.25);g.tw(c.scale,{x:.4,y:.4,z:.4},.55,'in');await g.fly(c,b,.55,1.2);sp();g.scene.remove(c);snd.plop();if(to.isObject3D)g.squash(to,.08);purse.add(1)}}
 
 /* ============================== 폭죽 ==============================
    둥근 불꽃 · 하트 · 별 · 고리가 천천히 퍼졌다가 반짝이며 내려앉습니다. 화면 전체가 번쩍이는 일은 없습니다. */
@@ -109,7 +109,7 @@ function burst(g,at,o={}){const n=o.n||110,R=o.r||3,shape=o.shape||'ball',pal=o.
   const stop=g.every(dt=>{t+=dt;const k=Math.min(1,t/L),e=1-Math.pow(1-k,3.2),e2=1-Math.pow(1-Math.max(0,k-.07),3.2),fall=k*k*R*.42;
     for(let i=0;i<n;i++){const d=D[i],tw=k<.55?1:.45+.55*Math.abs(Math.sin(t*5+i*1.7));ps.set(d[0]*R*e,d[1]*R*e-fall,d[2]*R*e);put(i,ps,sz*(1-k*.45)*tw);ps.set(d[0]*R*e2*.9,d[1]*R*e2*.9-fall*.7,d[2]*R*e2*.9);put(n+i,ps,sz*.55*(1-k))}
     m.instanceMatrix.needsUpdate=true;mat.opacity=k<.62?1:1-(k-.62)/.38;if(k>=1){stop();g.scene.remove(m);m.dispose();mat.dispose()}});
-  snd.noise(.5,420,.7,.09,140);M.tone([523,587,659,784,880][fwN%5],.7,'sine',.05,.05)}
+  snd.fx(fwN%2?'firework':'firework2',{v:.34,gap:120,rate:.9+(fwN%4)*.08});M.tone([523,587,659,784,880][fwN%5],.7,'sine',.05,.05)}
 /* the whole show: rockets go up one after another across the sky. at=[x,y,z] is the middle */
 async function fireworks(g,o={}){const n=o.n||9,at=o.at||[0,7,-7],w=o.w||13,h=o.h||2.6,R=o.r||3,SH=['ball','heart','ball','star','ring'];
   const one=async i=>{const x=at[0]+(((i*.618)%1)-.5)*w,y=at[1]+(((i*.37)%1)-.35)*h,z=at[2]+(i%2)*-1.2,rk=S.ball(.13,new TH.MeshBasicMaterial({color:'#FFE9A8',toneMapped:false}),[x,at[1]-7,z],{to:g.scene,s:[1,2.2,1],cast:false});snd.slide(300+i%3*60,900,.55,.035);const st=g.every(()=>{if(Math.random()<.5)g.puff('spark',rk,{n:1,size:.07,spread:.05,v:[0,-.6,0],vs:.3,life:.6})});await g.tw(rk.position,{y},.62,'out');st();g.scene.remove(rk);burst(g,[x,y,z],{r:R*(.8+((i*.53)%1)*.45),shape:SH[i%SH.length]})};
@@ -125,7 +125,7 @@ function fridge(to,p,o={}){const f=S.group(p,to),c=o.c||'#A9DDCF',W2=5.2,H=6.2;c
   const doors=[-1,1].map(s=>{const h=S.group([(W2/2)*s,0,1.28],f);S.box(W2/2-.03,H-.02,.3,sh,[-(W2/4)*s,H/2+.25,.12],{to:h,round:.14});S.caps(.08,1.5,clay('#FFFDF7',{rough:.2,env:1.2}),[-(W2/2-.35)*s,H/2+.4,.4],{to:h});for(const y of[1.5,3.4])S.box(W2/2-.5,.5,.4,clay('#E3F3FA',{rough:.3}),[-(W2/4)*s,y,-.16],{to:h,round:.08,cast:false});return h});
   C.face(doors[0],4.7,.3,.01);const fc=S.group([0,4.75,1.6],f);C.face(fc,0,0,2.6);f.faceO=fc;f.userData.mid=[0,3.2,1.4];
   S.cookie('fmag',s=>SHAPE.heart(s),.12,clay('#F48FA6'),[-1.9,2.6,.3],{to:doors[0],s:.2}).position.set(1.1,2.5,.32);S.cookie('fmag2',s=>SHAPE.star(s),.12,clay('#FBD35E'),[0,0,0],{to:doors[1],s:.2}).position.set(-1.2,3,.32);
-  f.open=(g,yes=true)=>{snd.up();if(yes){snd.noise(.3,900,1,.08);fc.visible=false;g.tw(lamp,{emissiveIntensity:1.1},.5)}else g.tw(lamp,{emissiveIntensity:0},.4).then(()=>{fc.visible=true});g.tw(doors[0].rotation,{y:yes?-2.05:0},.75,'out');return g.tw(doors[1].rotation,{y:yes?2.05:0},.75,'out')};return f}
+  f.open=(g,yes=true)=>{snd.fx('fridge',{v:.7});if(yes){fc.visible=false;g.tw(lamp,{emissiveIntensity:1.1},.5)}else g.tw(lamp,{emissiveIntensity:0},.4).then(()=>{fc.visible=true});g.tw(doors[0].rotation,{y:yes?-2.05:0},.75,'out');return g.tw(doors[1].rotation,{y:yes?2.05:0},.75,'out')};return f}
 function basket(c='#D9A878'){const o=G0();S.lathe('mbask',[[0,0],[.75,0],[.9,.12],[1.12,.85],[1.02,.85],[.8,.2],[0,.14]],clay(c,{rough:.85}),[0,0,0],{to:o});for(let i=0;i<3;i++)S.ring(.92+i*.09,.05,clay('#C08E60'),[0,.2+i*.27,0],{to:o,r:[PI/2,0,0]});S.arc(.98,.08,PI,clay('#C08E60'),[0,.8,0],{to:o});o.userData.mid=[0,.6,.3];return o}
 /* what stands in the fridge: things from the market first (with a star), then what is always there */
 function fill(keys,n=9){const st=purse.stock(),own=shuf(Object.keys(st).filter(k=>keys.includes(k))).slice(0,6);return own.concat(shuf(keys.filter(k=>!own.includes(k)))).slice(0,n).map(k=>({k,own:own.includes(k)}))}

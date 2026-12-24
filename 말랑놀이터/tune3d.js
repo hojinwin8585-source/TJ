@@ -29,7 +29,7 @@ function note(a,out,f,t,d,v,kind){const o=a.createOscillator(),g=a.createGain(),
   o.connect(g);g.connect(out);o.start(t);o.stop(t+e+.05);if(kind==='bell')note(a,out,f*3,t,.2,v*.09,'pluck')}
 const slide=(a,out,f1,f2,t,d,v)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+d*.3);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)};
 const AMB={bird(a,o,t){if(M.REAL&&M.REAL.play(Math.random()<.5?'bird':'bird2',{out:o,v:1.5,at:Math.max(0,t-a.currentTime)}))return;const f=2100+Math.random()*700,n=2+(Math.random()*3|0);for(let i=0;i<n;i++)slide(a,o,f,f*(i%2?.82:1.22),t+i*.17,.12,.16)},
-  bubble(a,o,t){for(let i=0;i<4;i++){const f=320+Math.random()*340;slide(a,o,f,f*2,t+i*.14+Math.random()*.05,.09,.28)}},
+  bubble(a,o,t){if(M.SFX&&Math.random()<.45){M.SFX.play('wave',{v:.3});return}for(let i=0;i<4;i++){const f=320+Math.random()*340;slide(a,o,f,f*2,t+i*.14+Math.random()*.05,.09,.28)}},
   cricket(a,o,t){for(let i=0;i<6;i++)slide(a,o,3300,3380,t+i*.09+(i>2?.25:0),.05,.07)},
   star(a,o,t){[8,10,12,15].forEach((d,i)=>note(a,o,hz(d,14),t+i*.11,.4,.12,'bell'))}};
 M.TUNE={TUNES,GAME,parse,

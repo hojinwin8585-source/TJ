@@ -84,7 +84,7 @@ function king(g,k=1.25){
   const ice=S.group([0,.86,.18],hd);S.ball(1,clay('#A9D3F2',{rough:.25}),[0,.1,0],{to:ice,s:[.55,.26,.46]});S.cyl(.17,.2,.16,clay('#FFFDF7'),[0,.38,0],{to:ice});
   const a={o,b,hd,crown,ice,ill:true,face(v){op.visible=!v;sh.visible=v;mo.rotation.z=v?0:PI;mo.position.y=v?-.34:-.24;ice.visible=v;crown.visible=!v}};a.face(true);
   g.upd.add((dt,t)=>{hd.rotation.z=a.ill?.1+Math.sin(t*.9)*.04:Math.sin(t*1.4)*.06;hd.rotation.x=a.ill?.14:0;b.scale.y=1+Math.sin(t*1.7)*.012;arm.forEach((q,i)=>{const s=i?1:-1;q.rotation.z=a.party?s*(2.1+Math.sin(t*6+i)*.35):.55*s});if(a.party)b.position.y=Math.abs(Math.sin(t*4))*.22;else b.position.y=0});
-  a.cough=async()=>{for(let i=0;i<2;i++){snd.noise(.14,420,1.2,.2,240);g.puff('bubble',hd.localToWorld(new V3(0,-.25,1.3)),{n:3,size:.2,v:[0,.7,1.4]});await g.tw(hd.position,{z:.32},.1,'out');await g.tw(hd.position,{z:.05},.22);await g.wait(.15)}};
+  a.cough=async()=>{for(let i=0;i<2;i++){if(!i)snd.fx('sneeze',{v:.4,rate:.8});snd.noise(.14,420,1.2,.2,240);g.puff('bubble',hd.localToWorld(new V3(0,-.25,1.3)),{n:3,size:.2,v:[0,.7,1.4]});await g.tw(hd.position,{z:.32},.1,'out');await g.tw(hd.position,{z:.05},.22);await g.wait(.15)}};
   a.hop=()=>g.squash(b,.08);a.root=o;o.scale.setScalar(k);o.userData.mid=[0,2.1,.9];return a}
 /* 용궁: coral-red pillars, wide green roofs that turn up at the ends, a round door of two leaves */
 function palace(g,at,k=1){
@@ -172,7 +172,7 @@ async g=>{
   await g.drag(rb.root,j.o,{line:['토끼를 자라 등에 태워 주자!',"Put the rabbit on the turtle's back!"]});await g.fly(rb.root,[-3.2,UP+1.4,3],.45,.9);snd.plop();const ride=rider(g,rb,j);g.squash(j.b,.12);
   await g.tap(j.o,{near:320,line:['출발! 자라를 콕!','Go! Tap the turtle!']});j.o.scale.x*=-1;g.say('바닷속으로 풍덩!','Splash! Into the sea!');await g.tw(j.o.position,{x:-6.3},.9);snd.water();ride.air(true);g.puff('drop',j.o,{n:12,size:.22,grav:6,v:[0,3,.4],spread:1.2});
   const t1=trail(g,j.o),t2=trail(g,a.h);a.moving=true;a.kick=2.6;viewAt(g,0,3.2);g.tw(a.h.position,{x:-5.6,y:3.9,z:-.4},3.4);await g.tw(j.o.position,{x:-4.4,y:1.5,z:2.4},3.4);j.o.scale.x*=-1;a.moving=false;a.kick=1;t1();t2();await g.tw(j.o.position,{x:-2.6,y:.2,z:3.2},.9);
-  await g.tell('우와! 여기가 용궁이야!','Wow! This is the sea palace!',1.8);await g.tap(pal.o,{near:320,line:['문을 콕! 똑똑똑!','Tap the door! Knock, knock!']});for(let i=0;i<3;i++)snd.noise(.05,300,2,.22),await g.wait(.17);snd.whoosh();await pal.open();
+  await g.tell('우와! 여기가 용궁이야!','Wow! This is the sea palace!',1.8);await g.tap(pal.o,{near:320,line:['문을 콕! 똑똑똑!','Tap the door! Knock, knock!']});await g.wait(.55);snd.whoosh();await pal.open();
   const c=crab(g,.85);c.o.position.set(2.5,.75,-.2);g.pop(c.o,.85);await g.fly(c.o,[3.4,0,2.8],.7,1.2);friendTap(g,c,'어서 와!','Welcome!');c.hop();g.joy(new V3(2.5,4,1));rb.mood('happy');a.wave(3);await g.tell('어서 와! 용왕님을 만나러 가자!','Welcome! Let us meet the king!',2.8);return a},
 /* 4. 토끼와 자라 ② 용왕님과 마법 당근 */
 async g=>{

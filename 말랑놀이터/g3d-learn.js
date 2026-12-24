@@ -101,7 +101,7 @@ const W={
 };
 const CLASH=[['car','bus'],['bus','firetruck'],['car','firetruck'],['apple','strawberry'],['apple','orange'],['moon','star']];
 const voice={dog:()=>{snd.slide(420,260,.12,.2,'sawtooth');setTimeout(()=>snd.slide(420,260,.12,.2,'sawtooth'),200)},cat:()=>snd.slide(520,820,.18,.12,'triangle'),duck:()=>{snd.slide(340,300,.12,.14,'square');setTimeout(()=>snd.slide(340,290,.14,.14,'square'),190)},pig:()=>{snd.noise(.12,260,3,.3);setTimeout(()=>snd.noise(.14,240,3,.3),180)},cow:()=>snd.slide(190,130,.7,.2,'sawtooth'),elephant:()=>snd.slide(300,620,.5,.12,'sawtooth'),
-  car:()=>snd.slide(90,170,.5,.2,'sawtooth'),bus:()=>{M.tone(392,.16,'square',.08);M.tone(392,.24,'square',.08,.24)},train:()=>[0,.18,.36,.54].forEach(d=>setTimeout(()=>snd.noise(.1,900,1,.15),d*1000)),plane:()=>snd.noise(.8,500,1,.14,2400),boat:()=>[0,.16,.32].forEach(d=>M.tone(160,.1,'triangle',.2,d)),firetruck:()=>[523,392,523,392].forEach((f,i)=>M.tone(f,.2,'triangle',.12,i*.2)),ball:()=>[0,.18,.32,.42].forEach(d=>M.tone(180,.08,'sine',.25,d))};
+  car:()=>snd.fx('honk',{v:.5}),bus:()=>snd.fx('honk',{v:.5,rate:.8}),train:()=>{snd.fx('whistle',{v:.45});},plane:()=>snd.noise(.8,500,1,.14,2400),boat:()=>[0,.16,.32].forEach(d=>M.tone(160,.1,'triangle',.2,d)),firetruck:()=>[523,392,523,392].forEach((f,i)=>M.tone(f,.2,'triangle',.12,i*.2)),ball:()=>[0,.18,.32,.42].forEach(d=>M.tone(180,.08,'sine',.25,d))};
 for(const k of['dog','cat','pig','cow']){const f=voice[k];voice[k]=()=>{if(!(M.REAL&&M.REAL.cry(k,{v:.6})))f()}}
 function make(g,k,s=1){
   /* animals that exist as full actors come alive, others are clay things with a wobble */
