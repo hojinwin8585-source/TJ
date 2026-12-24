@@ -17,8 +17,8 @@ const TUNES={
   calm:{bpm:84,key:0,per:8,tone:'bell',ch:'1 5 6 3 4 1 4 5 1 5 6 3 4 5 1 1',m:'5*4 3*4|2*4 5*4|8*4 6*4|5*8|6*4 4*4|5*4 3*4|4 3 2*4|5*8|3*4 5*4|7*4 9*4|8*8|7*4 5*4|6 8 6*4|5 7 9*4|8*8|0*8'}
 };
 /* 놀이마다 정해진 곡. 이야기 놀이(STORY)는 지금 보이는 배경 그림을 따르고, 여기 없는 놀이(음악대·춤추는 무대)는 스스로 연주하므로 음악이 쉽니다 */
-const GAME={princess3d:'ball',dress3d:'ball',face3d:'ball',nail3d:'ball',hair3d:'garden',bath3d:'sea',cake3d:'kitchen',burger3d:'kitchen',pizza3d:'kitchen',cook3d:'kitchen',ice3d:'kitchen',market3d:'market',claw3d:'night',ride3d:'night',maze3d:'forest',farm3d:'village',fire3d:'village',tidy3d:'market',day3d:'calm',doctor3d:'calm',paint3d:'calm',count3d:'garden',shapes3d:'garden',words3d:'calm',pair3d:'garden',xmas3d:'night',mermaid3d:'sea',ball3d:'ball',uni3d:'garden'};
-const PIC={castle:'garden',undersea:'sea',wood:'forest',hall:'ball',park:'night'},STORY={mermaid3d:1,ball3d:1,uni3d:1};
+const GAME={princess3d:'ball',dress3d:'ball',face3d:'ball',nail3d:'ball',hair3d:'garden',bath3d:'sea',cake3d:'kitchen',burger3d:'kitchen',pizza3d:'kitchen',cook3d:'kitchen',ice3d:'kitchen',market3d:'market',claw3d:'night',ride3d:'night',maze3d:'forest',farm3d:'village',fire3d:'village',tidy3d:'market',day3d:'calm',doctor3d:'calm',paint3d:'calm',count3d:'garden',shapes3d:'garden',words3d:'calm',pair3d:'garden',xmas3d:'night',mermaid3d:'sea',ball3d:'ball',uni3d:'garden',gem3d:'ball'};
+const PIC={castle:'garden',undersea:'sea',wood:'forest',hall:'ball',park:'night',cave:'night'},STORY={mermaid3d:1,ball3d:1,uni3d:1,gem3d:1};
 const TOWN={cook:'kitchen',salon:'garden',school:'calm',music:'market',myroom:'garden'};
 const SC=[0,2,4,5,7,9,11],hz=(d,k)=>{const q=d-1,o=Math.floor(q/7);return 440*Math.pow(2,(60+k+SC[q-o*7]+12*o-69)/12)};
 const parse=n=>{const t=TUNES[n];if(!t.bars)t.bars=t.m.split('|').map(b=>b.trim().split(/\s+/).map(q=>{const[a,l]=q.split('*');return[+a,l?+l:2]}));if(!t.cs)t.cs=t.ch.split(' ').map(Number);return t};
@@ -28,7 +28,7 @@ function note(a,out,f,t,d,v,kind){const o=a.createOscillator(),g=a.createGain(),
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+at);if(kind==='soft'||kind==='pad'){g.gain.setValueAtTime(v,t+Math.max(at,d*.6));g.gain.linearRampToValueAtTime(.0001,t+e)}else g.gain.exponentialRampToValueAtTime(.0001,t+e);
   o.connect(g);g.connect(out);o.start(t);o.stop(t+e+.05);if(kind==='bell')note(a,out,f*3,t,.2,v*.09,'pluck')}
 const slide=(a,out,f1,f2,t,d,v)=>{const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+d*.3);g.gain.linearRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.05)};
-const AMB={bird(a,o,t){const f=2100+Math.random()*700,n=2+(Math.random()*3|0);for(let i=0;i<n;i++)slide(a,o,f,f*(i%2?.82:1.22),t+i*.17,.12,.16)},
+const AMB={bird(a,o,t){if(M.REAL&&M.REAL.play(Math.random()<.5?'bird':'bird2',{out:o,v:1.5,at:Math.max(0,t-a.currentTime)}))return;const f=2100+Math.random()*700,n=2+(Math.random()*3|0);for(let i=0;i<n;i++)slide(a,o,f,f*(i%2?.82:1.22),t+i*.17,.12,.16)},
   bubble(a,o,t){for(let i=0;i<4;i++){const f=320+Math.random()*340;slide(a,o,f,f*2,t+i*.14+Math.random()*.05,.09,.28)}},
   cricket(a,o,t){for(let i=0;i<6;i++)slide(a,o,3300,3380,t+i*.09+(i>2?.25:0),.05,.07)},
   star(a,o,t){[8,10,12,15].forEach((d,i)=>note(a,o,hz(d,14),t+i*.11,.4,.12,'bell'))}};
@@ -56,5 +56,5 @@ M.TUNE={TUNES,GAME,parse,
   reset(){cur=''}
 };
 /* 박수와 짜잔: 놀이가 끝나 폭죽이 터질 때 */
-M.TUNE.cheer=()=>{const T=M.T3;if(!M.S||!M.S.sound||!M.tone)return;[[523,0],[659,.12],[784,.24],[1047,.38],[1319,.38]].forEach(([f,d])=>M.tone(f,d>.3?.9:.2,'triangle',.11,d));if(T&&T.snd&&T.snd.noise)for(let i=0;i<26;i++)setTimeout(()=>T.snd.noise(.05,1100+Math.random()*1300,.9,.02+.03*Math.sin(i/25*Math.PI)),420+i*62+Math.random()*50)};
+M.TUNE.cheer=()=>{const T=M.T3;if(!M.S||!M.S.sound||!M.tone)return;[[523,0],[659,.12],[784,.24],[1047,.38],[1319,.38]].forEach(([f,d])=>M.tone(f,d>.3?.9:.2,'triangle',.11,d));if(M.REAL&&M.REAL.play('clap',{v:.5,at:.35}))return;if(T&&T.snd&&T.snd.noise)for(let i=0;i<26;i++)setTimeout(()=>T.snd.noise(.05,1100+Math.random()*1300,.9,.02+.03*Math.sin(i/25*Math.PI)),420+i*62+Math.random()*50)};
 })();

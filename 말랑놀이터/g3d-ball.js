@@ -19,7 +19,7 @@ const CR=[0,1,6,4,3,7];
 function princess(g,o={}){
   const d=P3.sockets(C.doll(g,{at:o.at||[0,0,0],s:o.s||1.25,ry:o.ry||0,eye:'#7A5BB5'})),m=mem();if(d.slip)d.slip.visible=false;
   P3.wear(d.q,'hair',P3.HAIR[0],o.hair||'#A8643C');P3.wear(d.q,'dress',o.gown?at(GOWN(),m.gown,0):P3.DRESS[17],o.gown?undefined:'#F9BBD0');P3.wear(d.q,'shoes',P3.SHOES[0]);
-  if(o.crown!==false&&Number.isInteger(m.crown))P3.wear(d.q,'crown',at(P3.CROWN,m.crown,0));d.mood('happy');return d}
+  if(o.crown!==false&&Number.isInteger(m.crown))P3.wear(d.q,'crown',at(P3.CROWN,m.crown,0));if(M.S11)M.S11.wear(d,M.S11.saved());d.mood('happy');return d}
 /* 파랑새 피피: brings the letter and flies along */
 function bird(g,k=1){
   const o=S.group([0,0,0],g.scene),b=S.group([0,0,0],o),c=clay('#6FB6EA'),l=clay('#FFFDF7'),w=[];S.ball(1,c,[0,0,0],{to:b,s:[.62,.58,.56]});S.ball(1,l,[0,-.12,.2],{to:b,s:[.44,.42,.42],cast:false});

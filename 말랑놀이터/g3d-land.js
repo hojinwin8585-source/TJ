@@ -45,6 +45,8 @@ T.game('maze3d',{name:'숲속 길',en:'Forest walk',max:5,look:{sky:['#A9DCF2','
 
 /* ============================== 동물 농장 ============================== */
 const CRY={pig:['꿀꿀! 돼지!','Oink! A pig!',()=>{for(const i of[0,1]){M.tone(190,.12,'sawtooth',.06,i*.2);M.tone(150,.1,'sawtooth',.06,i*.2+.08)}}],duck:['꽥꽥! 오리!','Quack! A duck!',()=>{for(const i of[0,1])M.tone(420-i*40,.14,'square',.06,i*.2)}],cat:['야옹! 고양이!','Meow! A cat!',()=>snd.slide(700,420,.4,.1,'triangle')],dog:['멍멍! 강아지!','Woof! A dog!',()=>{for(const i of[0,1])M.tone(240-i*30,.12,'square',.07,i*.2)}],bunny:['깡충! 토끼!','Hop! A bunny!',()=>snd.up()]};
+/* 진짜 녹음이 있는 동물은 그 소리로 */
+for(const k in CRY){const f=CRY[k][2];CRY[k][2]=()=>{if(!(M.REAL&&M.REAL.cry(k,{v:.6})))f()}}
 const LIKE={pig:['apple','사과','an apple'],duck:['corn','옥수수','corn'],cat:['fish','생선','a fish'],dog:['bone','뼈다귀','a bone'],bunny:['carrot','당근','a carrot']};
 function food(k){const o=new TH.Group();
   if(k==='apple')o.add(thing('apple',1.1));
@@ -58,7 +60,7 @@ T.game('farm3d',{name:'동물 농장',en:'Animal farm',max:5,look:{sky:['#A9DCF2
     if(!(M.BG&&M.BG.out(g,'wood',{x:4}))){C.ground(g,'#ABD68F');for(let i=0;i<5;i++)C.hill(g.scene,-14+i*7.5,-13,9,5+(i%3),['#C5E5AC','#B7DDA0','#CDE8B8'][i%3])}for(let i=0;i<3;i++){const c=C.cloud(1.1);c.position.set(-7+i*7,8.2+(i%2)*.7,-9);g.scene.add(c)}
     const b=S.group([-5.6,0,-4.2],g.scene),m=clay('#E58078');S.box(4.4,3.4,3,m,[0,1.7,0],{to:b,round:.15});S.cookie('barn',s=>{s.moveTo(-2.5,0);s.lineTo(2.5,0);s.lineTo(1.7,1.5);s.lineTo(0,2.3);s.lineTo(-1.7,1.5);s.closePath()},3,clay('#C96159'),[0,3.35,0],{to:b});S.box(1.9,2.2,.14,clay('#FFF8EC'),[0,1.1,1.5],{to:b,round:.05});for(const s of[-1,1])S.box(.14,2.6,.1,clay('#E58078'),[0,1.1,1.6],{to:b,r:[0,0,.72*s],round:.03});C.face(b,4.5,1.62,2);
     for(let i=0;i<14;i++){const x=-3+i*.95;S.box(.2,1.3,.14,clay('#FFFDF7'),[x,.65,-3.2],{to:g.scene,round:.06})}for(const y of[.45,.95])S.box(12.6,.16,.1,clay('#FFFDF7'),[3.2,y,-3.2],{to:g.scene,round:.04});const t=C.tree(1.4);t.position.set(6.6,0,-4.6);g.scene.add(t);
-    const cow=C.THING.cow();cow.scale.setScalar(1.1);cow.position.set(3.6,0,-5.2);g.scene.add(cow);g.react(cow,()=>{M.tone(150,.7,'sawtooth',.05);M.tone(130,.5,'sawtooth',.05,.3);M.say('음매!','Moo!');g.squash(cow,.06)});g.view([0,5.4,13.6],[0,2,0],0);
+    const cow=C.THING.cow();cow.scale.setScalar(1.1);cow.position.set(3.6,0,-5.2);g.scene.add(cow);g.react(cow,()=>{if(!(M.REAL&&M.REAL.cry('cow',{v:.6}))){M.tone(150,.7,'sawtooth',.05);M.tone(130,.5,'sawtooth',.05,.3)}M.say('음매!','Moo!');g.squash(cow,.06)});g.view([0,5.4,13.6],[0,2,0],0);
   },
   async play(g,lv){
     const n=lv>=2?3:2,ks=shuf(Object.keys(CRY)).slice(0,n),P=n===3?[-3.6,0,3.6]:[-2.3,2.3],toto=ks.includes('bunny')?null:guest(g,'bunny',[-6.2,0,1.6],.7,{ry:.5});

@@ -93,7 +93,7 @@ function actor(g,root,p){
     const stop=g.every(()=>{const k=Math.sin(g.t*11);p.legL&&(p.legL.rotation.x=k*.7,p.legR.rotation.x=-k*.7);p.armL.rotation.x=-k*.6;p.armR.rotation.x=k*.6;p.bodyG.position.y=by+Math.abs(Math.cos(g.t*11))*.16});
     await g.tw(root.position,{x:to[0],y:to[1],z:to[2]},dur,'lin');stop();if(p.legL)p.legL.rotation.x=p.legR.rotation.x=0;p.armL.rotation.x=p.armR.rotation.x=0;p.bodyG.position.y=by;root.userData.gy=to[1];await g.tw(root.rotation,{y:face||0},.25);a.busy--};
   a.dance=v=>{a.dancing=v;if(!v){root.rotation.z=0;p.bodyG.position.y=by;g.tw(p.armL.rotation,{x:0,z:p.armL.userData.rest},.3);g.tw(p.armR.rotation,{x:0,z:p.armR.userData.rest},.3)}};
-  a.tickle=()=>{snd.giggle();const m=a.moodName;a.mood('happy');g.squash(p.bodyG,.1);g.tw(p.head.rotation,{z:.22},.12).then(()=>g.tw(p.head.rotation,{z:-.18},.16)).then(()=>g.tw(p.head.rotation,{z:0},.2));g.wait(.9).then(()=>{if(a.moodName==='happy')a.mood(m)})};
+  a.tickle=()=>{if(!(M.REAL&&M.REAL.cry(p.kind,{v:.34})))snd.giggle();const m=a.moodName;a.mood('happy');g.squash(p.bodyG,.1);g.tw(p.head.rotation,{z:.22},.12).then(()=>g.tw(p.head.rotation,{z:-.18},.16)).then(()=>g.tw(p.head.rotation,{z:0},.2));g.wait(.9).then(()=>{if(a.moodName==='happy')a.mood(m)})};
   if(!p.quiet)g.react(root,()=>a.tickle());
   const lv=new V3();
   g.upd.add((dt,t)=>{

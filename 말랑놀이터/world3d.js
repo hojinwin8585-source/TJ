@@ -84,7 +84,9 @@ const HOUSE=[
 /* 놀이공원 · 시장 · 냉장고 부엌: 동전으로 이어지는 세 집. 피자 가게와 무도회 성 바로 다음에 섭니다 */
 /* 무지개 유니콘: 별 달린 성 바로 다음 */
 if(M.S10)HOUSE.splice(2,0,{id:'uni3d',say:['유니콘이다!','A unicorn!'],pal:'koala',build(g,o){for(let i=0;i<7;i++)S.arc(3.1-i*.27,.15,PI,clay(C.RAIN[i][0],{rough:.4}),[0,1,-1.1],{to:o});for(const s of[-1,1]){const c=C.cloud(1.05);c.position.set(2.35*s,.8,-.7);o.add(c)}const u=M.S10.unicorn(g,{look:['gR','gR','gR',0,0,0],still:1});u.o.scale.setScalar(.95);u.o.position.set(0,0,.5);u.o.rotation.y=.5;o.add(u.o)}});
-if(M.S8)HOUSE.splice(3,0,
+/* 반짝 보석 공방: 큰 보석을 지붕에 인 집 */
+if(M.S11)HOUSE.splice(M.S10?3:2,0,{id:'gem3d',say:['반짝 보석 공방!','The jewel studio!'],pal:'cat',build(g,o){const r=shop(o,'#EBDCFA','#8E6CC9','#C3A2F5');const b=M.S11.gem(3,6,1.55);b.position.set(0,1.75,.4);r.add(b);g.every(()=>{if(o.visible){b.rotation.y=Math.sin(g.t*1.2)*.5;if(Math.random()<.03)g.puff('spark',b,{n:1,size:.26,spread:1.2})}});['#8FD0F5','#FBE08C','#9FE6CC','#F7A3C6','#C3A2F5','#8FD0F5'].forEach((c,i)=>{const s=i<3?-1:1,j=i%3;M.S11.crystal(o,[s*(2.45+j*.42),0,1.5-j*.3],[1.9,1.3,.8][j],.3,c,[0,i,-s*.14*j])});[0,1,4].forEach((k,i)=>{const q=M.S11.gem(k,[0,2,3][i],.3);q.position.set(-1.5+i*1.5,.15,1.35);r.add(q)})}});
+if(M.S8)HOUSE.splice(M.S11?4:3,0,
  {id:'claw3d',say:['놀이공원 가자!','To the funfair!'],pal:'pig',build(g,o){M.S8.castle(o,[0,0,-.7],.5);const w=M.S8.wheel(g,[-1.7,0,-1.9],2.3,o);w.position.y=-.2;const m=S.group([1.5,0,1],o),c=clay('#F279A0',{rough:.25,env:1});S.box(1.5,.85,1.1,c,[0,.42,0],{to:m,round:.1});S.box(1.4,1.15,1,clay('#FFF3F8',{rough:.3}),[0,1.4,-.04],{to:m,round:.05});S.box(1.55,.42,1.15,c,[0,2.15,0],{to:m,round:.12});[['A',2],['가',0]].forEach(([l,i],j)=>{const p=M.S8.plush(j?1:4,l,i);p.scale.setScalar(.52);p.position.set(j?.32:-.32,.86,.42);m.add(p)});S.ball(.17,clay('#F0506A',{rough:.2,env:1.2}),[.4,.5,.55],{to:m,s:[1,1,.6]})}},
  {id:'ride3d',say:['놀이기구 타자!','Let us ride!'],pal:'koala',build(g,o){const c=M.S8.carousel(g,[0,0,0],.92,1);o.add(c);c.position.set(0,0,-.3);const b=M.S8.balloon(g,[0,0,0],'#8CC8EC',.75);o.add(b);b.position.set(-2.5,5.2,-2.4)}},
  {id:'market3d',say:['시장 가자!','To the market!'],pal:'bear',build(g,o){const s=M.S8.stall(g,0,M.S8.STALL[0]);s.scale.setScalar(.62);s.position.set(0,0,0);o.add(s);['banana','orange','pineapple','grapes','peach'].forEach((k,i)=>{const f=M.PT.food(k,.72);f.position.set(-1.5+i*.75,1.02+f.userData.h/2,.75);o.add(f)})}},
@@ -132,7 +134,7 @@ const book=()=>{const o=new TH.Group();for(const s of[-1,1]){S.box(1,1.2,.12,cla
 const homey=()=>{const o=new TH.Group();S.box(1.5,1,1.1,clay('#FBE3C0'),[0,.75,0],{to:o,round:.1});S.cookie('minitri',s=>{s.moveTo(-.65,0);s.lineTo(.65,0);s.lineTo(0,1.05);s.closePath()},.9,clay('#EE8C82'),[0,1.25,-.05],{to:o,s:[1.55,1,1.4]});C.face(o,.78,.56,1.4);return o};
 
 /* ============================== the street ============================== */
-/* town = null: 큰 마을(집 15채와 기차). 아니면 기차가 데려간 동네: 집 2~4채와, 예전 책 놀이 칸 · 큰 마을로 돌아가는 칸 */
+/* town = null: 큰 마을(집 16채와 기차). 아니면 기차가 데려간 동네: 집 2~4채와, 예전 책 놀이 칸 · 큰 마을로 돌아가는 칸 */
 let town=null;const houses=()=>town?HOUSE2[town]:HOUSE,wagons=()=>town?[{go:'home',c:'#F7B08A',say:['큰 마을로 가자!','Back to the big town!'],it:homey,back:1},{go:'zone-'+town,c:'#8CC8EC',say:['그림책 놀이!','Picture-book plays!'],it:book}]:WAGON;
 function build(g){
   const HOUSE=houses(),WAGON=wagons();g.houses=[];g.spots=[];const END=(HOUSE.length-1)*GAP+6.2+WAGON.length*3.3+3.2;
