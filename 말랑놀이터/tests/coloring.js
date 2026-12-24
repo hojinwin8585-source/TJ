@@ -125,7 +125,7 @@ const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패'
   const ri=s.regions.findIndex(r=>!r.done),r3=s.regions[ri];
   await tStart(r3.x,r3.y);let midDabs=0,rubDone=false;
   for(let k=0;k<200&&!rubDone;k++){const a=k*.7;await tMove(r3.x+Math.cos(a)*16,r3.y+Math.sin(a)*12);await W(30);
-    if(k===10){const t=await C();midDabs=t.regions[ri].dabs;await shot('co_L3_rubbing')}
+    if(k<12&&!rubDone){const t=(await C()).regions[ri];midDabs=Math.max(midDabs,t.dabs);if(k===2)await shot('co_L3_rubbing');if(t.done){rubDone=true;console.log('칸이 채워진 움직임',k+1)}}
     if(k%10===9)rubDone=(await C()).regions[ri].done}
   await tEnd();await W(1500);s=await C();
   ok('3단계: 쓱쓱 문지르면 물감 자국이 남고 칸이 다 채워짐(makeRub)',midDabs>0&&s.regions[ri].done&&s.log.some(x=>x==='rub:'+ri),`자국 ${midDabs} · log ${s.log.filter(x=>/rub|tapfill/.test(x)).join(',')}`);
