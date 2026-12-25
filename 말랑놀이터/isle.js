@@ -78,11 +78,13 @@ async function pick(b){
   await new Promise(r=>setTimeout(r,850/(M.__t3Speed||1)));if(!el||el.hidden){busy=false;return}
   el.classList.add('bye');const f=cb;f&&f(id);const me=el;setTimeout(()=>{if(me.classList.contains('bye'))me.hidden=true},520);busy=false;
 }
+/* 표지가 아직 덮고 있으면 인사와 손짓을 미룸 */
+const covered=()=>!!document.getElementById('door');
 /* 한참 가만히 있으면 섬이 하나씩 손짓 */
 function show(host,on,hello){
   if(!el)make(host);cb=on;busy=false;el.hidden=false;el.classList.remove('bye','pick');el.querySelectorAll('.go').forEach(b=>b.classList.remove('go'));
-  clearInterval(idle);n=0;idle=setInterval(()=>{if(el.hidden||document.hidden)return;n++;if(n%4)return;const b=el.querySelectorAll('.isle')[(n/4-1)%LIST.length];b.classList.remove('hey');void b.offsetWidth;b.classList.add('hey');if(n%12===4)M.say('어느 섬에 갈까?','Which island?')},1500);
-  if(hello)M.say('안녕! 어느 섬에 갈까?','Hi! Which island?');
+  clearInterval(idle);n=0;idle=setInterval(()=>{if(el.hidden||document.hidden||covered())return;n++;if(n%4)return;const b=el.querySelectorAll('.isle')[(n/4-1)%LIST.length];b.classList.remove('hey');void b.offsetWidth;b.classList.add('hey');if(n%12===4)M.say('어느 섬에 갈까?','Which island?')},1500);
+  if(hello){const hi=()=>{if(el.hidden||busy)return;if(covered())return setTimeout(hi,200);el.querySelectorAll('.isle').forEach(b=>{b.style.animation='none';void b.offsetWidth;b.style.animation=''});M.say('안녕! 어느 섬에 갈까?','Hi! Which island?')};hi()}
 }
 function hide(){clearInterval(idle);if(el)el.hidden=true}
 M.ISLE={LIST,pic,show,hide,get open(){return!!el&&!el.hidden&&!el.classList.contains('bye')}};

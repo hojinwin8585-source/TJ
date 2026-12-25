@@ -19,9 +19,9 @@ const TUNES={
 /* 놀이마다 정해진 곡. 이야기 놀이(STORY)는 지금 보이는 배경 그림을 따르고, 여기 없는 놀이(음악대·춤추는 무대)는 스스로 연주하므로 음악이 쉽니다 */
 const GAME={house3d:'garden',princess3d:'ball',dress3d:'ball',face3d:'ball',nail3d:'ball',hair3d:'garden',bath3d:'sea',cake3d:'kitchen',burger3d:'kitchen',pizza3d:'kitchen',pasta3d:'kitchen',cook3d:'kitchen',ice3d:'kitchen',market3d:'market',claw3d:'night',ride3d:'night',maze3d:'forest',farm3d:'village',fire3d:'village',tidy3d:'market',day3d:'calm',doctor3d:'calm',paint3d:'calm',count3d:'garden',shapes3d:'garden',words3d:'calm',photo3d:'calm',safari3d:'garden',pair3d:'garden',xmas3d:'night',mermaid3d:'sea',ball3d:'ball',uni3d:'garden',gem3d:'ball'};
 const PIC={castle:'garden',undersea:'sea',wood:'forest',hall:'ball',park:'night',cave:'night',savanna:'village',snowland:'calm'},STORY={safari3d:1,mermaid3d:1,ball3d:1,uni3d:1,gem3d:1};
-const TOWN={cook:'kitchen',salon:'garden',story:'ball',park:'park',school:'calm',myroom:'market'};
+const TOWN={cook:'kitchen',salon:'garden',story:'ball',park:'night',school:'calm',myroom:'market'};
 const SC=[0,2,4,5,7,9,11],hz=(d,k)=>{const q=d-1,o=Math.floor(q/7);return 440*Math.pow(2,(60+k+SC[q-o*7]+12*o-69)/12)};
-const parse=n=>{const t=TUNES[n];if(!t.bars)t.bars=t.m.split('|').map(b=>b.trim().split(/\s+/).map(q=>{const[a,l]=q.split('*');return[+a,l?+l:2]}));if(!t.cs)t.cs=t.ch.split(' ').map(Number);return t};
+const parse=n=>{const t=TUNES[n]||TUNES.village;if(!t.bars)t.bars=t.m.split('|').map(b=>b.trim().split(/\s+/).map(q=>{const[a,l]=q.split('*');return[+a,l?+l:2]}));if(!t.cs)t.cs=t.ch.split(' ').map(Number);return t};
 let place=null,cur='',bar=0,pass=0,amb=0,hush=0;
 const now=()=>performance.now(),id=()=>{try{return M.current()}catch(e){return''}};
 function note(a,out,f,t,d,v,kind){const o=a.createOscillator(),g=a.createGain(),at=kind==='soft'?.09:kind==='pad'?.25:.01;o.type=kind==='pluck'?'triangle':'sine';o.frequency.value=f;const e=kind==='pluck'?Math.min(d,.55):kind==='bell'?Math.max(d,1.1):d+.25;
@@ -32,7 +32,7 @@ const AMB={bird(a,o,t){if(M.REAL&&M.REAL.play(Math.random()<.5?'bird':'bird2',{o
   bubble(a,o,t){if(M.SFX&&Math.random()<.45){M.SFX.play('wave',{v:.3});return}for(let i=0;i<4;i++){const f=320+Math.random()*340;slide(a,o,f,f*2,t+i*.14+Math.random()*.05,.09,.28)}},
   cricket(a,o,t){for(let i=0;i<6;i++)slide(a,o,3300,3380,t+i*.09+(i>2?.25:0),.05,.07)},
   star(a,o,t){[8,10,12,15].forEach((d,i)=>note(a,o,hz(d,14),t+i*.11,.4,.12,'bell'))}};
-M.TUNE={TUNES,GAME,parse,
+M.TUNE={TUNES,GAME,TOWN,parse,
   /* 배경 그림이 바뀔 때 scene3d 가 부름 */
   at(pic){place={id:id(),mood:PIC[pic]||null}},
   mood(){const g=id();if(g==='home')return M.W3D&&M.W3D.mode==='3d'?TOWN[M.W3D.town]||'village':undefined;if(!/3d$/.test(g))return undefined;if(!GAME[g])return null;return STORY[g]&&place&&place.id===g&&place.mood||GAME[g]},
