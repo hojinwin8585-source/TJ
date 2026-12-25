@@ -4,11 +4,12 @@
 (()=>{
 const PACK={ball3d:'ball',bath3d:'care',princess3d:'care',dress3d:'care',gem3d:'gem',cake3d:'home',burger3d:'home',tidy3d:'home',day3d:'home',doctor3d:'home',house3d:'house',maze3d:'land',farm3d:'land',paint3d:'land',dance3d:'land',xmas3d:'land',face3d:'land',count3d:'learn',shapes3d:'learn',words3d:'learn',band3d:'learn',claw3d:'park',market3d:'park',cook3d:'park',pasta3d:'pasta',photo3d:'photo',pizza3d:'play',fire3d:'play',ride3d:'ride',pair3d:'ride',safari3d:'safari',seol3d:'seol',ice3d:'shop',hair3d:'shop',nail3d:'shop',snow3d:'snow',mermaid3d:'story',uni3d:'uni'};
 const FOOD=['home','park','pasta','play','shop','ride','learn','house'];
+const HAVE='';   // 있는 묶음 이름들(묶기.py 가 적음)
 const V={},ST={};let wait=0;
 const key=(l,s)=>(l==='ko'?'k':'e')+String(s||'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 function load(p){return ST[p]||(ST[p]=new Promise(r=>{wait++;const e=document.createElement('script');e.src='voice/'+p+'.js';const f=ok=>{wait--;if(!ok)delete ST[p];r(ok);e.remove()};e.onload=()=>f(true);e.onerror=()=>f(false);document.head.appendChild(e)}))}
 /* join: 낱말 소리 + 이어지는 말로 한 문장을 만듦(예: "사자!" + "어디 있을까?"). 조각은 녹음된 글이거나 소리(base64) */
 const get=(l,s)=>{const c=V[key(l,s)];if(!Array.isArray(c))return c||null;const p=c.map(x=>x.length>60?x:V[key(l,x)]);return p.every(Boolean)?p:null};
-window.ML_VOX={PACK,FOOD,key,load,put(p,o){Object.assign(V,o)},get,join(l,s,parts){const k=key(l,s);if(!V[k]&&parts.every(Boolean))V[k]=parts},
-  need(id){const p=PACK[id];load('base');if(!p)return;load(p);if(FOOD.includes(p))load('food')},get busy(){return wait>0},get size(){return Object.keys(V).length}};
+window.ML_VOX={PACK,FOOD,HAVE,key,load,put(p,o){Object.assign(V,o)},get,join(l,s,parts){const k=key(l,s);if(!V[k]&&parts.every(Boolean))V[k]=parts},
+  list(id){const p=PACK[id],h=HAVE.split(' ');return['base',id,p,FOOD.includes(p)?'food':''].filter(x=>x&&h.includes(x))},need(id){this.list(id).forEach(load)},get busy(){return wait>0},get size(){return Object.keys(V).length}};
 })();

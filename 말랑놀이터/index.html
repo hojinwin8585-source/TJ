@@ -1708,7 +1708,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 (()=>{const veil=document.getElementById('bootVeil');let done=false;
   const lift=()=>{if(done)return;done=true;if(veil){veil.classList.add('off');setTimeout(()=>veil.remove(),700)}
     const add=(src,then)=>{const e=document.createElement('script');e.src=src;e.onload=e.onerror=()=>then&&then();document.body.appendChild(e)};
-    if(window.ML_VOX)ML_VOX.load('base');
+    if(window.ML_VOX)ML_VOX.need('');
     setTimeout(()=>{add('snd-real.js');add('snd-fx.js',()=>add('sfx3d.js'))},1200)};
   if(document.readyState==='complete')lift();else{window.addEventListener('load',lift);setTimeout(lift,12000)}})();
 </script>
