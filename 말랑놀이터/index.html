@@ -764,6 +764,7 @@ function go(id,noEnter){
   current=id;
   if(id!=='home'){if(!sessionStart)sessionStart=Date.now();bump(id)}
   else stopSpeech();
+  if(window.ML_VOX&&id!=='home'){try{ML_VOX.need(id)}catch(e){}}
   try{bgmSync()}catch(e){}
   if(!noEnter&&games[id]&&games[id].enter){
     try{games[id].enter()}catch(err){console.error(err);if(id!=='home'){toast('앗, 잠깐 문제가 생겨서 처음 화면으로 왔어요.');go('home')}}

@@ -11,5 +11,5 @@ function load(p){return ST[p]||(ST[p]=new Promise(r=>{wait++;const e=document.cr
 /* join: 낱말 소리 + 이어지는 말로 한 문장을 만듦(예: "사자!" + "어디 있을까?"). 조각은 녹음된 글이거나 소리(base64) */
 const get=(l,s)=>{const c=V[key(l,s)];if(!Array.isArray(c))return c||null;const p=c.map(x=>x.length>60?x:V[key(l,x)]);return p.every(Boolean)?p:null};
 window.ML_VOX={PACK,FOOD,HAVE,key,load,put(p,o){Object.assign(V,o)},get,join(l,s,parts){const k=key(l,s);if(!V[k]&&parts.every(Boolean))V[k]=parts},
-  list(id){const p=PACK[id],h=HAVE.split(' ');return['base',id,p,FOOD.includes(p)?'food':''].filter(x=>x&&h.includes(x))},need(id){this.list(id).forEach(load)},get busy(){return wait>0},get size(){return Object.keys(V).length}};
+  list(id){const p=PACK[id],h=HAVE.split(' ');return['base',id,p,FOOD.includes(p)?'food':'',...(!id||p||id==='home'?[]:h.filter(x=>/^book/.test(x)))].filter((x,i,a)=>x&&h.includes(x)&&a.indexOf(x)===i)},need(id){this.list(id).forEach(load)},get busy(){return wait>0},get size(){return Object.keys(V).length}};
 })();
