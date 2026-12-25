@@ -17,12 +17,14 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
   await p.goto(URL);await p.waitForTimeout(700);
   ok(N+'세로로 열면 문이 화면을 다 덮고, 예전 화면은 안 보임',await p.evaluate(()=>{const e=document.elementFromPoint(innerWidth/2,innerHeight/2);return ML_DOOR.open&&!!e.closest('#door')&&getComputedStyle(document.getElementById('app')).visibility==='hidden'}));
   await p.evaluate(()=>{ML.__t3Speed=3;ML.__t3Ratio=.2;ML.said=[];const s=ML.say;ML.say=(...a)=>{ML.said.push(a[0]);return s.apply(ML,a)}});
-  await tap(W/2,H*.8);await p.waitForFunction(()=>ML.W3D.mode==='3d'&&!document.getElementById('door'),null,{timeout:9000}).catch(()=>{});await p.waitForTimeout(500);
-  ok(N+'누르면 3D 마을이 가로로',await p.evaluate(([W,H])=>ML.W3D.mode==='3d'&&ML_DOOR.turned&&innerWidth===H&&innerHeight===W,[W,H]),await p.evaluate(()=>innerWidth+'x'+innerHeight+' '+ML.said.join('/')));
+  await tap(W/2,H*.8);await p.waitForFunction(()=>ML.ISLE.open&&!document.getElementById('door'),null,{timeout:9000}).catch(()=>{});await p.waitForTimeout(500);
+  ok(N+'누르면 섬 고르기가 가로로',await p.evaluate(([W,H])=>ML.W3D.mode==='3d'&&ML_DOOR.turned&&innerWidth===H&&innerHeight===W,[W,H]),await p.evaluate(()=>innerWidth+'x'+innerHeight+' '+ML.said.join('/')));
   const g=await mid('#gear');ok(N+'어른 단추가 화면 안',g&&g[2]>=0&&g[3]>=0&&g[4]<=H&&g[5]<=W,g&&g.map(Math.round).join());
+  const L=await p.evaluate(()=>[...document.querySelectorAll('.isle')].map(b=>{const r=b.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]}));ok(N+'섬 여섯 개가 다 보이고 110px 이상',L.length===6&&L.every(r=>r[0]>=0&&r[1]>=-3&&r[2]<=H&&r[3]<=W+3&&r[2]-r[0]>=110),L.map(r=>r.map(Math.round).join()).join(' / '));await shot('isles');
+  await tap((L[0][0]+L[0][2])/2,L[0][1]+(L[0][3]-L[0][1])*.45);await p.waitForFunction(()=>ML.W3D.town==='cook'&&ML.T3.G,null,{timeout:9000}).catch(()=>{});await p.waitForTimeout(700);ok(N+'섬을 누르면 요리 거리로',await p.evaluate(()=>ML.W3D.town)==='cook');
   const x0=await p.evaluate(()=>ML.T3.G.camLook.x);await T('touchStart',[{x:W*.4,y:H*.75,id:1}]);for(let i=1;i<=8;i++){await T('touchMove',[{x:W*.4,y:H*.75-i*45,id:1}]);await p.waitForTimeout(16)}await T('touchEnd',[]);await p.waitForTimeout(600);
   const x1=await p.evaluate(()=>ML.T3.G.camLook.x);ok(N+'옆으로 밀면 마을이 흐름',x1-x0>3,x0.toFixed(1)+' → '+x1.toFixed(1));
-  await p.evaluate(()=>ML.W3D.look(0));await p.waitForTimeout(500);const id=await p.evaluate(()=>ML.W3D.houses[0]),at=await p.evaluate(k=>ML.W3D.spot(k),id);await tap(...at);await p.waitForFunction(k=>ML.current()===k,id,{timeout:9000}).catch(()=>{});
+  await p.evaluate(()=>ML.W3D.look(0));await p.waitForTimeout(500);const id=await p.evaluate(()=>ML.W3D.towns.cook[0]),at=await p.evaluate(k=>ML.W3D.spot(k),id);await tap(...at);await p.waitForFunction(k=>ML.current()===k,id,{timeout:9000}).catch(()=>{});
   ok(N+'집을 누르면 그 놀이로: '+id,await cur()===id);await p.waitForTimeout(500);const bk=await mid('#'+id+' .t3-back');await tap(bk[0],bk[1]);await p.waitForTimeout(800);ok(N+'뒤로 단추로 마을에',await cur()==='home'&&await p.evaluate(()=>ML.W3D.mode)==='3d',bk.map(Math.round).join());
   /* 그림책 놀이(예전 2D)도 가로 배치 */
   for(const z of['zone-cook','zone-school','bakery','coloring','words','jobs']){await p.evaluate(z=>ML.go(z),z);await p.waitForTimeout(600);
@@ -39,7 +41,7 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
   {const p=await b.newPage({viewport:{width:800,height:1200}});await p.addInitScript(()=>{window.__t3NoDraw=1;Element.prototype.requestFullscreen=async()=>{};screen.orientation.lock=async k=>{window.LOCK=k;await window.spin()}});
   await p.exposeFunction('spin',()=>p.setViewportSize({width:1200,height:800}));await p.goto(URL);await p.waitForTimeout(700);await p.mouse.click(400,960);await p.waitForTimeout(3000);
   ok('화면 고정이 되는 기기는 진짜 가로로',await p.evaluate(()=>window.LOCK==='landscape'&&!ML_DOOR.turned&&!document.getElementById('door')&&ML.W3D.mode==='3d'));await p.close()}
-  /* 가로로 열면 문 없이 바로 마을, ?v=2d 는 예전 화면 */
-  for(const[u,w,h,t]of[['',1180,820,'가로로 열면 바로 3D 마을'],['?v=2d',390,780,'?v=2d 는 예전 화면(시험용)']]){const p=await b.newPage({viewport:{width:w,height:h}});await p.goto(URL+u);await p.waitForTimeout(700);ok(t,await p.evaluate(u=>!document.getElementById('door')&&!ML_DOOR.turned&&(ML.W3D.mode==='3d')===!u,u));await p.close()}
+  /* 가로로 열어도 표지, ?v=2d 는 예전 화면 */
+  for(const[u,w,h,t]of[['',1180,820,'가로로 열어도 표지가 먼저'],['?v=2d',390,780,'?v=2d 는 예전 화면(시험용)']]){const p=await b.newPage({viewport:{width:w,height:h}});await p.goto(URL+u);await p.waitForTimeout(700);ok(t,await p.evaluate(u=>!!document.getElementById('door')===!u&&!ML_DOOR.turned&&(ML.W3D.mode==='3d')===!u,u));await p.close()}
   await b.close();console.log(bad?'실패 '+bad+'개':'모두 통과');process.exit(bad?1:0);
 })().catch(e=>{console.error('실패',e.message.split('\n').slice(0,3).join(' '));process.exit(1)});

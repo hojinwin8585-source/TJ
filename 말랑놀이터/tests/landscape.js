@@ -4,7 +4,7 @@
    시작 카드 · 손님이 있는 화면은 콕 눌러 한 단계 들어간 뒤에도 같은 검사를 합니다. */
 const {chromium}=require('playwright');
 const path=require('path'),fs=require('fs');
-const URL='file://'+path.resolve(__dirname,'..','index.html'),SHOT=process.env.SHOT_DIR||'';
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=3d',SHOT=process.env.SHOT_DIR||'';
 const [VW,VH]=(process.env.SIZE||'1180x820').split('x').map(Number);
 const MIN=110,STAGE=.6;
 const IDS=('zone-cook zone-salon zone-school zone-music zone-myroom pizza bakery restaurant dishes2 chores2 routine2 icecream2 xmashouse petsalon nailshop clothes '+

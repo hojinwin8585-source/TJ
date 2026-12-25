@@ -1,6 +1,6 @@
 /* 말랑 놀이터 3D 마을 (ML.W3D) — 태블릿 가로에서 홈 화면을 대신합니다.
-   길을 옆으로 밀면 건물 9개가 지나가고, 건물을 콕 하면 문이 열리며 그 놀이로 들어갑니다. 끝에 선 꼬마 기차의 다섯 칸은 다섯 동네(요리·꾸미기·배움·노래·토토네)로 갑니다.
-   세로(휴대폰)이거나 3D를 못 쓰는 기기에서는 예전 홈이 그대로 나옵니다. 장면 대본: 설계/3D/놀이작가.md 1번 */
+   먼저 동그란 섬 여섯 개(isle.js)에서 고르면 그 섬의 거리가 나옵니다. 길을 옆으로 밀면 집이 지나가고, 집을 콕 하면 문이 열리며 그 놀이로 들어갑니다. 왼쪽 위 단추나 끝에 선 기차로 섬 고르기에 돌아옵니다.
+   3D를 못 쓰는 기기에서는 예전 홈이 그대로 나옵니다. 장면 대본: 설계/3D/놀이작가.md 1번 */
 (()=>{
 'use strict';
 const M=window.ML,T=M&&M.T3,C=M&&M.C3;if(!T||!C)return;
@@ -9,7 +9,7 @@ const home=document.getElementById('home'),old={enter:M.games.home.enter,exit:M.
 const GAP=7,FIRST=0;let mode=null,keepX=0,mainX=0,leaving=false,lastHi=0,showDone=false,showT=0;
 
 const css=`
-#home.w3on>*:not(.w3host):not(.home-top){display:none!important}
+#home.w3on>*:not(.w3host):not(.home-top):not(.isles){display:none!important}
 #home.w3on .home-top{position:fixed!important;z-index:40!important;right:calc(env(safe-area-inset-right,0px) + 16px)!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;left:auto!important}
 #home.w3on .home-top .logo{display:none}
 #home.w3on .home-top .gear-wrap{opacity:.75}
@@ -138,20 +138,28 @@ const HOUSE2={
  {id:'day3d',say:['잘 자, 잘 잤어?','Good night, good morning!'],pal:'cat',build(g,o){body(o,4.6,3,'#C9D7F2');o.door=door(o,'#7C80C4',[0,0,1.55]);pane(o,-1.6,1.7,1.55,.82,'#FFE9A8');pane(o,1.6,1.7,1.55,.82,'#FFE9A8');roof(o,'#6F7FC4');const m=C.THING.moon();m.scale.setScalar(1.25);m.position.set(-1.1,5.2,.4);o.add(m);const s=C.THING.sun();s.scale.setScalar(1.15);s.position.set(1.6,5,.2);o.add(s);for(const x of[-.9,.1,1])S.cookie('star',v=>SHAPE.star(v),.25,C.fab('g#F7C948'),[x,3.55,1.6],{to:o,s:.2})}},
  {id:'doctor3d',say:['동물 병원!','Animal doctor!'],pal:'dog',build(g,o){const r=shop(o,'#EAF5F2','#8FD0C4',null);S.cookie('heart',s=>SHAPE.heart(s),.25,clay('#F48FA6'),[0,1.7,0],{to:r,s:[1.75,1.75,3]});S.box(.55,1.7,.2,clay('#FFFDF7'),[0,1.9,.62],{to:r,round:.08});S.box(1.7,.55,.2,clay('#FFFDF7'),[0,1.9,.62],{to:r,round:.08})}}]
 };
-Object.values(HOUSE2).forEach(l=>l.forEach((h,i)=>{if(h.same)l[i]=Object.assign({},HOUSE.find(q=>q.id===h.id),h.pal?{pal:'bunny',extra:null}:{})}));
-for(const k in HOUSE2)HOUSE2[k]=HOUSE2[k].filter(h=>T.games[h.id]);
+/* 섬마다 집 4~7채. 서른다섯 놀이가 모두 어느 한 섬에 있음(world3d 검사가 확인) */
+const ALLH=[...HOUSE,...Object.values(HOUSE2).flat()].filter(h=>h.build),ISLE={
+ cook:['pizza3d','pasta3d','burger3d','ice3d','cake3d','market3d','cook3d'],
+ salon:['princess3d','dress3d','gem3d','hair3d','nail3d','face3d'],
+ story:['mermaid3d','ball3d','uni3d','xmas3d'],
+ park:['ride3d','claw3d','safari3d','farm3d','fire3d'],
+ school:['photo3d','count3d','shapes3d','words3d','pair3d','paint3d','maze3d'],
+ myroom:['bath3d','day3d','doctor3d','tidy3d','band3d','dance3d']};
+for(const k in ISLE)ISLE[k]=ISLE[k].map(id=>ALLH.find(h=>h.id===id)).filter(h=>h&&T.games[h.id]);
 const book=()=>{const o=new TH.Group();for(const s of[-1,1]){S.box(1,1.2,.12,clay('#FFFDF7'),[.5*s,1,0],{to:o,round:.05,r:[-.35,-.3*s,0]});S.box(1.08,1.28,.1,clay('#6FB7E3'),[.52*s,.98,-.1],{to:o,round:.05,r:[-.35,-.3*s,0]})}S.cookie('heart',s=>SHAPE.heart(s),.25,clay('#F59BAA'),[.5,1.05,.1],{to:o,s:[.22,.22,.3],r:[-.35,-.3,0]});return o};
 const homey=()=>{const o=new TH.Group();S.box(1.5,1,1.1,clay('#FBE3C0'),[0,.75,0],{to:o,round:.1});S.cookie('minitri',s=>{s.moveTo(-.65,0);s.lineTo(.65,0);s.lineTo(0,1.05);s.closePath()},.9,clay('#EE8C82'),[0,1.25,-.05],{to:o,s:[1.55,1,1.4]});C.face(o,.78,.56,1.4);return o};
 
 /* ============================== the street ============================== */
-/* town = null: 큰 마을(집 16채와 기차). 아니면 기차가 데려간 동네: 집 2~4채와, 예전 책 놀이 칸 · 큰 마을로 돌아가는 칸 */
-let town=null;const houses=()=>town?HOUSE2[town]:HOUSE,wagons=()=>town?[{go:'home',c:'#F7B08A',say:['큰 마을로 가자!','Back to the big town!'],it:homey,back:1},{go:'zone-'+town,c:'#8CC8EC',say:['그림책 놀이!','Picture-book plays!'],it:book}]:WAGON;
+/* town = null: 섬 고르기(isle.js). 아니면 그 섬의 거리: 집 4~7채와, 끝에 선 기차(섬 고르기로 돌아가는 칸 · 예전 그림책 놀이 칸) */
+let town=null;const ZONE={cook:['cook'],salon:['salon'],school:['school'],myroom:['music','myroom']};
+const houses=()=>ISLE[town],wagons=()=>[{go:'home',c:'#F7B08A',say:['다른 섬으로 가자!','Off to the islands!'],it:homey,back:1},...(ZONE[town]||[]).filter(z=>document.getElementById('zone-'+z)).map((z,i)=>({go:'zone-'+z,c:i?'#CDB6E6':'#8CC8EC',say:z==='music'?['노래하자!',"Let's sing!"]:['그림책 놀이!','Picture-book plays!'],it:z==='music'?WAGON.find(w=>w.go==='zone-music').it:book}))];
 function build(g){
   const HOUSE=houses(),WAGON=wagons();g.houses=[];g.spots=[];const END=(HOUSE.length-1)*GAP+6.2+WAGON.length*3.3+3.2;
-  const pic=M.BG&&M.BG.out(g,town?'wood':'castle',{z:-21,k:1.12,follow:.9,gx:END/2});if(!pic){const q=C.ground(g,'#B4DB97');q.position.x=END/2;q.scale.x=Math.max(1,(END+90)/120)}const road=S.box(END+60,.08,3.4,clay('#F3E0BE',{rough:1,rim:0}),[END/2,.02,4.3],{to:g.scene,cast:false,round:.03});for(let i=0;i<Math.ceil((END+24)/2.6);i++)S.box(1.2,.05,.16,clay('#FFFBF0',{rim:0}),[-11+i*2.6,.07,4.4],{to:g.scene,cast:false,round:.02});
+  const pic=M.BG&&M.BG.out(g,{cook:'castle',salon:'castle',story:'wood',park:'park',school:'field',myroom:'castle'}[town]||'castle',{z:-21,k:1.12,follow:.9,gx:END/2});if(!pic){const q=C.ground(g,'#B4DB97');q.position.x=END/2;q.scale.x=Math.max(1,(END+90)/120)}const road=S.box(END+60,.08,3.4,clay('#F3E0BE',{rough:1,rim:0}),[END/2,.02,4.3],{to:g.scene,cast:false,round:.03});for(let i=0;i<Math.ceil((END+24)/2.6);i++)S.box(1.2,.05,.16,clay('#FFFBF0',{rim:0}),[-11+i*2.6,.07,4.4],{to:g.scene,cast:false,round:.02});
   if(!pic)for(let i=0;i<9;i++)C.hill(g.scene,-14+i*11,-15-(i%2)*3,9+(i%3)*2,5+(i%3)*1.4,['#C5E5AC','#B7DDA0','#CDE8B8'][i%3]);
   const clouds=[];for(let i=0;i<8;i++){const c=C.cloud(1+(i%3)*.25);c.position.set(-7+i*9.6,7.7+(i%2)*.8,-8);g.scene.add(c);clouds.push(c);cycle(g,c,[()=>{snd.squish();g.squash(c,.2)},()=>{snd.water();g.puff('drop',c,{n:6,spread:.8,grav:6,size:.16,v:[0,-1,0],life:1.4});g.squash(c)},()=>{const e=[-1,1].map(s=>S.ball(.3,clay('#FFFFFF'),[.28*s,.8,0],{to:c,s:[.5,1.3,.5]}));snd.giggle();g.wait(2.2).then(()=>e.forEach(q=>c.remove(q)))}]);const x0=c.position.x;g.upd.add((dt,t)=>{c.position.x=x0+Math.sin(t*.1+i)*1.2})}
-  const sun=S.group([9,8.6,-10],g.scene);S.ball(1.2,clay('#FFD766',{glow:'#FFD766',glowI:.35}),[0,0,0],{to:sun,cast:false});C.face(sun,0,1.08,2.4);g.upd.add(()=>{sun.position.x=g.camLook.x*.93+4.6});cycle(g,sun,[()=>{snd.giggle();g.squash(sun,.12)},()=>{snd.sparkle();g.puff('heart',sun,{n:4,size:.3})},()=>{snd.whoosh();sun.rotation.z=0;g.tw(sun.rotation,{z:PI*2},1.8)}]);
+  const sun=S.group([9,8.6,-10],g.scene);S.ball(1.2,clay(town==='park'?'#FFF1C2':'#FFD766',{glow:town==='park'?'#FFF1C2':'#FFD766',glowI:.35}),[0,0,0],{to:sun,cast:false});C.face(sun,0,1.08,2.4);g.upd.add(()=>{sun.position.x=g.camLook.x*.93+4.6});cycle(g,sun,[()=>{snd.giggle();g.squash(sun,.12)},()=>{snd.sparkle();g.puff('heart',sun,{n:4,size:.3})},()=>{snd.whoosh();sun.rotation.z=0;g.tw(sun.rotation,{z:PI*2},1.8)}]);
 
   if(M.BG&&M.BG.lush)for(let i=0;i*15-14<END+16;i++)M.BG.lush(g,{back:[-3.6,-6.8],front:[6.6,7.8],x0:-14+i*15,x1:1+i*15,seed:70+i*5,fly:1,n:.85});
   HOUSE.forEach((H,i)=>{const o=S.group([FIRST+i*GAP,0,0],g.scene);H.build(g,o);o.H=H;o.i=i;o.userData.mid=[0,2.2,1.6];
@@ -186,12 +194,15 @@ function hi(force){const n=Date.now();if(!force&&n-lastHi<40000)return;lastHi=n;
 
 /* ============================== swipe, touch, go in ============================== */
 function start(){
-  leaving=false;home.classList.add('w3on');host.hidden=false;veil.classList.remove('off');
+  leaving=false;home.classList.add('w3on');
+  if(!town){host.hidden=true;back.hidden=true;M.ISLE.show(home,id=>{town=id;keepX=0;if(M.current()==='home'&&mode==='3d')start()},helloIsle());return}
+  M.ISLE.open&&M.ISLE.hide();host.hidden=false;back.hidden=false;veil.classList.remove('off');
   const g=T.open(host,{sky:['#A6DAF2','#DDF2F3','#FFF6E2'],shadow:12});g.id='home';g.sway=.5;
   build(g);let x=clamp(keepX||g.minX,g.minX,g.maxX),v=0,held=false,last=x;
   const cam=()=>{g.camPos.set(x,5.4,18.6);g.camLook.set(x,3.05,0)};cam();
   g.toto.root.position.x=x-3.4;
-  requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));g.wait(.7).then(()=>town?M.say({cook:'맛있는 동네야!',salon:'예쁜 동네야!',school:'배움 동네야!',music:'노래 동네야!',myroom:'토토네 동네야!'}[town],{cook:'Yummy town!',salon:'Pretty town!',school:'Learning town!',music:'Music town!',myroom:"Toto's town!"}[town]):hi());
+  requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));g.wait(.8).then(()=>{if(!g.alive||leaving)return;
+    if(!showDone&&M.PT){showDone=true;showT=g.t+1.6;M.say('펑펑! 반가워!','Hooray! Welcome!');M.PT.fireworks(g,{n:12,at:[x,7.2,-1],w:14,h:3.4,r:2.5,gap:.2});g.toto.hop(3,.5)}else hi()});
   g.upd.add(dt=>{
     if(leaving)return;const k=worldPerPx(g);
     if(!held){x+=v*dt;v*=Math.pow(.06,dt);if(Math.abs(v)<.05)v=0;if(x<g.minX){x=lerp(x,g.minX,1-Math.pow(.002,dt));v=0}if(x>g.maxX){x=lerp(x,g.maxX,1-Math.pow(.002,dt));v=0}}
@@ -204,7 +215,7 @@ function start(){
     /* a quiet while: the nearest friend waves, its door peeks open */
     if(g.idle>5&&!(g.t%5>dt)){const o=near(g,x);if(o&&o.pal){o.pal.wave&&o.pal.wave(2);if(o.door)g.tw(o.door.rotation,{y:-.35},.4).then(()=>g.wait(.6)).then(()=>leaving||g.tw(o.door.rotation,{y:0},.4))}}
   });
-  const step={type:'swipe',hintAt:()=>near(g,x),down(p){held=true;v=0;if(!showDone&&M.PT){showDone=true;showT=g.t+2.6;M.say('펑펑! 반가워!','Hooray! Welcome!');M.PT.fireworks(g,{n:12,at:[x,7.2,-1],w:14,h:3.4,r:2.5,gap:.2});g.toto.hop(3,.5)}p.hit=T.under([...g.spots,...g.live.map(l=>l.o)],p.x,p.y,110);p.t0=performance.now();if(p.hit)g.squash(p.hit.o,.05);snd.plop();return true},
+  const step={type:'swipe',hintAt:()=>near(g,x),down(p){held=true;v=0;p.hit=T.under([...g.spots,...g.live.map(l=>l.o)],p.x,p.y,110);p.t0=performance.now();if(p.hit)g.squash(p.hit.o,.05);snd.plop();return true},
     move(p){if(!held||leaving)return;if(p.moved<14)return;const d=-p.dx*worldPerPx(g);x+=(x<g.minX&&d<0)||(x>g.maxX&&d>0)?d*.3:d;const n=performance.now(),q=Math.max(8,n-(p.tl||n-16));p.tl=n;v=lerp(v,d/q*1000,.45)},
     up(p){held=false;if(leaving)return;if(p.moved<24){v=0;const h=p.hit&&p.hit.o;if(!h)return;if(h.H||h.W)enterDoor(g,h);else{const l=g.live.find(q=>q.o===h);l&&l.f(p.hit.p)}}else{v=clamp(performance.now()-(p.tl||0)>90?0:v,-16,16);if(x<=g.minX||x>=g.maxX)snd.squish()}}};
   g.step=step;g.hand.start({type:'tap',at:()=>{const o=near(g,x);return o?g.screen(T.center(o)):[-200,-200]},ko:'집을 콕 눌러 봐!',en:'Tap a house!',after:5200});
@@ -215,18 +226,22 @@ async function enterDoor(g,o){
   if(leaving)return;leaving=true;g.hand.stop();const w=(o.H||o.W);if(g.t<showT)await g.wait(showT-g.t);   // the very first touch: the fireworks first, then in
   snd.up();M.say(w.say[0],w.say[1]);g.squash(o,.09);
   const p=o.getWorldPosition(new V3());keepX=clamp(p.x,g.minX,g.maxX);
-  if(o.W&&(o.W.back||(!town&&HOUSE2[o.W.go.slice(5)]&&HOUSE2[o.W.go.slice(5)].length))){snd.fx('whistle',{v:.45});snd.roll(g,'chug',1.5,.5);g.toto.hop(2,.5);g.tw(g.train.position,{x:g.train.position.x+9},1.2,'in');await g.wait(.85);veil.classList.remove('off');await g.wait(.5);if(M.current()!=='home')return;if(o.W.back){town=null;keepX=mainX}else{mainX=keepX;town=o.W.go.slice(5);keepX=0}stop();start();return}
+  if(o.W&&o.W.back){snd.fx('whistle',{v:.45});snd.roll(g,'chug',1.5,.5);g.toto.hop(2,.5);g.tw(g.train.position,{x:g.train.position.x+9},1.2,'in');await g.wait(.85);veil.classList.remove('off');await g.wait(.5);if(M.current()!=='home')return;town=null;keepX=0;stop();start();return}
   if(o.pal){o.pal.mood&&o.pal.mood('happy');o.pal.hop&&o.pal.hop(2,.35)}
   if(o.H){snd.fx('open',{v:.6,at:.15});if(o.door)g.tw(o.door.rotation,{y:-1.9},.6);if(o.shutter)g.tw(o.shutter.position,{y:4.6},.7);g.toto.look=o;const dx=o.H.id==='princess3d'?-.9:0;
     g.toto.walk([p.x+dx,0,2.6],9,PI);await g.wait(.25);g.view([p.x+dx,2.6,9],[p.x+dx,1.5,0],1.1)}
   else{snd.fx('open',{v:.5});g.toto.hop(2,.5);g.view([p.x,3.4,10.5],[p.x,1.7,.9],1)}
   await g.wait(.75);veil.classList.remove('off');await g.wait(.5);if(M.current()==='home')M.go(o.H?o.H.id:o.W.go);
 }
-function stop(){T.close();home.classList.remove('w3on');host.hidden=true}
+function stop(){T.close();home.classList.remove('w3on');host.hidden=true;back.hidden=true;if(town||M.current()!=='home')M.ISLE.hide()}
+/* 거리에서 섬 고르기로 돌아가는 단추 */
+const back=document.createElement('button');back.type='button';back.className='t3-back';back.setAttribute('aria-label','섬 고르기');back.innerHTML=M.Shell.ICON.back;back.hidden=true;host.appendChild(back);
+back.addEventListener('click',()=>{if(leaving||!town||mode!=='3d')return;leaving=true;snd.up();veil.classList.remove('off');setTimeout(()=>{if(M.current()!=='home'||mode!=='3d')return;town=null;keepX=0;stop();start()},380)});
+let isleHi=0;function helloIsle(){const n=Date.now();if(n-isleHi<40000)return false;isleHi=n;return true}
 
 M.games.home.enter=()=>{if(mode==='3d')stop();if(T.on()){if(mode==='2d')old.exit&&old.exit();mode='3d';try{start()}catch(e){console.error('mallang3d','home',e);stop();mode='2d';old.enter()}}else{mode='2d';old.enter()}};
 M.games.home.exit=()=>{if(mode==='3d')stop();else old.exit&&old.exit();mode=null};
 let rz=0;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(M.current()==='home'&&(T.on()?'3d':'2d')!==mode){const was=mode;if(was==='3d'){stop();mode=null}else{old.exit&&old.exit();mode=null}M.games.home.enter()}},200)});
-M.W3D={house:id=>[...HOUSE,...Object.values(HOUSE2).flat()].find(h=>h.id===id&&h.build),houses:HOUSE.map(h=>h.id),wagons:WAGON.map(w=>w.go),towns:Object.fromEntries(Object.entries(HOUSE2).map(([k,l])=>[k,l.map(h=>h.id)])),get town(){return town},go(t){town=t||null;keepX=0;if(M.current()==='home'){M.games.home.exit();M.games.home.enter()}},get mode(){return mode},spot(id){const g=T.G;if(!g||!g.spots)return null;const o=g.spots.find(q=>(q.H&&q.H.id===id)||(q.W&&q.W.go===id));if(!o)return null;const s=g.screen(T.center(o)),r=T.canvas.getBoundingClientRect();return[s[0]+r.left,s[1]+r.top]},look(x){keepX=x;if(M.current()==='home'){M.games.home.exit();M.games.home.enter()}},GAP};
+M.W3D={house:id=>ALLH.find(h=>h.id===id),towns:Object.fromEntries(Object.entries(ISLE).map(([k,l])=>[k,l.map(h=>h.id)])),get wagons(){return town?wagons().map(w=>w.go):[]},get town(){return town},go(t){town=t||null;keepX=0;if(M.current()==='home'){M.games.home.exit();M.games.home.enter()}},get mode(){return mode},spot(id){const g=T.G;if(!g||!g.spots)return null;const o=g.spots.find(q=>(q.H&&q.H.id===id)||(q.W&&q.W.go===id));if(!o)return null;const s=g.screen(T.center(o)),r=T.canvas.getBoundingClientRect();return[s[0]+r.left,s[1]+r.top]},look(x){keepX=x;if(M.current()==='home'){M.games.home.exit();M.games.home.enter()}},GAP};
 if(M.current()==='home'&&T.on()){mode='2d';M.games.home.enter()}
 })();

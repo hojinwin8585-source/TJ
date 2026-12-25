@@ -19,7 +19,7 @@ const TUNES={
 /* 놀이마다 정해진 곡. 이야기 놀이(STORY)는 지금 보이는 배경 그림을 따르고, 여기 없는 놀이(음악대·춤추는 무대)는 스스로 연주하므로 음악이 쉽니다 */
 const GAME={princess3d:'ball',dress3d:'ball',face3d:'ball',nail3d:'ball',hair3d:'garden',bath3d:'sea',cake3d:'kitchen',burger3d:'kitchen',pizza3d:'kitchen',pasta3d:'kitchen',cook3d:'kitchen',ice3d:'kitchen',market3d:'market',claw3d:'night',ride3d:'night',maze3d:'forest',farm3d:'village',fire3d:'village',tidy3d:'market',day3d:'calm',doctor3d:'calm',paint3d:'calm',count3d:'garden',shapes3d:'garden',words3d:'calm',photo3d:'calm',safari3d:'garden',pair3d:'garden',xmas3d:'night',mermaid3d:'sea',ball3d:'ball',uni3d:'garden',gem3d:'ball'};
 const PIC={castle:'garden',undersea:'sea',wood:'forest',hall:'ball',park:'night',cave:'night',savanna:'village',snowland:'calm'},STORY={safari3d:1,mermaid3d:1,ball3d:1,uni3d:1,gem3d:1};
-const TOWN={cook:'kitchen',salon:'garden',school:'calm',music:'market',myroom:'garden'};
+const TOWN={cook:'kitchen',salon:'garden',story:'ball',park:'park',school:'calm',myroom:'market'};
 const SC=[0,2,4,5,7,9,11],hz=(d,k)=>{const q=d-1,o=Math.floor(q/7);return 440*Math.pow(2,(60+k+SC[q-o*7]+12*o-69)/12)};
 const parse=n=>{const t=TUNES[n];if(!t.bars)t.bars=t.m.split('|').map(b=>b.trim().split(/\s+/).map(q=>{const[a,l]=q.split('*');return[+a,l?+l:2]}));if(!t.cs)t.cs=t.ch.split(' ').map(Number);return t};
 let place=null,cur='',bar=0,pass=0,amb=0,hush=0;
