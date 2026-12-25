@@ -138,5 +138,5 @@ T.game('house3d',{name:'우리 집 꾸미기',en:'My little house',max:3,look:{s
     else{g.say(n===6?'우리 집이 더 예뻐졌어!':'방이 '+(n===1?'하나':HAN[n])+' 열렸네! 정말 예쁘다!',n===6?'Our house is even prettier!':n+(n===1?' room is':' rooms are')+' open! So pretty!');await K.fireworks(g,{n:5,at:[0,15,-7],w:18,h:3,r:3,gap:.22,finale:false})}
     toto.dance(false);await g.wait(.3)}
 });
-M.S15={ROOMS,furnish,load,buildHouse};
+M.S17={ROOMS,furnish,load,buildHouse};
 })();

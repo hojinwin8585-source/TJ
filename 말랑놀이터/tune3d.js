@@ -14,10 +14,14 @@ const TUNES={
   night:{bpm:88,key:-2,per:8,tone:'bell',amb:'cricket',ch:'1 6 4 5 1 6 4 5 4 1 2 5 4 5 1 1',m:'3 5 8*4|6 5 3*4|4 6 8 6|5*6 0|10 9 8*4|6 8 5*4|6*1 5*1 4 3 4|5*6 0|6 8 6*4|5 8 5*4|4 6 4 2|5*8|6*1 6*1 8 6*4|7*1 7*1 9 7*4|8*8|0*8'},
   kitchen:{bpm:116,key:5,per:8,tone:'pluck',ch:'1 1 4 5 1 1 5 1 4 1 5 1 4 1 5 1',m:'1*1 3*1 5 3 5|8 5 3*4|4*1 5*1 6 4 6|5*1 4*1 2 5*4|1*1 3*1 5 3 5|8 10 8*4|9*1 8*1 7 5 7|8*6 0|6 8*1 6*1 4*4|5 8*1 5*1 3*4|4*1 4*1 2 4 2|3*1 4*1 5*6|6 8*1 6*1 4*4|5 8*1 5*1 3*4|2*1 3*1 4 5 7|8*6 0'},
   market:{bpm:112,key:-5,per:8,tone:'pluck',ch:'1 4 1 5 1 4 5 1 4 1 2 5 4 1 5 1',m:'5 5*1 6*1 5 3|6 6*1 8*1 6*4|5 3 1 3|2*6 0|5 5*1 6*1 5 8|6 6*1 8*1 10*4|9 7 5 7|8*6 0|8 6 4 6|5 3 5*4|4 2*1 4*1 6 4|5*6 0|8 6 4 6|5 3 5*4|7*1 7*1 9 7 5|8*6 0'},
+  /* 겨울 큰 마을과 눈사람 만들기: 세 박자 종소리 */
+  snow:{bpm:96,key:0,per:6,tone:'bell',amb:'star',ch:'1 5 1 5 4 1 5 1 6 5 4 1 4 1 5 1',m:'5*4 3|4*4 2|3 5 8|7*6|6*4 4|5*4 3|2 4 7|8*6|10*4 8|9*4 7|8 6 4|5*6|6*4 8|5*4 3|2 4 7|8*4 0'},
+  /* 설날: 다섯 음(도레미솔라)으로 지은 가락 */
+  seol:{bpm:92,key:2,per:8,tone:'pluck',amb:'bird',ch:'1 6 2 1 4 1 4 6 1 3 4 1 6 2 5 1',m:'5 6 8*4|6 5 3*4|2 3 5 6|5*8|8 6 5 6|8 9 8*4|6 5 3 5|6*8|5 6 8 9|10*4 9 8|6 5 6 8|5*8|3 5 6 5|3 2 1*4|2 3 5 3|1*6 0'},
   calm:{bpm:84,key:0,per:8,tone:'bell',ch:'1 5 6 3 4 1 4 5 1 5 6 3 4 5 1 1',m:'5*4 3*4|2*4 5*4|8*4 6*4|5*8|6*4 4*4|5*4 3*4|4 3 2*4|5*8|3*4 5*4|7*4 9*4|8*8|7*4 5*4|6 8 6*4|5 7 9*4|8*8|0*8'}
 };
 /* 놀이마다 정해진 곡. 이야기 놀이(STORY)는 지금 보이는 배경 그림을 따르고, 여기 없는 놀이(음악대·춤추는 무대)는 스스로 연주하므로 음악이 쉽니다 */
-const GAME={house3d:'garden',princess3d:'ball',dress3d:'ball',face3d:'ball',nail3d:'ball',hair3d:'garden',bath3d:'sea',cake3d:'kitchen',burger3d:'kitchen',pizza3d:'kitchen',pasta3d:'kitchen',cook3d:'kitchen',ice3d:'kitchen',market3d:'market',claw3d:'night',ride3d:'night',maze3d:'forest',farm3d:'village',fire3d:'village',tidy3d:'market',day3d:'calm',doctor3d:'calm',paint3d:'calm',count3d:'garden',shapes3d:'garden',words3d:'calm',photo3d:'calm',safari3d:'garden',pair3d:'garden',xmas3d:'night',mermaid3d:'sea',ball3d:'ball',uni3d:'garden',gem3d:'ball'};
+const GAME={snow3d:'snow',seol3d:'seol',house3d:'garden',princess3d:'ball',dress3d:'ball',face3d:'ball',nail3d:'ball',hair3d:'garden',bath3d:'sea',cake3d:'kitchen',burger3d:'kitchen',pizza3d:'kitchen',pasta3d:'kitchen',cook3d:'kitchen',ice3d:'kitchen',market3d:'market',claw3d:'night',ride3d:'night',maze3d:'forest',farm3d:'village',fire3d:'village',tidy3d:'market',day3d:'calm',doctor3d:'calm',paint3d:'calm',count3d:'garden',shapes3d:'garden',words3d:'calm',photo3d:'calm',safari3d:'garden',pair3d:'garden',xmas3d:'night',mermaid3d:'sea',ball3d:'ball',uni3d:'garden',gem3d:'ball'};
 const PIC={castle:'garden',undersea:'sea',wood:'forest',hall:'ball',park:'night',cave:'night',savanna:'village',snowland:'calm'},STORY={safari3d:1,mermaid3d:1,ball3d:1,uni3d:1,gem3d:1};
 const TOWN={cook:'kitchen',salon:'garden',story:'ball',park:'night',school:'calm',myroom:'market'};
 const SC=[0,2,4,5,7,9,11],hz=(d,k)=>{const q=d-1,o=Math.floor(q/7);return 440*Math.pow(2,(60+k+SC[q-o*7]+12*o-69)/12)};
@@ -35,7 +39,7 @@ const AMB={bird(a,o,t){if(M.REAL&&M.REAL.play(Math.random()<.5?'bird':'bird2',{o
 M.TUNE={TUNES,GAME,TOWN,parse,
   /* 배경 그림이 바뀔 때 scene3d 가 부름 */
   at(pic){place={id:id(),mood:PIC[pic]||null}},
-  mood(){const g=id();if(g==='home')return M.W3D&&M.W3D.mode==='3d'?TOWN[M.W3D.town]||'village':undefined;if(!/3d$/.test(g))return undefined;if(!GAME[g])return null;return STORY[g]&&place&&place.id===g&&place.mood||GAME[g]},
+  mood(){const g=id();if(g==='home')return M.W3D&&M.W3D.mode==='3d'?TOWN[M.W3D.town]||(M.SEASON&&M.SEASON.seol()?'seol':M.SEASON&&M.SEASON.winter()?'snow':'village'):undefined;if(!/3d$/.test(g))return undefined;if(!GAME[g])return null;return STORY[g]&&place&&place.id===g&&place.mood||GAME[g]},
   /* 놀이가 스스로 연주하는 동안에는 배경음악이 쉼 */
   hush(ms=700){hush=now()+ms},get hushed(){return now()<hush},
   /* BGM.tick 이 부름: 다음 마디를 예약하고, 그다음 마디가 시작하는 때를 돌려줌 */

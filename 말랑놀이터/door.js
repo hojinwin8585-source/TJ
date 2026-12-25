@@ -154,7 +154,8 @@ ${hang(610,130,'#FBE08A',30,-1)}${hang(1090,120,'#F9B9C8',28,-2.4)}
 let el=null,ready=false,want=false,busy=false;
 function show(){
   if(el||!doc.body)return;el=doc.createElement('button');el.id='door';el.type='button';el.setAttribute('aria-label','말랑 놀이터, 가로 화면으로 들어가기');el.className=ready?'':'load';el.innerHTML=up()?art():artWide();el.dataset.up=up()?1:0;
-  doc.body.appendChild(el);D.open=true;root.classList.add('door-on');el.addEventListener('click',enter);
+  doc.body.appendChild(el);D.open=true;{const v=doc.getElementById('bootVeil');if(v)v.remove()}   /* 표지가 곧 준비 중 화면이라 막은 걷음 */
+  root.classList.add('door-on');el.addEventListener('click',enter);
 }
 /* 들어갈 때 터지는 종이 폭죽 */
 function burst(){if(!el||!el.animate)return;const w=rw(),h=rh(),c=['#F9B9C8','#FBE08A','#A9DBA0','#93C9F0','#C9B5F0','#FFF9EE'];

@@ -84,7 +84,7 @@ const covered=()=>!!document.getElementById('door');
 function show(host,on,hello){
   if(!el)make(host);cb=on;busy=false;el.hidden=false;el.classList.remove('bye','pick');el.querySelectorAll('.go').forEach(b=>b.classList.remove('go'));
   clearInterval(idle);n=0;idle=setInterval(()=>{if(el.hidden||document.hidden||covered())return;n++;if(n%4)return;const b=el.querySelectorAll('.isle')[(n/4-1)%LIST.length];b.classList.remove('hey');void b.offsetWidth;b.classList.add('hey');if(n%12===4)M.say('어느 섬에 갈까?','Which island?')},1500);
-  if(hello){const hi=()=>{if(el.hidden||busy)return;if(covered())return setTimeout(hi,200);el.querySelectorAll('.isle').forEach(b=>{b.style.animation='none';void b.offsetWidth;b.style.animation=''});M.say('안녕! 어느 섬에 갈까?','Hi! Which island?')};hi()}
+  if(hello){const hi=()=>{if(el.hidden||busy)return;if(covered())return setTimeout(hi,200);el.querySelectorAll('.isle').forEach(b=>{b.style.animation='none';void b.offsetWidth;b.style.animation=''});const q=M.SEASON,v=q&&q.seol()&&(((M.CFG||window.MLCFG||{}).themes||{}).seollal||{}).voice;v?M.say(v.ko+' 어느 섬에 갈까?',v.en+' Which island?'):q&&q.winter()?M.say('눈이 와요! 어느 섬에 갈까?','It is snowing! Which island?'):M.say('안녕! 어느 섬에 갈까?','Hi! Which island?')};hi()}
 }
 function hide(){clearInterval(idle);if(el)el.hidden=true}
 M.ISLE={LIST,pic,show,hide,get open(){return!!el&&!el.hidden&&!el.classList.contains('bye')}};

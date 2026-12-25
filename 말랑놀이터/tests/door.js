@@ -20,6 +20,7 @@ const URL='file://'+path.resolve(__dirname,'..','index.html');
   await tap(W/2,H*.8);await p.waitForFunction(()=>ML.ISLE.open&&!document.getElementById('door'),null,{timeout:9000}).catch(()=>{});await p.waitForTimeout(500);
   ok(N+'누르면 섬 고르기가 가로로',await p.evaluate(([W,H])=>ML.W3D.mode==='3d'&&ML_DOOR.turned&&innerWidth===H&&innerHeight===W,[W,H]),await p.evaluate(()=>innerWidth+'x'+innerHeight+' '+ML.said.join('/')));
   const g=await mid('#gear');ok(N+'어른 단추가 화면 안',g&&g[2]>=0&&g[3]>=0&&g[4]<=H&&g[5]<=W,g&&g.map(Math.round).join());
+  await p.waitForTimeout(1600);   // 섬이 하나씩 뿅 커지는 동작이 끝난 뒤에 잼
   const L=await p.evaluate(()=>[...document.querySelectorAll('.isle')].map(b=>{const r=b.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]}));ok(N+'섬 여섯 개가 다 보이고 110px 이상',L.length===6&&L.every(r=>r[0]>=0&&r[1]>=-3&&r[2]<=H&&r[3]<=W+3&&r[2]-r[0]>=110),L.map(r=>r.map(Math.round).join()).join(' / '));await shot('isles');
   await tap((L[0][0]+L[0][2])/2,L[0][1]+(L[0][3]-L[0][1])*.45);await p.waitForFunction(()=>ML.W3D.town==='cook'&&ML.T3.G,null,{timeout:9000}).catch(()=>{});await p.waitForTimeout(700);ok(N+'섬을 누르면 요리 거리로',await p.evaluate(()=>ML.W3D.town)==='cook');
   const x0=await p.evaluate(()=>ML.T3.G.camLook.x);await T('touchStart',[{x:W*.4,y:H*.75,id:1}]);for(let i=1;i<=8;i++){await T('touchMove',[{x:W*.4,y:H*.75-i*45,id:1}]);await p.waitForTimeout(16)}await T('touchEnd',[]);await p.waitForTimeout(600);
