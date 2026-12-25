@@ -1,5 +1,5 @@
 /* 말랑 놀이터 3D 놀이 ⑫ 사진 낱말카드(photo3d)
-   진짜 사진 583장, 24개 주제. 주제 사진을 콕 고르면 카드가 한 장씩 나와 한국어, 영어로 이름을 말해 줍니다. 사진을 콕 하면 다시 말해 줍니다.
+   진짜 사진 28개 주제(장수는 photos/cover.js). 주제 사진을 콕 고르면 카드가 한 장씩 나와 한국어, 영어로 이름을 말해 줍니다. 사진을 콕 하면 다시 말해 줍니다.
    1 여덟 장 보기 · 2 둘 중 찾기 · 3 셋 중 찾기(가끔 영어로만) · 4, 5 색 조각을 떼며 무엇인지 맞히기. 다음에 같은 주제를 고르면 이어서 다음 카드가 나옵니다.
    사진과 소리는 photos/<주제><번호>.js 에 여덟 장씩 들어 있고, 고른 주제의 것만 불러옵니다. 고르고 만드는 법: 설계/사진카드/ */
 (()=>{
@@ -41,7 +41,7 @@ const camera=(k=1)=>{const o=new TH.Group();S.box(1.7,1.15,.8,clay('#F59BB8',{ro
 const swipe=(g,o,x,d=.5)=>g.tw(o.position,{x},d,'io');
 const gone=(g,l)=>l.forEach(o=>g.tw(o.scale,{x:.01,y:.01,z:.01},.3,'in').then(()=>{o.visible=false}));
 /* 서로 비슷해서 한 문제에 같이 내지 않는 낱말들. ALL 은 무엇이든 답이 될 수 있어 문제에서 뺌 */
-const ALIKE='강아지 개|소 젖소 송아지 버팔로|닭 수탉 암탉 병아리|오리 거위 청둥오리 백조|알파카 라마 양|사자 암사자|곰 북극곰|토끼 산토끼|까마귀 까치 비둘기|올빼미 부엉이|배 보트 요트 돛단배 유람선|물고기 열대어 생선 고등어 참치|조개 조개껍데기|물범 물개 바다사자 바다코끼리|고래 돌고래 범고래|상어 고래상어 귀상어|귤 오렌지|쿠키 과자 초코빵|케이크 초코케이크 컵케이크 머핀 생일|자동차 택시 스포츠카 승합차 경찰차 견인차|기차 고속열차 지하철 트램|버스 스쿨버스|트럭 덤프트럭 쓰레기차 포크레인|비행기 경비행기|시계 알람시계 손목시계|컵 머그컵 유리컵 물컵|그릇 접시|침대 침실 이불 베개 커튼|소파 쿠션 의자|집 문|냄비 팬|모자 털모자|티셔츠 셔츠 스웨터 긴팔|자켓 코트 우비|드레스 치마|블록 레고|공 축구공 농구공 볼풀|색연필 연필 크레파스 붓|바다 파도 해변 모래|달 보름달 초승달|나무 숲 소나무 버드나무 야자나무 가을 봄|나뭇잎 낙엽 단풍잎 잎 가을 새싹|하늘 구름 해|잔디 풀|트리 크리스마스트리 크리스마스장식|종 방울|북 드럼세트 봉고|기타 우쿨렐레|바이올린 첼로|빵 식빵 토스트|국 수프 찌개|달걀 계란프라이 오믈렛|주스 오렌지주스|소시지 핫도그 햄|감자칩 감자튀김|달리다 뛰다 점프하다|자다 침대|입 입술 이|손 손가락 엄지손가락 손톱|발 발가락|다리 무릎|얼굴 볼 이마 눈 눈썹 코 입 입술 목 머리카락|아빠 부모님|아기 어린이 여동생 사랑하다 행복하다|웃다 행복하다|왕관 화관|보물 구슬 루비 반지 목걸이|상추 양배추 야채|콩 완두콩|파란색 하늘색|풍선 생일|산타 선물|강 호수|눈사람 눈송이'.split('|').map(q=>new Set(q.split(' '))),ALL='과일 야채 색깔 장난감 꽃 부엌 반짝이 어린이'.split(' '),nm=c=>c.k.replace(/ /g,'');
+const ALIKE='강아지 개|소 젖소 송아지 버팔로|닭 수탉 암탉 병아리|오리 거위 청둥오리 백조|알파카 라마 양|사자 암사자|곰 북극곰|토끼 산토끼|까마귀 까치 비둘기|올빼미 부엉이|배 보트 요트 돛단배 유람선|물고기 열대어 생선 고등어 참치|조개 조개껍데기|물범 물개 바다사자 바다코끼리|고래 돌고래 범고래|상어 고래상어 귀상어|귤 오렌지|쿠키 과자 초코빵|케이크 초코케이크 컵케이크 머핀 생일|자동차 택시 스포츠카 승합차 경찰차 견인차|기차 고속열차 지하철 트램|버스 스쿨버스|트럭 덤프트럭 쓰레기차 포크레인|비행기 경비행기|시계 알람시계 손목시계|컵 머그컵 유리컵 물컵|그릇 접시|침대 침실 이불 베개 커튼|소파 쿠션 의자|집 문|냄비 팬|모자 털모자|티셔츠 셔츠 스웨터 긴팔|자켓 코트 우비|드레스 치마|블록 레고|공 축구공 농구공 볼풀|색연필 연필 크레파스 붓|바다 파도 해변 모래|달 보름달 초승달|나무 숲 소나무 버드나무 야자나무 가을 봄|나뭇잎 낙엽 단풍잎 잎 가을 새싹|하늘 구름 해|잔디 풀|트리 크리스마스트리 크리스마스장식|종 방울|북 드럼세트 봉고|기타 우쿨렐레|바이올린 첼로|빵 식빵 토스트|국 수프 찌개|달걀 계란프라이 오믈렛|주스 오렌지주스|소시지 핫도그 햄|감자칩 감자튀김|달리다 뛰다 점프하다|자다 침대|입 입술 이|손 손가락 엄지손가락 손톱|발 발가락|다리 무릎|얼굴 볼 이마 눈 눈썹 코 입 입술 목 머리카락|아빠 부모님|아기 어린이 여동생 사랑하다 행복하다|웃다 행복하다|왕관 화관|보물 구슬 루비 반지 목걸이|상추 양배추 야채|콩 완두콩|파란색 하늘색|풍선 생일|산타 선물|강 호수|눈사람 눈송이 눈덩이|쥐 햄스터 두더지|도마뱀 왕도마뱀 이구아나 도롱뇽|가재 랍스터 게 대게|조개 홍합 가리비|벌 벌집|거미 거미줄|파스타 스파게티|통닭 치킨 크로켓|밥 쌀|피자 피자빵|주스 사과주스 오렌지주스 레몬에이드|코코아 핫초코|크림 생크림 케이크|전차 트램 기차|트럭 화물차|배 여객선 해적선 유람선 보트 카누|역마차 마차|오토바이 스쿠터 사륜바이크|텔레비전 컴퓨터 노트북|화장실 변기 세면대|담요 이불|서랍장 옷장|신발 운동화 부츠 장화 슬리퍼 실내화 샌들 발레슈즈|목도리 스카프|벙어리장갑 장갑|책가방 배낭 캐리어|금메달 동전|달 반달 보름달 초승달|우주 은하|화성 목성 해왕성 태양 토성 지구 해|혜성 별똥별|우주선 인공위성|로켓 로켓발사|초원 언덕 잔디 계곡 산|정글 숲 나무 대나무|강 호수 시냇물 폭포 계곡|빙하 이글루|돌멩이 바위 운석|배구 배구공|볼링 볼링공|공 야구공 럭비공 배구공 축구공 농구공|축구 축구공|농구 농구공|롤러스케이트 아이스스케이트|수영 수영장 헤엄치다 수영하다|나무 바나나나무 야자나무 바오밥나무|밧줄 호스|발 뒤꿈치|손 주먹|눈 눈물|입 혀|수경 선글라스 안경|구명튜브 튜브|목욕하다 씻다 욕조|차다 공놀이|교실 유치원 학교|그림 색칠하다 칠하다|물감 붓 색깔|공책 책|오븐 전자레인지|스펀지 수세미|에스컬레이터 계단|꽃병 화분 부케|정원 꽃|도로 횡단보도|머리끈 머리띠|아파트 집|양동이 물뿌리개'.split('|').map(q=>new Set(q.split(' '))),ALL='과일 야채 색깔 장난감 꽃 부엌 반짝이 어린이'.split(' '),nm=c=>c.k.replace(/ /g,'');
 const alike=(a,b)=>nm(a)===nm(b)||a.e===b.e||ALIKE.some(s=>s.has(nm(a))&&s.has(nm(b)));
 const VERB={act:1,color:1,people:1};
 const josa=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c%28?'은':'는'};
@@ -52,18 +52,19 @@ T.game('photo3d',{name:'사진 낱말카드',en:'Photo word cards',max:5,look:{s
   async play(g,lv){
     const toto=g.toto,near={near:170};await load('cover',()=>P.index.length>0);
     if(!P.index.length){toto.mood('wow');await g.tell('사진을 못 가져왔어. 조금 있다가 다시 해 보자!','No photos yet. Let us try again later!',2.6);return}
-    const st=Object.assign({page:0,at:{}},M.store.get(KEY,null)||{}),PG=Math.ceil(P.index.length/3);
-    /* 주제 고르기: 대표 사진 셋과 다음 화살표 */
-    const go=arrow(g,[3.85,1.4,1.5]);go.visible=false;toto.wave(2);let th=null,doors=[];
-    for(let first=true;!th;first=false){const l=P.index.slice(st.page*3,st.page*3+3);doors=await Promise.all(l.map(([k,ko,en])=>card({p:P.covers[k],a:4/3},2.85,2.15,['#FFFDF7','#FFFDF7','#FFFDF7'][0],ko)));
-      doors.forEach((o,i)=>{o.th=l[i];o.position.set((i-(l.length-1)/2)*3.4,4.5,.6);o.rotation.z=(i-1)*-.03;g.scene.add(o);g.pop(o,1,.35+i*.08)});if(!go.visible)g.pop(go);snd.whoosh();
+    const st=Object.assign({page:0,at:{}},M.store.get(KEY,null)||{}),N=6,PG=Math.ceil(P.index.length/N);st.pg=(st.pg||0)%PG;
+    /* 주제 고르기: 대표 사진 여섯과 다음 화살표. 토토는 그동안 오른쪽에 */
+    const GO=[3.85,1.4,1.5],home=toto.root.position.x;toto.root.position.x=4.3;const gp=[3.98,4.75,-.4],go=arrow(g,gp);go.visible=false;toto.wave(2);let th=null,doors=[];
+    for(let first=true;!th;first=false){const l=P.index.slice(st.pg*N,st.pg*N+N);doors=await Promise.all(l.map(([k,ko,en])=>card({p:P.covers[k],a:4/3},2.2,1.6,'#FFFDF7',ko)));
+      doors.forEach((o,i)=>{o.th=l[i];o.position.set(-3.62+(i%3)*2.58,i<3?5.35:2.4,-.7);o.rotation.z=(i%3-1)*(i<3?-.025:.025);g.scene.add(o);g.pop(o,1,.35+i*.08)});if(!go.visible)g.pop(go);snd.whoosh();
       const h=await g.tap([...doors,go],{near:170,hint:doors[(Math.random()*doors.length)|0],quiet:!first,line:['무슨 사진을 볼까?','What shall we look at?']});
-      if(h===go){g.squash(go,.14);doors.forEach((o,i)=>{g.tw(o.position,{x:o.position.x-14},.5,'in').then(()=>g.scene.remove(o))});st.page=(st.page+1)%PG;await g.wait(.45);continue}
+      if(h===go){g.squash(go,.14);doors.forEach((o,i)=>{g.tw(o.position,{x:o.position.x-14},.5,'in').then(()=>g.scene.remove(o))});st.pg=(st.pg+1)%PG;await g.wait(.45);continue}
       th=h.th;g.squash(h,.08);g.puff('star',h,{n:7,size:.18,spread:.9});g.say(th[1]+'!',cap(th[2])+'!');toto.hop(1,.4);gone(g,doors.filter(o=>o!==h).concat(go));
       const [k,,,n]=th,V=[8,6,5,4,3][lv-1],at=(st.at[k]||0)%n,ids=Array.from({length:Math.min(V,n)},(_,i)=>(at+i)%n),ps=[...new Set(ids.map(i=>k+((i>>3)+1)))];
       const ok=await Promise.all([Promise.all(ps.map(pack)),g.wait(1.1)]);g.tw(h.scale,{x:.01,y:.01,z:.01},.3,'in').then(()=>g.scene.remove(h));
       if(!ok[0].every(Boolean)){toto.mood('wow');await g.tell('사진을 못 가져왔어. 다른 걸 골라 보자!','Not ready. Let us pick another!',2);toto.mood('idle');th=null;continue}
       th.pool=lv<4?null:ps.flatMap(q=>P.packs[q]);th.cards=ids.map(i=>P.packs[k+((i>>3)+1)][i&7]);th.next=(at+ids.length)%n}
+    gp[0]=GO[0];go.position.set(...GO);g.tw(toto.root.position,{x:home},.7,'io');
     const [k]=th,cards=th.cards,bd=board(g),seen=[];g.pop(bd);bd.visible=false;gone(g,[g.cam3]);
     /* 한 장씩 보기 */
     const slot=i=>[(i%2?1:-1)*4.55,6.35-(i>>1)*1.02,-.2];
@@ -71,7 +72,7 @@ T.game('photo3d',{name:'사진 낱말카드',en:'Photo word cards',max:5,look:{s
     for(let i=0;i<cards.length;i++){const c=cards[i],o=await show(c);M.PHOTO.now=c;g.squash(o,.03);await word(g,c);if(!go.visible||go.scale.x<.5){go.visible=true;g.pop(go)}
       for(;;){const h=await g.tap([o,go,...seen],{hint:go,near:170,quiet:i>1,line:i?['또 볼까?','One more?']:['다음 사진도 콕!','Tap for the next!']});if(h===go)break;g.squash(h,.05);g.puff('heart',h,{n:4,size:.16,spread:.8});if(h===o)toto.hop(1,.35);else bd.set(h.c);await word(g,h.c);if(h!==o)bd.set(c)}
       g.squash(go,.12);const s=slot(i),q=Math.min(1.7/o.w,.98/o.h);g.tw(o.scale,{x:q,y:q,z:q},.45);g.tw(o.position,{x:s[0],y:s[1],z:s[2]},.45);g.tw(o.rotation,{z:(i%2?-1:1)*.05},.45);o.userData.base=null;g.wait(.5).then(()=>{o.userData.base=null});seen.push(o);await g.wait(.25)}
-    st.at[k]=th.next;try{M.store.set(KEY,{page:st.page,at:st.at})}catch(e){}
+    st.at[k]=th.next;try{M.store.set(KEY,{pg:st.pg,at:st.at})}catch(e){}
     gone(g,[bd]);gone(g,[go]);go.off=1;toto.look=null;toto.clap();
     /* 색 조각 떼며 맞히기 */
     const fair=(th.pool||cards).filter(c=>!ALL.includes(nm(c))),used=shuf(fair.length>2?fair:cards);let ui=0;const nx=()=>used[ui++%used.length];
