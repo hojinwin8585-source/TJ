@@ -3,7 +3,7 @@
 import sys,json,os,re,base64,glob
 P=json.load(open(sys.argv[1]));APP=sys.argv[2];C={}
 for d in sys.argv[3:]:
-    for f in glob.glob(d+'/*.jsonl'):
+    for f in sorted(glob.glob(d+'/*.jsonl')):
         for q in open(f):
             q=json.loads(q);C[q['k']]=(d+'/'+q['f']+'.mp3',q['q'],q['l'],q['s'])
 key=lambda l,s:('k' if l=='ko' else 'e')+re.sub(r'[\W_]','',s).lower()
