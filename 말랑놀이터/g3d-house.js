@@ -12,9 +12,9 @@ const heart=(to,p,s,c,d=.2,r)=>S.cookie('hsht',q=>SHAPE.heart(q),d,clay(c,{rough
 
 /* ============================== 벽지 여덟 · 깔개 여섯 · 액자 여덟 ============================== */
 const WALL=[['하트 벽지','heart wallpaper','heart','#FFE3EC',['#F59BC0','#F9C1D5']],['별 벽지','star wallpaper','star','#E2DCF9',['#F9D77A','#FFFFFF']],['꽃 벽지','flower wallpaper','flower','#E3F4DC',['#F78DB8','#FBC93F','#B79BEB']],['구름 벽지','cloud wallpaper','cloud','#D3EAF9',['#FFFFFF','#F4FBFF']],
- ['딸기 벽지','strawberry wallpaper','berry','#FFF1DC',['#EE6A74','#F48FA0']],['무지개 벽지','rainbow wallpaper','rain','#FFF9EE',RB],['리본 벽지','ribbon wallpaper','bow','#FBE6F6',['#C39BEB','#F59BC0']],['물방울 벽지','polka dot wallpaper','dot','#DFF5F0',['#6CCBBD','#F9B27C','#F59BC0']]];
+ ['딸기 벽지','strawberry wallpaper','berry','#FFF1DC',['#EE6A74','#F48FA0']],['무지개 벽지','rainbow wallpaper','rain','#FFF9EE',RB],['왕관 벽지','crown wallpaper','crown','#FBE6F6',['#F3BE4A','#C39BEB']],['물방울 벽지','polka dot wallpaper','dot','#DFF5F0',['#6CCBBD','#F9B27C','#F59BC0']]];
 const wallTex=i=>{const [,,k,bg,cs]=WALL[i];return tex('hswp'+i,512,400,(c,w,h)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);if(k==='rain'){const n=18;for(let j=0;j<n;j++){c.fillStyle=cs[j%6];c.globalAlpha=.62;c.fillRect(j*w/n,0,w/n*.62,h)}c.globalAlpha=1;return}
-  for(let y=0;y<5;y++)for(let x=0;x<7;x++){c.save();c.translate((x+(y%2?.95:.45))*w/6.8,(y+.5)*h/5);const s=k==='dot'?30:k==='bow'?36:27;c.scale(s,s);Q.D[k](c,cs[(x+y)%cs.length]);c.restore()}})};
+  for(let y=0;y<5;y++)for(let x=0;x<7;x++){c.save();c.translate((x+(y%2?.95:.45))*w/6.8,(y+.5)*h/5);const s=k==='dot'?30:27;c.scale(s,s);Q.D[k](c,cs[(x+y)%cs.length]);c.restore()}})};
 const RUG=[['하트 깔개','heart rug',['#F59BC0','#F9C9DC','#FFF3F8'],'heart'],['별 깔개','star rug',['#7FA9E8','#C9DCF9','#F3F8FF'],'star'],['꽃 깔개','flower rug',['#8CCB8A','#CDEBC4','#F6FFF0'],'flower'],['딸기 깔개','strawberry rug',['#EE7C77','#FBD0CB','#FFF4EF'],'berry'],['발바닥 깔개','paw rug',['#F6B65C','#FBE2B0','#FFFAEC'],'paw'],['리본 깔개','ribbon rug',['#A58BE0','#DCCBF5','#F8F3FF'],'bow']];
 const PIC=[['무지개 그림','rainbow picture','rainbow'],['토끼 그림','bunny picture','bunny'],['고래 그림','whale picture','whale'],['드레스 그림','dress picture','dress'],['공주 성 그림','castle picture','castle'],['케이크 그림','cake picture','cake'],['고양이 그림','cat picture','cat'],['해님 그림','sun picture','sun']];
 
