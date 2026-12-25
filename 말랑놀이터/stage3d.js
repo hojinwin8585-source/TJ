@@ -157,12 +157,15 @@ function newStage(look={}){
   g.view=(p,l,d=1.4)=>{if(d)g.tw(g,{fit:1},d);else g.fit=1;if(!d){g.camPos.set(...p);g.camLook.set(...l);return Promise.resolve()}return Promise.all([g.tw(g.camPos,{x:p[0],y:p[1],z:p[2]},d),g.tw(g.camLook,{x:l[0],y:l[1],z:l[2]},d)])};
   g.world=(o,v=new V3())=>o.isVector3?v.copy(o):Array.isArray(o)?v.set(...o):o.getWorldPosition(v);
   g.screen=o=>{const v=g.world(o,tmpA).project(cam),r=canvas.getBoundingClientRect();return[(v.x+1)/2*r.width,(1-v.y)/2*r.height]};
-  g.say=(ko,en,q)=>M.say(ko,en||'',q);
+  let saidN=0;g.say=(ko,en,q)=>{saidN++;M.say(ko,en||'',q)};
+  /* 여러 개 가운데 하나를 골랐는데 놀이가 곧 말하지 않으면, 그 물건의 이름을 불러 줌(낱말 하나라도 더 듣게) */
+  const nameOf=o=>{for(let p=o;p&&p!==g.scene;p=p.parent)if(p.userData&&p.userData.nm)return p.userData.nm;const s=new Set();o.traverse&&o.traverse(q=>{if(q.userData&&q.userData.nm)s.add(q.userData.nm)});return s.size===1?[...s][0]:null};
+  g.called=(list,o)=>{if(list.length<2||o.noname)return h=>{};return h=>{const nm=nameOf(h);if(!nm)return;const n=saidN;g.wait(.22).then(()=>{if(g.alive&&saidN===n)g.say(nm[0]+'!',nm[1].replace(/^./,c=>c.toUpperCase())+'!')})}};
   /* say and leave time to hear it */
   const talking=()=>{try{return M.S.sound&&window.ML_VOICE&&ML_VOICE.speaking()}catch(e){return false}};g.talking=talking;
   /* 아이가 듣고 볼 틈: 글자 수만큼은 꼭 기다리고, 아직 말하는 중이면 조금 더(많아야 1.6초) */
   /* 말하고 잠깐 기다림. 아이가 화면을 콕 하면 바로 다음으로 넘어갑니다(빠르기는 아이가 정함) */
-  g.tell=(ko,en,min)=>new Promise(res=>{M.say(ko,en||'');const t0=g.t,W=Math.max((min||0)*.68,Math.min(2.1,.55+ko.length*.075));let ok=false;const skip=()=>{if(g.t-t0>Math.max(.6,W*.4))fin()},fin=()=>{if(ok)return;ok=true;if(g.skip===skip)g.skip=null;res()};g.skip=skip;g.wait(W).then(async()=>{for(let i=0;i<4&&!ok&&talking();i++)await g.wait(.15);fin()})});
+  g.tell=(ko,en,min)=>new Promise(res=>{M.say(ko,en||'');const t0=g.t,W=Math.max((min||0)*.68,Math.min(2.1,.55+ko.length*.075));let ok=false;const skip=()=>{if(g.t-t0>Math.max(.6,W*.4))fin()},fin=()=>{if(ok)return;ok=true;if(g.skip===skip)g.skip=null;res()};g.skip=skip;g.wait(W).then(async()=>{for(let i=0;i<9&&!ok&&talking();i++)await g.wait(.15);fin()})});
   addFX(g);addHands(g);if(M.SFX)M.SFX.stage(g);
   return g;
 }
@@ -251,7 +254,7 @@ function addHands(g){
     if(g.step&&g.step.drag&&g.hand.state().on&&!P){const s=g.step,a=s.hintAt(),b=s.goalAt&&s.goalAt();if(a&&b){const c1=g.screen(center(a)),c2=g.screen(center(b)),k=(g.t%2.4)/2.4,q=k<.15?0:k>.8?1:E.io((k-.15)/.65);const el=host.querySelector('.ghand');if(el){el.style.left=lerp(c1[0],c2[0],q)+'px';el.style.top=lerp(c1[1],c2[1],q)+'px';el.style.setProperty('opacity',k>.93?'0':'')}}}});
 
   /* 콕: returns the touched object. o.keep: list to choose from; wrong touches just wobble */
-  g.tap=(objs,o={})=>new Promise(res=>{const list=Array.isArray(objs)?objs:[objs];const done=(h)=>{end();M.SFX?M.SFX.act('t',o):snd.plop();res(h);return true};
+  g.tap=(objs,o={})=>new Promise(res=>{const list=Array.isArray(objs)?objs:[objs],nm=g.called(list.slice(),o);const done=(h)=>{end();nm(h);M.SFX?M.SFX.act('t',o):snd.plop();res(h);return true};
     begin({type:'tap',line:o.line,quiet:o.quiet,pts:()=>list,hintAt:()=>o.hint||list.find(vis),down:p=>{const h=under(list,p.x,p.y,o.near);return h?done(h.o):false},missed:(p,n)=>{if(n>=3&&list.length===1)done(list[0])}})});
   /* 꾹: 손은 1초 안에 떼도 되고, 보글보글·지글지글은 눈으로 볼 만큼(o.time초) 이어집니다. 세 번 콕 해도 됩니다 */
   g.hold=(obj,sec,o={})=>new Promise(res=>{let k=0,want=0,down=false,over=false;const list=Array.isArray(obj)?obj:[obj];sec=Math.min(sec,1);const TM=Math.max(sec*.9,(o.time||2.3)*.62),lp=M.SFX&&M.SFX.during('h',o);
@@ -286,7 +289,7 @@ function addHands(g){
     const parentPos=(it,w)=>it.parent&&it.parent!==g.scene?it.parent.worldToLocal(w):w;
     const hint=()=>o.hint||its.find(i=>vis(i)&&tg.some(t=>okFor(i,t)));
     begin({type:'tap',drag:true,line:o.line,quiet:o.quiet,pts:()=>[...its,...tg],hintAt:hint,goalAt:()=>{const i=hint();return i&&tg.find(t=>okFor(i,t))},
-      down:p=>{const h=under(o.also?[...its,...o.also]:its,p.x,p.y,o.pick);if(!h)return false;if(o.also&&o.also.includes(h.o)){end();snd.plop();res({item:h.o,target:null,also:true});return true}cur=h.o;from=cur.position.clone();const w=center(cur).clone();plane=w.clone();const q=onPlane(p.x,p.y,plane);off.copy(cur.getWorldPosition(new V3())).sub(q);snd.up();cur.userData.held=true;
+      down:p=>{const h=under(o.also?[...its,...o.also]:its,p.x,p.y,o.pick);if(!h)return false;if(o.also&&o.also.includes(h.o)){end();snd.plop();res({item:h.o,target:null,also:true});return true}cur=h.o;from=cur.position.clone();const w=center(cur).clone();plane=w.clone();const q=onPlane(p.x,p.y,plane);off.copy(cur.getWorldPosition(new V3())).sub(q);snd.up();cur.userData.held=true;if(!(cur.userData.saidAt>g.t-6)){cur.userData.saidAt=g.t;g.called(its,o)(cur)}
         for(const w2 of g.tweens)if(w2.o===cur.position)g.tweens.delete(w2);o.lift&&o.lift(cur);return true},
       move:p=>{if(!cur)return;const q=onPlane(p.x,p.y,plane);if(!q)return;q.add(off);q.y+=.15;q.z+=.35;cur.position.copy(parentPos(cur,q));
         const t=close(p);if(t&&o.over)o.over(cur,t)},
@@ -339,9 +342,11 @@ const css=`
 .t3 .t3-stars{position:absolute;z-index:29;right:calc(env(safe-area-inset-right,0px) + 20px);top:calc(env(safe-area-inset-top,0px) + 18px);padding:10px 16px;border-radius:999px;background:rgba(255,253,249,.85);display:flex;pointer-events:none}
 .t3 .t3-stars .mlp-star{width:36px;height:36px}
 .t3 .ghand{z-index:25;transform:scale(1.35)}
+.t3 .t3-lv{font:700 24px/36px Jua,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#7A5B48;margin-right:10px;white-space:nowrap}
+.t3 .t3-stars span{display:flex}
 .t3 .t3-veil{position:absolute;inset:0;background:#FBF6EE;z-index:28;opacity:1;pointer-events:none;transition:opacity .55s ease}
 .t3 .t3-veil.off{opacity:0}
-@media (max-height:480px){.t3 .t3-back{width:60px;height:60px;padding:12px}.t3 .t3-stars .mlp-star{width:26px;height:26px}.t3 .ghand{transform:scale(.9)}}
+@media (max-height:480px){.t3 .t3-back{width:60px;height:60px;padding:12px}.t3 .t3-stars .mlp-star{width:26px;height:26px}.t3 .t3-lv{font-size:18px;line-height:26px}.t3 .ghand{transform:scale(.9)}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
@@ -349,25 +354,24 @@ const GAMES={};
 function game(id,def){
   if(document.getElementById(id))return;
   const sec=document.createElement('section');sec.id=id;sec.className='screen t3';sec.hidden=true;
-  sec.innerHTML=`<button type="button" class="t3-back" data-go="home" aria-label="뒤로">${M.Shell.ICON.back}</button><div class="t3-stars"></div><div class="t3-veil"></div>`;
+  sec.innerHTML=`<button type="button" class="t3-back" data-go="home" aria-label="뒤로">${M.Shell.ICON.back}</button><div class="t3-stars"><b class="t3-lv"></b><span></span></div><div class="t3-veil"></div>`;
   document.getElementById('home').parentElement.appendChild(sec);
   GAMES[id]=def;def.id=id;M.NAMES[id]=def.name;M.Progress.register(id,{max:def.max||5,name:def.name+' (3D)'});
-  const starsEl=sec.querySelector('.t3-stars'),veil=sec.querySelector('.t3-veil');let stopAfter=null;
+  const starsEl=sec.querySelector('.t3-stars span'),lvEl=sec.querySelector('.t3-lv'),veil=sec.querySelector('.t3-veil');let stopAfter=null;
   M.games[id]={
     enter(){
-      veil.classList.remove('off');const g=open(sec,def.look);g.id=id;g.sec=sec;starsEl.innerHTML=M.Progress.stars(id);
+      veil.classList.remove('off');const g=open(sec,def.look);g.id=id;g.sec=sec;starsEl.innerHTML=M.Progress.stars(id);if(window.ML_VOX)ML_VOX.need(id);
       const run=async()=>{
         await def.build(g);if(M.RM)M.RM.deco(g);requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));
         while(g.alive){
-          const lv=M.__t3Level||M.Progress.get(id).level;g.level=lv;g.round++;
+          const lv=M.__t3Level||M.Progress.get(id).level;g.level=lv;g.round++;lvEl.textContent=lv+(def.story?'편':'단계');
           await def.play(g,lv);if(!g.alive)return;
           if(M.TUNE)M.TUNE.cheer();const r=M.Progress.clear(id);if(def.story&&!M.__t3Level){M.Progress.set(id,lv%def.max+1);r.up=r.full=false}   // 이야기 놀이: 단계 = 다음 편
           g.finished=(g.finished||0)+1;M.__t3Done=(M.__t3Done||0)+1;
           await new Promise(res=>{stopAfter=M.Progress.after(id,r,{starsEl,host:sec,thing:null,then:res})});
-          if(r.up){snd.sparkle();await g.tell('우와! 새로운 것이 생겼어!','Wow! Something new!',1.6)}
-          await g.wait(.8);
+          await g.wait(.6);
           /* 한 판이 끝나면 저절로 또 시작하지 않습니다. 이어서 할지 다른 놀이로 갈지 아이가 고르고, 안 고르면 마을로 */
-          if(!M.__t3Level&&(def.next||M.PT)){const to=await(def.next?def.next(g,lv):M.PT.after(g,id,def.story));if(!g.alive)return;if(to==='home'||to&&GAMES[to]){veil.classList.remove('off');await g.wait(.5);if(g.alive)M.go(to);return}}
+          if(!M.__t3Level&&M.END){const to=await M.END.ask(g,def,lv);if(!g.alive)return;if(to==='home'||to&&GAMES[to]){veil.classList.remove('off');await g.wait(.5);if(g.alive)M.go(to);return}}
           veil.classList.remove('off');await g.wait(.6);
           /* a fresh stage for the next round */
           if(!g.alive)return;M.games[id].exit();M.games[id].enter();return;
@@ -379,7 +383,11 @@ function game(id,def){
   };
 }
 
-M.T3={TU,on,under,center:o=>center(o).clone(),supported,open,close,game,games:GAMES,clay,tex,S,SHAPE,snd,E,V3,TH,mesh,geo,clamp,lerp,
+/* 작은 3D 물건을 그림 한 장으로(끝 화면의 카드). 화면에는 보이지 않게 한 번 그리고 바로 되돌립니다 */
+function snap(mk,w=420,h=300,bg='#FFF4E2'){if(M.__t3NoDraw||window.__t3NoDraw||!R||!G||!G.alive)return'';try{const s=new TH.Scene();s.background=new TH.Color(bg);s.environment=G.scene.environment;s.environmentIntensity=G.scene.environmentIntensity;s.add(new TH.HemisphereLight(0xffffff,0xE9D8C6,1.1));const l=new TH.DirectionalLight(0xFFF3E0,1.7);l.position.set(-3,5,6);s.add(l);s.add(mk());
+  const c=new TH.PerspectiveCamera(26,w/h,.1,60);c.position.set(1.1,1.2,5.4);c.lookAt(0,0,0);const d=R.getPixelRatio(),z=R.getSize(new TH.Vector2());w=Math.min(w,canvas.width);h=Math.min(h,canvas.height);
+  R.setViewport(0,0,w/d,h/d);R.setScissor(0,0,w/d,h/d);R.setScissorTest(true);R.render(s,c);const o=document.createElement('canvas');o.width=w;o.height=h;o.getContext('2d').drawImage(canvas,0,canvas.height-h,w,h,0,0,w,h);R.setScissorTest(false);R.setViewport(0,0,z.x,z.y);R.render(G.scene,G.cam);return o.toDataURL('image/jpeg',.88)}catch(e){return''}}
+M.T3={TU,snap,on,under,center:o=>center(o).clone(),supported,open,close,game,games:GAMES,clay,tex,S,SHAPE,snd,E,V3,TH,mesh,geo,clamp,lerp,
   get G(){return G},get canvas(){return canvas},
   /* what the hand should do right now, in page pixels (used by the automatic player in tests/) */
   probe(){if(!G)return null;const s=G.step,r=canvas.getBoundingClientRect(),f=o=>{if(!o)return null;const c=G.screen(center(o));return[c[0]+r.left,c[1]+r.top]};

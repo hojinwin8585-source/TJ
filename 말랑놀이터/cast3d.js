@@ -282,5 +282,10 @@ function fabName(v){const f=[...GLIT,...PAL].find(q=>q[0].toLowerCase()===String
 /* pick with memory: never the same twice in a row */
 const last={};const pickNew=(k,a)=>{let v;do v=a[Math.random()*a.length|0];while(a.length>1&&v===last[k]);last[k]=v;return v};
 
-M.C3={garland,fab,rain,fabOK,fabName,PAL,RAIN,GLIT,animal,doll,THING,cloud,tree,pine,flower,fireTruck,room,windowBox,shelf,jar,plant,plate,table,ground,hill,planks,tiles,stripes,face,wheel,leaf,pickNew,KIND,INK};
+/* 이름표: 여러 개 가운데 하나를 눌렀는데 놀이가 아무 말도 안 하면 stage3d 의 g.tap 이 이 이름을 불러 줍니다 */
+const NM={apple:['사과','apple'],orange:['오렌지','orange'],strawberry:['딸기','strawberry'],banana:['바나나','banana'],grapes:['포도','grapes'],watermelon:['수박','watermelon'],tomato:['토마토','tomato'],car:['자동차','car'],bus:['버스','bus'],train:['기차','train'],plane:['비행기','airplane'],boat:['배','boat'],firetruck:['소방차','fire truck'],ball:['공','ball'],cup:['컵','cup'],hat:['모자','hat'],shoes:['신발','shoes'],umbrella:['우산','umbrella'],bed:['침대','bed'],sun:['해','sun'],moon:['달','moon'],star:['별','star'],cloud:['구름','cloud'],flower:['꽃','flower'],tree:['나무','tree'],cow:['소','cow'],elephant:['코끼리','elephant'],
+  bunny:['토끼','rabbit'],bear:['곰','bear'],cat:['고양이','cat'],dog:['강아지','dog'],duck:['오리','duck'],koala:['코알라','koala'],pig:['돼지','pig'],lion:['사자','lion'],tiger:['호랑이','tiger'],giraffe:['기린','giraffe'],zebra:['얼룩말','zebra'],monkey:['원숭이','monkey'],panda:['판다','panda'],fox:['여우','fox'],penguin:['펭귄','penguin'],polar:['북극곰','polar bear'],seal:['물범','seal'],reindeer:['순록','reindeer']};
+for(const k in THING){const f=THING[k];if(NM[k])THING[k]=(...a)=>{const o=f(...a);if(o&&o.userData)o.userData.nm=NM[k];return o}}
+const animalN=(g,k,o)=>{const a=animal(g,k,o);if(a&&a.root&&NM[k])a.root.userData.nm=NM[k];return a};
+M.C3={NM,garland,fab,rain,fabOK,fabName,PAL,RAIN,GLIT,animal:animalN,doll,THING,cloud,tree,pine,flower,fireTruck,room,windowBox,shelf,jar,plant,plate,table,ground,hill,planks,tiles,stripes,face,wheel,leaf,pickNew,KIND,INK};
 })();

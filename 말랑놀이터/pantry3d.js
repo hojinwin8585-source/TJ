@@ -70,7 +70,7 @@ const FOOD={
   cereal:['시리얼','cereal','#F6C46A','mart','orange',()=>{const o=G0();S.box(.86,1.15,.36,clay('#F6A04A',{rough:.5}),[0,0,0],{to:o,round:.05});S.ball(1,clay('#FFFDF7'),[0,-.22,.17],{to:o,s:[.34,.24,.05],cast:false});for(let i=0;i<7;i++)S.ring(.06,.03,clay('#E3A354'),[(i%4-1.5)*.13,-.18+(i>3?.1:0),.22],{to:o,cast:false});S.cookie('cstar',q=>SHAPE.star(q,.26),.04,clay('#FBD35E'),[0,.28,.2],{to:o});return o}],
   tuna:['참치 캔','can of tuna','#F3C9B0','mart','blue',()=>{const o=G0();S.cyl(.5,.5,.36,clay('#6FB7E3',{rough:.3}),[0,0,0],{to:o});for(const y of[-.2,.2])S.cyl(.52,.52,.05,clay('#D8DCE2',{rough:.2,metal:.4,env:1.3}),[0,y,0],{to:o});S.ball(1,clay('#FFFDF7'),[0,0,.48],{to:o,s:[.22,.12,.05],cast:false});S.cone(.09,.14,clay('#FFFDF7'),[-.24,0,.44],{to:o,r:[0,0,-PI/2],s:[1,1,.4]});return o}]
 };
-const food=(k,size=1)=>{const o=norm(FOOD[k][5](),size);bake(o);o.k=k;return o};
+const food=(k,size=1)=>{const o=norm(FOOD[k][5](),size);bake(o);o.k=k;o.userData.nm=[FOOD[k][0],FOOD[k][1]];return o};
 /* little pieces after the knife */
 function bits(k,n=5){const o=G0(),c=FOOD[k][2],r=/banana|cucumber|carrot|sausage|eggplant|orange|lemon/.test(k);for(let i=0;i<n;i++){const a=i*2.4,q=.1+i*.075;const p=[Math.cos(a)*q,.06+(i%2)*.07,Math.sin(a)*q];if(r){S.cyl(.17,.17,.08,clay(FOOD[k][4]==='purple'?'#7A55A6':k==='cucumber'?'#6DAF62':c,{rough:.5}),p,{to:o,r:[.3*Math.sin(a),0,.4*Math.cos(a)]});S.cyl(.14,.14,.085,clay(c,{rough:.5}),p,{to:o,r:[.3*Math.sin(a),0,.4*Math.cos(a)],cast:false})}else S.box(.24,.2,.24,clay(c,{rough:.5}),p,{to:o,round:.06,r:[a,a*.7,0]})}o.k=k;return o}
 
@@ -177,16 +177,10 @@ function quiz(lv,last){const K=Object.keys(FOOD).filter(k=>!['seaweed','rice','n
   else{const k=shuf(['apple','strawberry','lemon','egg','mushroom','tomato'])[0],q=[1,2,3],w=1+Math.floor(Math.random()*3),grp=c=>{const o=G0();for(let i=0;i<c;i++){const f=food(k,c===1?1.1:.86);f.position.set(c===1?0:c===2?(i-.5)*.95:[-.48,.48,0][i],c===3?[-.38,-.38,.45][i]:0,0);o.add(f)}o.it=[NUM[c][0]+'!',NUM[c][1]+'!'];o.userData.h=1.4;return o};right=place(grp(w),shuf(q.filter(x=>x!==w)).map(grp));const NK=['','하나','두 개','세 개'];line=[josa(FOOD[k][0],'이','가')+' '+NK[w]+'인 건 어디?','Where '+(w===1?'is one':'are '+NUM[w][1].toLowerCase())+'?'];yes=NK[w]}
   return{kind:kd,items,right,line,yes}}
 
-/* 두 놀이를 잇는 끝 화면: 이어서 다른 놀이로 가거나 한 번 더. 고르지 않으면 잠시 뒤 한 번 더 합니다.
-   to = [놀이 이름, 그림, 말], again = [그림, 말]. 돌려주는 값은 갈 놀이 이름이나 null */
-async function next(g,to,again){const e=g.camPos,l=g.camLook,dir=l.clone().sub(e).normalize(),mid=e.clone().add(dir.multiplyScalar(9)),mk=(o,x,c)=>{const h=S.group([mid.x+x,mid.y-.2,mid.z],g.scene);S.cyl(1.35,1.35,.2,clay('#FFFDF7',{rough:.5}),[0,0,-.75],{to:h,r:[PI/2,0,0]});S.ring(1.35,.12,clay(c,{rough:.4}),[0,0,-.65],{to:h});h.add(norm(o,1.7));h.lookAt(e.x,e.y,e.z);g.pop(h);return h};
-  g.puff('star',mid,{n:4,size:.14,spread:1.6});const a=mk(to[1],-2,'#F6A04A'),b=mk(again[0],2,'#8CC8EC');const r=await Promise.race([g.tap([a,b],{near:240,line:to[2],hint:a}),g.wait(14).then(()=>null)]);if(!r)return'home';g.squash(r,.15);if(r===a){snd.up();await g.wait(.5);return to[0]}return null}
-
-/* 다음에 뭐 할까: 비슷한 놀이 가운데 요즘 안 한 것 하나와 "또 하기". 그림은 마을의 그 가게 모습 */
+/* 끝 화면(end3d.js)이 권할 다른 놀이: 비슷한 놀이 가운데 요즘 안 한 것. 그림은 마을의 그 가게 모습 */
 const LIKE=[['princess3d','house3d','dress3d','gem3d','ball3d','face3d','nail3d','hair3d','uni3d','dance3d'],['pizza3d','burger3d','ice3d','cake3d','pasta3d','market3d','cook3d'],['bath3d','house3d','doctor3d','hair3d','tidy3d','day3d','farm3d'],['snow3d','seol3d','xmas3d','mermaid3d','ride3d','claw3d','safari3d','fire3d','maze3d','ball3d'],['count3d','shapes3d','words3d','photo3d','band3d','paint3d','pair3d']];
 let recent=[];
 const icon=(g,id)=>{const o=G0(),h=M.W3D&&M.W3D.house&&M.W3D.house(id);if(h)h.build(g,o);if(!o.children.length)S.cookie('star',s=>SHAPE.star(s),.25,clay('#F6CE62'),[0,0,0],{to:o});return o};
-async function after(g,id,story){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);const all=[...new Set(LIKE.flat())],near=LIKE.filter(l=>l.includes(id)).flat(),ok=l=>l.filter(x=>x!==id&&!recent.includes(x)&&T.games[x]),l=ok(Math.random()<.65&&ok(near).length?near:all),to=l[Math.random()*l.length|0]||'princess3d',nm=M.NAMES[to]||'';
-  return next(g,[to,icon(g,to),story?['다음 이야기를 볼까? 다른 놀이를 할까?','Next story, or a new game?']:['다른 놀이를 할까? 또 할까?','A new game, or again?']],[icon(g,id)])}
-M.PT={after,show,spot,badge,FACT,bake,next,FOOD,food,bits,norm,purse,hud,coin,earn,fireworks,burst,fridge,basket,visit,fill,ask,quiz,NUM,josa,batchim,cap};
+function other(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);const all=[...new Set(LIKE.flat())],near=LIKE.filter(l=>l.includes(id)).flat(),ok=l=>l.filter(x=>x!==id&&!recent.includes(x)&&T.games[x]),l=ok(Math.random()<.65&&ok(near).length?near:all);return l[Math.random()*l.length|0]||'princess3d'}
+M.PT={other,icon,show,spot,badge,FACT,bake,FOOD,food,bits,norm,purse,hud,coin,earn,fireworks,burst,fridge,basket,visit,fill,ask,quiz,NUM,josa,batchim,cap};
 })();

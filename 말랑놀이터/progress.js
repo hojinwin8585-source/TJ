@@ -108,7 +108,7 @@ function ensureBlock(){
   if(block)return block;if(PC.parentCanSetLevel===false)return null;
   const sh=document.querySelector('#settings .sheet'),h4=sh&&sh.querySelector('h4');if(!h4)return null;
   block=document.createElement('div');block.id='progressRows';block.style.display='contents';
-  block.innerHTML=`<div class="row"><span><b>놀이별 단계</b><br><small>같은 단계를 ${NEED}번 끝내면 다음 단계</small></span></div>`;
+  block.innerHTML=`<div class="row"><span><b>놀이별 단계</b><br><small>놀이가 끝난 뒤 "다음 단계"를 누르면 올라가요</small></span></div>`;
   sh.insertBefore(block,h4);
   block.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const g=b.closest('.seg').dataset.game;set(g,+b.dataset.v)});
   const m=document.getElementById('settings');if(m&&window.MutationObserver)new MutationObserver(()=>{if(!m.hidden)sync()}).observe(m,{attributes:true,attributeFilter:['hidden']});

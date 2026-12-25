@@ -12,7 +12,7 @@ const hasTTS='speechSynthesis' in window;
 const DUCK_TARGET=.9,DUCK_MAXGAIN=4;
 
 /* ---------- 저장된 고름 ---------- */
-let pref=(()=>{try{return Object.assign({ko:'',en:'',rate:'normal'},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return{ko:'',en:'',rate:'normal'}}})();
+let pref=(()=>{try{return Object.assign({ko:'',en:'',rate:'normal',vox:true},JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){return{ko:'',en:'',rate:'normal',vox:true}}})();
 const savePref=()=>{try{localStorage.setItem(KEY,JSON.stringify(pref))}catch(e){}};
 
 /* ---------- 목소리 점수 ---------- */
@@ -99,6 +99,17 @@ function playBlob(blob,done){
   return end;
 }
 
+/* ---------- 미리 녹음한 말(vox.js) ---------- */
+let clip=null;const CB=new Map();
+async function clipBuf(k,b64){if(CB.has(k))return CB.get(k);const a=actx();if(!a)return null;
+  if(Array.isArray(b64)){const l=await Promise.all(b64.map((x,i)=>clipBuf(k+'#'+i,x)));const gap=a.sampleRate*.12|0,n=l.reduce((q,b)=>q+b.length+gap,0),o=a.createBuffer(1,n,a.sampleRate),d=o.getChannelData(0);let t=0;for(const b of l){d.set(b.getChannelData(0),t);t+=b.length+gap}CB.set(k,o);return o}
+  const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+  const b=await new Promise((ok,no)=>{const p=a.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no)});CB.set(k,b);if(CB.size>80)CB.delete(CB.keys().next().value);return b}
+function playClip(k,b64,done,fail){const g0=gen;
+  clipBuf(k,b64).then(b=>{if(g0!==gen)return;const a=actx();if(!b||!a){fail();return}const s=a.createBufferSource(),r=pref.rate==='slow'?.88:1;s.buffer=b;s.playbackRate.value=r;s.connect(a.destination);curSrc=s;const d=b.duration/r;
+    clip={end:performance.now()+d*1000};try{window.ML&&ML.TUNE&&ML.TUNE.hush&&ML.TUNE.hush(d*1000+250)}catch(e){}
+    let f=false;const fin=()=>{if(f)return;f=true;if(curSrc===s)curSrc=null;clip=null;done()};s.onended=fin;s.start();setTimeout(()=>{if(g0===gen)fin()},d*1000+400)}).catch(()=>{if(g0===gen)fail()})}
+
 /* ---------- 말 대기열 ---------- */
 const LOG=[];let q=[],busy=false,gen=0,stopCur=null;
 function log(o){LOG.push(o);if(LOG.length>200)LOG.shift()}
@@ -114,6 +125,11 @@ function pump(){
     wd=setTimeout(next,15000);stopCur=()=>{clearTimeout(wd);stopAudio()};
     playBlob(it.rec.blob,next);return;
   }
+  /* 미리 녹음한 말이 있으면 그것으로. 아직 받는 중이면 잠깐 기다림 */
+  const VX=window.ML_VOX;
+  if(VX&&pref.vox!==false&&!it.dev){const c=VX.get(it.lang,it.text);
+    if(c){log({t:'vox',lang:it.lang,text:it.text});stopCur=()=>{};playClip(VX.key(it.lang,it.text),c,next,()=>{it.dev=1;q.unshift(it);busy=false;pump()});return}
+    if(VX.busy&&(it.w=(it.w||0)+1)<16){wd=setTimeout(()=>{if(g!==gen)return;q.unshift(it);busy=false;pump()},100);stopCur=()=>clearTimeout(wd);return}}
   /* 기기 목소리 */
   if(!hasTTS){busy=false;pump();return}
   try{
@@ -128,7 +144,10 @@ function pump(){
     speechSynthesis.speak(u);
   }catch(e){busy=false;pump()}
 }
+/* 새 말이 왔을 때: 지금 녹음된 말이 거의 끝났으면 끝까지 듣고 이어서(낱말이 중간에 잘리지 않게), 아니면 멈춤 */
+function yieldTo(){if(busy&&clip&&clip.end-performance.now()<1000){q=[];return}cancel()}
 function cancel(){
+  clip=null;
   gen++;q=[];busy=false;
   if(stopCur){try{stopCur()}catch(e){}stopCur=null}
   stopAudio();
@@ -213,7 +232,7 @@ function openPicker(){
   const {m}=openModal('<h3>목소리 고르기</h3><div id="vpBody"></div>',()=>{try{speechSynthesis.removeEventListener('voiceschanged',draw)}catch(e){}});
   const body=m.querySelector('#vpBody');
   function section(lang,title){
-    const list=ranked(lang),cur=current(lang),shown=more[lang]?list:list.slice(0,TOP);
+    const list=ranked(lang),cur=window.ML_VOX&&pref.vox!==false?null:current(lang),shown=more[lang]?list:list.slice(0,TOP);
     let h=`<h4>${title}</h4><div class="vp-list" data-lang="${lang}">`;
     if(!list.length)h+='<p class="vp-help">이 기기에는 쓸 수 있는 목소리가 없어요.</p>';
     shown.forEach(v=>{h+=`<button class="vp-opt${cur&&vid(cur)===vid(v)?' on':''}" data-id="${esc(vid(v))}"><span>${esc(v.name)}</span><small>${esc(langOf(v))}</small></button>`});
@@ -221,7 +240,7 @@ function openPicker(){
     return h+'</div>';
   }
   function draw(){
-    let h=section('ko','한국어 목소리')+section('en','영어 목소리');
+    const vx=!!window.ML_VOX;let h=vx?`<div class="vp-list"><button class="vp-opt vp-vox${pref.vox!==false?' on':''}"><span>말랑 목소리 (추천)</span><small>미리 녹음한 말</small></button></div><p class="vp-help">아래에서 다른 목소리를 고르면 기기 목소리로 말해요.</p>`:'';h+=section('ko','한국어 목소리')+section('en','영어 목소리');
     h+=`<div class="row"><span>빠르기</span><div class="seg" id="vpRate"><button data-v="slow" class="${pref.rate==='slow'?'on':''}">천천히</button><button data-v="normal" class="${pref.rate!=='slow'?'on':''}">보통</button></div></div>`;
     h+='<h4>좋은 목소리 내려받기</h4>';
     if(HELP.iPhone)h+=`<p class="vp-help"><b>아이폰</b> ${esc(HELP.iPhone)}</p>`;
@@ -233,8 +252,9 @@ function openPicker(){
   try{speechSynthesis.addEventListener('voiceschanged',draw)}catch(e){}
   body.addEventListener('click',e=>{
     const mo=e.target.closest('.vp-more');if(mo){more[mo.dataset.lang]=true;draw();return}
+    if(e.target.closest('.vp-vox')){pref.vox=true;savePref();draw();sample('ko');return}
     const o=e.target.closest('.vp-opt');
-    if(o){const lang=o.parentNode.dataset.lang;pref[lang]=o.dataset.id;savePref();draw();sample(lang);return}
+    if(o){pref.vox=false;const lang=o.parentNode.dataset.lang;pref[lang]=o.dataset.id;savePref();draw();sample(lang);return}
     const r=e.target.closest('#vpRate button');
     if(r){pref.rate=r.dataset.v;savePref();draw();sample('ko')}
   });
@@ -323,6 +343,6 @@ function bind(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();
 
-window.ML_VOICE={say,cancel,speaking,sample,score,ranked,current,norm,phrases,loaded,
+window.ML_VOICE={say,cancel,yieldTo,speaking,sample,score,ranked,current,norm,phrases,loaded,
   recs:()=>recs,log:()=>LOG.slice(),openPicker,openRecorder};
 })();

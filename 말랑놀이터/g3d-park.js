@@ -108,7 +108,7 @@ T.game('claw3d',{name:'놀이공원 글자 뽑기',en:'Letter claw machine',max:
       g.say(ko?`딩동댕! ${pic?R[1]+'의 '+L:L}!`:'딩동댕!',ko?'':`Yes! ${L}, ${R[2]}!`);const A=its[at];gone(g,its.filter(q=>q!==A));pig.mood('happy');await g.wait(.9);await K.earn(g,A.position.clone().setY(2),pig.head,lv>=4&&r===n-1?2:1);gone(g,[A]);pig.hop(1,.3);
       won.push(d);g.tw(d.scale,{x:.95,y:.95,z:.95},.5);await g.fly(d,[X-1.6+r*1.6,0,2.75],.55,.8);snd.plop()}
     g.view([X,4.6,24],[X,6.3,0],1.4);won.forEach((d,i)=>g.every(()=>{d.position.y=Math.abs(Math.sin(g.t*4+i))*.3;d.rotation.z=Math.sin(g.t*3+i)*.1}));toto.dance(true);pig.dance(true);const c=purse.coins;g.say(`동전이 ${c<=6?['','하나','두 개','세 개','네 개','다섯 개','여섯 개'][c]:'많이'} 모였다!`,'Look at all the coins!');await K.fireworks(g,{n:7,at:[X,10.6,-1],w:15,r:3.1});toto.dance(false);pig.dance(false);await g.wait(.3)},
-  next(g){const b=K.basket();const a=food('apple',.8),c=food('carrot',.9);a.position.set(-.3,.8,.2);c.position.set(.35,.9,0);b.add(a,c);const d=plush(1,'가',0);return K.next(g,['market3d',b,['동전으로 시장에 가 볼까?',"Let's go to the market!"]],[d])}
+  to:'market3d'
 });
 
 /* ============================== 시장 놀이 ==============================
@@ -196,7 +196,7 @@ T.game('market3d',{name:'시장 놀이',en:'Market day',max:5,look:{sky:['#8FCDF
     /* 집으로: 냉장고에 넣기 */
     const f=await B.scene(g,()=>{C.room(g,{tile:['#FDF9F0','#E3F1EC'],lower:'#8FCBB8',lowerH:1.7,floor:['#EBC9A0','#E2BC90'],z:-4});C.windowBox(g.scene,[-6.4,5.4,-3.8],{w:3,h:2.6,curtain:'#F9C07A'});C.shelf(g.scene,[6.6,5.6,-3.5],3.4,[C.jar('#EE8C7C'),C.plant(1),C.jar('#F8D77C')]);toto=C.animal(g,'bunny',{at:[-4.4,0,2.8],s:.8,ry:.4});cart(3.7);bk.position.z=3;return K.fridge(g.scene,[0,0,-1])},{eye:[0,5,16.6],look:[0,3.4,0]});await f.open(g);
     if(got.length){await g.tap([bk,f],{near:500,hint:bk,line:['냉장고에 쏙쏙 넣자!','Into the fridge!']});const on=bk.children.filter(o=>o.k);for(let i=0;i<on.length;i++){const o=on[i];g.scene.attach(o);g.tw(o.scale,{x:.95,y:.95,z:.95},.4);g.fly(o,f.localToWorld(new V3(-1.5+(i%3)*1.5,f.shelfY[2-Math.floor((i%9)/3)]+o.userData.h*.5,.35+(i>8?.5:0))),.5,1.2).then(()=>snd.plop());M.tone([523,587,659,784,880,1047][i%6],.2,'triangle',.12);await g.wait(.28)}}await g.wait(.6);toto.clap();g.joy(new V3(0,5,2));await g.tell('냉장고가 가득 찼다!','The fridge is full!',2);await f.open(g,false)},
-  next(g){const p=G0();S.lathe('npot',[[0,0],[.9,0],[1,.1],[1,.8],[.9,.8],[.9,.12],[0,.1]],clay('#EE7C77',{rough:.25}),[0,0,0],{to:p});for(const s of[-1,1])S.ring(.18,.06,clay('#EE7C77'),[1.12*s,.62,0],{to:p});['carrot','mushroom','broccoli'].forEach((k,i)=>{const o=food(k,.8);o.position.set((i-1)*.5,1,0);p.add(o)});const b=K.basket();const a=food('apple',.9);a.position.y=.9;b.add(a);return K.next(g,['cook3d',p,['산 걸로 요리할까?',"Let's cook!"]],[b])}
+  to:'cook3d'
 });
 
 /* ============================== 냉장고 요리 ============================== */
@@ -248,7 +248,7 @@ T.game('cook3d',{name:'냉장고 요리',en:'Fridge cooking',max:5,look:{sky:['#
     if(V.jar)V.children.forEach(c=>{if(c.userData.lid)c.visible=false});await g.tell(josa(D.ko,'이','가')+' 다 됐다!','It is ready!',1.1);g.view([0,5.9,13.2],[0,2.7,.2],.9);await g.drag(V,a.head,{near:320,line:[josa(NAME[kind][0],'에게','에게')+' 주자! 아~','Give it to your friend! Ahh!']});a.mood('ah');a.look=null;g.tw(V.scale,{x:.62,y:.62,z:.62},.45);await g.fly(V,a.head.getWorldPosition(new V3()).add(new V3(.5,-2.2,1.9)),.5,.5);
     for(let i=0;i<2;i++){const c=food(ks[i%ks.length],.5);c.position.copy(V.position).add(new V3(0,1,.2));g.add(c);await g.fly(c,a.head.localToWorld(new V3(0,-.35,1.2)),.35,.5);g.scene.remove(c);await a.eat()}a.mood('happy');const f0=FOOD[ks[Math.random()*ks.length|0]];await g.tell(`냠냠! ${josa(f0[0],'이','가')} 들어가서 더 맛있다!`,`Yum! I love the ${f0[1]}!`,2.2);
     toto.mood('ah');await g.fly(V,toto.head.getWorldPosition(new V3()).add(new V3(-.4,-2.1,1.9)),.6,.8);await toto.eat();toto.mood('happy');a.dance(true);toto.dance(true);g.joy(new V3(0,4.8,0));await g.tell('최고의 요리사!','You are the best cook!',2.4)},
-  next(g){const b=K.basket();const a=food('carrot',.9),c=food('fish',.9);a.position.set(-.3,.8,.2);c.position.set(.3,.9,0);b.add(a,c);const p=norm(DISH.soup.v(),1.6);return K.next(g,['market3d',b,['재료 더 사러 시장에 갈까?','Shall we go to the market?']],[p])}
+  to:'market3d'
 });
 M.S8={ladle,turner,lamp,LAWN,string,PL,DISH,POP,castle,wheel,carousel,machine,plush,tile,stall,STALL,balloon,HAN,ABC};
 })();

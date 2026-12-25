@@ -538,6 +538,7 @@ body{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 82%
 <div class="toast" id="toast" hidden></div>
 <div id="fx" aria-hidden="true"></div>
 
+<script src="vox.js"></script>
 <script src="voice.js"></script>
 <script>
 (()=>{
@@ -573,7 +574,7 @@ let quietUntil=0;
 function say(ko,en,queue){
   if(!S.sound)return;
   try{
-    if(!queue&&Date.now()>quietUntil)VOICE.cancel();
+    if(!queue&&Date.now()>quietUntil)VOICE.yieldTo();
     VOICE.say(ko,en,S.lang);
   }catch(e){}
 }
@@ -1699,6 +1700,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 <script src="g3d-snow.js"></script>
 <script src="g3d-seol.js"></script>
 <script src="g3d-house.js"></script>
+<script src="end3d.js"></script>
 <script src="isle.js"></script>
 <script src="world3d.js"></script>
 <script>
@@ -1706,6 +1708,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 (()=>{const veil=document.getElementById('bootVeil');let done=false;
   const lift=()=>{if(done)return;done=true;if(veil){veil.classList.add('off');setTimeout(()=>veil.remove(),700)}
     const add=(src,then)=>{const e=document.createElement('script');e.src=src;e.onload=e.onerror=()=>then&&then();document.body.appendChild(e)};
+    if(window.ML_VOX)ML_VOX.load('base');
     setTimeout(()=>{add('snd-real.js');add('snd-fx.js',()=>add('sfx3d.js'))},1200)};
   if(document.readyState==='complete')lift();else{window.addEventListener('load',lift);setTimeout(lift,12000)}})();
 </script>

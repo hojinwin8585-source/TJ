@@ -17,10 +17,13 @@ P.loadCredits=()=>load('credits',()=>!!P.credits);
 const AB={};let cur=[],turn=0;
 const buf=(k,b)=>AB[k]?Promise.resolve(AB[k]):new Promise((ok,no)=>{const a=M.actx(),s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const p=a.decodeAudioData(u.buffer,ok,no);if(p&&p.catch)p.catch(no)}).then(b=>AB[k]=b).catch(()=>null);
 const quiet=()=>{turn++;cur.forEach(s=>{try{s.stop()}catch(e){}});cur=[]};
-function word(g,c,only){quiet();const me=turn,L=only||(M.S&&M.S.lang)||'both';if(!M.S||!M.S.sound)return Promise.resolve();const l=[];if(L!=='en')l.push(['sk','k']);if(L!=='ko')l.push(['se','e']);
+function word(g,c,only,again){quiet();const me=turn,L=only||(M.S&&M.S.lang)||'both';if(!M.S||!M.S.sound)return Promise.resolve();const l=[];if(L!=='en')l.push(['sk','k']);if(L!=='ko')l.push(['se','e']);
   if(!M.actx||!M.actx()||l.some(q=>!c[q[0]])){g.say(L==='en'?'':c.k+'!',L==='ko'?'':cap(c.e)+'!');return g.wait(1.5)}
   g.say('','');if(M.TUNE&&M.TUNE.hush)M.TUNE.hush(1800);
-  return Promise.all(l.map(q=>buf(c.i+q[0],c[q[0]]))).then(bs=>{if(me!==turn)return;const a=M.actx();let t=a.currentTime+.05;bs.forEach(b=>{if(!b)return;const s=a.createBufferSource(),v=a.createGain();s.buffer=b;v.gain.value=1;s.connect(v);v.connect(a.destination);s.start(t);cur.push(s);t+=b.duration+.35});return g.wait(Math.max(.3,t-a.currentTime))})}
+  return Promise.all(l.map(q=>buf(c.i+q[0],c[q[0]]))).then(bs=>{if(me!==turn)return;const a=M.actx();let t=a.currentTime+.05;bs.forEach(b=>{if(!b)return;const s=a.createBufferSource(),v=a.createGain();s.buffer=b;v.gain.value=1;s.connect(v);v.connect(a.destination);s.start(t);cur.push(s);t+=b.duration+.35});
+    /* 다 듣고 가만히 보고 있으면 한국어로 한 번 더 */
+    if(again&&bs[0]&&L==='both'){g.wait(t-a.currentTime+.55).then(()=>{if(me!==turn||!g.alive||g.talking())return;const s=a.createBufferSource();s.buffer=bs[0];s.connect(a.destination);s.start();cur.push(s)})}
+    return g.wait(Math.max(.3,t-a.currentTime))})}
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 /* ---------- 카드 한 장: 흰 테두리 사진 ---------- */
 const FONT='Jua,"Apple SD Gothic Neo","Noto Sans KR",sans-serif';
@@ -44,7 +47,6 @@ const gone=(g,l)=>l.forEach(o=>g.tw(o.scale,{x:.01,y:.01,z:.01},.3,'in').then(()
 const ALIKE='강아지 개|소 젖소 송아지 버팔로|닭 수탉 암탉 병아리|오리 거위 청둥오리 백조|알파카 라마 양|사자 암사자|곰 북극곰|토끼 산토끼|까마귀 까치 비둘기|올빼미 부엉이|배 보트 요트 돛단배 유람선|물고기 열대어 생선 고등어 참치|조개 조개껍데기|물범 물개 바다사자 바다코끼리|고래 돌고래 범고래|상어 고래상어 귀상어|귤 오렌지|쿠키 과자 초코빵|케이크 초코케이크 컵케이크 머핀 생일|자동차 택시 스포츠카 승합차 경찰차 견인차|기차 고속열차 지하철 트램|버스 스쿨버스|트럭 덤프트럭 쓰레기차 포크레인|비행기 경비행기|시계 알람시계 손목시계|컵 머그컵 유리컵 물컵|그릇 접시|침대 침실 이불 베개 커튼|소파 쿠션 의자|집 문|냄비 팬|모자 털모자|티셔츠 셔츠 스웨터 긴팔|자켓 코트 우비|드레스 치마|블록 레고|공 축구공 농구공 볼풀|색연필 연필 크레파스 붓|바다 파도 해변 모래|달 보름달 초승달|나무 숲 소나무 버드나무 야자나무 가을 봄|나뭇잎 낙엽 단풍잎 잎 가을 새싹|하늘 구름 해|잔디 풀|트리 크리스마스트리 크리스마스장식|종 방울|북 드럼세트 봉고|기타 우쿨렐레|바이올린 첼로|빵 식빵 토스트|국 수프 찌개|달걀 계란프라이 오믈렛|주스 오렌지주스|소시지 핫도그 햄|감자칩 감자튀김|달리다 뛰다 점프하다|자다 침대|입 입술 이|손 손가락 엄지손가락 손톱|발 발가락|다리 무릎|얼굴 볼 이마 눈 눈썹 코 입 입술 목 머리카락|아빠 부모님|아기 어린이 여동생 사랑하다 행복하다|웃다 행복하다|왕관 화관|보물 구슬 루비 반지 목걸이|상추 양배추 야채|콩 완두콩|파란색 하늘색|풍선 생일|산타 선물|강 호수|눈사람 눈송이 눈덩이|쥐 햄스터 두더지|도마뱀 왕도마뱀 이구아나 도롱뇽|가재 랍스터 게 대게|조개 홍합 가리비|벌 벌집|거미 거미줄|파스타 스파게티|통닭 치킨 크로켓|밥 쌀|피자 피자빵|주스 사과주스 오렌지주스 레몬에이드|코코아 핫초코|크림 생크림 케이크|전차 트램 기차|트럭 화물차|배 여객선 해적선 유람선 보트 카누|역마차 마차|오토바이 스쿠터 사륜바이크|텔레비전 컴퓨터 노트북|화장실 변기 세면대|담요 이불|서랍장 옷장|신발 운동화 부츠 장화 슬리퍼 실내화 샌들 발레슈즈|목도리 스카프|벙어리장갑 장갑|책가방 배낭 캐리어|금메달 동전|달 반달 보름달 초승달|우주 은하|화성 목성 해왕성 태양 토성 지구 해|혜성 별똥별|우주선 인공위성|로켓 로켓발사|초원 언덕 잔디 계곡 산|정글 숲 나무 대나무|강 호수 시냇물 폭포 계곡|빙하 이글루|돌멩이 바위 운석|배구 배구공|볼링 볼링공|공 야구공 럭비공 배구공 축구공 농구공|축구 축구공|농구 농구공|롤러스케이트 아이스스케이트|수영 수영장 헤엄치다 수영하다|나무 바나나나무 야자나무 바오밥나무|밧줄 호스|발 뒤꿈치|손 주먹|눈 눈물|입 혀|수경 선글라스 안경|구명튜브 튜브|목욕하다 씻다 욕조|차다 공놀이|교실 유치원 학교|그림 색칠하다 칠하다|물감 붓 색깔|공책 책|오븐 전자레인지|스펀지 수세미|에스컬레이터 계단|꽃병 화분 부케|정원 꽃|도로 횡단보도|머리끈 머리띠|아파트 집|양동이 물뿌리개'.split('|').map(q=>new Set(q.split(' '))),ALL='과일 야채 색깔 장난감 꽃 부엌 반짝이 어린이'.split(' '),nm=c=>c.k.replace(/ /g,'');
 const alike=(a,b)=>nm(a)===nm(b)||a.e===b.e||ALIKE.some(s=>s.has(nm(a))&&s.has(nm(b)));
 const VERB={act:1,color:1,people:1};
-const josa=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c%28?'은':'는'};
 
 T.game('photo3d',{name:'사진 낱말카드',en:'Photo word cards',max:5,look:{sky:['#BFE0F5','#E9F3F5','#FFF6E6'],shadow:10},
   build(g){free();K.hud(g);C.room(g,{stripe:['#E6F1FA','#DCEAF6'],lower:'#F9D9DF',lowerH:1.5,floor:['#EBCDA8','#E3C29B'],z:-4.4});K.bake(C.garland(g.scene,{y:8.7,z:-4,lamp:1,n:23,w:20,dip:3}));
@@ -69,7 +71,7 @@ T.game('photo3d',{name:'사진 낱말카드',en:'Photo word cards',max:5,look:{s
     /* 한 장씩 보기 */
     const slot=i=>[(i%2?1:-1)*4.55,6.35-(i>>1)*1.02,-.2];
     const show=async(c,from=9)=>{const o=await card(c,6.7,4.55);o.position.set(from,4.45,.5);g.scene.add(o);snd.whoosh();toto.look=o;await g.tw(o.position,{x:0},.5,'out');bd.set(c);if(!bd.visible)g.pop(bd);return o};
-    for(let i=0;i<cards.length;i++){const c=cards[i],o=await show(c);M.PHOTO.now=c;g.squash(o,.03);await word(g,c);if(!go.visible||go.scale.x<.5){go.visible=true;g.pop(go)}
+    for(let i=0;i<cards.length;i++){const c=cards[i],o=await show(c);M.PHOTO.now=c;g.squash(o,.03);await word(g,c,null,i>1);if(!go.visible||go.scale.x<.5){go.visible=true;g.pop(go)}
       for(;;){const h=await g.tap([o,go,...seen],{hint:go,near:170,quiet:i>1,line:i?['또 볼까?','One more?']:['다음 사진도 콕!','Tap for the next!']});if(h===go)break;g.squash(h,.05);g.puff('heart',h,{n:4,size:.16,spread:.8});if(h===o)toto.hop(1,.35);else bd.set(h.c);await word(g,h.c);if(h!==o)bd.set(c)}
       g.squash(go,.12);const s=slot(i),q=Math.min(1.7/o.w,.98/o.h);g.tw(o.scale,{x:q,y:q,z:q},.45);g.tw(o.position,{x:s[0],y:s[1],z:s[2]},.45);g.tw(o.rotation,{z:(i%2?-1:1)*.05},.45);o.userData.base=null;g.wait(.5).then(()=>{o.userData.base=null});seen.push(o);await g.wait(.25)}
     st.at[k]=th.next;try{M.store.set(KEY,{pg:st.pg,at:st.at})}catch(e){}
@@ -82,7 +84,8 @@ T.game('photo3d',{name:'사진 낱말카드',en:'Photo word cards',max:5,look:{s
     /* 어디 있지? */
     for(let r=0;r<[0,3,5,2,4][lv-1];r++){const c=nx(),it=[c];for(const x of shuf(used))if(it.length<(lv<=2?2:3)&&!it.some(y=>alike(x,y)))it.push(x);for(const x of cards)if(it.length<2&&!it.includes(x))it.push(x);it.sort(()=>Math.random()-.5);const n=it.length;seen.forEach(s=>s.visible=false);
       const os=await Promise.all(it.map(x=>card(x,n===2?4:2.85,3.6)));os.forEach((o,i)=>{o.it=[o.c.k+'!',cap(o.c.e)+'!'];o.position.set((i-(n-1)/2)*(n===2?4.7:3.35),4.3,.5);g.scene.add(o);g.pop(o,1,.35+i*.07)});await g.wait(.3);
-      const en=lv>=3&&r%3===2&&(!M.S||M.S.lang!=='ko'),q=VERB[k]?[c.k+'! 어떤 사진일까?',cap(c.e)+'! Which one?']:[c.k+josa(c.k)+' 어디 있지?','Can you find the '+c.e+'?'];
+      const en=lv>=3&&r%3===2&&(!M.S||M.S.lang!=='ko'),q=VERB[k]?[c.k+'! 어떤 사진일까?',cap(c.e)+'! Which one?']:[c.k+'! 어디 있을까?',cap(c.e)+'! Where is it?'];
+      const VX=window.ML_VOX;if(VX){VX.join('ko',q[0],[c.sk,q[0].slice(c.k.length+2)]);VX.join('en',q[1],[c.se,q[1].slice(c.e.length+2)])}
       await K.ask(g,os,it.indexOf(c),en?['',q[1]]:q,{near:n===2?230:170});gone(g,os.filter(o=>o.c!==c));const R=os[it.indexOf(c)];g.tw(R.position,{x:0,y:4.4,z:1.6},.45);toto.hop(1,.4);await word(g,c);await g.wait(.35);g.tw(R.position,{y:12},.45,'in').then(()=>g.scene.remove(R));await g.wait(.3)}
     /* 본 사진을 줄에 걸고, 제일 좋은 사진 고르기 */
     seen.forEach((o,i)=>{o.visible=true;const n=seen.length,c=n>4?Math.ceil(n/2):n,y=n>4&&i>=c?2.55:5.35,m=n>4&&i>=c?n-c:c,j=n>4&&i>=c?i-c:i,q=Math.min(2.3/o.w,2/o.h);g.tw(o.position,{x:(j-(m-1)/2)*2.5+(y<3?.75:0),y:n>4?y:4.4,z:.4},.6);g.tw(o.scale,{x:q,y:q,z:q},.6);g.wait(.65).then(()=>{o.userData.base=null})});snd.up();await g.wait(.8);
