@@ -7,7 +7,7 @@
    5) 과정마다: 글자·이모지 없음, 누를 것 110px 이상, 카드 3장 이하, 입자 수 ≤ motion.particles.max · 깊이 표(ML.__icDepth) */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});console.log(`${pass?'통과':'실패'} | ${name}${info?' | '+info:''}`)};
 (async()=>{
   const b=await chromium.launch();

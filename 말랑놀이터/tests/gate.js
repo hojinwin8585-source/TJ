@@ -7,7 +7,7 @@
    캡처 5장: 쉬는 화면 · 선 긋기 · 어른 확인 · 고르기 · 끝 화면 */
 const {chromium}=require('playwright');
 const path=require('path'),fs=require('fs');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const OUT=process.env.GATE_SHOTS||'/tmp/claude-0/-home-user-TJ/951ca345-5c66-5e48-88ff-e7326ce4af72/scratchpad/p3';
 fs.mkdirSync(OUT,{recursive:true});
 let fails=0;

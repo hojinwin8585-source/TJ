@@ -9,7 +9,7 @@
    모든 손동작은 휴대폰 화면(isMobile) + CDP Input.dispatchTouchEvent 로 보낸 진짜 터치입니다. (기존 검사와 monkey 는 따로 돌립니다) */
 const {chromium}=require('playwright');
 const path=require('path'),fs=require('fs'),os=require('os'),{execSync}=require('child_process');
-const APP=path.resolve(__dirname,'..'),URL='file://'+path.join(APP,'index.html');
+const APP=path.resolve(__dirname,'..'),URL='file://'+path.join(APP,'index.html')+'?v=2d';
 const SHOT=process.env.SHOT_DIR||'';
 const BASE_COMMIT=process.env.P19_BASE||'710d175';   // P16 검증 커밋 (P19 전)
 /* 3번은 P19가 다른 화면을 옮기지 않았는지 보는 검사. 뒤 단계(P9 홈 등)는 일부러 화면을 바꾸므로, 기본은 P19 커밋과 비교. 지금 코드와 비교하려면 P19_AFTER=now */

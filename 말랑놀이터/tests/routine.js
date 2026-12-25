@@ -6,7 +6,7 @@
    4) 글자 · 이모지 · 다음/새로운 하루 버튼 없음, 누를 것 110px 이상, 토토가 무대 높이의 45% 이상, 엉뚱한 곳을 눌러도 진행 안 됨 */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const SHOT=process.env.SHOT_DIR||'';
 let fails=0;
 const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패')+' | '+name+(info?' | '+info:''))};

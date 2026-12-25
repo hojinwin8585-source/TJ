@@ -2,7 +2,7 @@
    모든 화면에서 아무 데나 누르고 끌고 버튼을 눌러서, 오류가 0건인지와 마지막에 홈으로 돌아오는지 봅니다. */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 (async()=>{
   const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:780},hasTouch:true});
   const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});

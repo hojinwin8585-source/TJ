@@ -3,7 +3,7 @@
    쓱쓱(손가락을 따라오는 도구)과 콕(머리·목·얼굴 → 카드)만으로 꾸미기까지 되고, 거울을 눌러 가게 앞으로 돌아오는지 봅니다. */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const SHOT=process.env.SHOT_DIR||'';
 (async()=>{
   const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:780},hasTouch:true,deviceScaleFactor:2});

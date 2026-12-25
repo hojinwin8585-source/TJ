@@ -12,7 +12,7 @@
    JB_FROM=3 을 주면 1~2단계 검사를 건너뜀(새 단계만 빨리 볼 때). */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const SHOT=process.env.SHOT_DIR||'';
 let fails=0;
 const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패')+' | '+name+(info?' | '+info:''))};

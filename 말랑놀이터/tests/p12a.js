@@ -8,7 +8,7 @@
       P18: 손가락이 닿아 있는 동안(도구를 쓰는 중 .al-t-*)의 움직임은 motion.whileActing.minCycleMs(0.25초) 이상. 늘 도는 움직임의 한도(0.6초)는 그대로 */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const SHOT=process.env.SHOT_DIR||'';
 let fails=0;
 const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패')+' | '+name+(info?' | '+info:''))};

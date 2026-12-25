@@ -5,7 +5,7 @@
    내 방은 그림 카드 3장(화살표 포함) + 당근 바구니 + 선물 상자까지 셉니다. */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const SCREENS=['home','zone-cook','zone-salon','zone-school','zone-music','zone-myroom','petsalon','nailshop','pizza','bread','cake','dishes','chores','routine','dressup','makeup','nails','jobdress','jobmatch','dispatch','animals','ice','jelly','shapes','words','map','explore','rhythm','music','xmashouse','coloring'];
 const MIN=110,MAXN=3;
 (async()=>{

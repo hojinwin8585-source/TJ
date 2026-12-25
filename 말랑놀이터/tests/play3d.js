@@ -6,6 +6,7 @@ const {chromium}=require('playwright');const path=require('path');
 const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=3d';
 const ALL=['pasta3d','safari3d','photo3d','gem3d','uni3d','ride3d','pair3d','claw3d','market3d','cook3d','ball3d','pizza3d','bath3d','princess3d','fire3d','count3d','shapes3d','words3d','band3d','mermaid3d','dress3d','ice3d','hair3d','nail3d','cake3d','burger3d','tidy3d','day3d','doctor3d','maze3d','farm3d','paint3d','dance3d','xmas3d','face3d'];
 const games=(process.argv[2]&&process.argv[2]!=='all')?process.argv[2].split(','):ALL,modes=(process.argv[3]||'normal,tap,rub,thumb').split(',');
+const TURN=!!process.env.TURN;   // TURN=1: 세로로 든 채 눕혀서 그리는 화면(door.js)에서
 const MAX=[0,11,13,14,15,16,16,16];   // 터치상담 1번 표 + 여유 2
 /* 요리와 네일은 부모 의견에 따라 썰기·젓기·올리기를 아이가 직접 하므로 더 많습니다 */
 const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|princess3d|dress3d|gem3d)$/;
@@ -14,12 +15,12 @@ const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|prince
   const jobs=[];for(const m of modes)for(const g of games)for(const l of (g==='mermaid3d'?[1,2,3,4,5,6,7]:g==='ball3d'?[1,2,3,4,5,6]:m==='normal'?[1,2,3,4,5]:[1,3,5]))jobs.push([g,l,m]);
   let bad=0,ok=0;
   async function one([id,lv,mode]){
-    const cx=await b.newContext({viewport:{width:1180,height:820},hasTouch:true});const p=await cx.newPage();const errs=[];
+    const cx=await b.newContext({viewport:TURN?{width:820,height:1180}:{width:1180,height:820},hasTouch:true});const p=await cx.newPage();const errs=[];
     p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text().slice(0,300))});
     await p.addInitScript(()=>{window.__t3NoDraw=1;localStorage.setItem('mallang_cast',JSON.stringify({hero:{setup:true,name:'하은'}}));localStorage.setItem('mallang_settings',JSON.stringify({timer:0}))});
-    await p.goto(URL);await p.evaluate(([i,l,o])=>{ML.__t3Speed=4;ML.__t3Ratio=.2;ML.__t3NoDraw=1;ML.__t3Level=l;ML.__t3Out=o;ML.go(i)},[id,lv,process.env.OUT||'']);
+    await p.goto(URL);if(TURN){await p.waitForTimeout(150);await p.evaluate(()=>ML_DOOR.skip())}await p.evaluate(([i,l,o])=>{ML.__t3Speed=4;ML.__t3Ratio=.2;ML.__t3NoDraw=1;ML.__t3Level=l;ML.__t3Out=o;ML.go(i)},[id,lv,process.env.OUT||'']);
     const c=await cx.newCDPSession(p);let extra=mode==='thumb'?[{x:6,y:520,id:9}]:[];
-    const T=(type,pts)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:pts});
+    const T=(type,pts)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:TURN?pts.map(q=>({...q,x:820-q.y,y:q.x})):pts});
     if(extra.length){await p.waitForTimeout(500);await T('touchStart',extra)}
     const t0=Date.now();let n=0,done=false,last=null;const log=[];
     while(Date.now()-t0<75000){

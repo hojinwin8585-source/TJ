@@ -5,7 +5,7 @@
    (4) tests/p1.js, tests/salon.js, tests/monkey.js 는 따로 돌립니다) */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 let fails=0;
 const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패')+' | '+name+(info?' | '+info:''))};
 

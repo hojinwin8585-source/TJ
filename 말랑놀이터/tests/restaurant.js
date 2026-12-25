@@ -11,7 +11,7 @@
    SHOT_DIR=폴더 를 주면 과정 캡처(deviceScaleFactor 1)를 저장 */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const SHOT=process.env.SHOT_DIR||'';
 const results=[];const ok=(name,pass,info)=>{results.push({name,pass,info});console.log(`${pass?'통과':'실패'} | ${name}${info?' | '+info:''}`)};
 (async()=>{

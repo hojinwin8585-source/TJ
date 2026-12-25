@@ -5,7 +5,7 @@
    4) 화면에 글자 안내 줄과 글자 버튼이 없음, 엉뚱한 곳을 누르면 진행되지 않음, 손님이 살아 있음(ML.Alive) */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const SHOT=process.env.SHOT_DIR||'';
 let fails=0;
 const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패')+' | '+name+(info?' | '+info:''))};

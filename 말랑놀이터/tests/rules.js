@@ -11,7 +11,7 @@
    pizza · petsalon · nailshop 은 통과해야 하고(하나라도 어기면 실패로 끝남), 다른 화면은 어긴 것의 목록만 보여 줍니다(P8 이후에 고침). */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const MAIN=['pizza','petsalon','nailshop'];
 const ZONES={pizza:{back:'.pz-back',stage:'#pzStage',tray:'#pzTray'},petsalon:{back:'#psHome,#psBack',stage:'#psStage',tray:'#psPanel'},nailshop:{back:'#nsHome,#nsBack',stage:'#nsStage',tray:'#nsPanel'}};
 const TOL=.01;   // measuring tolerance on the height ratios

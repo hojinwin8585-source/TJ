@@ -4,7 +4,7 @@
    P16에서 바꾸는 것은 머리줄·장소 화면·타일이라 이 셋에 이모지가 하나라도 있으면 실패. 놀이 안의 이모지는 그 놀이를 고치는 단계에서 고치므로 목록만 보여 줍니다. */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 (async()=>{
   const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:780},hasTouch:true});
   const errs=[];p.on('pageerror',e=>errs.push(e.message));

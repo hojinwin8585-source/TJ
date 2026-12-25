@@ -7,7 +7,7 @@
    (P2 2-가부터: 가게 앞에서 진흙 손님을 골라 들어가고, 샤워기·드라이기도 손가락을 대고 있는 동안 작동) */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 let fails=0;
 const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패')+' | '+name+(info?' | '+info:''))};
 (async()=>{

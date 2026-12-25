@@ -7,7 +7,7 @@
    더: 시작 버튼 · 안내 손(4초) · 문 그림이 자람 · 크리스마스 테마 · 놀이에서 뒤로 가면 그 문 안 · 오류 0 */
 const {chromium}=require('playwright');
 const path=require('path');
-const URL='file://'+path.resolve(__dirname,'..','index.html');
+const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=2d';
 const SHOT=process.env.SHOT_DIR||'';
 let fails=0;
 const ok=(name,cond,info)=>{if(!cond)fails++;console.log((cond?'통과':'실패')+' | '+name+(info?' | '+info:''))};
