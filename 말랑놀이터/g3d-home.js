@@ -1,4 +1,4 @@
-/* 말랑 놀이터 3D 놀이 ⑥ 생일 케이크(cake3d) · 햄버거 가게(burger3d) · 정리와 설거지(tidy3d) · 아침과 밤(day3d) · 동물 병원(doctor3d)
+/* 말랑 놀이터 3D 놀이 ⑥ 햄버거 가게(burger3d) · 정리와 설거지(tidy3d) · 아침과 밤(day3d) · 동물 병원(doctor3d)
    한 판 터치 5~9번, 같은 손짓은 두 번까지만. 나머지는 친구들이 도와줍니다. 터치 약속은 설계/3D/터치상담.md */
 (()=>{
 'use strict';
@@ -9,50 +9,6 @@ const josa=(k,a,b)=>NAME[k][0]+(((NAME[k][0].charCodeAt(NAME[k][0].length-1)-440
 const steel=()=>clay('#BAC3D0',{rough:.25,env:1});
 /* a fruit with its middle at its own zero, about one unit big */
 function thing(k,size=1){const h=new TH.Group(),t=C.THING[k]();h.add(t);const b=new TH.Box3().setFromObject(t),s=b.getSize(new V3()),c=b.getCenter(new V3()),q=size/Math.max(s.x,s.y,s.z);t.scale.multiplyScalar(q);t.position.sub(c.multiplyScalar(q));h.k=k;return h}
-
-/* ============================== 생일 케이크 ============================== */
-const CREAM=[['#F9B9C8','딸기 크림','Strawberry cream'],['#FFFBF2','하얀 크림','White cream'],['#8E5F45','초코 크림','Chocolate cream'],['#BFE3D0','민트 크림','Mint cream']];
-T.game('cake3d',{name:'생일 케이크',en:'Birthday cake',max:5,look:{sky:['#FCE3D4','#FFF8EC']},
-  build(g){
-    C.room(g,{tile:['#FFF9EE','#FBEBDD'],lower:'#F6C9A0',lowerH:1.7,floor:['#E6C096','#DDB587'],z:-4.4});C.windowBox(g.scene,[-4.7,5.7,-4.2],{w:2.7,h:2.4,curtain:'#F59BAE'});C.shelf(g.scene,[4.6,5.5,-3.9],3.8,[C.jar('#FBE3A0'),C.jar('#F7B3C2'),C.plant(1),C.jar('#9FD3EF')]);
-    for(let i=0;i<11;i++)S.cookie('flag',s=>{s.moveTo(-.4,0);s.lineTo(.4,0);s.lineTo(0,-.8);s.closePath()},.06,clay(['#F59BAE','#FBD35E','#9CCBEA','#A9D3BC','#CDB6EE'][i%5]),[-7+i*1.4,7.7-Math.sin(i/10*PI)*.55,-3.6],{to:g.scene,cast:false});
-    counter(g,'#F3D3AE','#D99A78','#E9B596');g.view([0,5.9,14.2],[0,2.6,0],0);
-  },
-  async play(g,lv){
-    const kind=C.pickNew('cake',['bear','cat','dog']),a=guest(g,kind,[-3.1,.25,-1.5],1.05),toto=guest(g,'bunny',[3.3,.25,-1.6],.9,{ry:-.2});
-    const hat=S.cone(.42,.95,clay('#9CCBEA'),[0,1.22,0],{to:a.head,r:[0,0,-.12]});S.ball(.15,clay('#FBD35E'),[0,.52,0],{to:hat});
-    await g.tap(a.root,{line:[`오늘은 ${NAME[kind][0]} 생일이야!`,"It's a birthday!"]});a.mood('happy');a.hop();await g.tell('케이크를 만들자!',"Let's make a cake!",1.3);
-    a.look=toto.look=new V3(0,2.4,1.8);g.view([0,6,11.4],[0,2.5,.8]);
-    /* mix */
-    const bowl=S.group([0,TOP,1.8],g.scene);S.lathe('mixb',[[0,0],[.8,0],[1.35,.75],[1.5,1.15],[1.38,1.15],[1.2,.75],[.7,.15],[0,.15]],clay('#9CCBEA',{rough:.3}),[0,0,0],{to:bowl});C.face(bowl,.55,1.24,1.4);const bat=S.cyl(1.28,1.2,.14,clay('#FBE7B8',{rough:.4}),[0,.9,0],{to:bowl});S.ball(.32,clay('#F9C24B',{rough:.2}),[-.4,1,.3],{to:bowl});const fl=S.ball(1,clay('#FFFFFF'),[.4,1,-.1],{to:bowl,s:[.55,.3,.5]}),yolk=bowl.children[bowl.children.length-2];bowl.userData.mid=[0,.9,.3];g.pop(bowl);
-    const wh=new TH.Group();S.caps(.13,.8,clay('#D98C94'),[0,1.6,0],{to:wh});for(let i=0;i<3;i++)S.ring(.34,.035,steel(),[0,.75,0],{to:wh,r:[0,i*PI/3,0],s:[1,1.4,1]});wh.position.set(3,TOP+.1,2.2);g.add(wh);g.pop(wh);
-    const btop=S.group([0,1,0],bowl);await M.STIR(g,bowl,{tool:wh,top:btop,r:1.2,pals:[a,toto],toolOff:[0,-.25,.1],radius:.75,line:['거품기로 빙글빙글! 반죽을 섞자!','Whisk it round and round!'],on:(q,k,m,h,da)=>{snd.squish();bat.rotation.y-=da;const z=1-k;yolk.scale.setScalar(.32*z+.001);fl.scale.set(.55*z+.001,.3*z+.001,.5*z+.001)}});wh.visible=false;
-    /* bake: the cake rises while the finger rests */
-    const n=lv>=4?3:lv>=2?2:1,cake=S.group([0,TOP,1.8],g.scene),plate=C.plate(2.1);cake.add(plate);const layers=[],cm=clay('#F0C27C',{rough:.85,own:1}),creamM=clay('#FFFBF2',{own:1,rough:.5});
-    for(let i=0;i<n;i++){const r=1.5-i*.36,h=.85-.06*i,y=.12+i*.82;const o=S.group([0,y,0],cake);S.cyl(r,r,h,cm,[0,h/2,0],{to:o});const c=S.group([0,0,0],o);S.cyl(r+.06,r+.06,h+.05,creamM,[0,h/2,0],{to:c});S.ring(r-.02,.12,creamM,[0,h-.02,0],{to:c,r:[PI/2,0,0]});for(let k=0;k<12;k++){const w=k/12*PI*2;S.ball(.17,creamM,[Math.cos(w)*(r+.03),.1,Math.sin(w)*(r+.03)],{to:c})}c.visible=false;o.c=c;o.r=r;o.h=h;o.scale.set(1,.08,1);layers.push(o)}
-    cake.visible=false;await g.tw(bowl.scale,{x:.01,y:.01,z:.01},.3,'in');bowl.visible=false;await g.pop(cake);cake.userData.mid=[0,.8+n*.3,.9];g.view([0,6+n*.25,11.4+n*.6],[0,2.4+n*.3,.8]);
-    await g.hold(cake,1,{near:300,line:['꾹! 부풀어라, 뿅!','Press! Rise, cake!'],on:k=>{layers.forEach((o,i)=>{const q=clamp(k*n-i,0,1);o.scale.y=lerp(.08,1,q);o.position.y=.12+(i?layers.slice(0,i).reduce((s,l,j)=>s+.82*clamp(k*n-j,.1,1),0):0)});if(Math.random()<.3)g.puff('steam',[rnd(-1,1),TOP+1.5+k*n*.7,2],{n:1,size:.3})}});snd.up();g.squash(cake,.1);
-    /* cream */
-    const cs=shuf(CREAM).slice(0,3).map((c,i)=>{const o=S.group([-3.1+i*3.1,TOP,3.6],g.scene);if(i===1)o.position.z=4.1;S.lathe('crb',[[0,0],[.5,0],[.72,.55],[.64,.55],[.4,.2],[0,.2]],clay('#FFFDF7',{rough:.3}),[0,0,0],{to:o});for(let k=0;k<3;k++)S.ball([.6,.42,.22][k],clay(c[0],{rough:.5}),[0,.55+k*.32,0],{to:o,s:[1,.7,1]});o.userData.mid=[0,.6,.2];o.c=c;g.pop(o);return o});
-    const c=await g.tap(cs,{near:200,line:['무슨 크림을 바를까?','Which cream?']});g.say(c.c[1]+'!',c.c[2]+'!');gone(g,cs.filter(o=>o!==c));creamM.color.set(c.c[0]);await g.fly(c,[0,TOP+1.6+n*.8,1.9],.5,.6);gone(g,[c]);
-    {/* 크림 바르기: 문지른 만큼 한 층씩 덮임 */const kn=M.S8.turner();kn.position.set(3.4,TOP+1.2,3);g.add(kn);g.pop(kn,.8);let m=0;await g.rub(cake,3,{tool:kn,time:2.4+n*.4,toolOff:[0,.35,.7],radius:1.5,near:300,line:['슥슥! 크림을 발라 주자!','Spread the cream!'],on:(q,k)=>{snd.squish();while(m<n&&k>=(m+.6)/n){const o=layers[m++];o.c.visible=true;g.pop(o.c,1);g.puff('steam',q,{n:3,size:.2,spread:.5})}}});layers.forEach(o=>{o.c.visible=true});gone(g,[kn])}
-    /* piping (2단계부터) */
-    const top=layers[n-1],topY=()=>TOP+top.position.y+top.h;
-    if(lv>=2){const pb=S.group([3.3,TOP+1.3,2.6],g.scene);S.lathe('pipe',[[0,-1],[.1,-1],[.5,.3],[.42,.62],[.14,.8],[.3,1.02],[0,1.02]],clay('#FFFDF7',{rough:.4}),[0,0,0],{to:pb});S.cone(.14,.36,clay('#F6CB5C'),[0,-1.02,0],{to:pb,r:[PI,0,0]});C.face(pb,.2,.5,.8);g.pop(pb);const L=layers[0],N=12;let m=0;const dot=clay(/^#F[EF]|^#FF[A-F]/i.test(c.c[0])?'#F9A9BC':'#FFFDF7',{rough:.5});
-      await g.rub(cake,3,{tool:pb,toolOff:[0,1.3,.3],radius:1.4,line:['쭉쭉, 크림을 짜자!','Squeeze the cream!'],on:(q,k)=>{while(m<k*N){const w=PI/2+(m%2?1:-1)*Math.ceil(m/2)/N*PI*2;const d=S.group([Math.cos(w)*(L.r-.08),L.h+.02,Math.sin(w)*(L.r-.08)],L);if(n>1&&L.r-.08<layers[1].r+.1)d.position.multiplyScalar(1);S.ball(.2,dot,[0,.08,0],{to:d});S.ball(.13,dot,[0,.24,0],{to:d});S.ball(.06,dot,[0,.36,0],{to:d});g.pop(d);snd.squish();m++}}});away(g,pb)}
-    /* fruit on top: the first by the child, the ring follows */
-    const fr=shuf(['strawberry','orange','grapes','apple']).slice(0,3).map((k,i)=>{const o=thing(k,1);o.position.set(-3+i*3,TOP+.6,i===1?4:3.5);g.add(o);g.pop(o);return o});
-    const f=(await g.drag(fr,cake,{line:['과일을 콕 올리자!','Put some fruit on top!']})).item;gone(g,fr.filter(o=>o!==f));await g.fly(f,[0,topY()+.38,1.45],.4,.6);g.tw(f.scale,{x:.75,y:.75,z:.75},.2);cake.attach(f);snd.plop();g.squash(cake,.06);
-    let fi=0;await g.strokes(cake,3,{near:320,line:['콕콕! 과일을 더 올리자!','Tap, tap! More fruit!'],on:async()=>{for(let j=0;j<2;j++){const i=fi++;const o=thing(f.k,.42),w=i/6*PI*2+.3,R=Math.max(.62,layers[0].r-.42);o.position.set(rnd(-2,2),7,2);g.add(o);const L=n>1?layers[n-2]:layers[0],r=n>1?(L.r+top.r)/2-.02:R*.98,y=n>1?TOP+L.position.y+L.h:topY();g.fly(o,[Math.cos(w)*r,y+.2,1.8+Math.sin(w)*r],.4,.2).then(()=>{cake.attach(o);snd.plop()});await g.wait(.2)}}});await g.wait(.3);
-    /* candles, song, blow */
-    await g.wait(.4);const fire=[],N=n>1?3:3;for(let i=0;i<N;i++){const o=S.group([(i-1)*.62,top.position.y+top.h,.5],cake);S.cyl(.07,.07,.62,clay(['#F59BAE','#FBD35E','#9CCBEA'][i]),[0,.3,0],{to:o});const q=S.ball(1,clay('#FFC24D',{glow:'#FF9A2E',glowI:.9}),[0,.76,0],{to:o,s:[.09,.17,.09],cast:false});g.pop(o);fire.push(q);snd.sparkle();await g.wait(.3)}
-    const fk=g.every(()=>fire.forEach((q,i)=>{if(q.visible)q.scale.y=.17+Math.sin(g.t*11+i)*.02}));a.clap(6);toto.clap(6);[523,523,587,523,698,659].forEach((n2,i)=>M.tone(n2,.3,'triangle',.13,i*.32));await g.tell('생일 축하해!','Happy birthday!',2.3);a.look=toto.look=null;
-    await g.hold([cake,a.root],1,{near:340,hint:cake,line:['꾹! 후~ 촛불을 끄자!','Press! Blow the candles!'],on:k=>{snd.wind();a.mood('wow');fire.forEach((q,i)=>{if(q.visible&&k>(i+1)/(N+.2)){q.visible=false;g.puff('steam',q,{n:3,size:.16,spread:.1})}})}});fk();fire.forEach(q=>q.visible=false);a.mood('happy');toto.mood('happy');snd.up();g.joy(new V3(0,4.6,1.6));await g.tell('와! 축하해!','Yay! Hooray!',1.4);
-    /* a slice for the friend */
-    const sl=S.group([1.4,TOP+1,3.2],g.scene),wedge=s=>{s.moveTo(0,0);s.lineTo(1.1,-.42);s.absarc(0,0,1.18,-.36,.36,false);s.lineTo(0,0)};S.cookie('wedge',wedge,.62,cm,[0,0,0],{to:sl,r:[-PI/2,0,0]});S.cookie('wedge2',wedge,.14,creamM,[0,.4,0],{to:sl,r:[-PI/2,0,0]});const t1=thing(f.k,.5);t1.position.set(.7,.66,0);sl.add(t1);g.pop(sl);
-    await g.drag(sl,a.head,{line:[`${NAME[kind][0]}에게 한 조각!`,'A slice for you!']});await g.fly(sl,a.head.getWorldPosition(new V3()).add(new V3(.45,-.75,1.25)),.4,.5);g.tw(sl.scale,{x:.7,y:.7,z:.7},.2);await bite(g,a,sl);a.dance(true);toto.dance(true);g.joy(new V3(-2.4,4.6,0));await g.tell('냠냠! 최고의 생일이야!','Yum! Best birthday ever!',2.6);
-  }
-});
 
 /* ============================== 햄버거 가게 ============================== */
 /* 진짜 재료로 만든 한 겹씩: 썬 조각은 food3d.js 의 것을 그대로 씁니다 */

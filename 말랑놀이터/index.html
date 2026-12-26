@@ -521,6 +521,7 @@ body{background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg) 82%
     <div class="row"><span>우리 가족 얼굴<br><small>엄마·아빠·삼촌·할머니 사진을 넣어요</small></span><button class="btn small alt" id="openFaces">얼굴 관리</button></div>
     <div class="row"><span>우리 물건<br><small>모자·장난감 같은 진짜 물건을 사진으로 넣어요</small></span><button class="btn small alt" id="openItems">물건 관리</button></div>
     <div class="row"><span>낱말카드 사진 출처</span><button class="btn small alt" id="openPhotoCredit">출처 보기</button></div>
+    <div class="row"><span>예전 그림책 놀이<br><small>3D로 바뀌기 전의 평면 놀이와 노래 영상이에요</small></span><button class="btn small alt" id="openBook">열어 보기</button></div>
     <div class="row"><span>칭찬 도장·진짜 드레스</span><button class="btn small alt" id="openStamps">도장판 열기</button></div>
     <div class="row"><span>모험 진행</span><button class="pillhold holdbtn" id="resetQuest">처음부터 다시 (꾹 2초)</button></div>
     <h4>오늘 논 놀이</h4>
@@ -851,6 +852,7 @@ hold($('#gear'),2000,()=>{
   $('#settings').hidden=false;
 });
 $('#closeSettings').onclick=()=>{$('#settings').hidden=true};
+$('#openBook').onclick=()=>{const m=document.createElement('div');m.className='modal';m.style.zIndex=130;m.innerHTML='<div class="sheet"><h3>예전 그림책 놀이</h3><p class="hint">같은 놀이가 3D로 새로 생겨서 아이 화면에서는 뺐어요. 보고 싶을 때 여기서 열 수 있어요. 노래 영상은 유튜브로 나가요.</p>'+[['zone-cook','요리'],['zone-salon','꾸미기'],['zone-school','배움'],['zone-music','노래와 영상'],['zone-myroom','토토네 방']].map(z=>'<div class="row"><span>'+z[1]+'</span><button class="btn small alt" data-z="'+z[0]+'">열기</button></div>').join('')+'<div class="row"><span></span><button class="btn small" data-z="">닫기</button></div></div>';m.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b&&e.target!==m)return;m.remove();if(b&&b.dataset.z){$('#settings').hidden=true;go(b.dataset.z)}});document.body.appendChild(m)};
 $('#openStamps').onclick=()=>{$('#settings').hidden=true;go('stamps')};
 $('#openFaces').onclick=()=>{$('#settings').hidden=true;if(window.ML&&ML.Faces)ML.Faces.openManager()};
 $('#openItems').onclick=()=>{$('#settings').hidden=true;if(window.ML&&ML.Items)ML.Items.openManager()};
@@ -1688,6 +1690,8 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 <script src="stir3d.js"></script>
 <script src="pack3d.js"></script>
 <script src="food3d.js"></script>
+<script src="g3d-cake.js"></script>
+<script src="g3d-more.js"></script>
 <script src="lush3d.js"></script>
 <script src="room3d.js"></script>
 <script src="g3d-wild.js"></script>

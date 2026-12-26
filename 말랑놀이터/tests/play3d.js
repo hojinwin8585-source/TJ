@@ -4,12 +4,12 @@
    그리는 일은 끄고(ML.__t3NoDraw) 시간은 4배로 돌려 빨리 봅니다. 한 판의 터치 수가 설계/3D/터치상담.md의 한도를 넘지 않는지도 봅니다. */
 const {chromium}=require('playwright');const path=require('path');
 const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=3d';
-const ALL=['snow3d','seol3d','house3d','pasta3d','safari3d','photo3d','gem3d','uni3d','ride3d','pair3d','claw3d','market3d','cook3d','ball3d','pizza3d','bath3d','princess3d','fire3d','count3d','shapes3d','words3d','band3d','mermaid3d','dress3d','ice3d','hair3d','nail3d','cake3d','burger3d','tidy3d','day3d','doctor3d','maze3d','farm3d','paint3d','dance3d','xmas3d','face3d'];
+const ALL=['xylo3d','draw3d','trace3d','bread3d','snow3d','seol3d','house3d','pasta3d','safari3d','photo3d','gem3d','uni3d','ride3d','pair3d','claw3d','market3d','cook3d','ball3d','pizza3d','bath3d','princess3d','fire3d','count3d','shapes3d','words3d','band3d','mermaid3d','dress3d','ice3d','hair3d','nail3d','cake3d','burger3d','tidy3d','day3d','doctor3d','maze3d','farm3d','paint3d','dance3d','xmas3d','face3d'];
 const games=(process.argv[2]&&process.argv[2]!=='all')?process.argv[2].split(','):ALL,modes=(process.argv[3]||'normal,tap,rub,thumb').split(',');
 const TURN=!!process.env.TURN;   // TURN=1: 세로로 든 채 눕혀서 그리는 화면(door.js)에서
 const MAX=[0,11,13,14,15,16,16,16];   // 터치상담 1번 표 + 여유 2
 /* 요리와 네일은 부모 의견에 따라 썰기·젓기·올리기를 아이가 직접 하므로 더 많습니다 */
-const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|princess3d|dress3d|gem3d|seol3d)$/;
+const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|princess3d|dress3d|gem3d|seol3d|cake3d|xylo3d|bread3d)$/;
 (async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   const jobs=[];for(const m of modes)for(const g of games)for(const l of (g==='mermaid3d'?[1,2,3,4,5,6,7]:g==='ball3d'?[1,2,3,4,5,6]:m==='normal'?[1,2,3,4,5]:[1,3,5]))jobs.push([g,l,m]);
