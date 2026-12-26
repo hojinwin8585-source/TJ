@@ -13195,6 +13195,18 @@
 [
 "ko",
 "틀린 그림 찾기!"
+],
+[
+"ko",
+"미로를 찾아가자!"
+],
+[
+"en",
+"Maze adventure!"
+],
+[
+"ko",
+"미로 찾기!"
 ]
 ],
 "bath3d": [
@@ -22733,6 +22745,974 @@
 [
 "en",
 "Wrap, wrap the bandage!"
+],
+[
+"ko",
+"앗, 뜨끈뜨끈! 열이 나네!"
+],
+[
+"en",
+"Oh, so hot! A fever!"
+],
+[
+"ko",
+"시원한 얼음주머니를 이마에!"
+],
+[
+"en",
+"A cool ice pack on the head!"
+],
+[
+"ko",
+"아, 시원해!"
+],
+[
+"en",
+"Ah, so cool!"
+],
+[
+"ko",
+"쓱쓱, 콧물을 닦아 주자!"
+],
+[
+"en",
+"Wipe the runny nose!"
+],
+[
+"ko",
+"딸기맛!"
+],
+[
+"en",
+"Strawberry!"
+],
+[
+"ko",
+"포도맛!"
+],
+[
+"en",
+"Grape!"
+],
+[
+"ko",
+"오렌지맛!"
+],
+[
+"en",
+"Orange!"
+],
+[
+"ko",
+"무슨 맛 약을 먹을까?"
+],
+[
+"en",
+"Which medicine?"
+],
+[
+"ko",
+"꿀꺽! 약도 잘 먹네!"
+],
+[
+"en",
+"Gulp! Good job!"
+],
+[
+"ko",
+"따뜻한 이불을 덮어 주자!"
+],
+[
+"en",
+"A warm blanket!"
+],
+[
+"ko",
+"코~ 푹 자자!"
+],
+[
+"en",
+"Sleep well!"
+],
+[
+"ko",
+"열이 다 내렸어! 이제 튼튼해!"
+],
+[
+"en",
+"No more fever! Strong again!"
+],
+[
+"ko",
+"거울로 입속을 보자! 아~"
+],
+[
+"en",
+"Say ahh!"
+],
+[
+"ko",
+"충치 벌레다! 콕 잡자!"
+],
+[
+"en",
+"Tooth bugs! Catch them!"
+],
+[
+"ko",
+"하나 남았어! 콕!"
+],
+[
+"en",
+"One more! Tap!"
+],
+[
+"ko",
+"벌레야, 안녕!"
+],
+[
+"en",
+"Bye-bye, bugs!"
+],
+[
+"ko",
+"치카치카! 까만 이를 닦자!"
+],
+[
+"en",
+"Brush, brush the teeth!"
+],
+[
+"ko",
+"물로 우글우글, 퉤!"
+],
+[
+"en",
+"Rinse and spit!"
+],
+[
+"ko",
+"반짝반짝! 하얀 이가 됐어!"
+],
+[
+"en",
+"Sparkling white teeth!"
+],
+[
+"ko",
+"분홍 칫솔!"
+],
+[
+"en",
+"Pink toothbrush!"
+],
+[
+"ko",
+"파란 칫솔!"
+],
+[
+"en",
+"Blue toothbrush!"
+],
+[
+"ko",
+"초록 칫솔!"
+],
+[
+"en",
+"Green toothbrush!"
+],
+[
+"ko",
+"칫솔을 선물하자! 무슨 색?"
+],
+[
+"en",
+"A new toothbrush! Which colour?"
+],
+[
+"ko",
+"매일매일 치카치카! 약속!"
+],
+[
+"en",
+"Brush every day! Promise!"
+],
+[
+"ko",
+"엑스레이로 배 속을 보자!"
+],
+[
+"en",
+"Let us look inside!"
+],
+[
+"ko",
+"콕! 배 속에서 꺼내 주자!"
+],
+[
+"en",
+"Tap! Take them out!"
+],
+[
+"ko",
+"배 속이 시원해졌어!"
+],
+[
+"en",
+"The tummy feels better!"
+],
+[
+"ko",
+"따뜻한 찜질 주머니로 동글동글!"
+],
+[
+"en",
+"Rub the tummy, round and round!"
+],
+[
+"ko",
+"간식은 조금씩! 약속!"
+],
+[
+"en",
+"Just a little snack! Promise!"
+],
+[
+"ko",
+"바나나!"
+],
+[
+"en",
+"Banana!"
+],
+[
+"ko",
+"사과!"
+],
+[
+"en",
+"Apple!"
+],
+[
+"ko",
+"요구르트!"
+],
+[
+"en",
+"Yogurt!"
+],
+[
+"ko",
+"배가 좋아하는 음식을 주자!"
+],
+[
+"en",
+"Food that tummies love!"
+],
+[
+"ko",
+"이건 무슨 그림일까? 똑같은 걸 콕!"
+],
+[
+"en",
+"Which one is the same?"
+],
+[
+"ko",
+"더 작아졌네! 이건 뭘까?"
+],
+[
+"en",
+"Smaller now! What is it?"
+],
+[
+"ko",
+"아주 작아! 잘 보고 콕!"
+],
+[
+"en",
+"So tiny! Look and tap!"
+],
+[
+"ko",
+"잘했어! 이제 안경을 써 보자!"
+],
+[
+"en",
+"Great! Now some glasses!"
+],
+[
+"ko",
+"빨간 동그라미 안경!"
+],
+[
+"en",
+"Round red glasses!"
+],
+[
+"ko",
+"파란 네모 안경!"
+],
+[
+"en",
+"Square blue glasses!"
+],
+[
+"ko",
+"분홍 하트 안경!"
+],
+[
+"en",
+"Pink heart glasses!"
+],
+[
+"ko",
+"노란 별 안경!"
+],
+[
+"en",
+"Yellow star glasses!"
+],
+[
+"ko",
+"어떤 안경이 어울릴까?"
+],
+[
+"en",
+"Which glasses look good?"
+],
+[
+"ko",
+"우아! 잘 보인다!"
+],
+[
+"en",
+"Wow! I can see!"
+],
+[
+"ko",
+"저기 나비도 보여! 콕!"
+],
+[
+"en",
+"I see a butterfly! Tap!"
+],
+[
+"ko",
+"잘 보여요! 고마워요, 의사 선생님!"
+],
+[
+"en",
+"I can see! Thank you, doctor!"
+],
+[
+"ko",
+"엑스레이로 다리를 찰칵!"
+],
+[
+"en",
+"Take a picture of the leg!"
+],
+[
+"ko",
+"앗, 뼈가 떨어졌네! 맞춰 주자!"
+],
+[
+"en",
+"Oh, the bone came apart!"
+],
+[
+"ko",
+"하나 더! 딱 맞게!"
+],
+[
+"en",
+"One more! Fit it in!"
+],
+[
+"ko",
+"뼈 조각을 제자리에 쏙!"
+],
+[
+"en",
+"Put the bone in its place!"
+],
+[
+"ko",
+"딱 붙었다!"
+],
+[
+"en",
+"All together!"
+],
+[
+"ko",
+"튼튼한 깁스 완성!"
+],
+[
+"en",
+"A strong cast!"
+],
+[
+"ko",
+"하트!"
+],
+[
+"en",
+"Heart!"
+],
+[
+"ko",
+"별!"
+],
+[
+"en",
+"Star!"
+],
+[
+"ko",
+"꽃!"
+],
+[
+"en",
+"Flower!"
+],
+[
+"ko",
+"파란 하트!"
+],
+[
+"en",
+"Blue heart!"
+],
+[
+"ko",
+"초록 별!"
+],
+[
+"en",
+"Green star!"
+],
+[
+"ko",
+"예쁜 스티커를 붙여 주자!"
+],
+[
+"en",
+"Pretty stickers on the cast!"
+],
+[
+"ko",
+"예쁘다! 금방 나을 거야!"
+],
+[
+"en",
+"So pretty! It will heal soon!"
+],
+[
+"ko",
+"이제 걸을 수 있어! 고마워요!"
+],
+[
+"en",
+"I can walk! Thank you!"
+],
+[
+"ko",
+"꾹! 키를 재 보자!"
+],
+[
+"en",
+"Press! How tall?"
+],
+[
+"ko",
+"우아! 키가 쑥쑥 컸네!"
+],
+[
+"en",
+"Wow! You grew so tall!"
+],
+[
+"ko",
+"체중계에 폴짝! 몸무게는?"
+],
+[
+"en",
+"Hop on the scale!"
+],
+[
+"ko",
+"밥 잘 먹어서 튼튼해!"
+],
+[
+"en",
+"Strong from good food!"
+],
+[
+"ko",
+"솜으로 쓱쓱, 시원하지?"
+],
+[
+"en",
+"Wipe with cotton! Cool!"
+],
+[
+"ko",
+"하나, 둘, 셋! 따끔, 콕!"
+],
+[
+"en",
+"One, two, three! A tiny pinch!"
+],
+[
+"ko",
+"끝! 하나도 안 무서웠지?"
+],
+[
+"en",
+"Done! Not scary at all!"
+],
+[
+"ko",
+"씩씩해! 메달을 걸어 주자!"
+],
+[
+"en",
+"So brave! Here is a medal!"
+],
+[
+"ko",
+"튼튼 어린이! 참 잘했어요!"
+],
+[
+"en",
+"Healthy and strong! Well done!"
+],
+[
+"ko",
+"곰이 이마를 쿵! 도와줄까?"
+],
+[
+"en",
+"A bump on the head! Can you help?"
+],
+[
+"ko",
+"곰이 콜록콜록! 감기에 걸렸어!"
+],
+[
+"en",
+"Cough, cough! A cold!"
+],
+[
+"ko",
+"곰이 아야! 이가 아프대! 입속을 볼까?"
+],
+[
+"en",
+"A toothache! Shall we look inside?"
+],
+[
+"ko",
+"곰이 배가 아프대! 왜 그럴까?"
+],
+[
+"en",
+"A tummy ache! Why?"
+],
+[
+"ko",
+"곰이 눈이 잘 안 보인대! 눈 검사를 하자!"
+],
+[
+"en",
+"Blurry eyes! Time for an eye test!"
+],
+[
+"ko",
+"곰이 넘어져서 다리가 아야!"
+],
+[
+"en",
+"A fall! The leg hurts!"
+],
+[
+"ko",
+"곰이 얼마나 컸을까? 검진하자!"
+],
+[
+"en",
+"How big are you? Check-up time!"
+],
+[
+"ko",
+"고양이가 이마를 쿵! 도와줄까?"
+],
+[
+"ko",
+"고양이가 콜록콜록! 감기에 걸렸어!"
+],
+[
+"ko",
+"고양이가 아야! 이가 아프대! 입속을 볼까?"
+],
+[
+"ko",
+"고양이가 배가 아프대! 왜 그럴까?"
+],
+[
+"ko",
+"고양이가 눈이 잘 안 보인대! 눈 검사를 하자!"
+],
+[
+"ko",
+"고양이가 넘어져서 다리가 아야!"
+],
+[
+"ko",
+"고양이가 얼마나 컸을까? 검진하자!"
+],
+[
+"ko",
+"강아지가 이마를 쿵! 도와줄까?"
+],
+[
+"ko",
+"강아지가 콜록콜록! 감기에 걸렸어!"
+],
+[
+"ko",
+"강아지가 아야! 이가 아프대! 입속을 볼까?"
+],
+[
+"ko",
+"강아지가 배가 아프대! 왜 그럴까?"
+],
+[
+"ko",
+"강아지가 눈이 잘 안 보인대! 눈 검사를 하자!"
+],
+[
+"ko",
+"강아지가 넘어져서 다리가 아야!"
+],
+[
+"ko",
+"강아지가 얼마나 컸을까? 검진하자!"
+],
+[
+"ko",
+"돼지가 이마를 쿵! 도와줄까?"
+],
+[
+"ko",
+"돼지가 콜록콜록! 감기에 걸렸어!"
+],
+[
+"ko",
+"돼지가 아야! 이가 아프대! 입속을 볼까?"
+],
+[
+"ko",
+"돼지가 배가 아프대! 왜 그럴까?"
+],
+[
+"ko",
+"돼지가 눈이 잘 안 보인대! 눈 검사를 하자!"
+],
+[
+"ko",
+"돼지가 넘어져서 다리가 아야!"
+],
+[
+"ko",
+"돼지가 얼마나 컸을까? 검진하자!"
+],
+[
+"ko",
+"코알라가 이마를 쿵! 도와줄까?"
+],
+[
+"ko",
+"코알라가 콜록콜록! 감기에 걸렸어!"
+],
+[
+"ko",
+"코알라가 아야! 이가 아프대! 입속을 볼까?"
+],
+[
+"ko",
+"코알라가 배가 아프대! 왜 그럴까?"
+],
+[
+"ko",
+"코알라가 눈이 잘 안 보인대! 눈 검사를 하자!"
+],
+[
+"ko",
+"코알라가 넘어져서 다리가 아야!"
+],
+[
+"ko",
+"코알라가 얼마나 컸을까? 검진하자!"
+],
+[
+"ko",
+"딸기맛 물약!"
+],
+[
+"en",
+"Strawberry medicine!"
+],
+[
+"ko",
+"포도맛 물약!"
+],
+[
+"en",
+"Grape medicine!"
+],
+[
+"ko",
+"오렌지맛 물약!"
+],
+[
+"en",
+"Orange medicine!"
+],
+[
+"ko",
+"아이스크림을 너무 많이 먹었구나!"
+],
+[
+"en",
+"Too much ice cream!"
+],
+[
+"ko",
+"사탕을 너무 많이 먹었구나!"
+],
+[
+"en",
+"Too many candies!"
+],
+[
+"ko",
+"초콜릿을 너무 많이 먹었구나!"
+],
+[
+"en",
+"Too much chocolate!"
+],
+[
+"ko",
+"도넛을 너무 많이 먹었구나!"
+],
+[
+"en",
+"Too many donuts!"
+],
+[
+"ko",
+"사과! 딱 맞았어!"
+],
+[
+"en",
+"Apple! Right!"
+],
+[
+"ko",
+"자동차! 딱 맞았어!"
+],
+[
+"en",
+"Car! Right!"
+],
+[
+"ko",
+"자동차!"
+],
+[
+"en",
+"Car!"
+],
+[
+"ko",
+"별! 딱 맞았어!"
+],
+[
+"en",
+"Star! Right!"
+],
+[
+"ko",
+"나무! 딱 맞았어!"
+],
+[
+"en",
+"Tree! Right!"
+],
+[
+"ko",
+"나무!"
+],
+[
+"en",
+"Tree!"
+],
+[
+"ko",
+"달! 딱 맞았어!"
+],
+[
+"en",
+"Moon! Right!"
+],
+[
+"ko",
+"달!"
+],
+[
+"en",
+"Moon!"
+],
+[
+"ko",
+"배! 딱 맞았어!"
+],
+[
+"en",
+"Boat! Right!"
+],
+[
+"ko",
+"배!"
+],
+[
+"en",
+"Boat!"
+],
+[
+"ko",
+"우산! 딱 맞았어!"
+],
+[
+"en",
+"Umbrella! Right!"
+],
+[
+"ko",
+"우산!"
+],
+[
+"en",
+"Umbrella!"
+],
+[
+"ko",
+"버스! 딱 맞았어!"
+],
+[
+"en",
+"Bus! Right!"
+],
+[
+"ko",
+"버스!"
+],
+[
+"en",
+"Bus!"
+],
+[
+"ko",
+"꽃! 딱 맞았어!"
+],
+[
+"en",
+"Flower! Right!"
+],
+[
+"ko",
+"모자! 딱 맞았어!"
+],
+[
+"en",
+"Hat! Right!"
+],
+[
+"ko",
+"모자!"
+],
+[
+"en",
+"Hat!"
+],
+[
+"ko",
+"공! 딱 맞았어!"
+],
+[
+"en",
+"Ball! Right!"
+],
+[
+"ko",
+"공!"
+],
+[
+"en",
+"Ball!"
+],
+[
+"ko",
+"바나나! 딱 맞았어!"
+],
+[
+"en",
+"Banana! Right!"
+],
+[
+"ko",
+"하나!"
+],
+[
+"en",
+"One!"
+],
+[
+"ko",
+"둘!"
+],
+[
+"en",
+"Two!"
+],
+[
+"ko",
+"셋!"
+],
+[
+"en",
+"Three!"
+],
+[
+"ko",
+"넷!"
+],
+[
+"en",
+"Four!"
+],
+[
+"ko",
+"다섯!"
+],
+[
+"en",
+"Five!"
 ]
 ],
 "dress3d": [
@@ -24063,6 +25043,718 @@
 [
 "en",
 "Moo!"
+],
+[
+"en",
+"An apple!"
+],
+[
+"ko",
+"옥수수!"
+],
+[
+"en",
+"Corn!"
+],
+[
+"ko",
+"생선!"
+],
+[
+"en",
+"A fish!"
+],
+[
+"ko",
+"뼈다귀!"
+],
+[
+"en",
+"A bone!"
+],
+[
+"ko",
+"당근!"
+],
+[
+"en",
+"A carrot!"
+],
+[
+"ko",
+"암탉이 알을 낳았대!"
+],
+[
+"en",
+"The hens laid eggs!"
+],
+[
+"ko",
+"꼬꼬댁! 암탉을 콕!"
+],
+[
+"en",
+"Cluck, cluck! Tap a hen!"
+],
+[
+"ko",
+"달걀이다! 콕, 바구니에 담자!"
+],
+[
+"en",
+"An egg! Put it in the basket!"
+],
+[
+"ko",
+"달걀이 다섯 개!"
+],
+[
+"en",
+"Five eggs!"
+],
+[
+"ko",
+"어? 알이 흔들흔들! 톡톡톡!"
+],
+[
+"en",
+"It is wiggling! Tap, tap, tap!"
+],
+[
+"ko",
+"삐약! 병아리가 태어났어!"
+],
+[
+"en",
+"Peep! A baby chick!"
+],
+[
+"ko",
+"엄마 닭에게 데려다주자! 콕!"
+],
+[
+"en",
+"Take it to mommy hen!"
+],
+[
+"ko",
+"엄마 닭이 정말 좋아해!"
+],
+[
+"en",
+"Mommy hen is so happy!"
+],
+[
+"ko",
+"건초!"
+],
+[
+"en",
+"Hay!"
+],
+[
+"ko",
+"풀!"
+],
+[
+"en",
+"Grass!"
+],
+[
+"ko",
+"젖소가 배고프대! 무엇을 줄까?"
+],
+[
+"en",
+"The cow is hungry! What to feed?"
+],
+[
+"ko",
+"음매! 맛있어!"
+],
+[
+"en",
+"Moo! Yummy!"
+],
+[
+"ko",
+"양동이를 놓아 주자!"
+],
+[
+"en",
+"Put the bucket here!"
+],
+[
+"ko",
+"쭉쭉! 우유를 짜 보자!"
+],
+[
+"en",
+"Squeeze, squeeze! Milk!"
+],
+[
+"ko",
+"양동이에 우유가 가득!"
+],
+[
+"en",
+"A full bucket of milk!"
+],
+[
+"ko",
+"흰 우유!"
+],
+[
+"en",
+"White milk!"
+],
+[
+"ko",
+"딸기 우유!"
+],
+[
+"en",
+"Strawberry milk!"
+],
+[
+"ko",
+"초코 우유!"
+],
+[
+"en",
+"Chocolate milk!"
+],
+[
+"ko",
+"우유병에 쪼르륵 담자! 콕!"
+],
+[
+"en",
+"Pour it into the bottles!"
+],
+[
+"ko",
+"토토도 목말라! 하나 주자!"
+],
+[
+"en",
+"Toto is thirsty! Give one!"
+],
+[
+"ko",
+"꿀꺽! 고마워, 젖소야!"
+],
+[
+"en",
+"Gulp! Thank you, cow!"
+],
+[
+"ko",
+"매애~ 털이 너무 많아 더워!"
+],
+[
+"en",
+"Baa! So much wool! So hot!"
+],
+[
+"ko",
+"윙~ 쓱쓱 털을 깎자!"
+],
+[
+"en",
+"Buzz! Shear the wool!"
+],
+[
+"ko",
+"매애! 시원하다!"
+],
+[
+"en",
+"Baa! So cool!"
+],
+[
+"ko",
+"빨간 실!"
+],
+[
+"en",
+"Red yarn!"
+],
+[
+"ko",
+"노란 실!"
+],
+[
+"en",
+"Yellow yarn!"
+],
+[
+"ko",
+"파란 실!"
+],
+[
+"en",
+"Blue yarn!"
+],
+[
+"ko",
+"보라 실!"
+],
+[
+"en",
+"Purple yarn!"
+],
+[
+"ko",
+"분홍 실!"
+],
+[
+"en",
+"Pink yarn!"
+],
+[
+"ko",
+"물레를 빙글빙글! 실이 된다!"
+],
+[
+"en",
+"Spin the wheel! Make yarn!"
+],
+[
+"ko",
+"무슨 색 실로 물들일까?"
+],
+[
+"en",
+"What colour yarn?"
+],
+[
+"ko",
+"뜨개질하자! 한 코, 두 코!"
+],
+[
+"en",
+"Let us knit!"
+],
+[
+"ko",
+"포근한 목도리 완성!"
+],
+[
+"en",
+"A cozy scarf!"
+],
+[
+"ko",
+"목도리를 누구에게 줄까?"
+],
+[
+"en",
+"Who gets the scarf?"
+],
+[
+"ko",
+"따뜻해! 양아, 고마워!"
+],
+[
+"en",
+"So warm! Thank you, sheep!"
+],
+[
+"ko",
+"우아! 커다란 순무다! 뽑아 보자!"
+],
+[
+"en",
+"Wow! A giant turnip! Pull it!"
+],
+[
+"ko",
+"멍멍! 강아지야, 도와줘!"
+],
+[
+"en",
+"Doggy, help us!"
+],
+[
+"ko",
+"야옹! 고양이야, 도와줘!"
+],
+[
+"en",
+"Kitty, help us!"
+],
+[
+"ko",
+"꿀꿀! 돼지야, 도와줘!"
+],
+[
+"en",
+"Piggy, help us!"
+],
+[
+"ko",
+"꽥꽥! 오리야, 도와줘!"
+],
+[
+"en",
+"Ducky, help us!"
+],
+[
+"ko",
+"영차! 순무를 쑥 당겨 보자!"
+],
+[
+"en",
+"Heave ho! Pull!"
+],
+[
+"ko",
+"안 뽑히네! 친구를 부르자!"
+],
+[
+"en",
+"It is stuck! Call a friend!"
+],
+[
+"ko",
+"영차!"
+],
+[
+"en",
+"Heave ho!"
+],
+[
+"ko",
+"다 같이! 하나, 둘, 셋, 영차!"
+],
+[
+"en",
+"All together! Heave ho!"
+],
+[
+"ko",
+"쑥! 드디어 뽑았다!"
+],
+[
+"en",
+"Pop! We did it!"
+],
+[
+"ko",
+"순무 수프를 끓이자! 냄비에 풍덩!"
+],
+[
+"en",
+"Turnip soup! Into the pot!"
+],
+[
+"ko",
+"보글보글! 맛있는 냄새!"
+],
+[
+"en",
+"Bubble, bubble! Smells good!"
+],
+[
+"ko",
+"다 같이 냠냠! 콕!"
+],
+[
+"en",
+"Let us all eat! Tap!"
+],
+[
+"ko",
+"힘을 모으니까 할 수 있네!"
+],
+[
+"en",
+"Together we can do it!"
+],
+[
+"en",
+"Carrots!"
+],
+[
+"ko",
+"토마토!"
+],
+[
+"en",
+"Tomatoes!"
+],
+[
+"ko",
+"호박!"
+],
+[
+"en",
+"Pumpkins!"
+],
+[
+"ko",
+"딸기!"
+],
+[
+"en",
+"Strawberries!"
+],
+[
+"ko",
+"가지!"
+],
+[
+"en",
+"Eggplants!"
+],
+[
+"ko",
+"부릉부릉! 트랙터로 밭을 갈자!"
+],
+[
+"en",
+"Vroom! Plough the field!"
+],
+[
+"ko",
+"무슨 씨앗을 심을까?"
+],
+[
+"en",
+"Which seeds?"
+],
+[
+"ko",
+"구멍마다 씨앗을 쏙! 콕!"
+],
+[
+"en",
+"A seed in every hole!"
+],
+[
+"ko",
+"쏴아~ 물을 주자!"
+],
+[
+"en",
+"Water the seeds!"
+],
+[
+"ko",
+"해님, 나와 주세요! 콕!"
+],
+[
+"en",
+"Come out, Sun! Tap!"
+],
+[
+"ko",
+"다 익었다! 똑 따서 담자!"
+],
+[
+"en",
+"They are ripe! Pick them!"
+],
+[
+"ko",
+"하나!"
+],
+[
+"en",
+"One!"
+],
+[
+"ko",
+"둘!"
+],
+[
+"en",
+"Two!"
+],
+[
+"ko",
+"셋!"
+],
+[
+"en",
+"Three!"
+],
+[
+"ko",
+"넷!"
+],
+[
+"en",
+"Four!"
+],
+[
+"ko",
+"다섯!"
+],
+[
+"en",
+"Five!"
+],
+[
+"ko",
+"둘이서 영차!"
+],
+[
+"en",
+"Pull!"
+],
+[
+"ko",
+"셋이서 영차!"
+],
+[
+"ko",
+"넷이서 영차!"
+],
+[
+"ko",
+"당근 씨앗!"
+],
+[
+"en",
+"Carrot seeds!"
+],
+[
+"ko",
+"당근이 주렁주렁 열렸어!"
+],
+[
+"en",
+"Look at all the carrots!"
+],
+[
+"ko",
+"내가 키운 당근! 정말 잘했어!"
+],
+[
+"en",
+"We grew carrots! Well done!"
+],
+[
+"ko",
+"토마토 씨앗!"
+],
+[
+"en",
+"Tomato seeds!"
+],
+[
+"ko",
+"토마토가 주렁주렁 열렸어!"
+],
+[
+"en",
+"Look at all the tomatoes!"
+],
+[
+"ko",
+"내가 키운 토마토! 정말 잘했어!"
+],
+[
+"en",
+"We grew tomatoes! Well done!"
+],
+[
+"ko",
+"옥수수 씨앗!"
+],
+[
+"en",
+"Corn seeds!"
+],
+[
+"ko",
+"옥수수가 주렁주렁 열렸어!"
+],
+[
+"en",
+"Look at all the corn!"
+],
+[
+"ko",
+"내가 키운 옥수수! 정말 잘했어!"
+],
+[
+"en",
+"We grew corn! Well done!"
+],
+[
+"ko",
+"호박 씨앗!"
+],
+[
+"en",
+"Pumpkin seeds!"
+],
+[
+"ko",
+"호박이 주렁주렁 열렸어!"
+],
+[
+"en",
+"Look at all the pumpkins!"
+],
+[
+"ko",
+"내가 키운 호박! 정말 잘했어!"
+],
+[
+"en",
+"We grew pumpkins! Well done!"
+],
+[
+"ko",
+"딸기 씨앗!"
+],
+[
+"en",
+"Strawberry seeds!"
+],
+[
+"ko",
+"딸기가 주렁주렁 열렸어!"
+],
+[
+"en",
+"Look at all the strawberries!"
+],
+[
+"ko",
+"내가 키운 딸기! 정말 잘했어!"
+],
+[
+"en",
+"We grew strawberries! Well done!"
+],
+[
+"ko",
+"가지 씨앗!"
+],
+[
+"en",
+"Eggplant seeds!"
+],
+[
+"ko",
+"가지가 주렁주렁 열렸어!"
+],
+[
+"en",
+"Look at all the eggplants!"
+],
+[
+"ko",
+"내가 키운 가지! 정말 잘했어!"
+],
+[
+"en",
+"We grew eggplants! Well done!"
 ]
 ],
 "fire3d": [
@@ -57093,6 +58785,344 @@
 [
 "en",
 "Level 8!"
+]
+],
+"laby": [
+[
+"ko",
+"토토가 당근을 찾아요! 손가락으로 길을 따라가자!"
+],
+[
+"en",
+"Help Toto find the carrots! Follow the path!"
+],
+[
+"ko",
+"당근 찾았다! 냠냠!"
+],
+[
+"en",
+"We found the carrots! Yum!"
+],
+[
+"ko",
+"딸기!"
+],
+[
+"en",
+"Strawberries!"
+],
+[
+"ko",
+"곰돌이가 케이크로 가요! 딸기 두 개를 찾자!"
+],
+[
+"en",
+"To the cake! Find two strawberries!"
+],
+[
+"ko",
+"맛있는 딸기 케이크다!"
+],
+[
+"en",
+"A yummy strawberry cake!"
+],
+[
+"ko",
+"아기 펭귄!"
+],
+[
+"en",
+"Baby penguin!"
+],
+[
+"ko",
+"아기 펭귄을 찾아서 얼음집으로 가자!"
+],
+[
+"en",
+"Find the baby penguin and go home!"
+],
+[
+"ko",
+"따뜻한 얼음집에 왔다!"
+],
+[
+"en",
+"Home to the cozy igloo!"
+],
+[
+"ko",
+"병아리!"
+],
+[
+"en",
+"Chicks!"
+],
+[
+"ko",
+"엄마 닭이 병아리 셋을 찾아요! 둥지로 가자!"
+],
+[
+"en",
+"Mommy hen, find three chicks! Then to the nest!"
+],
+[
+"ko",
+"모두 둥지에 모였다! 삐약삐약!"
+],
+[
+"en",
+"All home in the nest! Peep, peep!"
+],
+[
+"ko",
+"열쇠!"
+],
+[
+"en",
+"Key!"
+],
+[
+"ko",
+"물고기가 보물을 찾아요! 먼저 열쇠를 찾자!"
+],
+[
+"en",
+"Find the treasure! First, find the key!"
+],
+[
+"ko",
+"열렸다! 반짝반짝 보물이야!"
+],
+[
+"en",
+"It opened! Sparkling treasure!"
+],
+[
+"ko",
+"별!"
+],
+[
+"en",
+"Stars!"
+],
+[
+"ko",
+"깜깜한 숲이야! 별 셋을 찾아 집으로 가자!"
+],
+[
+"en",
+"A dark forest! Find three stars and go home!"
+],
+[
+"ko",
+"우리 집이다! 별아, 고마워!"
+],
+[
+"en",
+"Home at last! Thank you, stars!"
+],
+[
+"ko",
+"보석!"
+],
+[
+"en",
+"Jewels!"
+],
+[
+"ko",
+"공주님이 성으로 가요! 보석 셋을 찾자!"
+],
+[
+"en",
+"The princess goes to the castle! Find three jewels!"
+],
+[
+"ko",
+"반짝반짝 공주님 성이다!"
+],
+[
+"en",
+"The princess is home at her castle!"
+],
+[
+"ko",
+"구름 나라야! 별 넷을 찾아 달님에게 가자!"
+],
+[
+"en",
+"Cloud land! Find four stars for the moon!"
+],
+[
+"ko",
+"달님 안녕! 별이 반짝반짝!"
+],
+[
+"en",
+"Hello, Moon! Twinkle, stars!"
+],
+[
+"ko",
+"하나!"
+],
+[
+"en",
+"One!"
+],
+[
+"ko",
+"둘!"
+],
+[
+"en",
+"Two!"
+],
+[
+"ko",
+"셋!"
+],
+[
+"en",
+"Three!"
+],
+[
+"ko",
+"넷!"
+],
+[
+"en",
+"Four!"
+],
+[
+"ko",
+"다섯!"
+],
+[
+"en",
+"Five!"
+],
+[
+"ko",
+"딸기를 먼저 찾자!"
+],
+[
+"en",
+"First, find the strawberries!"
+],
+[
+"ko",
+"아기 펭귄을 먼저 찾자!"
+],
+[
+"en",
+"First, find the baby penguin!"
+],
+[
+"ko",
+"아기 펭귄 찾았다!"
+],
+[
+"en",
+"Found the baby penguin!"
+],
+[
+"ko",
+"병아리를 먼저 찾자!"
+],
+[
+"en",
+"First, find the chicks!"
+],
+[
+"ko",
+"열쇠를 먼저 찾자!"
+],
+[
+"en",
+"First, find the key!"
+],
+[
+"ko",
+"열쇠 찾았다!"
+],
+[
+"en",
+"Found the key!"
+],
+[
+"ko",
+"별을 먼저 찾자!"
+],
+[
+"en",
+"First, find the stars!"
+],
+[
+"ko",
+"보석을 먼저 찾자!"
+],
+[
+"en",
+"First, find the jewels!"
+],
+[
+"ko",
+"둥지로 가자!"
+],
+[
+"en",
+"Now let's go to the nest!"
+],
+[
+"ko",
+"얼음집으로 가자!"
+],
+[
+"en",
+"Now let's go to the igloo!"
+],
+[
+"ko",
+"케이크로 가자!"
+],
+[
+"en",
+"Now let's go to the cake!"
+],
+[
+"ko",
+"보물 상자로 가자!"
+],
+[
+"en",
+"Now let's go to the treasure!"
+],
+[
+"ko",
+"집으로 가자!"
+],
+[
+"en",
+"Now let's go to the house!"
+],
+[
+"ko",
+"성으로 가자!"
+],
+[
+"en",
+"Now let's go to the castle!"
+],
+[
+"ko",
+"달님에게 가자!"
+],
+[
+"en",
+"Now let's go to the moon!"
 ]
 ]
 }

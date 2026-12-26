@@ -1,4 +1,4 @@
-/* 말랑 놀이터 3D 놀이 ⑥ 햄버거 가게(burger3d) · 정리와 설거지(tidy3d) · 아침과 밤(day3d) · 동물 병원(doctor3d)
+/* 말랑 놀이터 3D 놀이 ⑥ 햄버거 가게(burger3d) · 정리와 설거지(tidy3d) · 아침과 밤(day3d)
    한 판 터치 5~9번, 같은 손짓은 두 번까지만. 나머지는 친구들이 도와줍니다. 터치 약속은 설계/3D/터치상담.md */
 (()=>{
 'use strict';
@@ -142,36 +142,6 @@ T.game('day3d',{name:'굿모닝 굿나잇',en:'Good morning, good night',max:4,l
   }
 });
 
-/* ============================== 동물 병원 ============================== */
-T.game('doctor3d',{name:'동물 병원',en:'Animal doctor',max:5,look:{sky:['#D8EEF0','#FFF8F0']},
-  build(g){
-    C.room(g,{wall:'#F3F3E7',lower:'#A9DAD0',lowerH:1.7,floorTile:['#FBF8EF','#E8E6DA'],z:-4.2});C.windowBox(g.scene,[4.6,5.5,-4],{w:2.7,h:2.4,curtain:'#A9CDE6'});C.shelf(g.scene,[-4.7,5.4,-3.7],3.6,[C.jar('#F7B3C2'),C.jar('#9FD3EF'),C.jar('#FBE3A0'),C.plant(1)]);
-    const h=S.group([0,6.5,-3.9],g.scene);S.cookie('heart',s=>SHAPE.heart(s),.25,clay('#F48FA6'),[0,0,0],{to:h,s:1});S.box(.24,.8,.1,clay('#FFFDF7'),[0,.05,.28],{to:h,round:.04});S.box(.8,.24,.1,clay('#FFFDF7'),[0,.05,.28],{to:h,round:.04});
-    const b=S.group([0,0,-.2],g.scene);S.box(4.4,.5,2.6,clay('#FFFDF9'),[0,1.05,0],{to:b,round:.2});S.box(4.5,.25,2.7,clay('#8FD0C4'),[0,1.35,0],{to:b,round:.12});for(const x of[-1.8,1.8])S.cyl(.16,.2,.9,steel(),[x,.45,0],{to:b});S.box(1.2,.3,2.1,clay('#FFFFFF'),[-1.5,1.55,0],{to:b,round:.14});g.view([0,5.6,14],[0,2.7,0],0);
-  },
-  async play(g,lv){
-    const kind=C.pickNew('doc',['bear','cat','dog']),a=guest(g,kind,[.2,1.48,.1],1),toto=guest(g,'bunny',[-4.6,0,.6],.95,{ry:.4}),nm=NAME[kind][0];a.mood('sad');toto.look=a.head;
-    const cap=S.group([0,.86,.2],toto.head);S.box(1.1,.42,.5,clay('#FFFDF9'),[0,.02,0],{to:cap,round:.16});S.box(.09,.26,.05,clay('#F07F8E'),[0,.02,.27],{to:cap,round:.02});S.box(.26,.09,.05,clay('#F07F8E'),[0,.02,.27],{to:cap,round:.02});
-    const sore=[];const boo=S.group([.66,.62,.78],a.head);S.ball(1,clay('#F2848E',{alpha:.85,rim:0}),[0,0,0],{to:boo,s:[.3,.26,.1],cast:false,r:[-.6,.6,0]});S.ball(1,clay('#E5605A',{rim:0}),[.02,.03,.07],{to:boo,s:[.13,.11,.05],cast:false,r:[-.6,.6,0]});sore.push(boo);
-    await g.tap(a.root,{near:260,line:[`${josa(kind,'이','가')} 아파요! 도와줄까?`,'Ouch! Can you help?']});toto.hop();await g.tell('걱정 마! 내가 도와줄게!',"Don't worry! I'll help!",1.5);g.view([.2,5.2,10.6],[.2,3,.2]);
-    /* the stethoscope */
-    const st=new TH.Group();S.cyl(.34,.34,.16,steel(),[0,0,0],{to:st,r:[PI/2,0,0]});S.cyl(.24,.24,.18,clay('#F9C6D0'),[0,0,.02],{to:st,r:[PI/2,0,0]});S.tube([[0,.3,0],[.1,.9,.1],[.7,1.1,.1],[1.2,.6,0]],.06,clay('#6FB7E3'),{to:st});st.position.set(3.4,1.7,2.4);g.add(st);g.pop(st);const chest=S.group([0,1.2,.75],a.bodyG);let bt=0;
-    await g.drag(st,chest,{near:280,line:['콩닥콩닥, 소리를 들어 보자!','Listen to the heart!']});await g.fly(st,chest.getWorldPosition(new V3()).add(new V3(0,0,.12)),.3,.2);for(let i=0;i<4;i++){snd.fx('heartbeat',{v:.95,gap:300});g.puff('heart',st,{n:1,size:.22,v:[0,1.4,.5]});g.squash(st,.12);await g.wait(.55)}void bt;gone(g,[st]);await g.tell('콩닥콩닥! 튼튼하네!','Thump, thump! Strong!',1.2);
-    /* temperature (3단계부터) */
-    if(lv>=3){const th=S.group([3,2.2,2.4],g.scene);S.caps(.17,1.4,clay('#FFFDF9',{rough:.2}),[0,0,0],{to:th});S.ball(.27,clay('#EE7C77',{rough:.2}),[0,-.85,0],{to:th});const red=S.cyl(.08,.08,1,clay('#EE7C77'),[0,-.2,.14],{to:th,cast:false});red.scale.y=.2;C.face(th,.5,.17,.45);g.pop(th);await g.hold([th,a.root],1,{hint:th,near:280,line:['꾹! 열이 있나 재 보자!','Press! Any fever?'],press:()=>g.fly(th,a.head.localToWorld(new V3(-.95,.1,.9)),.3,.2),on:k=>{red.scale.y=.2+k*.7;red.position.y=-.6+k*.4;if(Math.random()<.1)M.tone(500+k*300,.08,'sine',.05)}});snd.sparkle();gone(g,[th]);await g.tell('열은 없어! 다행이다!','No fever! Good!',1.2)}
-    /* cream */
-    const cr=new TH.Group();S.caps(.09,.9,clay('#FFFDF7'),[.35,.35,.1],{to:cr,r:[0,0,-.8]});S.ball(.22,clay('#FFFFFF',{rough:1}),[0,0,0],{to:cr});cr.position.set(3.3,1.8,2.5);g.add(cr);g.pop(cr);const dab=[];
-    await g.rub(boo,1.6,{tool:cr,toolOff:[.05,0,.2],radius:.35,line:['살살, 약을 발라 주자!','Gently, put on the cream!'],on:(q,k)=>{snd.squish();boo.children.forEach(c=>{c.scale.multiplyScalar(.985)});if(dab.length<k*6)dab.push(S.ball(1,clay('#FFFDF7',{alpha:.9}),[rnd(-.2,.2),rnd(-.15,.15),.1],{to:boo,s:[.13,.1,.05],cast:false}))}});gone(g,[cr]);a.mood('idle');
-    /* plaster */
-    const pls=[['#F7C08A','star','#FBE08C'],['#F9B3C2','heart','#F07F8E'],['#A9D3F2','flower','#FFFDF7']].map(([c,k,c2],i)=>{const o=S.group([-2.6+i*2.7,1.2,4],g.scene);S.box(1.5,.62,.12,clay(c,{rough:.8}),[0,0,0],{to:o,round:.05});S.box(.6,.58,.14,clay('#FFF8EA',{rough:.9}),[0,0,.01],{to:o,round:.04});S.cookie(k==='star'?'star':k==='heart'?'heart':'flw',s=>SHAPE[k](s),k==='flower'?.2:.25,clay(c2),[0,0,.1],{to:o,s:.2});g.pop(o);return o});
-    const p=(await g.drag(pls,boo,{near:230,line:['반창고를 콕 붙이자!','Put on a plaster!']})).item;await g.fly(p,boo.getWorldPosition(new V3()).add(new V3(.06,.05,.12)),.35,.3);p.rotation.set(-.45,.55,.25);g.tw(p.scale,{x:.62,y:.62,z:.62},.2);a.head.attach(p);boo.visible=false;gone(g,pls.filter(o=>o!==p));snd.plop();a.mood('happy');toto.clap();await g.tell('이제 안 아파!','All better!',1.2);
-    /* a paw bandage for the other sore place (4단계부터) */
-    if(lv>=4){const arm=a.armL,m=clay('#FFFDF7',{rough:.95}),ro=new TH.Group();S.cyl(.36,.36,.5,m,[0,0,0],{to:ro,r:[0,0,PI/2]});S.cyl(.14,.14,.52,clay('#EBDCC8'),[0,0,0],{to:ro,r:[0,0,PI/2]});ro.position.set(-3,1.9,2.7);g.add(ro);g.pop(ro);const at=S.group([-.14,-.4,.05],arm),rings=[];await g.rub(at,2,{tool:ro,toolOff:[0,0,.5],radius:.5,line:['돌돌돌, 붕대를 감자!','Wrap, wrap the bandage!'],on:(q,k)=>{snd.squish();while(rings.length<k*5)rings.push(S.ring(.2,.075,m,[-.02+rings.length*.012,.14-rings.length*.09,0],{to:at,r:[PI/2,0,0]}))}});gone(g,[ro])}
-    /* a sweet vitamin */
-    const v=[['#F7B3C2','strawberry'],['#FBD35E','banana'],['#C9B2EA','grapes']].map(([c],i)=>{const o=S.group([-2.5+i*2.7,1.3,4],g.scene);S.caps(.04,.7,clay('#FFFDF7'),[0,-.6,0],{to:o});S.cyl(.46,.46,.2,clay(c,{rough:.15,env:1.2}),[0,0,0],{to:o,r:[PI/2,0,0]});C.face(o,.02,.12,.9);g.pop(o);return o});
-    const l=(await g.drag(v,a.head,{line:['잘 참았어! 사탕 비타민!','So brave! A vitamin pop!']})).item;gone(g,v.filter(o=>o!==l));await g.fly(l,a.head.getWorldPosition(new V3()).add(new V3(.12,-.42,1.25)),.4,.4);await bite(g,a,l);
-    await g.fly(a.root,[.4,0,2.6],.6,1.4);a.root.userData.gy=0;g.view([-.4,5.2,13],[-.4,2.5,.4]);a.mood('happy');a.spin(.9);g.joy(new V3(.4,3.8,2.6));toto.clap();await g.tell('다 나았다! 고마워요, 의사 선생님!','All better! Thank you, doctor!',3);
-  }
-});
+/* 동물 병원(doctor3d)은 g3d-doc.js 로 옮김 */
 M.S6={thing,bun,LAY};
 })();

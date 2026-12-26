@@ -4,17 +4,19 @@
    그리는 일은 끄고(ML.__t3NoDraw) 시간은 4배로 돌려 빨리 봅니다. 한 판의 터치 수가 설계/3D/터치상담.md의 한도를 넘지 않는지도 봅니다. */
 const {chromium}=require('playwright');const path=require('path');
 const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=3d';
-const ALL=['find3d','mess3d','diff3d','xylo3d','draw3d','trace3d','bread3d','snow3d','seol3d','house3d','pasta3d','safari3d','photo3d','gem3d','uni3d','ride3d','pair3d','claw3d','market3d','cook3d','ball3d','pizza3d','bath3d','princess3d','fire3d','count3d','shapes3d','words3d','band3d','mermaid3d','dress3d','ice3d','hair3d','nail3d','cake3d','burger3d','tidy3d','day3d','doctor3d','maze3d','farm3d','paint3d','dance3d','xmas3d','face3d'];
+const ALL=['laby3d','find3d','mess3d','diff3d','xylo3d','draw3d','trace3d','bread3d','snow3d','seol3d','house3d','pasta3d','safari3d','photo3d','gem3d','uni3d','ride3d','pair3d','claw3d','market3d','cook3d','ball3d','pizza3d','bath3d','princess3d','fire3d','count3d','shapes3d','words3d','band3d','mermaid3d','dress3d','ice3d','hair3d','nail3d','cake3d','burger3d','tidy3d','day3d','doctor3d','maze3d','farm3d','paint3d','dance3d','xmas3d','face3d'];
 const games=(process.argv[2]&&process.argv[2]!=='all')?process.argv[2].split(','):ALL,modes=(process.argv[3]||'normal,tap,rub,thumb').split(',');
 const TURN=!!process.env.TURN;   // TURN=1: 세로로 든 채 눕혀서 그리는 화면(door.js)에서
 const MAX=[0,11,13,14,15,16,16,16];   // 터치상담 1번 표 + 여유 2
 /* 요리와 네일은 부모 의견에 따라 썰기·젓기·올리기를 아이가 직접 하므로 더 많습니다 */
 /* 찾기 놀이는 부모가 정한 개수(5·10·15·20)만큼 */
 const FIND={find3d:[5,10,15,20],mess3d:[5,10,15,20],diff3d:[3,5,6,7,8]};
+/* 미로는 길이 꺾일 때마다 손을 뗐다고 치고 셉니다(아이는 한 번에 쭉 끌어도 됨) */
+const LABY=[10,18,20,30,30,40,45,50];
 const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|princess3d|dress3d|gem3d|seol3d|cake3d|xylo3d|bread3d|snow3d)$/;
 (async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-  const jobs=[];for(const m of modes)for(const g of games)for(const l of (FIND[g]&&g!=='diff3d'?(m==='normal'?[1,2,3,4,5,8]:[1,3,6]):g==='mermaid3d'?[1,2,3,4,5,6,7]:g==='ball3d'?[1,2,3,4,5,6]:m==='normal'?[1,2,3,4,5]:[1,3,5]))jobs.push([g,l,m]);
+  const jobs=[];for(const m of modes)for(const g of games)for(const l of (FIND[g]&&g!=='diff3d'?(m==='normal'?[1,2,3,4,5,8]:[1,3,6]):g==='mermaid3d'?[1,2,3,4,5,6,7]:g==='laby3d'?(m==='normal'?[1,2,3,4,5,6,7,8]:[1,4,8]):g==='doctor3d'?[1,2,3,4,5,6,7]:g==='ball3d'||g==='farm3d'?[1,2,3,4,5,6]:m==='normal'?[1,2,3,4,5]:[1,3,5]))jobs.push([g,l,m]);
   let bad=0,ok=0;
   async function one([id,lv,mode]){
     const cx=await b.newContext({viewport:TURN?{width:820,height:1180}:{width:1180,height:820},hasTouch:true});const p=await cx.newPage();const errs=[];
@@ -36,7 +38,7 @@ const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|prince
       else if(mode!=='tap'&&s.type==='hold')await p.waitForTimeout(420);
       await T('touchEnd',extra.length?[last]:[]);await p.waitForTimeout(s.type==='rub'||s.type==='hold'?150:40);
     }
-    const lim=FIND[id]?(FIND[id][lv-1]||20)+3:mode==='normal'?MAX[lv]+(COOK.test(id)?7:0):99,over=n>lim;if(!done||errs.length||over){bad++;console.log('X',id,lv+'단계',mode,done?'끝':'못 끝냄','터치',n,over?'(한도 '+lim+' 넘음)':'',[...new Set(errs)].slice(0,3).join(' | '),done?'':log.slice(-5).join(','))}
+    const lim=id==='laby3d'?(mode==='normal'?LABY[lv-1]:99):FIND[id]?(FIND[id][lv-1]||20)+3:mode==='normal'?MAX[lv]+(COOK.test(id)?7:0):99,over=n>lim;if(!done||errs.length||over){bad++;console.log('X',id,lv+'단계',mode,done?'끝':'못 끝냄','터치',n,over?'(한도 '+lim+' 넘음)':'',[...new Set(errs)].slice(0,3).join(' | '),done?'':log.slice(-5).join(','))}
     else{ok++;console.log('O',id,lv+'단계',mode,'터치',n,((Date.now()-t0)/1000).toFixed(0)+'초')}
     await cx.close();
   }

@@ -1,4 +1,4 @@
-/* 말랑 놀이터 3D 놀이 ⑦ 숲속 길(maze3d) · 동물 농장(farm3d) · 색칠 놀이(paint3d) · 춤추기(dance3d) · 크리스마스(xmas3d) · 얼굴 꾸미기(face3d)
+/* 말랑 놀이터 3D 놀이 ⑦ 숲속 길(maze3d) · 색칠 놀이(paint3d) · 춤추기(dance3d) · 크리스마스(xmas3d) · 얼굴 꾸미기(face3d)
    한 판 터치 5~9번. 틀림도 실패도 없고, 고른 것은 꼭 장면에 쓰입니다. 터치 약속은 설계/3D/터치상담.md */
 (()=>{
 'use strict';
@@ -43,11 +43,7 @@ T.game('maze3d',{name:'숲속 길',en:'Forest walk',max:5,look:{sky:['#A9DCF2','
   }
 });
 
-/* ============================== 동물 농장 ============================== */
-const CRY={pig:['꿀꿀! 돼지!','Oink! A pig!',()=>{for(const i of[0,1]){M.tone(190,.12,'sawtooth',.06,i*.2);M.tone(150,.1,'sawtooth',.06,i*.2+.08)}}],duck:['꽥꽥! 오리!','Quack! A duck!',()=>{for(const i of[0,1])M.tone(420-i*40,.14,'square',.06,i*.2)}],cat:['야옹! 고양이!','Meow! A cat!',()=>snd.slide(700,420,.4,.1,'triangle')],dog:['멍멍! 강아지!','Woof! A dog!',()=>{for(const i of[0,1])M.tone(240-i*30,.12,'square',.07,i*.2)}],bunny:['깡충! 토끼!','Hop! A bunny!',()=>snd.up()]};
-/* 진짜 녹음이 있는 동물은 그 소리로 */
-for(const k in CRY){const f=CRY[k][2];CRY[k][2]=()=>{if(!(M.REAL&&M.REAL.cry(k,{v:.6})))f()}}
-const LIKE={pig:['apple','사과','an apple'],duck:['corn','옥수수','corn'],cat:['fish','생선','a fish'],dog:['bone','뼈다귀','a bone'],bunny:['carrot','당근','a carrot']};
+/* 동물 농장(farm3d)은 g3d-farm.js 로 옮김. 먹을 것 모형은 냉장고 놀이도 함께 씀 */
 function food(k){const o=new TH.Group();
   if(k==='apple')o.add(thing('apple',1.1));
   else if(k==='corn'){S.caps(.3,.5,clay('#FBD04E',{rough:.5}),[0,0,0],{to:o});for(let i=0;i<20;i++)S.ball(.075,clay('#F4BE36'),[Math.cos(i*1.26)*.29,-.36+(i%5)*.18,Math.sin(i*1.26)*.29],{to:o,cast:false});for(const s of[-1,1])S.ball(1,clay('#8DC77F'),[.24*s,-.38,0],{to:o,s:[.14,.42,.2],r:[0,0,-.35*s]})}
@@ -55,30 +51,6 @@ function food(k){const o=new TH.Group();
   else if(k==='bone'){const m=clay('#FFF8EA',{rough:.5});S.caps(.14,.75,m,[0,0,0],{to:o,r:[0,0,PI/2]});for(const x of[-.48,.48])for(const y of[-.14,.14])S.ball(.2,m,[x,y,0],{to:o})}
   else{S.lathe('carrot',[[0,-.75],[.1,-.66],[.27,.1],[.3,.35],[.18,.46],[0,.46]],clay('#F6943E',{rough:.5}),[0,0,0],{to:o});for(const s of[-1,0,1])S.ball(1,clay('#7DB86B'),[.12*s,.68,0],{to:o,s:[.08,.3,.08],r:[0,0,-.4*s]})}
   o.k=k;return o}
-T.game('farm3d',{name:'동물 농장',en:'Animal farm',max:5,look:{sky:['#A9DCF2','#E4F4EE','#FFF6DF']},
-  build(g){
-    if(!(M.BG&&M.BG.out(g,'wood',{x:4}))){C.ground(g,'#ABD68F');for(let i=0;i<5;i++)C.hill(g.scene,-14+i*7.5,-13,9,5+(i%3),['#C5E5AC','#B7DDA0','#CDE8B8'][i%3])}for(let i=0;i<3;i++){const c=C.cloud(1.1);c.position.set(-7+i*7,8.2+(i%2)*.7,-9);g.scene.add(c)}
-    const b=S.group([-5.6,0,-4.2],g.scene),m=clay('#E58078');S.box(4.4,3.4,3,m,[0,1.7,0],{to:b,round:.15});S.cookie('barn',s=>{s.moveTo(-2.5,0);s.lineTo(2.5,0);s.lineTo(1.7,1.5);s.lineTo(0,2.3);s.lineTo(-1.7,1.5);s.closePath()},3,clay('#C96159'),[0,3.35,0],{to:b});S.box(1.9,2.2,.14,clay('#FFF8EC'),[0,1.1,1.5],{to:b,round:.05});for(const s of[-1,1])S.box(.14,2.6,.1,clay('#E58078'),[0,1.1,1.6],{to:b,r:[0,0,.72*s],round:.03});C.face(b,4.5,1.62,2);
-    for(let i=0;i<14;i++){const x=-3+i*.95;S.box(.2,1.3,.14,clay('#FFFDF7'),[x,.65,-3.2],{to:g.scene,round:.06})}for(const y of[.45,.95])S.box(12.6,.16,.1,clay('#FFFDF7'),[3.2,y,-3.2],{to:g.scene,round:.04});const t=C.tree(1.4);t.position.set(6.6,0,-4.6);g.scene.add(t);
-    const cow=C.THING.cow();cow.scale.setScalar(1.1);cow.position.set(3.6,0,-5.2);g.scene.add(cow);g.react(cow,()=>{if(!(M.REAL&&M.REAL.cry('cow',{v:.6}))){M.tone(150,.7,'sawtooth',.05);M.tone(130,.5,'sawtooth',.05,.3)}M.say('음매!','Moo!');g.squash(cow,.06)});let far=5;g.every(dt=>{far-=dt;if(far<0){far=11+Math.random()*8;snd.fx(Math.random()<.5?'hen':'sheep',{v:.2})}});if(M.BG&&M.BG.lush)M.BG.lush(g,{back:[-5.6,-8.4],front:[4.2,5.4],x0:-13,x1:13,seed:31,fly:3,hole:[[-8.6,-2.8],[1.6,7.9]]});g.view([0,5.4,13.6],[0,2,0],0);
-  },
-  async play(g,lv){
-    const n=lv>=2?3:2,ks=shuf(Object.keys(CRY)).slice(0,n),P=n===3?[-3.6,0,3.6]:[-2.3,2.3],toto=ks.includes('bunny')?null:guest(g,'bunny',[-6.2,0,1.6],.7,{ry:.5});
-    /* who hides? three hay bales, three voices */
-    const an=ks.map((k,i)=>{const a=C.animal(g,k,{at:[P[i],-2.6,-.4],s:.92});a.K=k;return a}),hay=P.map((x,i)=>{const o=S.group([x,0,.6],g.scene);S.cyl(1.05,1.05,1.7,clay('#F2CE74',{rough:1}),[0,1.05,0],{to:o,r:[0,0,PI/2]});for(const q of[-.5,.5])S.ring(1.06,.05,clay('#D9A548'),[q,1.05,0],{to:o,r:[0,PI/2,0]});for(let k=0;k<7;k++)S.caps(.03,.5,clay('#F8DD93'),[rnd(-.8,.8),rnd(1.7,2),rnd(-.4,.4)],{to:o,r:[rnd(-.7,.7),0,rnd(-.8,.8)]});o.userData.mid=[0,1,.6];o.i=i;return o});
-    const wig=g.every(()=>hay.forEach((h,i)=>{if(!h.open)h.rotation.z=Math.max(0,Math.sin(g.t*2.2-i*2.1)-.75)*Math.sin(g.t*26)*.12}));const left=hay.slice();
-    const show=async h=>{h.open=true;h.rotation.z=0;left.splice(left.indexOf(h),1);const a=an[h.i];snd.whoosh();g.puff('leaf',h,{n:8,size:.12,v:[0,2.4,.8],vs:1.6,grav:4});g.tw(h.position,{x:h.position.x+(h.i===0?-1:1)*.2,z:-2.4},.5);await g.tw(a.root.position,{y:0},.4,'back');a.mood('happy');CRY[a.K][2]();g.say(CRY[a.K][0],CRY[a.K][1]);a.hop(1,.4);await g.wait(1.35);a.mood('idle')};
-    await show(await g.tap(left,{near:240,line:['누가 숨었을까? 콕!',"Who's hiding? Tap!"]}));await show(await g.tap(left,{near:240,line:['또 누가 있을까?','Who else?']}));if(left.length)await show(left[0]);wig();
-    /* hungry: the right food finds its friend */
-    const hungry=shuf(an).slice(0,lv>=4?2:1),set=shuf([...new Set([...hungry.map(a=>LIKE[a.K][0]),...shuf(ks.map(k=>LIKE[k][0]))])]).slice(0,3);hungry.forEach(a=>{if(!set.includes(LIKE[a.K][0]))set[0]=LIKE[a.K][0]});
-    g.view([0,5.2,12.6],[0,1.7,.4]);const fs=set.map((k,i)=>{const o=food(k);o.position.set((i-(set.length-1)/2)*2.6,.9,4);g.add(o);g.pop(o);return o}),alive=fs.slice();
-    for(const a of hungry){a.mood('sad');const L=LIKE[a.K];const r=await g.drag(alive,an.filter(x=>!x.fed).map(x=>x.root),{near:210,match:(i,t)=>{const q=an.find(z=>z.root===t);return LIKE[q.K][0]===i.k},wrong:(i,t)=>{const q=an.find(z=>z.root===t);if(q)q.shake(.5);snd.oh()},hint:alive.find(o=>o.k===L[0]),line:[`배고파! ${L[1]} 줄까?`,`Hungry! ${L[2][0].toUpperCase()+L[2].slice(1)}, please!`]});const q=an.find(z=>z.root===r.target);q.fed=true;alive.splice(alive.indexOf(r.item),1);await g.fly(r.item,q.head.getWorldPosition(new V3()).add(new V3(0,-.35,1.05)),.35,.3);await q.eat();gone(g,[r.item]);q.mood('happy');a.mood('happy')}
-    gone(g,alive);
-    /* a muddy one gets brushed (3단계부터) */
-    if(lv>=3){const a=rndOf(an),md=[];g.puff('smoke',a.root.position.clone().setY(1),{n:4,size:.2});for(const [x,y,z,s]of[[-.35,1.2,.62,.18],[.3,.75,.62,.2],[.55,1.25,.4,.15]])md.push(S.ball(1,clay('#A27C5C',{rough:.95,rim:0}),[x,y,z],{to:a.bodyG,s:[s,s*.8,.08],cast:false}));a.mood('wow');const b=new TH.Group();S.box(1,.3,.5,clay('#D98C94'),[0,.2,0],{to:b,round:.12});for(let i=0;i<10;i++)S.caps(.05,.2,clay('#FFF3D6'),[-.4+(i%5)*.2,-.05,i<5?-.12:.12],{to:b});b.rotation.x=1.1;b.position.set(a.root.position.x+2.2,1,2.6);g.add(b);g.pop(b);await g.rub(a.root,2.6,{tool:b,toolOff:[0,0,.45],radius:1,line:['쓱쓱, 흙을 털어 주자!','Brush off the mud!'],on:(q,k)=>{snd.wind();if(a.moodName!=='yum')a.mood('yum');while(md.length>Math.floor((1-k)*3))a.bodyG.remove(md.pop())}});gone(g,[b]);a.mood('happy');g.puff('spark',a.head,{n:6,size:.14})}
-    if(toto)toto.dance(true);await g.tap(an.map(a=>a.root),{near:320,line:['다 같이 노래하자! 콕!',"Let's all sing! Tap!"]});an.forEach((a,i)=>{a.mood('happy');a.dance(true);g.wait(i*.5).then(()=>CRY[a.K][2]())});[392,392,440,392,523,494].forEach((n2,i)=>M.tone(n2,.28,'triangle',.11,i*.3));g.puff('note',[0,3.4,1],{n:7,size:.24,spread:2.4,life:2.4,stagger:.2});g.joy(new V3(0,3.8,1));await g.tell('농장은 정말 즐거워!','The farm is so fun!',3);
-  }
-});
 function rndOf(a){return a[Math.random()*a.length|0]}
 
 /* ============================== 색칠 놀이 ============================== */
@@ -213,5 +185,5 @@ T.game('face3d',{name:'얼굴 꾸미기',en:'Beauty time',max:5,look:{sky:['#FBE
     g.view([0,5.4,13],[0,3,0]);g.puff('spark',hd,{n:10,size:.16,spread:1});toto.clap();d.spin(1.1);await g.tell('짜잔! 정말 예쁘다!','Ta-da! So pretty!',1.8);d.wave(3);g.joy(new V3(0,5.4,1));await g.tell('고마워! 기분 최고야!','Thank you! I love it!',2.2);keep();
   }
 });
-M.S7={food,ORN,santa,TOY,CRY};
+M.S7={food,ORN,santa,TOY};
 })();
