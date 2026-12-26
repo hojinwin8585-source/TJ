@@ -168,7 +168,7 @@ async function ask(g,items,right,line,o={}){let miss=0;const R=items[right];
 const COLOR={red:['빨간색','red'],yellow:['노란색','yellow'],green:['초록색','green'],orange:['주황색','orange'],purple:['보라색','purple']};
 /* one question about food; spots = where the 2–3 answers stand */
 function quiz(lv,last){const K=Object.keys(FOOD).filter(k=>!['seaweed','rice','noodle','sweetpotato','watermelon','clam','butter','tuna','muffin'].includes(k)),pick=(f,n)=>shuf(K.filter(f)).slice(0,n);
-  const kinds=['name','color'];if(lv>=2)kinds.push('size','odd');if(lv>=3)kinds.push('count');const kd=shuf(kinds.filter(x=>x!==last))[0],n=lv===1?2:3,mk=(k,s=1.35)=>{const o=food(k,s);o.it=['이건 '+FOOD[k][0]+'!','This is '+(/s$/.test(FOOD[k][1])?'':/^[aeiou]/.test(FOOD[k][1])?'an ':'a ')+FOOD[k][1]+'!'];return o};
+  const kinds=['name','color'];if(lv>=2)kinds.push('size','odd');if(lv>=3)kinds.push('count');const kd=shuf(kinds.filter(x=>x!==last))[0],n=lv===1?2:3,mk=(k,s=1.35)=>{const o=food(k,s);o.it=['이건 '+FOOD[k][0]+'!','This is '+an(FOOD[k][1])+'!'];return o};
   let items,line,yes;const place=(r,rest)=>{const i=Math.floor(Math.random()*n);const l=rest.slice(0,n-1);l.splice(i,0,r);items=l;return i};let right;
   if(kd==='name'){const ks=pick(()=>1,n);right=place(mk(ks[0]),ks.slice(1).map(k=>mk(k)));line=[josa(FOOD[ks[0]][0],'은','는')+' 어디 있지?','Where is the '+FOOD[ks[0]][1]+'?'];yes=FOOD[ks[0]][0]}
   else if(kd==='color'){const c=shuf(Object.keys(COLOR))[0],r=pick(k=>FOOD[k][4]===c,1)[0],cs=new Set([c]),rest=[];for(const k of shuf(K))if(COLOR[FOOD[k][4]]&&!cs.has(FOOD[k][4])){cs.add(FOOD[k][4]);rest.push(mk(k))}right=place(mk(r),rest);line=[COLOR[c][0]+'은 어디 있지?','Which one is '+COLOR[c][1]+'?'];yes=COLOR[c][0]}
@@ -182,5 +182,7 @@ const LIKE=[['princess3d','house3d','dress3d','gem3d','ball3d','face3d','nail3d'
 let recent=[];
 const icon=(g,id)=>{const o=G0(),h=M.W3D&&M.W3D.house&&M.W3D.house(id);if(h)h.build(g,o);if(!o.children.length)S.cookie('star',s=>SHAPE.star(s),.25,clay('#F6CE62'),[0,0,0],{to:o});return o};
 function other(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);const all=[...new Set(LIKE.flat())],near=LIKE.filter(l=>l.includes(id)).flat(),ok=l=>l.filter(x=>x!==id&&!recent.includes(x)&&T.games[x]),l=ok(Math.random()<.65&&ok(near).length?near:all);return l[Math.random()*l.length|0]||'princess3d'}
-M.PT={other,icon,show,spot,badge,FACT,bake,FOOD,food,bits,norm,purse,hud,coin,earn,fireworks,burst,fridge,basket,visit,fill,ask,quiz,NUM,josa,batchim,cap};
+/* 영어 낱말 앞의 a, an (여럿이거나 셀 수 없으면 없음) */
+const an=w=>/s$/.test(w)&&!/^(bus|octopus)$/.test(w)||/^(rice|bread|milk|cheese|tofu|bacon|meat|fish|corn|broccoli|lettuce|seaweed|butter|jam|honey|cereal|yogurt|squid|tea|ramen)$/.test(w)?w:(/^[aeiou]/.test(w)&&!/^uni/.test(w)?'an ':'a ')+w;
+M.PT={an,other,icon,show,spot,badge,FACT,bake,FOOD,food,bits,norm,purse,hud,coin,earn,fireworks,burst,fridge,basket,visit,fill,ask,quiz,NUM,josa,batchim,cap};
 })();

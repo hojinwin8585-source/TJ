@@ -1425,6 +1425,14 @@
 [
 "en",
 "Twirl!"
+],
+[
+"ko",
+"무지개!"
+],
+[
+"en",
+"Rainbow!"
 ]
 ],
 "band3d": [
@@ -4637,6 +4645,86 @@
 [
 "ko",
 "오늘은 강아지 생일이야!"
+],
+[
+"ko",
+"쓱쓱, 접시를 닦자!"
+],
+[
+"en",
+"Scrub the plate!"
+],
+[
+"ko",
+"꾹! 물로 헹구자!"
+],
+[
+"en",
+"Press! Rinse it!"
+],
+[
+"ko",
+"반짝반짝!"
+],
+[
+"en",
+"Sparkling!"
+],
+[
+"ko",
+"접시를 꽂아 두자!"
+],
+[
+"en",
+"Put it in the rack!"
+],
+[
+"ko",
+"달님이 떴네! 잘 시간이야!"
+],
+[
+"en",
+"The moon is up! Bedtime!"
+],
+[
+"ko",
+"침대로 폴짝!"
+],
+[
+"en",
+"Hop into bed!"
+],
+[
+"ko",
+"누구랑 같이 잘까?"
+],
+[
+"en",
+"Who will sleep with you?"
+],
+[
+"ko",
+"고양이가 아파요! 도와줄까?"
+],
+[
+"ko",
+"곰네 집에 놀러 가자!"
+],
+[
+"ko",
+"하얀 로켓! 색칠하자!"
+],
+[
+"en",
+"A white rocket! Let's paint!"
+],
+[
+"ko",
+"폴짝폴짝!"
+],
+[
+"en",
+"Jump, jump!"
 ],
 [
 "ko",
@@ -16763,6 +16851,14 @@
 [
 "en",
 "Cheese sauce!"
+],
+[
+"ko",
+"머스터드!"
+],
+[
+"en",
+"Mustard!"
 ]
 ],
 "cake3d": [
@@ -16989,6 +17085,14 @@
 [
 "en",
 "Grapes!"
+],
+[
+"ko",
+"딸기!"
+],
+[
+"en",
+"Strawberry!"
 ]
 ],
 "care": [
@@ -19512,19 +19616,71 @@
 ],
 [
 "ko",
-"가! 가로 시작하는 건 어디 있지?"
-],
-[
-"ko",
 "똑같은 가, 어디 있지?"
 ],
 [
 "ko",
-"딩동댕! 가지의 가!"
+"마!"
+],
+[
+"ko",
+"수!"
 ],
 [
 "ko",
 "딩동댕! 가!"
+],
+[
+"en",
+"Where is A?"
+],
+[
+"en",
+"K! K is for key!"
+],
+[
+"en",
+"Where is K?"
+],
+[
+"en",
+"B!"
+],
+[
+"en",
+"V!"
+],
+[
+"en",
+"Yes! K, key!"
+],
+[
+"en",
+"N!"
+],
+[
+"en",
+"L! L is for lemon!"
+],
+[
+"en",
+"Where is L?"
+],
+[
+"en",
+"H!"
+],
+[
+"en",
+"Yes! L, lemon!"
+],
+[
+"ko",
+"가! 가로 시작하는 건 어디 있지?"
+],
+[
+"ko",
+"딩동댕! 가지의 가!"
 ],
 [
 "ko",
@@ -19613,10 +19769,6 @@
 [
 "ko",
 "딩동댕! 마!"
-],
-[
-"ko",
-"마!"
 ],
 [
 "ko",
@@ -19936,10 +20088,6 @@
 ],
 [
 "ko",
-"수!"
-],
-[
-"ko",
 "오! 오렌지의 오!"
 ],
 [
@@ -20011,14 +20159,6 @@
 "치즈!"
 ],
 [
-"en",
-"Where is A?"
-],
-[
-"en",
-"B!"
-],
-[
 "ko",
 "C로 시작하는 건 어디 있지?"
 ],
@@ -20081,10 +20221,6 @@
 [
 "en",
 "What starts with H?"
-],
-[
-"en",
-"H!"
 ],
 [
 "en",
@@ -20164,19 +20300,7 @@
 ],
 [
 "en",
-"K! K is for key!"
-],
-[
-"en",
 "What starts with K?"
-],
-[
-"en",
-"Where is K?"
-],
-[
-"en",
-"Yes! K, key!"
 ],
 [
 "en",
@@ -20188,27 +20312,11 @@
 ],
 [
 "en",
-"L! L is for lemon!"
-],
-[
-"en",
 "What starts with L?"
 ],
 [
 "en",
-"Where is L?"
-],
-[
-"en",
-"Yes! L, lemon!"
-],
-[
-"en",
 "Where is M?"
-],
-[
-"en",
-"N!"
 ],
 [
 "en",
@@ -20281,10 +20389,6 @@
 [
 "en",
 "What starts with V?"
-],
-[
-"en",
-"V!"
 ],
 [
 "en",
@@ -21494,6 +21598,98 @@
 ],
 [
 "ko",
+"상추!"
+],
+[
+"en",
+"Lettuce!"
+],
+[
+"ko",
+"상추! 팔랑팔랑, 초록 잎이야!"
+],
+[
+"en",
+"Lettuce! A wavy green leaf!"
+],
+[
+"ko",
+"상추! 팔랑팔랑, 빨강 잎이야!"
+],
+[
+"en",
+"Lettuce! A wavy red leaf!"
+],
+[
+"ko",
+"상추! 팔랑팔랑, 주황 잎이야!"
+],
+[
+"en",
+"Lettuce! A wavy orange leaf!"
+],
+[
+"ko",
+"상추! 팔랑팔랑, 노랑 잎이야!"
+],
+[
+"en",
+"Lettuce! A wavy yellow leaf!"
+],
+[
+"ko",
+"상추! 팔랑팔랑, 파랑 잎이야!"
+],
+[
+"en",
+"Lettuce! A wavy blue leaf!"
+],
+[
+"ko",
+"상추! 팔랑팔랑, 남색 잎이야!"
+],
+[
+"en",
+"Lettuce! A wavy indigo leaf!"
+],
+[
+"ko",
+"상추! 팔랑팔랑, 보라 잎이야!"
+],
+[
+"en",
+"Lettuce! A wavy purple leaf!"
+],
+[
+"ko",
+"상추! 슥삭슥삭!"
+],
+[
+"en",
+"Lettuce! Chop, chop!"
+],
+[
+"ko",
+"꾹! 바삭하게 굽자!"
+],
+[
+"en",
+"Press! Crispy, crispy!"
+],
+[
+"ko",
+"바삭바삭 토스트가 다 됐다!"
+],
+[
+"ko",
+"냠냠! 상추가 들어가서 더 맛있다!"
+],
+[
+"en",
+"Yum! I love the lettuce!"
+],
+[
+"ko",
 "다 됐다!"
 ],
 [
@@ -21643,14 +21839,6 @@
 [
 "en",
 "Yum! I love the pumpkin!"
-],
-[
-"ko",
-"냠냠! 상추가 들어가서 더 맛있다!"
-],
-[
-"en",
-"Yum! I love the lettuce!"
 ],
 [
 "ko",
@@ -21851,6 +22039,14 @@
 [
 "en",
 "Yum! I love the can of tuna!"
+],
+[
+"ko",
+"알록달록 볶음밥이 다 됐다!"
+],
+[
+"ko",
+"쏙쏙 꼬치가 다 됐다!"
 ]
 ],
 "count3d": [
@@ -22501,6 +22697,78 @@
 [
 "en",
 "Pat, pat. Lullaby!"
+],
+[
+"ko",
+"별!"
+],
+[
+"en",
+"Star!"
+],
+[
+"ko",
+"곰!"
+],
+[
+"en",
+"Bear!"
+],
+[
+"ko",
+"토끼!"
+],
+[
+"en",
+"Rabbit!"
+],
+[
+"ko",
+"고양이!"
+],
+[
+"en",
+"Cat!"
+],
+[
+"ko",
+"강아지!"
+],
+[
+"en",
+"Dog!"
+],
+[
+"ko",
+"오리!"
+],
+[
+"en",
+"Duck!"
+],
+[
+"ko",
+"코알라!"
+],
+[
+"en",
+"Koala!"
+],
+[
+"ko",
+"돼지!"
+],
+[
+"en",
+"Pig!"
+],
+[
+"ko",
+"공!"
+],
+[
+"en",
+"Ball!"
 ]
 ],
 "doctor3d": [
@@ -23953,6 +24221,14 @@
 [
 "en",
 "Hungry! A fish, please!"
+],
+[
+"ko",
+"사과!"
+],
+[
+"en",
+"Apple!"
 ],
 [
 "ko",
@@ -26657,6 +26933,486 @@
 [
 "en",
 "Which one is purple?"
+],
+[
+"en",
+"This is corn!"
+],
+[
+"en",
+"This is broccoli!"
+],
+[
+"en",
+"This is lettuce!"
+],
+[
+"en",
+"This is milk!"
+],
+[
+"en",
+"This is cheese!"
+],
+[
+"en",
+"This is tofu!"
+],
+[
+"en",
+"This is bacon!"
+],
+[
+"en",
+"This is meat!"
+],
+[
+"en",
+"This is fish!"
+],
+[
+"en",
+"This is seaweed!"
+],
+[
+"en",
+"This is rice!"
+],
+[
+"en",
+"This is squid!"
+],
+[
+"en",
+"This is an octopus!"
+],
+[
+"en",
+"This is bread!"
+],
+[
+"en",
+"This is yogurt!"
+],
+[
+"en",
+"This is butter!"
+],
+[
+"en",
+"This is honey!"
+],
+[
+"en",
+"This is cereal!"
+],
+[
+"ko",
+"사과! 슥삭슥삭!"
+],
+[
+"en",
+"Apple! Chop, chop!"
+],
+[
+"ko",
+"바나나! 슥삭슥삭!"
+],
+[
+"en",
+"Banana! Chop, chop!"
+],
+[
+"ko",
+"딸기! 슥삭슥삭!"
+],
+[
+"en",
+"Strawberry! Chop, chop!"
+],
+[
+"ko",
+"오렌지! 슥삭슥삭!"
+],
+[
+"en",
+"Orange! Chop, chop!"
+],
+[
+"ko",
+"포도! 슥삭슥삭!"
+],
+[
+"en",
+"Grapes! Chop, chop!"
+],
+[
+"ko",
+"수박! 슥삭슥삭!"
+],
+[
+"en",
+"Watermelon! Chop, chop!"
+],
+[
+"ko",
+"레몬! 슥삭슥삭!"
+],
+[
+"en",
+"Lemon! Chop, chop!"
+],
+[
+"ko",
+"파인애플! 슥삭슥삭!"
+],
+[
+"en",
+"Pineapple! Chop, chop!"
+],
+[
+"ko",
+"복숭아! 슥삭슥삭!"
+],
+[
+"en",
+"Peach! Chop, chop!"
+],
+[
+"ko",
+"토마토! 슥삭슥삭!"
+],
+[
+"en",
+"Tomato! Chop, chop!"
+],
+[
+"ko",
+"당근! 슥삭슥삭!"
+],
+[
+"en",
+"Carrot! Chop, chop!"
+],
+[
+"ko",
+"옥수수! 슥삭슥삭!"
+],
+[
+"en",
+"Corn! Chop, chop!"
+],
+[
+"ko",
+"오이! 슥삭슥삭!"
+],
+[
+"en",
+"Cucumber! Chop, chop!"
+],
+[
+"ko",
+"가지! 슥삭슥삭!"
+],
+[
+"en",
+"Eggplant! Chop, chop!"
+],
+[
+"ko",
+"양파! 슥삭슥삭!"
+],
+[
+"en",
+"Onion! Chop, chop!"
+],
+[
+"ko",
+"감자! 슥삭슥삭!"
+],
+[
+"en",
+"Potato! Chop, chop!"
+],
+[
+"ko",
+"고구마! 슥삭슥삭!"
+],
+[
+"en",
+"Sweet potato! Chop, chop!"
+],
+[
+"ko",
+"버섯! 슥삭슥삭!"
+],
+[
+"en",
+"Mushroom! Chop, chop!"
+],
+[
+"ko",
+"브로콜리! 슥삭슥삭!"
+],
+[
+"en",
+"Broccoli! Chop, chop!"
+],
+[
+"ko",
+"파프리카! 슥삭슥삭!"
+],
+[
+"en",
+"Bell pepper! Chop, chop!"
+],
+[
+"ko",
+"피망! 슥삭슥삭!"
+],
+[
+"en",
+"Green pepper! Chop, chop!"
+],
+[
+"ko",
+"호박! 슥삭슥삭!"
+],
+[
+"en",
+"Pumpkin! Chop, chop!"
+],
+[
+"ko",
+"상추! 슥삭슥삭!"
+],
+[
+"en",
+"Lettuce! Chop, chop!"
+],
+[
+"ko",
+"달걀! 슥삭슥삭!"
+],
+[
+"en",
+"Egg! Chop, chop!"
+],
+[
+"ko",
+"우유! 슥삭슥삭!"
+],
+[
+"en",
+"Milk! Chop, chop!"
+],
+[
+"ko",
+"치즈! 슥삭슥삭!"
+],
+[
+"en",
+"Cheese! Chop, chop!"
+],
+[
+"ko",
+"두부! 슥삭슥삭!"
+],
+[
+"en",
+"Tofu! Chop, chop!"
+],
+[
+"ko",
+"소시지! 슥삭슥삭!"
+],
+[
+"en",
+"Sausage! Chop, chop!"
+],
+[
+"ko",
+"베이컨! 슥삭슥삭!"
+],
+[
+"en",
+"Bacon! Chop, chop!"
+],
+[
+"ko",
+"고기! 슥삭슥삭!"
+],
+[
+"en",
+"Meat! Chop, chop!"
+],
+[
+"ko",
+"생선! 슥삭슥삭!"
+],
+[
+"en",
+"Fish! Chop, chop!"
+],
+[
+"ko",
+"새우! 슥삭슥삭!"
+],
+[
+"en",
+"Shrimp! Chop, chop!"
+],
+[
+"ko",
+"꽃게! 슥삭슥삭!"
+],
+[
+"en",
+"Crab! Chop, chop!"
+],
+[
+"ko",
+"김! 슥삭슥삭!"
+],
+[
+"en",
+"Seaweed! Chop, chop!"
+],
+[
+"ko",
+"밥! 슥삭슥삭!"
+],
+[
+"en",
+"Rice! Chop, chop!"
+],
+[
+"ko",
+"국수! 슥삭슥삭!"
+],
+[
+"en",
+"Noodles! Chop, chop!"
+],
+[
+"ko",
+"오징어! 슥삭슥삭!"
+],
+[
+"en",
+"Squid! Chop, chop!"
+],
+[
+"ko",
+"문어! 슥삭슥삭!"
+],
+[
+"en",
+"Octopus! Chop, chop!"
+],
+[
+"ko",
+"조개! 슥삭슥삭!"
+],
+[
+"en",
+"Clam! Chop, chop!"
+],
+[
+"ko",
+"식빵! 슥삭슥삭!"
+],
+[
+"en",
+"Bread! Chop, chop!"
+],
+[
+"ko",
+"크루아상! 슥삭슥삭!"
+],
+[
+"en",
+"Croissant! Chop, chop!"
+],
+[
+"ko",
+"바게트! 슥삭슥삭!"
+],
+[
+"en",
+"Baguette! Chop, chop!"
+],
+[
+"ko",
+"도넛! 슥삭슥삭!"
+],
+[
+"en",
+"Donut! Chop, chop!"
+],
+[
+"ko",
+"머핀! 슥삭슥삭!"
+],
+[
+"en",
+"Muffin! Chop, chop!"
+],
+[
+"ko",
+"쿠키! 슥삭슥삭!"
+],
+[
+"en",
+"Cookie! Chop, chop!"
+],
+[
+"ko",
+"요구르트! 슥삭슥삭!"
+],
+[
+"en",
+"Yogurt! Chop, chop!"
+],
+[
+"ko",
+"버터! 슥삭슥삭!"
+],
+[
+"en",
+"Butter! Chop, chop!"
+],
+[
+"ko",
+"딸기잼! 슥삭슥삭!"
+],
+[
+"en",
+"Strawberry jam! Chop, chop!"
+],
+[
+"ko",
+"꿀! 슥삭슥삭!"
+],
+[
+"en",
+"Honey! Chop, chop!"
+],
+[
+"ko",
+"시리얼! 슥삭슥삭!"
+],
+[
+"en",
+"Cereal! Chop, chop!"
+],
+[
+"ko",
+"참치 캔! 슥삭슥삭!"
+],
+[
+"en",
+"Can of tuna! Chop, chop!"
 ]
 ],
 "gem": [
@@ -27136,6 +27892,78 @@
 ],
 [
 "ko",
+"분홍!"
+],
+[
+"en",
+"Pink!"
+],
+[
+"ko",
+"맞아! 분홍!"
+],
+[
+"en",
+"Yes! Pink!"
+],
+[
+"ko",
+"보라 하트!"
+],
+[
+"en",
+"Purple heart!"
+],
+[
+"ko",
+"빨강 하트!"
+],
+[
+"en",
+"Red heart!"
+],
+[
+"ko",
+"주황 하트!"
+],
+[
+"en",
+"Orange heart!"
+],
+[
+"ko",
+"노랑 하트!"
+],
+[
+"en",
+"Yellow heart!"
+],
+[
+"ko",
+"초록 하트!"
+],
+[
+"en",
+"Green heart!"
+],
+[
+"ko",
+"파랑 하트!"
+],
+[
+"en",
+"Blue heart!"
+],
+[
+"ko",
+"남색 하트!"
+],
+[
+"en",
+"Indigo heart!"
+],
+[
+"ko",
 "보석!"
 ],
 [
@@ -27157,6 +27985,214 @@
 [
 "en",
 "Where is the circle gem?"
+],
+[
+"ko",
+"빨강 동그라미!"
+],
+[
+"en",
+"Red circle!"
+],
+[
+"ko",
+"빨강 네모!"
+],
+[
+"en",
+"Red square!"
+],
+[
+"ko",
+"빨강 세모!"
+],
+[
+"en",
+"Red triangle!"
+],
+[
+"ko",
+"주황 동그라미!"
+],
+[
+"en",
+"Orange circle!"
+],
+[
+"ko",
+"주황 네모!"
+],
+[
+"en",
+"Orange square!"
+],
+[
+"ko",
+"주황 세모!"
+],
+[
+"en",
+"Orange triangle!"
+],
+[
+"ko",
+"노랑 동그라미!"
+],
+[
+"en",
+"Yellow circle!"
+],
+[
+"ko",
+"노랑 네모!"
+],
+[
+"en",
+"Yellow square!"
+],
+[
+"ko",
+"노랑 세모!"
+],
+[
+"en",
+"Yellow triangle!"
+],
+[
+"ko",
+"초록 동그라미!"
+],
+[
+"en",
+"Green circle!"
+],
+[
+"ko",
+"초록 네모!"
+],
+[
+"en",
+"Green square!"
+],
+[
+"ko",
+"초록 세모!"
+],
+[
+"en",
+"Green triangle!"
+],
+[
+"ko",
+"파랑 동그라미!"
+],
+[
+"en",
+"Blue circle!"
+],
+[
+"ko",
+"파랑 네모!"
+],
+[
+"en",
+"Blue square!"
+],
+[
+"ko",
+"파랑 세모!"
+],
+[
+"en",
+"Blue triangle!"
+],
+[
+"ko",
+"남색 동그라미!"
+],
+[
+"en",
+"Indigo circle!"
+],
+[
+"ko",
+"남색 네모!"
+],
+[
+"en",
+"Indigo square!"
+],
+[
+"ko",
+"남색 세모!"
+],
+[
+"en",
+"Indigo triangle!"
+],
+[
+"ko",
+"보라 동그라미!"
+],
+[
+"en",
+"Purple circle!"
+],
+[
+"ko",
+"보라 네모!"
+],
+[
+"en",
+"Purple square!"
+],
+[
+"ko",
+"보라 세모!"
+],
+[
+"en",
+"Purple triangle!"
+],
+[
+"ko",
+"분홍 동그라미!"
+],
+[
+"en",
+"Pink circle!"
+],
+[
+"ko",
+"분홍 네모!"
+],
+[
+"en",
+"Pink square!"
+],
+[
+"ko",
+"분홍 세모!"
+],
+[
+"en",
+"Pink triangle!"
+],
+[
+"ko",
+"분홍 하트!"
+],
+[
+"en",
+"Pink heart!"
+],
+[
+"ko",
+"분홍 별!"
+],
+[
+"en",
+"Pink star!"
 ]
 ],
 "hair3d": [
@@ -29149,6 +30185,78 @@
 [
 "en",
 "Shell bathtub!"
+],
+[
+"ko",
+"하트 깔개!"
+],
+[
+"en",
+"Heart rug!"
+],
+[
+"ko",
+"딸기 벽지!"
+],
+[
+"en",
+"Strawberry wallpaper!"
+],
+[
+"ko",
+"오리 욕조!"
+],
+[
+"en",
+"Duck bathtub!"
+],
+[
+"ko",
+"토끼 욕조!"
+],
+[
+"en",
+"Rabbit bathtub!"
+],
+[
+"ko",
+"곰 욕조!"
+],
+[
+"en",
+"Bear bathtub!"
+],
+[
+"ko",
+"고양이 욕조!"
+],
+[
+"en",
+"Cat bathtub!"
+],
+[
+"ko",
+"강아지 욕조!"
+],
+[
+"en",
+"Dog bathtub!"
+],
+[
+"ko",
+"코알라 욕조!"
+],
+[
+"en",
+"Koala bathtub!"
+],
+[
+"ko",
+"돼지 욕조!"
+],
+[
+"en",
+"Pig bathtub!"
 ],
 [
 "ko",
@@ -31584,6 +32692,122 @@
 ],
 [
 "ko",
+"토마토! 빨갛고 새콤해! 소스도 만들어!"
+],
+[
+"en",
+"Tomato! Red and juicy! It makes sauce!"
+],
+[
+"ko",
+"토마토 한 바구니 주세요!"
+],
+[
+"en",
+"A basket of tomatoes, please!"
+],
+[
+"ko",
+"고맙습니다! 토마토를 담자!"
+],
+[
+"ko",
+"피망은 어디 있지?"
+],
+[
+"en",
+"Where is the green pepper?"
+],
+[
+"ko",
+"이건 도넛!"
+],
+[
+"en",
+"This is a donut!"
+],
+[
+"ko",
+"딩동댕! 피망!"
+],
+[
+"ko",
+"식빵! 밀가루로 만들어! 폭신폭신!"
+],
+[
+"en",
+"Bread! Made from flour! So soft!"
+],
+[
+"ko",
+"식빵 한 봉지 주세요!"
+],
+[
+"en",
+"A loaf of bread, please!"
+],
+[
+"ko",
+"고맙습니다! 식빵을 담자!"
+],
+[
+"ko",
+"도넛! 가운데 구멍이 뽕!"
+],
+[
+"en",
+"Donut! It has a hole!"
+],
+[
+"ko",
+"도넛 한 상자 주세요!"
+],
+[
+"en",
+"A box of donuts, please!"
+],
+[
+"ko",
+"고맙습니다! 도넛을 담자!"
+],
+[
+"ko",
+"이건 고기!"
+],
+[
+"en",
+"This is a meat!"
+],
+[
+"ko",
+"이건 당근!"
+],
+[
+"en",
+"This is a carrot!"
+],
+[
+"ko",
+"감자! 땅속에서 자라! 포슬포슬해!"
+],
+[
+"en",
+"Potato! It grows under the ground!"
+],
+[
+"ko",
+"감자 한 바구니 주세요!"
+],
+[
+"en",
+"A basket of potatoes, please!"
+],
+[
+"ko",
+"고맙습니다! 감자를 담자!"
+],
+[
+"ko",
 "동전 두 개! 돈을 내자!"
 ],
 [
@@ -31656,14 +32880,6 @@
 ],
 [
 "ko",
-"토마토 한 바구니 주세요!"
-],
-[
-"en",
-"A basket of tomatoes, please!"
-],
-[
-"ko",
 "토마토를 담자!"
 ],
 [
@@ -31709,14 +32925,6 @@
 [
 "ko",
 "양파를 담자!"
-],
-[
-"ko",
-"감자 한 바구니 주세요!"
-],
-[
-"en",
-"A basket of potatoes, please!"
 ],
 [
 "ko",
@@ -31896,14 +33104,6 @@
 ],
 [
 "ko",
-"식빵 한 봉지 주세요!"
-],
-[
-"en",
-"A loaf of bread, please!"
-],
-[
-"ko",
 "식빵을 담자!"
 ],
 [
@@ -31921,14 +33121,6 @@
 [
 "ko",
 "바게트를 담자!"
-],
-[
-"ko",
-"도넛 한 상자 주세요!"
-],
-[
-"en",
-"A box of donuts, please!"
 ],
 [
 "ko",
@@ -32049,10 +33241,6 @@
 [
 "ko",
 "딩동댕! 파프리카!"
-],
-[
-"ko",
-"딩동댕! 피망!"
 ],
 [
 "ko",
@@ -32180,10 +33368,6 @@
 ],
 [
 "ko",
-"고맙습니다! 토마토를 담자!"
-],
-[
-"ko",
 "고맙습니다! 당근을 담자!"
 ],
 [
@@ -32193,10 +33377,6 @@
 [
 "ko",
 "고맙습니다! 가지를 담자!"
-],
-[
-"ko",
-"고맙습니다! 감자를 담자!"
 ],
 [
 "ko",
@@ -32240,15 +33420,7 @@
 ],
 [
 "ko",
-"고맙습니다! 식빵을 담자!"
-],
-[
-"ko",
 "고맙습니다! 크루아상을 담자!"
-],
-[
-"ko",
-"고맙습니다! 도넛을 담자!"
 ],
 [
 "ko",
@@ -32727,6 +33899,30 @@
 [
 "en",
 "Hello, frog!"
+],
+[
+"ko",
+"딸기!"
+],
+[
+"en",
+"Strawberry!"
+],
+[
+"ko",
+"오렌지!"
+],
+[
+"en",
+"Orange!"
+],
+[
+"ko",
+"사과!"
+],
+[
+"en",
+"Apple!"
 ]
 ],
 "mermaid3d": [
@@ -35683,6 +36879,1066 @@
 [
 "en",
 "D!"
+],
+[
+"ko",
+"피망!"
+],
+[
+"en",
+"Green pepper!"
+],
+[
+"ko",
+"감자구나!"
+],
+[
+"en",
+"It's potato!"
+],
+[
+"ko",
+"양파!"
+],
+[
+"en",
+"Onion!"
+],
+[
+"ko",
+"양파구나!"
+],
+[
+"en",
+"It's onion!"
+],
+[
+"en",
+"It's an apple!"
+],
+[
+"ko",
+"바나나구나!"
+],
+[
+"en",
+"It's a banana!"
+],
+[
+"en",
+"It's a strawberry!"
+],
+[
+"ko",
+"오렌지구나!"
+],
+[
+"en",
+"It's an orange!"
+],
+[
+"ko",
+"포도구나!"
+],
+[
+"en",
+"It's grapes!"
+],
+[
+"ko",
+"포도!"
+],
+[
+"en",
+"Grapes!"
+],
+[
+"ko",
+"수박이구나!"
+],
+[
+"en",
+"It's a watermelon!"
+],
+[
+"ko",
+"레몬이구나!"
+],
+[
+"en",
+"It's a lemon!"
+],
+[
+"ko",
+"레몬!"
+],
+[
+"en",
+"Lemon!"
+],
+[
+"ko",
+"파인애플이구나!"
+],
+[
+"en",
+"It's a pineapple!"
+],
+[
+"ko",
+"파인애플!"
+],
+[
+"en",
+"Pineapple!"
+],
+[
+"ko",
+"복숭아구나!"
+],
+[
+"en",
+"It's a peach!"
+],
+[
+"ko",
+"복숭아!"
+],
+[
+"en",
+"Peach!"
+],
+[
+"ko",
+"토마토구나!"
+],
+[
+"en",
+"It's a tomato!"
+],
+[
+"ko",
+"당근이구나!"
+],
+[
+"en",
+"It's a carrot!"
+],
+[
+"ko",
+"당근!"
+],
+[
+"en",
+"Carrot!"
+],
+[
+"ko",
+"옥수수구나!"
+],
+[
+"en",
+"It's corn!"
+],
+[
+"ko",
+"오이구나!"
+],
+[
+"en",
+"It's a cucumber!"
+],
+[
+"ko",
+"오이!"
+],
+[
+"en",
+"Cucumber!"
+],
+[
+"en",
+"It's an eggplant!"
+],
+[
+"en",
+"It's an onion!"
+],
+[
+"en",
+"It's a potato!"
+],
+[
+"ko",
+"고구마구나!"
+],
+[
+"en",
+"It's a sweet potato!"
+],
+[
+"ko",
+"고구마!"
+],
+[
+"en",
+"Sweet potato!"
+],
+[
+"en",
+"It's a mushroom!"
+],
+[
+"ko",
+"브로콜리구나!"
+],
+[
+"en",
+"It's broccoli!"
+],
+[
+"ko",
+"브로콜리!"
+],
+[
+"en",
+"Broccoli!"
+],
+[
+"ko",
+"파프리카구나!"
+],
+[
+"en",
+"It's a bell pepper!"
+],
+[
+"ko",
+"파프리카!"
+],
+[
+"en",
+"Bell pepper!"
+],
+[
+"ko",
+"피망이구나!"
+],
+[
+"en",
+"It's a green pepper!"
+],
+[
+"ko",
+"호박이구나!"
+],
+[
+"en",
+"It's a pumpkin!"
+],
+[
+"ko",
+"호박!"
+],
+[
+"en",
+"Pumpkin!"
+],
+[
+"ko",
+"상추구나!"
+],
+[
+"en",
+"It's lettuce!"
+],
+[
+"ko",
+"상추!"
+],
+[
+"en",
+"Lettuce!"
+],
+[
+"ko",
+"달걀이구나!"
+],
+[
+"en",
+"It's an egg!"
+],
+[
+"ko",
+"달걀!"
+],
+[
+"en",
+"Egg!"
+],
+[
+"ko",
+"우유구나!"
+],
+[
+"en",
+"It's milk!"
+],
+[
+"ko",
+"치즈구나!"
+],
+[
+"en",
+"It's cheese!"
+],
+[
+"ko",
+"치즈!"
+],
+[
+"en",
+"Cheese!"
+],
+[
+"ko",
+"두부구나!"
+],
+[
+"en",
+"It's tofu!"
+],
+[
+"ko",
+"소시지구나!"
+],
+[
+"en",
+"It's a sausage!"
+],
+[
+"ko",
+"소시지!"
+],
+[
+"en",
+"Sausage!"
+],
+[
+"ko",
+"고기구나!"
+],
+[
+"en",
+"It's meat!"
+],
+[
+"ko",
+"고기!"
+],
+[
+"en",
+"Meat!"
+],
+[
+"ko",
+"새우구나!"
+],
+[
+"en",
+"It's a shrimp!"
+],
+[
+"ko",
+"꽃게구나!"
+],
+[
+"en",
+"It's a crab!"
+],
+[
+"ko",
+"꽃게!"
+],
+[
+"en",
+"Crab!"
+],
+[
+"ko",
+"김이구나!"
+],
+[
+"en",
+"It's seaweed!"
+],
+[
+"ko",
+"김!"
+],
+[
+"en",
+"Seaweed!"
+],
+[
+"ko",
+"밥이구나!"
+],
+[
+"en",
+"It's rice!"
+],
+[
+"ko",
+"국수구나!"
+],
+[
+"en",
+"It's noodles!"
+],
+[
+"ko",
+"국수!"
+],
+[
+"en",
+"Noodles!"
+],
+[
+"ko",
+"문어구나!"
+],
+[
+"en",
+"It's an octopus!"
+],
+[
+"ko",
+"문어!"
+],
+[
+"en",
+"Octopus!"
+],
+[
+"ko",
+"조개구나!"
+],
+[
+"en",
+"It's a clam!"
+],
+[
+"ko",
+"조개!"
+],
+[
+"en",
+"Clam!"
+],
+[
+"ko",
+"식빵이구나!"
+],
+[
+"en",
+"It's bread!"
+],
+[
+"ko",
+"식빵!"
+],
+[
+"en",
+"Bread!"
+],
+[
+"ko",
+"크루아상이구나!"
+],
+[
+"en",
+"It's a croissant!"
+],
+[
+"ko",
+"크루아상!"
+],
+[
+"en",
+"Croissant!"
+],
+[
+"ko",
+"바게트구나!"
+],
+[
+"en",
+"It's a baguette!"
+],
+[
+"ko",
+"바게트!"
+],
+[
+"en",
+"Baguette!"
+],
+[
+"en",
+"It's a donut!"
+],
+[
+"ko",
+"머핀이구나!"
+],
+[
+"en",
+"It's a muffin!"
+],
+[
+"ko",
+"머핀!"
+],
+[
+"en",
+"Muffin!"
+],
+[
+"ko",
+"쿠키구나!"
+],
+[
+"en",
+"It's a cookie!"
+],
+[
+"ko",
+"쿠키!"
+],
+[
+"en",
+"Cookie!"
+],
+[
+"ko",
+"요구르트구나!"
+],
+[
+"en",
+"It's yogurt!"
+],
+[
+"ko",
+"요구르트!"
+],
+[
+"en",
+"Yogurt!"
+],
+[
+"ko",
+"버터구나!"
+],
+[
+"en",
+"It's butter!"
+],
+[
+"ko",
+"버터!"
+],
+[
+"en",
+"Butter!"
+],
+[
+"ko",
+"딸기잼이구나!"
+],
+[
+"en",
+"It's a strawberry jam!"
+],
+[
+"ko",
+"딸기잼!"
+],
+[
+"en",
+"Strawberry jam!"
+],
+[
+"ko",
+"꿀이구나!"
+],
+[
+"en",
+"It's honey!"
+],
+[
+"ko",
+"꿀!"
+],
+[
+"en",
+"Honey!"
+],
+[
+"ko",
+"시리얼이구나!"
+],
+[
+"en",
+"It's cereal!"
+],
+[
+"ko",
+"시리얼!"
+],
+[
+"en",
+"Cereal!"
+],
+[
+"ko",
+"참치 캔이구나!"
+],
+[
+"en",
+"It's a can of tuna!"
+],
+[
+"ko",
+"참치 캔!"
+],
+[
+"en",
+"Can of tuna!"
+],
+[
+"en",
+"It's a car!"
+],
+[
+"en",
+"It's a boat!"
+],
+[
+"en",
+"It's a cup!"
+],
+[
+"en",
+"It's an umbrella!"
+],
+[
+"en",
+"It's a hat!"
+],
+[
+"en",
+"It's a flower!"
+],
+[
+"en",
+"It's a star!"
+],
+[
+"en",
+"It's a moon!"
+],
+[
+"ko",
+"구름이구나!"
+],
+[
+"en",
+"It's a cloud!"
+],
+[
+"en",
+"It's a train!"
+],
+[
+"en",
+"It's a bus!"
+],
+[
+"en",
+"It's a tree!"
+],
+[
+"en",
+"It's a bear!"
+],
+[
+"en",
+"It's a bunny!"
+],
+[
+"en",
+"It's a cat!"
+],
+[
+"en",
+"It's a pig!"
+],
+[
+"ko",
+"공룡이구나!"
+],
+[
+"en",
+"It's a dinosaur!"
+],
+[
+"en",
+"It's a chick!"
+],
+[
+"en",
+"It's a mouse!"
+],
+[
+"en",
+"It's a frog!"
+],
+[
+"ko",
+"나구나!"
+],
+[
+"ko",
+"다구나!"
+],
+[
+"ko",
+"바구나!"
+],
+[
+"ko",
+"사구나!"
+],
+[
+"ko",
+"자구나!"
+],
+[
+"ko",
+"카구나!"
+],
+[
+"ko",
+"타구나!"
+],
+[
+"ko",
+"하구나!"
+],
+[
+"ko",
+"토구나!"
+],
+[
+"ko",
+"포구나!"
+],
+[
+"ko",
+"모구나!"
+],
+[
+"ko",
+"기구나!"
+],
+[
+"ko",
+"수구나!"
+],
+[
+"ko",
+"버구나!"
+],
+[
+"ko",
+"고구나!"
+],
+[
+"ko",
+"치구나!"
+],
+[
+"ko",
+"A!"
+],
+[
+"en",
+"It's a A!"
+],
+[
+"ko",
+"A구나!"
+],
+[
+"ko",
+"B!"
+],
+[
+"en",
+"It's a B!"
+],
+[
+"ko",
+"B구나!"
+],
+[
+"en",
+"It's a C!"
+],
+[
+"ko",
+"C구나!"
+],
+[
+"en",
+"It's a D!"
+],
+[
+"ko",
+"E!"
+],
+[
+"en",
+"It's a E!"
+],
+[
+"ko",
+"E구나!"
+],
+[
+"ko",
+"F!"
+],
+[
+"en",
+"It's a F!"
+],
+[
+"ko",
+"F구나!"
+],
+[
+"en",
+"It's a G!"
+],
+[
+"ko",
+"H!"
+],
+[
+"en",
+"It's a H!"
+],
+[
+"ko",
+"H구나!"
+],
+[
+"ko",
+"I!"
+],
+[
+"en",
+"It's a I!"
+],
+[
+"ko",
+"I구나!"
+],
+[
+"en",
+"It's a J!"
+],
+[
+"ko",
+"J구나!"
+],
+[
+"ko",
+"K!"
+],
+[
+"en",
+"It's a K!"
+],
+[
+"ko",
+"K구나!"
+],
+[
+"ko",
+"L!"
+],
+[
+"en",
+"It's a L!"
+],
+[
+"ko",
+"L구나!"
+],
+[
+"ko",
+"M!"
+],
+[
+"en",
+"It's a M!"
+],
+[
+"ko",
+"M구나!"
+],
+[
+"ko",
+"N!"
+],
+[
+"en",
+"It's a N!"
+],
+[
+"ko",
+"N구나!"
+],
+[
+"ko",
+"O!"
+],
+[
+"en",
+"It's a O!"
+],
+[
+"ko",
+"O구나!"
+],
+[
+"ko",
+"P!"
+],
+[
+"en",
+"It's a P!"
+],
+[
+"ko",
+"Q!"
+],
+[
+"en",
+"It's a Q!"
+],
+[
+"ko",
+"R!"
+],
+[
+"en",
+"It's a R!"
+],
+[
+"ko",
+"R구나!"
+],
+[
+"ko",
+"S!"
+],
+[
+"en",
+"It's a S!"
+],
+[
+"ko",
+"S구나!"
+],
+[
+"ko",
+"T!"
+],
+[
+"en",
+"It's a T!"
+],
+[
+"ko",
+"T구나!"
+],
+[
+"ko",
+"U!"
+],
+[
+"en",
+"It's a U!"
+],
+[
+"ko",
+"U구나!"
+],
+[
+"en",
+"It's a V!"
+],
+[
+"ko",
+"W!"
+],
+[
+"en",
+"It's a W!"
+],
+[
+"ko",
+"W구나!"
+],
+[
+"ko",
+"X!"
+],
+[
+"en",
+"It's a X!"
+],
+[
+"ko",
+"X구나!"
+],
+[
+"ko",
+"Y!"
+],
+[
+"en",
+"It's a Y!"
+],
+[
+"ko",
+"Y구나!"
+],
+[
+"ko",
+"Z!"
+],
+[
+"en",
+"It's a Z!"
+],
+[
+"ko",
+"Z구나!"
 ]
 ],
 "park": [
@@ -37634,6 +39890,34 @@
 ],
 [
 "ko",
+"수박!"
+],
+[
+"en",
+"Watermelon!"
+],
+[
+"ko",
+"포도! 어디 있을까?"
+],
+[
+"ko",
+"갈매기!"
+],
+[
+"en",
+"Seagull!"
+],
+[
+"ko",
+"백조! 어디 있을까?"
+],
+[
+"en",
+"Swan! Where is it?"
+],
+[
+"ko",
 "사진을 못 가져왔어. 조금 있다가 다시 해 보자!"
 ],
 [
@@ -38300,6 +40584,134 @@
 ],
 [
 "ko",
+"내 마음대로 피자!"
+],
+[
+"en",
+"My own pizza!"
+],
+[
+"ko",
+"냉장고에 뭐가 있을까?"
+],
+[
+"en",
+"What's in the fridge?"
+],
+[
+"ko",
+"피자에는 소시지랑 옥수수가 잘 어울려!"
+],
+[
+"en",
+"Sausage and corn go well on pizza!"
+],
+[
+"ko",
+"피자에 무엇을 올릴까? 골라 봐!"
+],
+[
+"en",
+"What goes on the pizza?"
+],
+[
+"ko",
+"옥수수! 노란 알이 톡톡 터져!"
+],
+[
+"en",
+"Corn! Yellow and poppy!"
+],
+[
+"ko",
+"더 넣어도 돼! 다 골랐으면 바구니를 콕!"
+],
+[
+"en",
+"Want more? All done? Tap the basket!"
+],
+[
+"ko",
+"딸기! 빨갛고 씨가 콕콕 박혔어!"
+],
+[
+"en",
+"Strawberry! Red, with tiny seeds!"
+],
+[
+"ko",
+"양파! 껍질이 겹겹! 익히면 달콤해!"
+],
+[
+"en",
+"Onion! So many layers!"
+],
+[
+"ko",
+"소시지! 길쭉길쭉, 뽀드득!"
+],
+[
+"en",
+"Sausage! Long and snappy!"
+],
+[
+"ko",
+"가지! 길쭉하고 반질반질 보라색!"
+],
+[
+"en",
+"Eggplant! Long, shiny and purple!"
+],
+[
+"ko",
+"가지! 길쭉하고 반질반질 빨강색!"
+],
+[
+"en",
+"Eggplant! Long, shiny and red!"
+],
+[
+"ko",
+"가지! 길쭉하고 반질반질 주황색!"
+],
+[
+"en",
+"Eggplant! Long, shiny and orange!"
+],
+[
+"ko",
+"가지! 길쭉하고 반질반질 노랑색!"
+],
+[
+"en",
+"Eggplant! Long, shiny and yellow!"
+],
+[
+"ko",
+"가지! 길쭉하고 반질반질 초록색!"
+],
+[
+"en",
+"Eggplant! Long, shiny and green!"
+],
+[
+"ko",
+"가지! 길쭉하고 반질반질 파랑색!"
+],
+[
+"en",
+"Eggplant! Long, shiny and blue!"
+],
+[
+"ko",
+"가지! 길쭉하고 반질반질 남색색!"
+],
+[
+"en",
+"Eggplant! Long, shiny and indigo!"
+],
+[
+"ko",
 "동그라미!"
 ],
 [
@@ -38321,22 +40733,6 @@
 [
 "en",
 "Flower!"
-],
-[
-"ko",
-"피자에는 소시지랑 옥수수가 잘 어울려!"
-],
-[
-"en",
-"Sausage and corn go well on pizza!"
-],
-[
-"ko",
-"피자에 무엇을 올릴까? 골라 봐!"
-],
-[
-"en",
-"What goes on the pizza?"
 ],
 [
 "ko",
@@ -39521,6 +41917,70 @@
 [
 "ko",
 "돼지 귀 머리띠!"
+],
+[
+"ko",
+"케이크 드레스!"
+],
+[
+"en",
+"Cake dress!"
+],
+[
+"ko",
+"양갈래 머리!"
+],
+[
+"en",
+"Pigtails!"
+],
+[
+"ko",
+"별똥별 머리띠!"
+],
+[
+"en",
+"Shooting stars!"
+],
+[
+"ko",
+"연보라!"
+],
+[
+"en",
+"Lavender!"
+],
+[
+"ko",
+"까망!"
+],
+[
+"en",
+"Black!"
+],
+[
+"ko",
+"민트!"
+],
+[
+"en",
+"Mint!"
+],
+[
+"ko",
+"연두!"
+],
+[
+"en",
+"Lime!"
+],
+[
+"ko",
+"살구색!"
+],
+[
+"en",
+"Peach!"
 ],
 [
 "ko",
@@ -41964,6 +44424,38 @@
 ],
 [
 "ko",
+"게!"
+],
+[
+"en",
+"Crab!"
+],
+[
+"ko",
+"게를 찍어 줘!"
+],
+[
+"en",
+"Take a photo of the crab!"
+],
+[
+"ko",
+"순록을 찍어 줘!"
+],
+[
+"en",
+"Take a photo of the reindeer!"
+],
+[
+"ko",
+"호랑이를 찍어 줘!"
+],
+[
+"en",
+"Take a photo of the tiger!"
+],
+[
+"ko",
 "출발!"
 ],
 [
@@ -41985,6 +44477,22 @@
 [
 "en",
 "Take a photo of the!"
+],
+[
+"ko",
+"얼룩말을 찍어 줘!"
+],
+[
+"en",
+"Take a photo of the zebra!"
+],
+[
+"ko",
+"여우를 찍어 줘!"
+],
+[
+"en",
+"Take a photo of the fox!"
 ]
 ],
 "seol": [
@@ -45836,6 +48344,10 @@
 ],
 [
 "ko",
+"하늘 반짝이!"
+],
+[
+"ko",
 "앞머리!"
 ],
 [
@@ -47115,6 +49627,538 @@
 [
 "en",
 "Yes! Car!"
+],
+[
+"ko",
+"수박 어디 있지?"
+],
+[
+"en",
+"Where is the watermelon?"
+],
+[
+"ko",
+"얘는 사과!"
+],
+[
+"en",
+"It's a apple!"
+],
+[
+"ko",
+"쩌억, 나 여기!"
+],
+[
+"ko",
+"찾았다! 수박!"
+],
+[
+"en",
+"Yes! Watermelon!"
+],
+[
+"ko",
+"포도 어디 있지?"
+],
+[
+"en",
+"Where is the grapes?"
+],
+[
+"ko",
+"찾았다! 포도!"
+],
+[
+"en",
+"Yes! Grapes!"
+],
+[
+"ko",
+"자동차 어디 있지?"
+],
+[
+"en",
+"Where is the car?"
+],
+[
+"ko",
+"부릉, 나 여기!"
+],
+[
+"ko",
+"나무 어디 있지?"
+],
+[
+"en",
+"Where is the tree?"
+],
+[
+"ko",
+"찾았다! 나무!"
+],
+[
+"en",
+"Yes! Tree!"
+],
+[
+"ko",
+"멍멍!"
+],
+[
+"ko",
+"야옹!"
+],
+[
+"ko",
+"꽥꽥!"
+],
+[
+"ko",
+"꿀꿀!"
+],
+[
+"ko",
+"소 어디 있지?"
+],
+[
+"en",
+"Where is the cow?"
+],
+[
+"ko",
+"음매!"
+],
+[
+"ko",
+"얘는 코끼리!"
+],
+[
+"en",
+"It's an elephant!"
+],
+[
+"ko",
+"뿌우! 누구 소리지?"
+],
+[
+"ko",
+"뿌우!"
+],
+[
+"ko",
+"사과 어디 있지?"
+],
+[
+"en",
+"Where is the apple?"
+],
+[
+"ko",
+"찾았다! 사과!"
+],
+[
+"en",
+"Yes! Apple!"
+],
+[
+"en",
+"It's an apple!"
+],
+[
+"ko",
+"아삭, 나 여기!"
+],
+[
+"ko",
+"아삭! 누구 소리지?"
+],
+[
+"ko",
+"아삭!"
+],
+[
+"ko",
+"바나나!"
+],
+[
+"en",
+"Banana!"
+],
+[
+"ko",
+"바나나 어디 있지?"
+],
+[
+"en",
+"Where is the banana?"
+],
+[
+"ko",
+"찾았다! 바나나!"
+],
+[
+"en",
+"Yes! Banana!"
+],
+[
+"ko",
+"얘는 바나나!"
+],
+[
+"en",
+"It's a banana!"
+],
+[
+"ko",
+"쭈욱, 나 여기!"
+],
+[
+"ko",
+"쭈욱! 누구 소리지?"
+],
+[
+"ko",
+"쭈욱!"
+],
+[
+"ko",
+"얘는 포도!"
+],
+[
+"en",
+"It's grapes!"
+],
+[
+"ko",
+"톡톡, 나 여기!"
+],
+[
+"ko",
+"톡톡! 누구 소리지?"
+],
+[
+"ko",
+"톡톡!"
+],
+[
+"ko",
+"얘는 딸기!"
+],
+[
+"en",
+"It's a strawberry!"
+],
+[
+"ko",
+"냠냠! 누구 소리지?"
+],
+[
+"ko",
+"냠냠!"
+],
+[
+"ko",
+"얘는 오렌지!"
+],
+[
+"en",
+"It's an orange!"
+],
+[
+"ko",
+"새콤! 누구 소리지?"
+],
+[
+"ko",
+"새콤!"
+],
+[
+"ko",
+"쩌억! 누구 소리지?"
+],
+[
+"ko",
+"쩌억!"
+],
+[
+"ko",
+"부릉!"
+],
+[
+"ko",
+"얘는 버스!"
+],
+[
+"en",
+"It's a bus!"
+],
+[
+"ko",
+"빵빵!"
+],
+[
+"ko",
+"칙칙폭폭!"
+],
+[
+"ko",
+"비행기 어디 있지?"
+],
+[
+"en",
+"Where is the airplane?"
+],
+[
+"en",
+"It's an airplane!"
+],
+[
+"ko",
+"슈웅!"
+],
+[
+"ko",
+"배 어디 있지?"
+],
+[
+"en",
+"Where is the boat?"
+],
+[
+"ko",
+"통통!"
+],
+[
+"ko",
+"삐뽀! 누구 소리지?"
+],
+[
+"ko",
+"삐뽀!"
+],
+[
+"ko",
+"얘는 공!"
+],
+[
+"en",
+"It's a ball!"
+],
+[
+"ko",
+"데굴데굴, 나 여기!"
+],
+[
+"ko",
+"데굴데굴! 누구 소리지?"
+],
+[
+"ko",
+"데굴데굴!"
+],
+[
+"ko",
+"얘는 컵!"
+],
+[
+"en",
+"It's a cup!"
+],
+[
+"ko",
+"꿀꺽! 누구 소리지?"
+],
+[
+"ko",
+"꿀꺽!"
+],
+[
+"ko",
+"얘는 모자!"
+],
+[
+"en",
+"It's a hat!"
+],
+[
+"ko",
+"쏘옥! 누구 소리지?"
+],
+[
+"ko",
+"쏘옥!"
+],
+[
+"en",
+"It's shoes!"
+],
+[
+"ko",
+"콩콩, 나 여기!"
+],
+[
+"ko",
+"콩콩! 누구 소리지?"
+],
+[
+"ko",
+"콩콩!"
+],
+[
+"ko",
+"우산 어디 있지?"
+],
+[
+"en",
+"Where is the umbrella?"
+],
+[
+"ko",
+"찾았다! 우산!"
+],
+[
+"en",
+"Yes! Umbrella!"
+],
+[
+"ko",
+"얘는 우산!"
+],
+[
+"en",
+"It's an umbrella!"
+],
+[
+"ko",
+"활짝, 나 여기!"
+],
+[
+"ko",
+"활짝! 누구 소리지?"
+],
+[
+"ko",
+"활짝!"
+],
+[
+"ko",
+"쿨쿨, 나 여기!"
+],
+[
+"ko",
+"쿨쿨! 누구 소리지?"
+],
+[
+"ko",
+"쿨쿨!"
+],
+[
+"ko",
+"얘는 해!"
+],
+[
+"en",
+"It's a sun!"
+],
+[
+"ko",
+"쨍쨍! 누구 소리지?"
+],
+[
+"ko",
+"쨍쨍!"
+],
+[
+"ko",
+"얘는 달!"
+],
+[
+"en",
+"It's a moon!"
+],
+[
+"ko",
+"코오, 나 여기!"
+],
+[
+"ko",
+"코오! 누구 소리지?"
+],
+[
+"ko",
+"코오!"
+],
+[
+"ko",
+"별 어디 있지?"
+],
+[
+"en",
+"Where is the star?"
+],
+[
+"ko",
+"찾았다! 별!"
+],
+[
+"en",
+"Yes! Star!"
+],
+[
+"ko",
+"반짝반짝, 나 여기!"
+],
+[
+"ko",
+"반짝반짝! 누구 소리지?"
+],
+[
+"ko",
+"반짝반짝!"
+],
+[
+"ko",
+"얘는 구름!"
+],
+[
+"en",
+"It's a cloud!"
+],
+[
+"ko",
+"둥실둥실! 누구 소리지?"
+],
+[
+"ko",
+"둥실둥실!"
+],
+[
+"ko",
+"방긋! 누구 소리지?"
+],
+[
+"ko",
+"방긋!"
+],
+[
+"ko",
+"얘는 나무!"
+],
+[
+"en",
+"It's a tree!"
+],
+[
+"ko",
+"살랑살랑, 나 여기!"
+],
+[
+"ko",
+"살랑살랑! 누구 소리지?"
+],
+[
+"ko",
+"살랑살랑!"
 ]
 ],
 "xmas3d": [
