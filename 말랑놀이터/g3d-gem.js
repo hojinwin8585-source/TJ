@@ -48,13 +48,16 @@ B.ART.cave=x=>{const W=2048,H=704;let q=x.createLinearGradient(0,0,0,H);['#6D5BB
 let CG=null;const crystal=(to,p,h,w,c,r=[0,0,0])=>{if(!CG){const v=[],n=6,q=(...a)=>a.forEach(z=>v.push(...z));for(let i=0;i<n;i++){const a=i/n*PI*2,b=(i+1)/n*PI*2,A=[Math.cos(a),0,Math.sin(a)],D=[Math.cos(b),0,Math.sin(b)],A1=[A[0],.72,A[2]],D1=[D[0],.72,D[2]];q(A,A1,D);q(D,A1,D1);q(A1,[0,1,0],D1)}CG=new TH.BufferGeometry();CG.setAttribute('position',new TH.Float32BufferAttribute(v,3));CG.setAttribute('uv',new TH.Float32BufferAttribute(new Float32Array(v.length/3*2),2));CG.computeVertexNormals();tint(CG);CG.userData.keep=1}return T.mesh(CG,shine(c),p,{to,s:[w,h,w],r})};
 const cluster=(g,x,z,k,c)=>{const o=S.group([x,0,z],g.scene);[[0,1.9,0],[-.42,1.3,.34],[.42,1.45,-.3],[-.1,.95,.12],[.75,.8,-.55]].forEach(([dx,h,t],i)=>crystal(o,[dx*k,0,(i%2)*.25*k],h*k,.24*k,c[i%c.length],[0,i,t]));g.react(o,()=>{[1047,1319,1568].forEach((f,i)=>M.tone(f,.35,'sine',.08,i*.08));g.squash(o,.08);g.puff('spark',[x,1.6*k,z+.6],{n:6,size:.15,spread:.6})});return o};
 
+/* 동굴 바닥: 조약돌, 반짝 보석 조각, 빛 웅덩이 */
+function gemFloor(g){const q=S.group([0,0,0],g.scene),r=B.L?B.L.rng(23):Math.random;for(const[x,z,a,b,c]of[[-1.5,-2.2,3.2,1,'#D8C6F2'],[4.2,1.6,2.6,.9,'#CDB8EC'],[-4.6,3.4,2.4,.8,'#D3C0EF'],[.6,4.6,3,.8,'#CDB8EC']])S.cyl(1,1,.02,clay(c,{rough:1,rim:0}),[x,.012,z],{to:q,s:[a,1,b],cast:false});
+  for(let i=0;i<34;i++){const x=(r()-.5)*17,z=-4.2+r()*10;if(Math.abs(x)<5.2&&z>-.4&&z<3.6)continue;const k=.14+r()*.22;if(i%3===0){const c=clay(['#F7A3C6','#8FD0F5','#FBE08C','#9FE6CC','#C3A2F5'][(i/3|0)%5],{rough:.25,env:1});for(const[a,h,l]of[[0,2.4,0],[.7,1.6,-.4],[-.7,1.5,.4]])S.cone(k*.62,k*h,c,[x+a*k,k*h*.45,z],{to:q,r:[0,0,l]})}else S.ball(1,clay(['#A996CC','#B7A6D8','#9A88C0'][i%3],{rough:1}),[x,k*.35,z],{to:q,s:[k*1.3,k*.7,k]})}K.bake(q)}
 T.game('gem3d',{name:'반짝 보석 공방',en:'Jewel studio',max:5,look:{sky:['#8E7BD0','#E9C8EE','#FFEFF5'],shadow:12},
   build(g){B.base(g)},
   async play(g,lv){
     const old=saved();let bear,toto,rocks;
     /* 보석 셋: 모양은 모두 다르고 색도 모두 다름 */
     const ks=shuf([0,1,2,3,4]).slice(0,3),cs=shuf(COL.map((c,i)=>i)).slice(0,3);if(lv<=2&&!ks.includes(3)&&!ks.includes(4))ks[0]=3+(Math.random()*2|0);
-    await B.scene(g,()=>{B.back(g,'cave',{z:-11,k:.62});C.ground(g,'#C3ABE3');cluster(g,-7.4,-3,1.5,['#F7A3C6','#C3A2F5']);cluster(g,7.5,-3.2,1.6,['#8FD0F5','#9FE6CC']);cluster(g,-3.2,-5,.9,['#FBE08C','#F7A3C6']);cluster(g,3.4,-5.2,.95,['#C3A2F5','#8FD0F5']);B.drift(g,'mote',{n:16});
+    await B.scene(g,()=>{B.back(g,'cave',{z:-11,k:.62});C.ground(g,'#C3ABE3');cluster(g,-7.4,-3,1.5,['#F7A3C6','#C3A2F5']);cluster(g,7.5,-3.2,1.6,['#8FD0F5','#9FE6CC']);cluster(g,-3.2,-5,.9,['#FBE08C','#F7A3C6']);cluster(g,3.4,-5.2,.95,['#C3A2F5','#8FD0F5']);B.drift(g,'mote',{n:16});gemFloor(g);
       bear=C.animal(g,'bear',{at:[-5.9,0,-.6],s:1,ry:.4});const hat=S.group([0,.72,.05],bear.head);S.ball(1,clay('#FBD04E',{rough:.35}),[0,0,0],{to:hat,s:[.74,.46,.72]});S.cyl(.84,.84,.07,clay('#F4BE36'),[0,-.1,.06],{to:hat});S.ball(.17,clay('#FFFDE8',{glow:'#FFF3B8',glowI:.7}),[0,.12,.7],{to:hat});
       rocks=[-3.4,.1,3.6].map((x,i)=>{const o=S.group([x,0,1.2],g.scene),m=clay(['#9C8DB8','#A797C4','#9386B2'][i],{rough:1});o.half=[-1,1].map(s=>{const h=S.group([0,0,0],o);S.ball(1,m,[.42*s,.72,0],{to:h,s:[.72,.82,.78],r:[0,0,.2*s]});S.ball(1,m,[.75*s,.34,.32],{to:h,s:[.5,.42,.5]});return h});const c=COL[cs[i]][0];for(const[a,b]of[[-.3,1],[.25,.62],[.05,1.28]])crystal(o.half[a<0?0:1],[a,b,.66],.3,.09,c,[1.1,0,-a]);o.userData.mid=[0,.8,.6];o.i=i;g.upd.add((dt,t)=>{if(!o.open&&t%3<.02)g.puff('spark',[x,1.3,2.1],{n:2,size:.14,spread:.4})});return o})},{eye:[0,4.4,13.6],look:[0,2.5,0]});
     const left=rocks.slice(),gems=[];
@@ -66,8 +69,8 @@ T.game('gem3d',{name:'반짝 보석 공방',en:'Jewel studio',max:5,look:{sky:['
 
     /* 공방: 닦기 */
     let tray;const G=gems.map(o=>[o.k,o.c]);let board;
-    await B.scene(g,()=>{if(M.TUNE)M.TUNE.at('castle');C.room(g,{stripe:['#F6E3F2','#EFD6EC'],lower:'#CDB4E8',lowerH:1.5,floor:['#EBCDA8','#E3C29B'],z:-4.4});C.windowBox(g.scene,[-5.8,5.5,-4.2],{w:2.8,h:2.7,curtain:'#F7B3CB'});K.bake(C.garland(g.scene,{y:8.1,lamp:1,n:21,dip:3}));
-      const sh=C.shelf(g.scene,[5.7,5.3,-3.9],3.8);[0,3,5].forEach((c,i)=>{S.cyl(.4,.36,.62,clay('#F4FBFF',{alpha:.45,rough:.08,env:1.6}),[-1.2+i*1.2,.4,0],{to:sh});for(let j=0;j<5;j++){const q=gem((i+j)%5,(c+j)%7,.15);q.position.set(-1.2+i*1.2+(j%3-1)*.17,.22+(j>2?.24:0),.1);sh.add(q)}});
+    await B.scene(g,()=>{if(M.TUNE)M.TUNE.at('castle');C.room(g,{stripe:['#F6E3F2','#EFD6EC'],lower:'#CDB4E8',lowerH:1.5,floor:['#EBCDA8','#E3C29B'],z:-4.4});C.windowBox(g.scene,[-3.1,4.75,-4.2],{w:2.8,h:2.5,curtain:'#F7B3CB'});K.bake(C.garland(g.scene,{y:8.1,lamp:1,n:21,dip:3}));
+      const sh=C.shelf(g.scene,[2.5,3.75,-3.9],3.8);[0,3,5].forEach((c,i)=>{S.cyl(.4,.36,.62,clay('#F4FBFF',{alpha:.45,rough:.08,env:1.6}),[-1.2+i*1.2,.4,0],{to:sh});for(let j=0;j<5;j++){const q=gem((i+j)%5,(c+j)%7,.15);q.position.set(-1.2+i*1.2+(j%3-1)*.17,.22+(j>2?.24:0),.1);sh.add(q)}});
       S.box(13,.4,4.2,clay('#FFF7F0'),[0,.75,1.6],{to:g.scene,round:.14});S.box(12.4,1,3.4,clay('#D9BDE8'),[0,.2,1.5],{to:g.scene,round:.1});
       toto=C.animal(g,'bunny',{at:[-5.4,.2,-1.1],s:1,ry:.4});tray=S.group([0,1.02,2],g.scene);S.cyl(3.3,3.4,.16,clay('#F6CB5C',{rough:.25,metal:.3,env:1.2}),[0,0,0],{to:tray,s:[1,1,.48]});S.cyl(3.1,3.1,.18,clay('#8E6CC9',{rough:1}),[0,.03,0],{to:tray,s:[1,1,.46]});
       gems.length=0;G.forEach(([k,c],i)=>{const o=gem(k,null,.78);o.c=c;o.position.set(-1.95+i*1.95,1.75,2.3);o.rotation.x=-.45;g.scene.add(o);gems.push(o)})},{eye:[0,5.4,11.6],look:[0,2.5,0]});

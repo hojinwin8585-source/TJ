@@ -131,7 +131,7 @@ T.game('seol3d',{name:'설날',en:'Lunar New Year',max:5,look:{sky:['#F6E7D3','#
     await B.scene(g,()=>{C.room(g,{tile:['#F7EEDF','#EEDFC8'],floorTile:['#F7F1E6','#E9DDCB'],lower:'#E3C9A6',lowerH:1.5,z:-4.2});buttumak(g);C.table(g.scene,[0,0,.6],3.6,1.4);
       pt=pot(g.scene,[-.8,1.4,.6]);pl=S.group([2.2,1.42,1.4],g.scene);S.cyl(.9,.8,.1,cream(),[0,.05,0],{to:pl});for(let i=0;i<7;i++)tteok(pl,[(Math.random()-.5)*1,.16+i*.02,(Math.random()-.5)*.7]);pl.userData.mid=[0,.3,.5];
       toto=C.animal(g,'bunny',{at:[-4.2,0,2.2],s:.85,ry:.6});hb=hanbok(toto);hb.top(TOP[look.t][0]);hb.skirt(SKIRT[look.s][0]);
-      g.every(()=>{if(Math.random()<.04)g.puff('steam',[-.8,2.5,.6],{n:1,size:.22,spread:.4,v:[0,.8,0],life:2})})},{eye:[0,5.4,13.6],look:[0,2,0]});
+      g.every(()=>{if(Math.random()<.04)g.puff('steam',[-.8,2.5,.6],{n:1,size:.22,spread:.4,v:[0,.8,0],life:2})})},{eye:[0,5.6,14.2],look:[0,1.55,0]});
     await g.tell('설날에는 떡국을 먹어요!','On New Year we eat rice cake soup!',1.4);
     await g.tap(pl,{near:300,line:['떡을 콕! 냄비에 넣자!','Tap the rice cakes! Into the pot!']});
     for(let i=0;i<4;i++){const q=tteok(g.scene,[2.2,1.7,1.4],1.2);await g.fly(q,pt.in.localToWorld(new V3((i-1.5)*.4,0,(i%2-.5)*.4)),.35,1.2);g.scene.remove(q);tteok(pt.in,[(i-1.5)*.4,0,(i%2-.5)*.4],1.2);snd.plop();g.puff('drop',pt.in,{n:3,size:.08,spread:.5})}
