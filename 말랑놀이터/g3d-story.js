@@ -64,6 +64,7 @@ function sea(g){
   const pic=M.PIC&&M.PIC.undersea&&M.BG;C.ground(g,pic?'#F3E9CF':'#F1DFB8');if(pic){/* 바닷속 손그림. 동굴처럼 불을 줄이면 그림도 같이 어두워집니다 */const b=M.BG.back(g,'undersea',{z:-18.6,k:.92}),s0=g.sun.intensity;g.upd.add(()=>b.material.color.setScalar(lerp(.45,1,clamp(g.sun.intensity/s0,0,1))))}else{C.hill(g.scene,-9,-10,8,4.2,'#A5D6CF');C.hill(g.scene,8,-12,11,5.6,'#97CCC9');C.hill(g.scene,0,-15,12,4.4,'#B4DFD7')}for(let i=0;i<9;i++)S.ball(1,clay(['#D9C6A0','#C9BFB4','#E6D2A8'][i%3]),[-9+i*2.3,.05,i%2?-3.2:4.6],{to:g.scene,s:[rnd(.3,.6),rnd(.16,.3),rnd(.3,.45)]});
   (pic?[[-9.4,-2.4,2.6],[9.6,-2.2,2.6]]:[[-8,-2.4,3.4],[-7.1,-3,2.5],[7.6,-2.8,3.7],[8.4,-2,2.6],[6.6,-4,2.9],[-5.6,-4.4,2.8]]).forEach(([x,z,h],i)=>weed(g,x,z,h,i%2?'#8FD0A6':'#6FBE97'));
   for(let i=0;i<4;i++){const r=S.cyl(.35,1.5,15,new TH.MeshBasicMaterial({color:'#FFFFFF',transparent:true,opacity:.075,depthWrite:false}),[-6+i*4.2,5.6,-5],{to:g.scene,cast:false,r:[0,0,.22]});r.receiveShadow=false;g.upd.add((dt,t)=>{r.material.opacity=.06+Math.sin(t*.5+i*1.4)*.025})}
+  if(M.BG&&M.BG.seabed)M.BG.seabed(g);
   g.every(()=>{if(Math.random()<.035)g.puff('bubble',[rnd(-8,8),.3,rnd(-4,2)],{n:1,size:rnd(.12,.34),v:[0,1.5,0],life:4})});school(g,5);
 }
 const friendTap=(g,f,ko,en)=>g.react(f.o,()=>{snd.giggle();f.hop&&f.hop();if(ko)g.say(ko,en)});

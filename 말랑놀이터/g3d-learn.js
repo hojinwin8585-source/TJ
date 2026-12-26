@@ -13,9 +13,11 @@ function meadow(g,pic){if(!(M.BG&&M.BG.out(g,pic||'wood'))){C.ground(g,'#AFD893'
 
 /* ============================== 과일 바구니 세기 ============================== */
 const FR={apple:['사과','apple','apples','#E8615C'],orange:['오렌지','orange','oranges','#F7A04A'],strawberry:['딸기','strawberry','strawberries','#EC5F66']};
+/* 과일나무 잎 뭉치와 꽃. 과일이 달리는 앞쪽 가운데는 비움 */
+function leafy(top){if(!M.BG||!M.BG.L)return;const {m,PUF,PET}=M.BG.L,q=S.group([0,0,0],top),B=[[0,.5,1.9],[-1.6,-.1,1.35],[1.6,-.05,1.4],[-.75,1.35,1.25],[.85,1.3,1.25]];for(let i=0;i<30;i++){const w=i/30*PI*2,dx=Math.cos(w),dy=Math.sin(w);let r=0;for(let t=0;t<3.4;t+=.05)if(B.some(([x,y,R])=>Math.hypot(dx*t-x,dy*t+.4-y)<R))r=t;const X=dx*(r-.12),Y=dy*(r-.12)+.4;m(PUF,['#A9DB95','#84C176','#B9E3A4'][i%3],[X,Y,.35],{to:q,s:[.42,.38,.4],cast:i%2===0});if(i%3===0){const z=.8,x=X*.86,y=(Y-.4)*.86+.4;for(let k=0;k<5;k++){const a=k/5*PI*2;m(PET,i%2?'#FFFFFF':'#FBC3D6',[x+Math.cos(a)*.12,y+Math.sin(a)*.12,z],{to:q,s:[.09,.09,.05]})}m(PET,'#FBD35E',[x,y,z+.04],{to:q,s:.06})}}M.PT.bake(q)}
 T.game('count3d',{name:'과일 세기',en:'Count the fruit',max:5,look:{sky:['#A9D9EF','#E4F3F0','#FBF3DE'],shadow:10},
   build(g){meadow(g);
-    const t=g.tree=S.group([-1.2,0,-2],g.scene);S.lathe('trunk',[[0,0],[.95,0],[.6,.5],[.48,1.6],[.62,2.8],[0,2.9]],clay('#A67C57'),[0,0,0],{to:t});const top=g.top=S.group([0,4,0],t);[[0,.5,0,1.9],[-1.6,-.1,.1,1.35],[1.6,-.05,.1,1.4],[-.75,1.35,-.1,1.25],[.85,1.3,-.1,1.25]].forEach(([x,y,z,r],i)=>S.ball(r,clay(i%2?'#8DC77F':'#9AD08A'),[x,y,z],{to:top}));
+    const t=g.tree=S.group([-1.2,0,-2],g.scene);S.lathe('trunk',[[0,0],[.95,0],[.6,.5],[.48,1.6],[.62,2.8],[0,2.9]],clay('#A67C57'),[0,0,0],{to:t});const top=g.top=S.group([0,4,0],t);[[0,.5,0,1.9],[-1.6,-.1,.1,1.35],[1.6,-.05,.1,1.4],[-.75,1.35,-.1,1.25],[.85,1.3,-.1,1.25]].forEach(([x,y,z,r],i)=>S.ball(r,clay(i%2?'#8DC77F':'#9AD08A'),[x,y,z],{to:top}));leafy(top);
     top.userData.mid=[0,.2,1.4];g.toto=C.animal(g,'bunny',{at:[-5,0,1],s:.95,ry:.45});
     g.view([.1,5.2,16.4],[0,3,0],0)},
   async play(g,lv){
@@ -66,6 +68,8 @@ T.game('shapes3d',{name:'모양 집 짓기',en:'Shape house',max:5,look:{sky:['#
     const holes=ST.map(([k,x,y,s,c],i)=>{const o=S.group([x,y,k==='tri'?1.66:1.32],h);const rim=S.cookie(k,q=>SHAPE[k](q),.25,clay(lv===4?COL[c]:'#FFFDF7'),[0,0,-.06],{to:o,s:[s*1.18,s*1.18,.5]});S.cookie(k,q=>SHAPE[k](q),.25,clay('#7A6A62',{rim:0}),[0,0,.0],{to:o,s:[s,s,.45],cast:false});Object.assign(o,{k,c,s,i});return o});
     g.pop(h);await g.wait(.5);
     await g.rub(h,3,{radius:2.6,hint:S.group([0,3,1.5],h),line:[`${nm} 집을 짓자! 쓱쓱!`,`Build ${nmE}'s house! Rub!`],on:(q,p)=>{snd.squish();wm.color.set('#D9D4CC').lerp(new TH.Color('#FBE3C0'),p);rm.color.set('#CFC9C1').lerp(new TH.Color('#EE9A86'),p);if(Math.random()<.2)g.puff('spark',q,{n:1,size:.1})}});
+    /* 벽이 다 되면 기와, 처마, 굴뚝, 주춧돌이 뿅 */
+    if(M.BG&&M.BG.roof){const rf=M.BG.roof(h,{w:3.4,h:2.9,y:4.4,z:1.66,chim:[1.7,1.5],hole:lv===3?[-1.25,1.25,.05,1.85]:null});M.BG.stones(h,{w:2.8,h:4.3,z:1.3});rf.userData.ghost=1;g.pop(rf);snd.plop();g.puff('spark',[.6,6,1.2],{n:9,size:.15,spread:1.6})}
     await g.tell('쓱쓱, 벽이 됐네!','What a nice wall!',1.2);
     const mk=o=>{const b=S.cookie(o.k,q=>SHAPE[o.k](q),.25,clay(COL[o.c],{rough:.4}),[0,0,0],{s:[1,1,1]});const w=new TH.Group();b.scale.set(o.s*.97,o.s*.97,1.5);w.add(b);C.face(w,o.k==='tri'?-.12*o.s:0,.26,o.s*1.05);w.userData.k=o.k;w.userData.h=o;return w};
     /* which blocks come out together */
@@ -112,9 +116,11 @@ async function perform(g,o,k,n=0){(voice[k]||snd.sparkle)();const a=o.userData.a
   if(k==='plane'||k==='cloud'||k==='star'){await g.tw(o.position,{y:y+.9},.45,'out');return g.tw(o.position,{y},.5)}if(n%2){return g.tw(o.rotation,{y:o.rotation.y+PI*2},.8)}await g.tw(o.position,{y:y+.6},.2,'out');await g.tw(o.position,{y},.3,'bounce');return g.squash(o)}
 T.game('words3d',{name:'깜짝 선물 낱말',en:'Surprise words',max:5,look:{sky:['#F8E6D2','#FDF6EC']},
   build(g){C.room(g,{wall:'#F9E9D2',lower:'#DDEBD3',lowerH:1.8,floor:['#E6C096','#DFB688'],z:-4.2});C.windowBox(g.scene,[-4.4,5.3,-4],{w:2.8,h:2.5,curtain:'#A8CFA0',art:M.PIC&&M.PIC.castle?'castle':'garden'});C.garland(g.scene,{y:8.3});S.cyl(4.6,4.6,.08,clay('#F7C9C0',{rough:1}),[0,.04,1.2],{to:g.scene,cast:false});S.cyl(3.7,3.7,.1,clay('#FFF3E4',{rough:1}),[0,.05,1.2],{to:g.scene,cast:false});
-    g.shelfO=C.shelf(g.scene,[2.6,4.9,-3.5],7);g.shelfO.userData.mid=[0,.7,0];g.toto=C.animal(g,'bunny',{at:[-5.7,0,-.3],s:.82,ry:.45});g.view([0,5.2,16],[0,2.9,0],0);
+    g.shelfO=C.shelf(g.scene,[2.6,4.9,-3.5],7);g.shelfO.userData.mid=[0,.7,0];g.toto=C.animal(g,'bunny',{at:[-5.7,0,-.3],s:.82,ry:.45});g.view([0,5,14.3],[0,2.7,0],0);
     /* friends met before still sit on the shelf */
-    const met=(M.store.get('mallang_3d_met',[])||[]).slice(-3);met.forEach((k,i)=>{const o=make(g,k,.5);o.position.set(.5+i*2.1,4.98,-3.4);o.userData.old=1;g.react(o,()=>{const w=find(k);g.say(w[0]+'!',w[1]+'!');perform(g,o,k,1)});(g.olds=g.olds||[]).push(o)})},
+    const met=(M.store.get('mallang_3d_met',[])||[]).slice(-3);met.forEach((k,i)=>{const o=make(g,k,.5);o.position.set(.5+i*2.1,4.98,-3.4);o.userData.old=1;g.react(o,()=>{const w=find(k);g.say(w[0]+'!',w[1]+'!');perform(g,o,k,1)});(g.olds=g.olds||[]).push(o)});
+    /* 아직 만난 친구가 적으면 선반에 화분, 별, 공을 놓아 둠 */
+    for(let i=met.length;i<3;i++){const o=[()=>{const q=C.plant(.8);return typeof q==="function"?q():q},()=>{const q=new TH.Group();S.cookie('star',s=>SHAPE.star(s),.25,clay('#FBD35E'),[0,.55,0],{to:q,s:.5});return q},()=>{const q=new TH.Group();S.ball(.42,clay('#74BCEB',{rough:.35}),[0,.42,0],{to:q});S.ring(.42,.05,clay('#FFFDF7'),[0,.42,0],{to:q});return q}][i]();o.position.set(.5+i*2.1,4.98,-3.4);o.userData.old=1;g.scene.add(o);g.react(o,()=>{snd.plop();g.squash(o)});(g.olds=g.olds||[]).push(o)}},
   async play(g,lv){
     const topic=lv===4?C.pickNew('wt',['animal','ride']):lv===5?'animal':C.pickNew('wt',Object.keys(W)),D=W[topic];
     const all=shuffle(Object.keys(D));const ks=[];for(const k of all){if(ks.length<3&&!ks.some(q=>CLASH.some(c=>c.includes(q)&&c.includes(k))))ks.push(k)}
@@ -123,7 +129,7 @@ T.game('words3d',{name:'깜짝 선물 낱말',en:'Surprise words',max:5,look:{sk
     const bob=g.every(()=>gifts.forEach((o,i)=>{if(!o.open){const f=(g.t+i*.8)%2.6;o.rotation.z=f<.5?Math.sin(f*25)*.035:0}}));
     g.toto.look=gifts[1];let left=gifts.slice(),n=0;const out={};
     while(left.length){let o;if(n===0){await g.rub(gifts[1],2.5,{radius:1.3,line:['쓱쓱, 선물을 벗기자!','Unwrap the present!'],on:(q,k)=>{snd.noise(.05,3500,1,.05);gifts[1].rotation.z=Math.sin(g.t*22)*.04;gifts[1].userData.lid.position.y=1.75+k*.3;if(Math.random()<.3)g.puff('leaf',q,{n:1,size:.14,v:[0,1,.8],grav:3})}});o=gifts[1];o.rotation.z=0}else o=await g.tap(left,{near:200,quiet:n>1,line:['또 누가 있을까? 콕!',"Who's next? Tap!"]});left=left.filter(x=>x!==o);o.open=1;const l=o.userData.lid;snd.up();await g.squash(o,.14);snd.sparkle();g.fly(l,[l.position.x+rnd(-1,1),7.5,-1.5],.8,.6).then(()=>{l.visible=false});g.puff('star',o,{n:5,size:.16,v:[0,2.4,.4]});
-      const t=make(g,o.k,.96);const s0=t.scale.x;t.position.set(o.position.x,.7,1.4);t.scale.setScalar(.1);g.tw(t.scale,{x:s0,y:s0,z:s0},.5,'back');await g.fly(t,[o.position.x,0,2.9],.6,2.2);g.tw(o.scale,{x:.01,y:.01,z:.01},.35).then(()=>{o.visible=false});const w=D[o.k];out[o.k]=t;met.push(o.k);g.say(w[0]+'!',cap(w[1])+'!');g.toto.hop(1,.3);await g.wait(1.3);
+      const t=make(g,o.k,1.12);const s0=t.scale.x;t.position.set(o.position.x,.7,1.4);t.scale.setScalar(.1);g.tw(t.scale,{x:s0,y:s0,z:s0},.5,'back');await g.fly(t,[o.position.x,0,2.9],.6,2.2);g.tw(o.scale,{x:.01,y:.01,z:.01},.35).then(()=>{o.visible=false});const w=D[o.k];out[o.k]=t;met.push(o.k);g.say(w[0]+'!',cap(w[1])+'!');g.toto.hop(1,.3);await g.wait(1.3);
       {g.react(t,()=>{g.say(w[0]+'!',cap(w[1])+'!');perform(g,t,o.k,(t.userData.n=(t.userData.n||0)+1))});g.say(`${w[0]}, ${w[2]}!`,'');await perform(g,t,o.k,n)}n++}
     bob();ks.forEach((k,i)=>g.tw(out[k].position,{x:(i-1)*3.7},.4));
     /* everything can be touched again for its name */

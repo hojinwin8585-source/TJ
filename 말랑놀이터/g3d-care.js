@@ -376,12 +376,12 @@ T.game('dress3d',{name:'드레스 공방',en:'Dress workshop',max:5,look:{sky:['
     C.windowBox(g.roomG,[-4.9,5.4,-4.4],{w:2.6,h:2.6,curtain:'#F3B6C6'});
     /* spools of thread and rolls of cloth on the shelf: the seven colours in order */
     S.box(6.6,.2,.9,clay('#E3B889'),[3,5.6,-4.1],{to:g.roomG,round:.06});C.RAIN.forEach((c,i)=>{const o=S.group([.3+i*.9,5.7,-4],g.roomG);S.cyl(.3,.3,.56,clay(c[0],{rough:.8}),[0,.38,0],{to:o});for(const y of[.06,.7])S.cyl(.37,.37,.1,clay('#F1D3AC'),[0,y,0],{to:o});g.react(o,()=>{snd.plop();g.squash(o);M.say(c[1]+'!',c[2]+'!')})});
-    g.toto=C.animal(g,'bunny',{at:[-5.6,0,1],s:.72,ry:.6});
+    g.toto=C.animal(g,'bunny',{at:[-4.9,0,1],s:.72,ry:.6});
     /* the dress stand */
     const st=g.st=S.group([-2.4,0,0],g.roomG);S.cyl(.9,1,.24,clay('#FFFDF7'),[0,.12,0],{to:st});S.ring(.92,.06,gold(),[0,.25,0],{to:st,r:[PI/2,0,0]});g.pole=S.cyl(.09,.09,1.9,gold(),[0,1.1,0],{to:st});
     const f=g.form=S.group([0,2.1,0],g.scene);f.position.x=-2.4;f.scale.setScalar(1.55);g.body=S.group([0,0,0],f);S.lathe('formt',[[.0,-.05],[.3,-.02],[.34,.12],[.26,.45],[.33,.78],[.29,.94],[.1,1.02],[.09,1.18],[0,1.2]],clay('#F1DCC6'),[0,0,0],{to:g.body,s:[1,1,.82]});S.ball(.12,gold(),[0,1.24,0],{to:g.body});
     const G=p=>S.group(p,f);g.q={dress:G([0,0,0]),armL:G([-.31,.93,0]),armR:G([.31,.93,0])};g.q.skirt=S.group([0,0,0],g.q.dress);
-    g.view([.6,4.7,17],[.5,3.1,0],0);
+    g.view([.6,4.6,15.6],[.55,2.95,0],0);
   },
   async play(g,lv){
     const f=g.form;let sk=null,tp=null,deco=null,spec='#FFFDF8',now=null;
@@ -390,7 +390,7 @@ T.game('dress3d',{name:'드레스 공방',en:'Dress workshop',max:5,look:{sky:['
     const off=w=>w&&w.els.forEach(e=>e.parent&&e.parent.remove(e));
     const sew=()=>{off(now);now=wear(g.q,'dress',design,spec)};
     /* white pieces to choose from, three at a time; the arrow brings others */
-    async function choose(list,line,h){let l=mixOnce(list),shown=[];const next=S.group([7,3.1,1.4],g.scene);S.cyl(.55,.55,.2,clay('#FFFDF7'),[0,0,0],{to:next,r:[PI/2,0,0]});S.cookie('chev',s=>{s.moveTo(-.14,-.26);s.lineTo(.2,0);s.lineTo(-.14,.26);s.closePath()},.1,clay('#F592A8'),[0,0,.16],{to:next,s:1.15});g.pop(next);
+    async function choose(list,line,h){let l=mixOnce(list),shown=[];const next=S.group([6.5,1.35,1.8],g.scene);S.cyl(.55,.55,.2,clay('#FFFDF7'),[0,0,0],{to:next,r:[PI/2,0,0]});S.cookie('chev',s=>{s.moveTo(-.14,-.26);s.lineTo(.2,0);s.lineTo(-.14,.26);s.closePath()},.1,clay('#F592A8'),[0,0,.16],{to:next,s:1.15});g.pop(next);
       const fill=()=>{shown.forEach(o=>g.tw(o.position,{y:9},.3,'in').then(()=>g.scene.remove(o)));shown=l.slice(0,3).map((d,i)=>{const o=display('dress',{b:d.b,c:'#FFFDF8'});o.d=d;o.position.set(.7+i*(h===2.9?2.4:2.15),9,.6);g.scene.add(o);o.scale.setScalar(h===2.9?1.3:2);g.tw(o.position,{y:h},.55,'back',i*.09);return o});l=[...l.slice(3),...l.slice(0,3)]};fill();
       const st=g.every(()=>shown.forEach((o,i)=>{if(!o.userData.held)o.rotation.y=Math.sin(g.t*.9+i)*.4}));
       for(;;){const r=await g.drag(shown.slice(),f,{tapWorks:true,near:230,pick:90,also:[next],line});if(r.also){g.squash(next);snd.whoosh();fill();line=null;continue}

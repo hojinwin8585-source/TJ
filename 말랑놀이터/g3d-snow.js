@@ -56,11 +56,14 @@ function snowman(g,o={}){
 function stand(g,x,thing){const o=S.group([x,1,4],g.scene);S.cyl(.95,1,.14,clay('#FFFDF7',{rough:.3}),[0,-.62,0],{to:o});S.ring(.95,.06,clay('#8CC8EC',{rough:.3}),[0,-.56,0],{to:o,r:[PI/2,0,0]});o.add(thing);o.userData.mid=[0,0,.3];g.pop(o);return o}
 const row=n=>Array.from({length:n},(_,j)=>(j-(n-1)/2)*2.9);
 
+/* 선물 실은 썰매 */
+function sled(g,p){const o=S.group(p,g.scene),r=clay('#EE7C77',{rough:.4}),y=clay('#F6CB5C',{rough:.3});o.rotation.y=.5;for(const z of[-.6,.6]){S.tube([[-1.5,.12,z],[1.1,.12,z],[1.6,.3,z],[1.7,.75,z],[1.4,.95,z]],.07,y,{to:o});for(const x of[-.9,.6])S.cyl(.06,.06,.5,y,[x,.36,z],{to:o})}S.box(2.8,.2,1.5,r,[-.2,.68,0],{to:o,round:.09});S.box(.2,.9,1.5,r,[-1.5,1.1,0],{to:o,round:.09});
+  [['#74BCEB','#FFFDF7',-.75,.62,.95],['#FBD35E','#EE7C77',.25,.5,.78],['#8CCB8A','#FFFDF7',-.3,1.35,.6]].forEach(([a,b,x,h,k])=>{const q=S.group([x,h>1?1.68:.78,h>1?0:.05],o);S.box(k,k*.85,k,clay(a),[0,k*.43,0],{to:q,round:.07});S.box(k*.18,k*.87,k*1.02,clay(b),[0,k*.43,0],{to:q,round:.02});const w=M.P3.bow(b);w.scale.setScalar(k*.75);w.position.y=k*.95;q.add(w)});g.react(o,()=>{snd.plop();g.squash(o)});return o}
 T.game('snow3d',{name:'눈사람 만들기',en:'Build a snowman',max:5,look:{sky:['#A9D3F0','#E3F1FA','#FFFFFF'],shadow:12},
   build(g){M.BG.base(g)},
   async play(g,lv){
     const B=M.BG,old=load();let sm,toto,fr=[],cl=null;
-    const field=()=>{B.back(g,'ice',{z:-16,k:.8});C.ground(g,'#F4FAFF');B.drift(g,'snow',{n:30});
+    const field=()=>{B.back(g,'ice',{z:-16,k:.8});C.ground(g,'#DCEAF8');if(B.lush)B.lush(g,{kind:'snow',back:[-5,-7.4],front:[5.8,6.9],x0:-13,x1:13,seed:9});sled(g,[-8.2,0,1.6]);B.drift(g,'snow',{n:30});
       for(const[x,z,k]of[[-7.6,-4,1.3],[-5.6,-6.4,1],[7.7,-4.4,1.4],[6,-6.6,1.05]]){const p=C.pine(k);p.position.set(x,0,z);g.scene.add(p);S.cone(.5*k,.5*k,snowM(),[0,2.3*k,0],{to:p,cast:false});S.cone(.72*k,.32*k,snowM(),[0,1.7*k,0],{to:p,cast:false})}};
     await B.scene(g,()=>{field();
       fr=old.slice(-2).map((l,i)=>snowman(g,{look:l,s:.5,at:[i?7.4:-7.6,0,-1.8],ry:i?-.4:.4}));
