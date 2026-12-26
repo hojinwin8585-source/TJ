@@ -1,7 +1,7 @@
 /* 말랑 놀이터 3D 놀이 — 미로 찾기(laby3d). 진짜 미로를 손가락으로 따라가면 주인공이 쫓아옵니다.   (window.ML.LABY)
    여덟 단계: 1 당근 정원 4×3 · 2 과자 나라 5×3 · 3 눈나라 5×4 · 4 농장 6×4 · 5 바닷속 6×4 · 6 밤 숲 7×5 · 7 성 정원 7×5 · 8 구름 나라 8×5
    미로는 할 때마다 새로 그려집니다. 2단계부터는 길에서 친구나 열쇠를 먼저 찾아야 문이 열립니다. 깨면 다음 미로가 이어집니다(flow).
-   손놀림: 끌기(손가락을 따라감) · 콕(가까운 곳은 그리로, 먼 곳은 그쪽으로 갈림길까지). 막힌 길로 가도 괜찮고, 한참 헤매면 손이 갈 길을 살짝 보여 줍니다. */
+   손놀림: 끌기(손가락을 따라감) · 콕(가까운 곳은 그리로, 먼 곳은 그쪽으로 갈림길까지). 막힌 길로 가도 괜찮고, 다섯 번 헤매면 주인공이 몇 걸음 스스로 가 주고, 한참 헤매면 손이 갈 길을 살짝 보여 줍니다. */
 (()=>{
 'use strict';
 const M=window.ML,T=M&&M.T3,C=M&&M.C3,K=M&&M.PT,W=M&&M.WILD,F=M&&M.FARM;if(!T||!C||!K||!W||!F||!M.S7)return;
@@ -79,7 +79,7 @@ T.game('laby3d',{name:'미로 찾기',en:'Maze adventure',max:8,flow:1,look:{sky
     const tail=[],trail=[H.position.clone()];
     /* 걷기 */
     let cur=P.s,Q=[],hold=null,tgt=-1,heroTap=0,done=null,said=0,walk=0;const near=(px,py)=>{const R=T.canvas.getBoundingClientRect();let b=-1,d=1e9;for(let c=0;c<L.w*L.h;c++){const s=g.screen(at(c,.2)),q=Math.hypot(s[0]+R.left-px,s[1]+R.top-py);if(q<d){d=q;b=c}}return b};
-    const head=()=>Q.length?Q[0]:cur,aim=(c,far)=>{const h=head(),p=m.path(h,c);if(!p.length)return void(Q=Q.slice(0,1));if(p.length<=4){Q=[...Q.slice(0,1),...p];return}
+    const head=()=>Q.length?Q[0]:cur,aim=(c,far)=>{const h=head(),p=m.path(h,c);if(!p.length)return void(Q=Q.slice(0,1));if(!far&&p.length>1&&Math.abs(c%L.w-h%L.w)+Math.abs((c/L.w|0)-(h/L.w|0))===1)return;/* 손가락이 담 너머로 살짝 삐져나간 것은 못 본 척 */if(p.length<=4){Q=[...Q.slice(0,1),...p];return}
       const hx=h%L.w,hy=h/L.w|0,dx=c%L.w-hx,dy=(c/L.w|0)-hy,l=Math.hypot(dx,dy)||1,ns=m.nb(h).map(n=>[n,((n%L.w-hx)*dx+((n/L.w|0)-hy)*dy)/l]).sort((a,b)=>b[1]-a[1]);if(!ns.length||ns[0][1]<.45)return;const st=ns[0][0]-h;let n=ns[0][0];const r=[n];if(far)while(m.nb(n).length===2&&m.nb(n).includes(n+st)&&r.length<5){n+=st;r.push(n)}Q=[...Q.slice(0,1),...r]};
     const wantCell=()=>{let b=P.g,l=1e9;for(const o of left){const q=m.path(cur,o.cell).length;if(q<l){l=q;b=o.cell}}return b},wayP=()=>{const p=m.path(cur,wantCell());if(!p.length)return cur;const d=p[0]-cur;let i=0;while(i+1<p.length&&p[i+1]-p[i]===d&&i<3)i++;return p[i]},mark=S.group([0,0,0],g.scene);mark.userData.mid=[0,0,0];
     const foot=c=>{const f=S.ball(1,clay(L.foot,{rough:.8,rim:0}),[xz(c)[0]+rnd(-.2,.2),.14,xz(c)[1]+rnd(-.2,.2)],{to:g.scene,cast:false,s:[.17,.03,.17]});g.pop;f.scale.set(.01,.03,.01);g.tw(f.scale,{x:.17,z:.17},.3,'back')},seen=new Set([P.s]);
@@ -92,10 +92,12 @@ T.game('laby3d',{name:'미로 찾기',en:'Maze adventure',max:8,flow:1,look:{sky
       tail.forEach((o,i)=>{let p=trail[0],w=1.05+i*.8,q=H.position;for(const t of trail){const d=q.distanceTo(t);if(d>=w){p=q.clone().lerp(t,w/d);w=0;break}w-=d;q=t;p=t}if(!p)return;const dx=p.x-o.position.x,dz=p.z-o.position.z;if(Math.hypot(dx,dz)>.04){o.position.x+=dx*Math.min(1,dt*9);o.position.z+=dz*Math.min(1,dt*9);o.rotation.y=Math.atan2(dx,dz)*.8-(L.goal==='nest'?PI/2*.75:0);o.position.y=.12+Math.abs(Math.sin(g.t*9+i))*.14}else o.position.y=.12})});
     /* 한 토막: 주울 것 하나, 또는 도착 */
     const leg=line=>new Promise(res=>{const want=c=>{const o=left.find(q=>q.cell===c);if(o){done=null;g.step=null;g.hand.stop();res(o);return}if(c===P.g){if(ready()){done=null;Q=[];g.step=null;g.hand.stop();res(goal)}else if(g.t-said>5){said=g.t;g.squash(goal,.12);snd.oh();const n=left.length;g.say(K.josa(L.nm[0],'을','를')+' 먼저 찾자!','First, find the '+L.nm[1]+'!')}}};done=want;
+      /* 여러 번 헤매면(다섯 번 손을 떼도 더 가까워지지 않으면) 맞는 길로 몇 걸음 스스로 감 */
+      let best=m.path(cur,wantCell()).length,lost=0;const help=()=>{const e=Q.length?Q[Q.length-1]:cur,l=m.path(e,wantCell()).length;if(l<best){best=l;lost=0;return}if(++lost<5)return;lost=2;Q=[...Q.slice(0,1)];const h=head();let w=m.path(h,wantCell());if(w.length){Q=[...Q,...w.slice(0,4)];snd.fx('twinkle',{v:.25});g.puff('star',at(w[Math.min(3,w.length-1)],.5),{n:3,size:.16,spread:.3})}best=Math.min(best,Math.max(0,w.length-4))};
       const st={type:'tap',drag:true,t0:g.t,pts:()=>[],hintAt:()=>{const p=H.position;mark.position.set(p.x,.7,p.z);return mark},goalAt:()=>{const p=at(wayP());const q=S.group([p.x,.3,p.z]);q.updateMatrixWorld();q.userData.mid=[0,0,0];return q},
         down:p=>{const c=near(p.x,p.y);hold=p;p.c0=c;tgt=c;if(c!==cur){heroTap=0;aim(c,true)}else snd.plop();return true},
         move:p=>{const c=near(p.x,p.y);hold=p;if(c!==tgt){tgt=c;aim(c,false)}},
-        up:p=>{hold=null;if(p&&p.c0===cur&&tgt===cur&&!Q.length&&p.moved<40){heroTap++;g.squash(H,.14);const w=wayP();g.puff('star',at(w,.5),{n:3,size:.16,spread:.3});if(heroTap>1)aim(w,false)}}};
+        up:p=>{hold=null;help();if(p&&p.c0===cur&&tgt===cur&&!Q.length&&p.moved<40){heroTap++;g.squash(H,.14);const w=wayP();g.puff('star',at(w,.5),{n:3,size:.16,spread:.3});if(heroTap>1)aim(w,false)}}};
       g.step=st;const scr=o=>g.screen(T.center(o));g.hand.start({type:'drag',at:()=>scr(st.hintAt()),to:()=>scr(st.goalAt()),ko:line&&line[0],en:line&&line[1],after:lv<3?4200:8000});if(line)M.say(line[0],line[1]||'',g.talking())});
     await g.wait(.9);let first=L.say,cnt=0;
     while(left.length){const o=await leg(first);first=null;left.splice(left.indexOf(o),1);o.got=1;cnt++;if(L.cry)L.cry();else snd.fx(L.fx||'pop2',{v:.5});g.puff('star',o,{n:7,size:.17,spread:.6});if(H.a)H.a.mood('wow');

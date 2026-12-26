@@ -12,7 +12,7 @@ const MAX=[0,11,13,14,15,16,16,16];   // 터치상담 1번 표 + 여유 2
 /* 찾기 놀이는 부모가 정한 개수(5·10·15·20)만큼 */
 const FIND={find3d:[5,10,15,20],mess3d:[5,10,15,20],diff3d:[3,5,6,7,8]};
 /* 미로는 길이 꺾일 때마다 손을 뗐다고 치고 셉니다(아이는 한 번에 쭉 끌어도 됨) */
-const LABY=[10,18,20,30,30,40,45,50];
+const LABY=[12,22,26,38,38,52,55,60];
 const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|princess3d|dress3d|gem3d|seol3d|cake3d|xylo3d|bread3d|snow3d)$/;
 (async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
