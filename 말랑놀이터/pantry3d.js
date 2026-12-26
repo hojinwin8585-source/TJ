@@ -178,11 +178,11 @@ function quiz(lv,last){const K=Object.keys(FOOD).filter(k=>!['seaweed','rice','n
   return{kind:kd,items,right,line,yes}}
 
 /* 끝 화면(end3d.js)이 권할 다른 놀이: 비슷한 놀이 가운데 요즘 안 한 것. 그림은 마을의 그 가게 모습 */
-const LIKE=[['princess3d','house3d','dress3d','gem3d','ball3d','face3d','nail3d','hair3d','uni3d','dance3d','draw3d'],['pizza3d','burger3d','ice3d','cake3d','pasta3d','market3d','cook3d','bread3d'],['bath3d','house3d','doctor3d','hair3d','tidy3d','day3d','farm3d'],['snow3d','seol3d','xmas3d','mermaid3d','ride3d','claw3d','safari3d','fire3d','maze3d','ball3d'],['count3d','shapes3d','words3d','photo3d','band3d','paint3d','pair3d','xylo3d','draw3d','trace3d']];
+const LIKE=[['princess3d','house3d','dress3d','gem3d','ball3d','face3d','nail3d','hair3d','uni3d','dance3d','draw3d'],['pizza3d','burger3d','ice3d','cake3d','pasta3d','market3d','cook3d','bread3d'],['bath3d','house3d','doctor3d','hair3d','tidy3d','day3d','farm3d'],['snow3d','seol3d','xmas3d','mermaid3d','ride3d','claw3d','safari3d','fire3d','maze3d','ball3d'],['find3d','mess3d','diff3d','count3d','shapes3d','words3d','photo3d','band3d','paint3d','pair3d','xylo3d','draw3d','trace3d']];
 let recent=[];
 const icon=(g,id)=>{const o=G0(),h=M.W3D&&M.W3D.house&&M.W3D.house(id);if(h)h.build(g,o);if(!o.children.length)S.cookie('star',s=>SHAPE.star(s),.25,clay('#F6CE62'),[0,0,0],{to:o});return o};
 function other(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);const all=[...new Set(LIKE.flat())],near=LIKE.filter(l=>l.includes(id)).flat(),ok=l=>l.filter(x=>x!==id&&!recent.includes(x)&&T.games[x]),l=ok(Math.random()<.65&&ok(near).length?near:all);return l[Math.random()*l.length|0]||'princess3d'}
 /* 영어 낱말 앞의 a, an (여럿이거나 셀 수 없으면 없음) */
 const an=w=>/s$/.test(w)&&!/^(bus|octopus)$/.test(w)||/^(rice|bread|milk|cheese|tofu|bacon|meat|fish|corn|broccoli|lettuce|seaweed|butter|jam|honey|cereal|yogurt|squid|tea|ramen)$/.test(w)?w:(/^[aeiou]/.test(w)&&!/^uni/.test(w)?'an ':'a ')+w;
-M.PT={an,other,icon,show,spot,badge,FACT,bake,FOOD,food,bits,norm,purse,hud,coin,earn,fireworks,burst,fridge,basket,visit,fill,ask,quiz,NUM,josa,batchim,cap};
+M.PT={halo,an,other,icon,show,spot,badge,FACT,bake,FOOD,food,bits,norm,purse,hud,coin,earn,fireworks,burst,fridge,basket,visit,fill,ask,quiz,NUM,josa,batchim,cap};
 })();
