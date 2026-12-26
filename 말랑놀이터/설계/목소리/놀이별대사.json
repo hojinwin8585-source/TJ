@@ -21729,6 +21729,106 @@
 [
 "ko",
 "쏙쏙 꼬치가 다 됐다!"
+],
+[
+"ko",
+"재료를 꼬치에 쏙쏙쏙!"
+],
+[
+"en",
+"Pop them on the stick!"
+],
+[
+"ko",
+"토토도 하나 주자! 아~!"
+],
+[
+"en",
+"One for Toto too! Ahh!"
+],
+[
+"ko",
+"이건 네 꼬치야! 콕! 냠냠 먹어 봐!"
+],
+[
+"en",
+"This one is yours! Tap to eat!"
+],
+[
+"ko",
+"냠!"
+],
+[
+"en",
+"Yum!"
+],
+[
+"ko",
+"냠냠!"
+],
+[
+"en",
+"Yum yum!"
+],
+[
+"ko",
+"다 먹었다!"
+],
+[
+"en",
+"All gone!"
+],
+[
+"en",
+"Give your friend a skewer! Ahh!"
+],
+[
+"ko",
+"곰에게 꼬치를 주자! 아~!"
+],
+[
+"ko",
+"고양이에게 꼬치를 주자! 아~!"
+],
+[
+"ko",
+"강아지에게 꼬치를 주자! 아~!"
+],
+[
+"ko",
+"토토에게 꼬치를 주자! 아~!"
+],
+[
+"ko",
+"우유를 콕! 쪼르륵 부어 보자!"
+],
+[
+"ko",
+"요구르트를 콕! 쪼르륵 부어 보자!"
+],
+[
+"ko",
+"꿀을 콕! 쪼르륵 부어 보자!"
+],
+[
+"ko",
+"딸기잼을 콕! 쪼르륵 부어 보자!"
+],
+[
+"en",
+"Tap the milk! Pour it in!"
+],
+[
+"en",
+"Tap the yogurt! Pour it in!"
+],
+[
+"en",
+"Tap the honey! Pour it in!"
+],
+[
+"en",
+"Tap the strawberry jam! Pour it in!"
 ]
 ],
 "count3d": [
@@ -45715,6 +45815,478 @@
 [
 "en",
 "A flower hat!"
+],
+[
+"ko",
+"돌멩이 눈!"
+],
+[
+"en",
+"A stone eye!"
+],
+[
+"ko",
+"나뭇가지!"
+],
+[
+"en",
+"A twig!"
+],
+[
+"ko",
+"단추!"
+],
+[
+"en",
+"A button!"
+],
+[
+"ko",
+"반짝이 별!"
+],
+[
+"en",
+"A sparkly star!"
+],
+[
+"ko",
+"하트!"
+],
+[
+"en",
+"A heart!"
+],
+[
+"ko",
+"꽃!"
+],
+[
+"en",
+"A flower!"
+],
+[
+"ko",
+"보석!"
+],
+[
+"en",
+"A jewel!"
+],
+[
+"ko",
+"눈꽃!"
+],
+[
+"en",
+"A snowflake!"
+],
+[
+"ko",
+"고깔모자!"
+],
+[
+"en",
+"A party hat!"
+],
+[
+"ko",
+"황금 왕관!"
+],
+[
+"en",
+"A gold crown!"
+],
+[
+"ko",
+"얼음 왕관!"
+],
+[
+"en",
+"An ice crown!"
+],
+[
+"ko",
+"토끼 귀!"
+],
+[
+"en",
+"Bunny ears!"
+],
+[
+"ko",
+"곰돌이 귀!"
+],
+[
+"en",
+"Bear ears!"
+],
+[
+"ko",
+"고양이 귀!"
+],
+[
+"en",
+"Cat ears!"
+],
+[
+"ko",
+"귀마개!"
+],
+[
+"en",
+"Earmuffs!"
+],
+[
+"ko",
+"목도리!"
+],
+[
+"en",
+"A scarf!"
+],
+[
+"ko",
+"무지개 목도리!"
+],
+[
+"en",
+"A rainbow scarf!"
+],
+[
+"ko",
+"나비넥타이!"
+],
+[
+"en",
+"A bow tie!"
+],
+[
+"ko",
+"진주 목걸이!"
+],
+[
+"en",
+"A pearl necklace!"
+],
+[
+"ko",
+"멋쟁이 안경!"
+],
+[
+"en",
+"Cool glasses!"
+],
+[
+"ko",
+"반짝이 치마!"
+],
+[
+"en",
+"A sparkly skirt!"
+],
+[
+"ko",
+"요술봉!"
+],
+[
+"en",
+"A magic wand!"
+],
+[
+"ko",
+"지팡이 사탕!"
+],
+[
+"en",
+"A candy cane!"
+],
+[
+"ko",
+"하트 풍선!"
+],
+[
+"en",
+"A heart balloon!"
+],
+[
+"ko",
+"빗자루!"
+],
+[
+"en",
+"A broom!"
+],
+[
+"ko",
+"반짝! 눈을 떴다!"
+],
+[
+"en",
+"Look, it can see!"
+],
+[
+"ko",
+"쏙! 당근 코!"
+],
+[
+"en",
+"Pop! A carrot nose!"
+],
+[
+"ko",
+"쏙! 나뭇가지 팔!"
+],
+[
+"en",
+"Pop! A twig arm!"
+],
+[
+"ko",
+"다 꾸미면 종을 땡!"
+],
+[
+"en",
+"Ring the bell when you are done!"
+],
+[
+"ko",
+"다른 꾸미기!"
+],
+[
+"en",
+"More things!"
+],
+[
+"ko",
+"하얀 눈이 펑펑! 눈사람을 만들자!"
+],
+[
+"en",
+"So much snow! Let us build a snowman!"
+],
+[
+"ko",
+"눈덩이를 데굴데굴 굴려 보자!"
+],
+[
+"en",
+"Roll the snowball!"
+],
+[
+"ko",
+"우와, 커다란 눈덩이!"
+],
+[
+"en",
+"Wow, a big snowball!"
+],
+[
+"ko",
+"작은 눈덩이도 굴려 보자!"
+],
+[
+"en",
+"Roll a little one too!"
+],
+[
+"ko",
+"큰 눈덩이 위에 올려 주자!"
+],
+[
+"en",
+"Put it on the big one!"
+],
+[
+"ko",
+"이제 직접 꾸며 보자!"
+],
+[
+"en",
+"Now you dress it up!"
+],
+[
+"ko",
+"끌어다 쏙! 꽂아 보자!"
+],
+[
+"en",
+"Drag it and pop it in!"
+],
+[
+"ko",
+"안녕? 나는 눈사람이야!"
+],
+[
+"en",
+"Hello! I am a snowman!"
+],
+[
+"ko",
+"구름을 꾹! 눈을 더 내리자!"
+],
+[
+"en",
+"Press the cloud! More snow!"
+],
+[
+"ko",
+"펑펑! 눈이 더 와요!"
+],
+[
+"en",
+"More snow!"
+],
+[
+"ko",
+"짜잔! 네가 만든 눈사람이야!"
+],
+[
+"en",
+"Ta-da! You made this snowman!"
+],
+[
+"ko",
+"눈사람을 콕! 꼭 안아 주자!"
+],
+[
+"en",
+"Tap the snowman! Give it a hug!"
+],
+[
+"ko",
+"고마워! 또 같이 놀자!"
+],
+[
+"en",
+"Thank you! Let us play again!"
+],
+[
+"ko",
+"마음대로 꾸며 주자!"
+],
+[
+"en",
+"Dress it up any way you like!"
+],
+[
+"ko",
+"잔치에 가는 눈사람! 꾸며 주자!"
+],
+[
+"en",
+"A party snowman! Dress it up!"
+],
+[
+"ko",
+"반짝반짝 공주님으로 꾸며 주자!"
+],
+[
+"en",
+"Make it a sparkly princess!"
+],
+[
+"ko",
+"동물 친구로 꾸며 주자!"
+],
+[
+"en",
+"Make it an animal friend!"
+],
+[
+"ko",
+"빨강 목도리는 어디 있지?"
+],
+[
+"en",
+"Where is the red scarf?"
+],
+[
+"ko",
+"빨강 목도리! 따뜻해!"
+],
+[
+"en",
+"A red scarf! So warm!"
+],
+[
+"ko",
+"주황 목도리는 어디 있지?"
+],
+[
+"en",
+"Where is the orange scarf?"
+],
+[
+"ko",
+"주황 목도리! 따뜻해!"
+],
+[
+"en",
+"An orange scarf! So warm!"
+],
+[
+"ko",
+"노랑 목도리는 어디 있지?"
+],
+[
+"en",
+"Where is the yellow scarf?"
+],
+[
+"ko",
+"노랑 목도리! 따뜻해!"
+],
+[
+"en",
+"A yellow scarf! So warm!"
+],
+[
+"ko",
+"초록 목도리는 어디 있지?"
+],
+[
+"en",
+"Where is the green scarf?"
+],
+[
+"ko",
+"초록 목도리! 따뜻해!"
+],
+[
+"en",
+"A green scarf! So warm!"
+],
+[
+"ko",
+"파랑 목도리는 어디 있지?"
+],
+[
+"en",
+"Where is the blue scarf?"
+],
+[
+"ko",
+"파랑 목도리! 따뜻해!"
+],
+[
+"en",
+"A blue scarf! So warm!"
+],
+[
+"ko",
+"보라 목도리는 어디 있지?"
+],
+[
+"en",
+"Where is the purple scarf?"
+],
+[
+"ko",
+"보라 목도리! 따뜻해!"
+],
+[
+"en",
+"A purple scarf! So warm!"
 ]
 ],
 "snow3d": [

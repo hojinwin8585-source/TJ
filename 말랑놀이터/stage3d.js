@@ -151,7 +151,10 @@ function newStage(look={}){
     g.tweens.add({o,to:Object.assign({},to),from:null,d:Math.max(.001,d),e:E[e]||E.io,t:-delay,r});
   });
   g.pop=(o,s=1,d=.45)=>{o.visible=true;o.scale.setScalar(.001);return g.tw(o.scale,{x:s,y:s,z:s},d,'back')};
-  g.squash=(o,k=.18)=>{const b=o.userData.base||(o.userData.base=o.scale.clone());o.scale.copy(b);return g.tw(o.scale,{x:b.x*(1+k),y:b.y*(1-k),z:b.z*(1+k)},.1,'out').then(()=>g.tw(o.scale,{x:b.x,y:b.y,z:b.z},.4,'back'))};
+  /* 통통: 늘 지금 크기로 돌아감(예전에는 처음 크기를 기억해서, 자란 눈덩이가 다시 작아졌음). 커지거나 사라지는 중이면 그 끝 크기를 따르고, 도중에 다른 움직임이 크기를 바꾸면 물러남 */
+  const sqz=new Map();g.squash=(o,k=.18)=>{const s=o.scale,q=sqz.get(o),pend=[...g.tweens].find(w=>w.o===s&&'x'in w.to&&'y'in w.to);let b;if(q&&(!pend||pend===q.w))b=q.b;else if(pend)b=new V3(pend.to.x,pend.to.y,'z'in pend.to?pend.to.z:s.z);else b=s.clone();if(b.x<.02)return Promise.resolve();
+    const me={b,w:null},go=(to,d,e)=>{const r=g.tw(s,to,d,e);me.w=[...g.tweens].pop();return r};sqz.set(o,me);if(!pend||q)s.copy(b);
+    return go({x:b.x*(1+k),y:b.y*(1-k),z:b.z*(1+k)},.1,'out').then(()=>{if(sqz.get(o)!==me)return;if([...g.tweens].some(w=>w.o===s&&'x'in w.to)){sqz.delete(o);return}return go({x:b.x,y:b.y,z:b.z},.4,'back').then(()=>{if(sqz.get(o)===me)sqz.delete(o)})})};
   g.fly=(o,to,d=.6,h=1.2)=>{const a=o.position.clone(),b=to.isVector3?to.clone():new V3(...to),k={t:0};
     const stop=g.every(()=>{o.position.lerpVectors(a,b,k.t);o.position.y+=Math.sin(k.t*PI)*h});return g.tw(k,{t:1},d,'io').then(()=>{stop();o.position.copy(b)})};
   g.view=(p,l,d=1.4)=>{if(d)g.tw(g,{fit:1},d);else g.fit=1;if(!d){g.camPos.set(...p);g.camLook.set(...l);return Promise.resolve()}return Promise.all([g.tw(g.camPos,{x:p[0],y:p[1],z:p[2]},d),g.tw(g.camLook,{x:l[0],y:l[1],z:l[2]},d)])};

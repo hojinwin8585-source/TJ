@@ -9,7 +9,7 @@ const games=(process.argv[2]&&process.argv[2]!=='all')?process.argv[2].split(','
 const TURN=!!process.env.TURN;   // TURN=1: 세로로 든 채 눕혀서 그리는 화면(door.js)에서
 const MAX=[0,11,13,14,15,16,16,16];   // 터치상담 1번 표 + 여유 2
 /* 요리와 네일은 부모 의견에 따라 썰기·젓기·올리기를 아이가 직접 하므로 더 많습니다 */
-const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|princess3d|dress3d|gem3d|seol3d|cake3d|xylo3d|bread3d)$/;
+const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|princess3d|dress3d|gem3d|seol3d|cake3d|xylo3d|bread3d|snow3d)$/;
 (async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
   const jobs=[];for(const m of modes)for(const g of games)for(const l of (g==='mermaid3d'?[1,2,3,4,5,6,7]:g==='ball3d'?[1,2,3,4,5,6]:m==='normal'?[1,2,3,4,5]:[1,3,5]))jobs.push([g,l,m]);
