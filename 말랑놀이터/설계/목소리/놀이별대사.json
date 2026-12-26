@@ -54914,6 +54914,200 @@
 ],
 [
 "ko",
+"꽃밭에 그림이 숨었어!"
+],
+[
+"en",
+"Pictures are hiding in the garden!"
+],
+[
+"ko",
+"방 안에 그림이 숨었어!"
+],
+[
+"en",
+"Pictures are hiding in the room!"
+],
+[
+"ko",
+"바닷속에 그림이 숨었어!"
+],
+[
+"en",
+"Pictures are hiding under the sea!"
+],
+[
+"ko",
+"눈나라에 그림이 숨었어!"
+],
+[
+"en",
+"Pictures are hiding in the snow!"
+],
+[
+"ko",
+"밤 숲에 그림이 숨었어!"
+],
+[
+"en",
+"Pictures are hiding in the night forest!"
+],
+[
+"ko",
+"꽃밭 그림이야!"
+],
+[
+"en",
+"Garden pictures!"
+],
+[
+"ko",
+"장난감 방 그림이야!"
+],
+[
+"en",
+"Toy room pictures!"
+],
+[
+"ko",
+"바닷속 그림이야!"
+],
+[
+"en",
+"Under the sea!"
+],
+[
+"ko",
+"눈나라 그림이야!"
+],
+[
+"en",
+"Snowy pictures!"
+],
+[
+"ko",
+"공주님 파티 그림이야!"
+],
+[
+"en",
+"A princess party!"
+],
+[
+"ko",
+"와! 다 찾았다!"
+],
+[
+"en",
+"Wow! You found them all!"
+],
+[
+"ko",
+"눈이 정말 좋구나!"
+],
+[
+"en",
+"You have sharp eyes!"
+],
+[
+"ko",
+"또 어디가 다를까?"
+],
+[
+"en",
+"What else is different?"
+],
+[
+"ko",
+"두 그림이 어디가 다를까? 콕!"
+],
+[
+"en",
+"What is different? Tap it!"
+],
+[
+"ko",
+"와! 다른 곳을 다 찾았다!"
+],
+[
+"ko",
+"하나!"
+],
+[
+"en",
+"One!"
+],
+[
+"ko",
+"둘!"
+],
+[
+"en",
+"Two!"
+],
+[
+"ko",
+"셋!"
+],
+[
+"en",
+"Three!"
+],
+[
+"ko",
+"넷!"
+],
+[
+"en",
+"Four!"
+],
+[
+"ko",
+"다섯!"
+],
+[
+"ko",
+"새 그림을 찾아볼까?"
+],
+[
+"en",
+"Shall we try a new picture?"
+],
+[
+"ko",
+"새 그림이 나온다!"
+],
+[
+"en",
+"Here comes a new picture!"
+],
+[
+"ko",
+"6단계 시작!"
+],
+[
+"en",
+"Level 6!"
+],
+[
+"ko",
+"7단계 시작!"
+],
+[
+"en",
+"Level 7!"
+],
+[
+"ko",
+"8단계 시작!"
+],
+[
+"en",
+"Level 8!"
+]
+],
+"mess": [
+[
+"ko",
 "장갑!"
 ],
 [
@@ -56786,91 +56980,35 @@
 ],
 [
 "ko",
-"꽃밭에 그림이 숨었어!"
+"다섯 개 찾았다!"
 ],
 [
 "en",
-"Pictures are hiding in the garden!"
+"Five!"
 ],
 [
 "ko",
-"방 안에 그림이 숨었어!"
+"열 개 찾았다!"
 ],
 [
 "en",
-"Pictures are hiding in the room!"
+"Ten!"
 ],
 [
 "ko",
-"바닷속에 그림이 숨었어!"
+"열다섯 개 찾았다!"
 ],
 [
 "en",
-"Pictures are hiding under the sea!"
+"Fifteen!"
 ],
 [
 "ko",
-"눈나라에 그림이 숨었어!"
+"스무 개 찾았다!"
 ],
 [
 "en",
-"Pictures are hiding in the snow!"
-],
-[
-"ko",
-"밤 숲에 그림이 숨었어!"
-],
-[
-"en",
-"Pictures are hiding in the night forest!"
-],
-[
-"ko",
-"꽃밭 그림이야!"
-],
-[
-"en",
-"Garden pictures!"
-],
-[
-"ko",
-"장난감 방 그림이야!"
-],
-[
-"en",
-"Toy room pictures!"
-],
-[
-"ko",
-"바닷속 그림이야!"
-],
-[
-"en",
-"Under the sea!"
-],
-[
-"ko",
-"눈나라 그림이야!"
-],
-[
-"en",
-"Snowy pictures!"
-],
-[
-"ko",
-"공주님 파티 그림이야!"
-],
-[
-"en",
-"A princess party!"
-],
-[
-"ko",
-"와! 다 찾았다!"
-],
-[
-"en",
-"Wow! You found them all!"
+"Twenty!"
 ],
 [
 "ko",
@@ -56879,26 +57017,6 @@
 [
 "en",
 "You have sharp eyes!"
-],
-[
-"ko",
-"또 어디가 다를까?"
-],
-[
-"en",
-"What else is different?"
-],
-[
-"ko",
-"두 그림이 어디가 다를까? 콕!"
-],
-[
-"en",
-"What is different? Tap it!"
-],
-[
-"ko",
-"와! 다른 곳을 다 찾았다!"
 ],
 [
 "ko",
@@ -56935,6 +57053,46 @@
 [
 "ko",
 "다섯!"
+],
+[
+"ko",
+"새 그림을 찾아볼까?"
+],
+[
+"en",
+"Shall we try a new picture?"
+],
+[
+"ko",
+"새 그림이 나온다!"
+],
+[
+"en",
+"Here comes a new picture!"
+],
+[
+"ko",
+"6단계 시작!"
+],
+[
+"en",
+"Level 6!"
+],
+[
+"ko",
+"7단계 시작!"
+],
+[
+"en",
+"Level 7!"
+],
+[
+"ko",
+"8단계 시작!"
+],
+[
+"en",
+"Level 8!"
 ]
 ]
 }

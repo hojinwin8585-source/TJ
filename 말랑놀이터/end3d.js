@@ -22,6 +22,7 @@ const css=document.createElement('style');css.textContent=`
 .te-badge{position:absolute;right:-12px;top:-14px;width:76px;height:76px;border-radius:50%;background:var(--c);display:grid;place-items:center;border:6px solid #FFFDF8;box-shadow:0 5px 12px rgba(91,74,66,.22)}
 .te-badge svg{width:60%;height:60%;display:block}
 .te-card.te-hop{animation:teHop .62s ease-in-out 2}
+.te-card.te-go{animation:teHop 1s ease-in-out infinite;z-index:1}.te-card.te-go .te-pic{box-shadow:0 0 0 6px var(--c)}
 .te-card.te-hop .te-pic{box-shadow:0 0 0 6px var(--c)}
 @keyframes teHop{0%,100%{transform:none}40%{transform:translateY(-16px) scale(1.05)}}
 @media (max-height:480px){.te-steps{padding:5px 12px;gap:8px}.te-steps i{width:28px;height:28px;font-size:16px}.te-card{width:min(24vw,200px);border-radius:24px;padding:8px 8px 10px;gap:4px}.te-badge{width:54px;height:54px;border-width:4px}.te-pic{border-radius:17px}}
@@ -37,8 +38,8 @@ const pic=(g,id,bg)=>pics[id+bg]||(pics[id+bg]=T.snap(()=>{const o=K.norm(K.icon
 /* 말이 끝날 때까지(많아야 max초) 기다리되, 고르면 바로 끝 */
 const speak=async(g,ko,en,max,over)=>{const L=(M.S&&M.S.lang)||'both';g.say(L==='en'?'':ko,L==='en'?en:'');await g.wait(.7);for(let t=.7;t<max&&!over()&&g.talking();t+=.15)await g.wait(.15)};
 async function ask(g,def,lv){
-  const id=def.id,max=def.max||5,st=!!def.story,last=lv>=max,nx=last?1:lv+1,to=(def.to&&T.games[def.to]&&def.to)||K.other(id),nm=M.NAMES[to]||'다른 놀이';K.other(id);
-  const C=[{k:'next',name:last?'처음부터':st?'다음 이야기':'다음 단계',sub:nx+(st?'편':'단계'),c:'#F59A4E',d:'#E9C9A2',b:'#FFEFD9',p:id,q:last?['처음부터 다시 할까?','Start from the beginning?']:st?['다음 이야기를 볼까?','The next story?']:['다음 단계로 갈까?','The next level?']},
+  const id=def.id,max=def.max||5,st=!!def.story,last=lv>=max,flow=!!def.flow,nx=last?(flow?lv:1):lv+1,to=(def.to&&T.games[def.to]&&def.to)||K.other(id),nm=M.NAMES[to]||'다른 놀이';K.other(id);
+  const C=[{k:'next',name:last?(flow?'새 그림':'처음부터'):st?'다음 이야기':'다음 단계',sub:nx+(st?'편':'단계'),c:'#F59A4E',d:'#E9C9A2',b:'#FFEFD9',p:id,q:last?(flow?['새 그림을 찾아볼까?','Shall we try a new picture?']:['처음부터 다시 할까?','Start from the beginning?']):st?['다음 이야기를 볼까?','The next story?']:['다음 단계로 갈까?','The next level?']},
     {k:'again',name:'한 번 더',sub:lv+(st?'편':'단계'),c:'#5FAEE6',d:'#BFD9EC',b:'#E4F3FC',p:id,q:['한 번 더 할까?','One more time?']},
     {k:'other',name:'다른 놀이',sub:nm,c:'#79BF78',d:'#C5DFBE',b:'#E9F6E2',p:to,q:['다른 놀이를 할까?','A different game?']}];
   const el=document.createElement('div');el.className='t3-end';
@@ -48,10 +49,12 @@ async function ask(g,def,lv){
   el.addEventListener('click',e=>{const b=e.target.closest('.te-card');if(!b||pick||performance.now()-t0<350)return;pick=b.dataset.k;b.classList.add('te-hop');go(pick)});
   const cards=[...el.querySelectorAll('.te-card')];
   const read=async first=>{if(first)await speak(g,'참 잘했어요!','Well done!',2.2,over);for(let i=0;i<3&&!over();i++){cards.forEach((b,j)=>b.classList.toggle('te-hop',i===j));T.snd.pop&&T.snd.pop();await speak(g,C[i].q[0],C[i].q[1],2.6,over)}if(!over())cards.forEach(b=>b.classList.remove('te-hop'))};
-  (async()=>{await read(true);await g.wait(7);if(!over())await read(false);await g.wait(9);if(!over()){pick='home';go('home')}})();
+  /* flow: 깨면 다음 단계가 이어서 나오는 놀이(찾기). 다음 카드가 통통 튀는 동안 다른 카드를 고르지 않으면 저절로 넘어감 */
+  if(flow)(async()=>{cards[0].classList.add('te-go');await speak(g,'참 잘했어요!','Well done!',2.2,over);if(over())return;cards[0].classList.add('te-hop');await speak(g,C[0].q[0],C[0].q[1],2.6,over);await g.wait(2.6);if(!over()){pick='next';go('next')}})();
+  else (async()=>{await read(true);await g.wait(7);if(!over())await read(false);await g.wait(9);if(!over()){pick='home';go('home')}})();
   await chosen;if(!g.alive)return null;
   const P=M.Progress,at=P.get(id).level;let r=null;
-  if(pick==='next'){if(at!==nx){P.set(id,nx);if(!last&&!st)first(id,nx)}await speak(g,last?'처음부터 다시!':st?nx+'번째 이야기!':nx+'단계 시작!',last?'From the beginning!':st?'Story '+nx+'!':'Level '+nx+'!',1.8,()=>!g.alive)}
+  if(pick==='next'){if(at!==nx){P.set(id,nx);if(!last&&!st)first(id,nx)}await speak(g,last?(flow?'새 그림이 나온다!':'처음부터 다시!'):st?nx+'번째 이야기!':nx+'단계 시작!',last?(flow?'Here comes a new picture!':'From the beginning!'):st?'Story '+nx+'!':'Level '+nx+'!',1.8,()=>!g.alive)}
   else if(pick==='again'){if(at!==lv)P.set(id,lv);await speak(g,'한 번 더 하자!','One more time!',1.6,()=>!g.alive)}
   else if(pick==='other'){r=to;await speak(g,ro(nm)+' 가자!',((T.games[to]||{}).en||'')+'!',2.2,()=>!g.alive)}
   else r='home';

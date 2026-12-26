@@ -133,7 +133,7 @@ let RM=null;function melt(o,c,keep){
 const nudge=(g,q)=>{if(!q||q.wob)return;snd.fx('twinkle',{v:.35});q.wob=1;g.puff('star',q,{n:7,size:.16,spread:.6});const z=q.rotation.z,s=q.s0;g.tw(q.scale,{x:s*1.3,y:s*1.3,z:s*1.3},.25,'out');g.tw(q.rotation,{z:z+.3},.18).then(()=>g.tw(q.rotation,{z:z-.3},.28)).then(()=>g.tw(q.rotation,{z},.2)).then(()=>{if(!q.got)g.tw(q.scale,{x:s,y:s,z:s},.25);q.wob=0})};
 const glass=()=>{const o=G0(),m=C.fab('g#F7C948');S.ring(.5,.1,m,[0,.2,0],{to:o});S.ball(1,clay('#DDF3FF',{alpha:.55,rough:.05,env:1.6}),[0,.2,0],{to:o,s:[.46,.46,.06],cast:false});S.caps(.11,.55,clay('#B97F4E'),[.52,-.42,0],{to:o,r:[0,0,.72]});return o};
 
-T.game('find3d',{name:'숨은 그림 찾기',en:'Hidden pictures',max:8,look:{sky:['#8FCFF2','#FFF6E4'],shadow:12},
+T.game('find3d',{name:'숨은 그림 찾기',en:'Hidden pictures',flow:1,max:8,look:{sky:['#8FCFF2','#FFF6E4'],shadow:12},
   build(g){B.base(g)},
   async play(g,lv){
     const n=COUNT[lv-1],wh=(M.__findAt&&SCENE[M.__findAt])?M.__findAt:C.pickNew('find3d',WHERE),Q=SCENE[wh],keep=[.42,.34,.29,.25,.22,.19,.17,.15][lv-1],size=[1.25,1.12,1.02,.95,.93,.91,.89,.87][lv-1];
@@ -167,8 +167,8 @@ T.game('find3d',{name:'숨은 그림 찾기',en:'Hidden pictures',max:8,look:{sk
       b.material=clay(C.RAIN?C.RAIN[(got-1)%7][0]:'#F7C948',{rough:.25});g.squash(b,.6);snd.sparkle();if(c){g.puff('star',c,{n:5,size:.13,spread:.5});g.squash(c,.16);deal(c,left.find(x=>!cards.some(q=>q.h===x)))}
       if(n>5&&got%5===0&&got<n){K.burst(g,[0,4.6,0],{n:70,R:2.4,shape:'star'});await g.tell(FIVE[got][0],FIVE[got][1],.9)}}
     /* 다 찾았다: 찾은 것이 모두 나와 폴짝 */
-    gone(g,[tray]);const row=n<=5?5:n===15?8:10,sz=n<=5?1.75:1.12,sx=n<=5?2.2:1.3,rows=Math.ceil(n/row),all=ks.slice(0,n).map((k,i)=>{const r=i/row|0,m=Math.min(row,n-r*row),o=still(g,()=>thing(g,k,sz));K.bake(o);o.position.set((i%row-(m-1)/2)*sx+(n<=5?1:0),(n<=5?1.4:1+(rows-1-r)*1.45),3.2-(rows-1-r)*.35);g.scene.add(o);g.pop(o,sz,.3+i*.03);return o});
-    toto=C.animal(g,'bunny',{at:[n<=5?-5.2:0,0,n<=5?2.2:.6],s:.95,ry:n<=5?.5:0});if(n>5)toto.root.position.y=1.7;toto.hop(2,.5);all.forEach((o,i)=>{const y=o.position.y;g.every(()=>{o.position.y=y+Math.max(0,Math.sin(g.t*3.4-i*.5))*.2;o.rotation.y=Math.sin(g.t*2+i)*.3})});
+    gone(g,[tray]);const row=n<=5?5:n===15?8:10,sz=n<=5?1.6:1.12,sx=n<=5?1.9:1.3,rows=Math.ceil(n/row),all=ks.slice(0,n).map((k,i)=>{const r=i/row|0,m=Math.min(row,n-r*row),o=still(g,()=>thing(g,k,sz));K.bake(o);o.position.set((i%row-(m-1)/2)*sx+(n<=5?.9:0),(n<=5?1.4:1+(rows-1-r)*1.45),3.2-(rows-1-r)*.35);g.scene.add(o);g.pop(o,sz,.3+i*.03);return o});
+    toto=C.animal(g,'bunny',{at:[n<=5?-4.7:0,0,n<=5?2.2:.6],s:.95,ry:n<=5?.5:0});if(n>5)toto.root.position.y=1.7;toto.hop(2,.5);all.forEach((o,i)=>{const y=o.position.y;g.every(()=>{o.position.y=y+Math.max(0,Math.sin(g.t*3.4-i*.5))*.2;o.rotation.y=Math.sin(g.t*2+i)*.3})});
     K.burst(g,[-3,5.4,-2],{n:80,R:2.4});g.wait(.35).then(()=>K.burst(g,[3.2,5.6,-2],{n:80,R:2.4,shape:'heart'}));await g.tell(FIVE[n][0],FIVE[n][1],1);await g.tell('와! 다 찾았다!','Wow! You found them all!',1.1);toto.clap(4);await K.earn(g,all[0],toto.head,lv>2?2:1);await g.tell('눈이 정말 좋구나!','You have sharp eyes!',2)}
 });
 
@@ -227,7 +227,7 @@ function crate(g,k,n){const o=S.group([0,0,0],g.scene),c=clay('#F7DDB6',{rough:.
   const pl=new TH.Mesh(new TH.PlaneGeometry(1.95,.72),new TH.MeshBasicMaterial({toneMapped:false,map:plaque(CAT[k][0],CAT[k][1])}));pl.position.set(.62,.72,.675);o.add(pl);const ic=G0();ic.add(K.norm(still(g,()=>mMake(g,k,kindsOf(k)[k==='doll'?0:1])),.95));const w=melt(ic,'#FFFFFF',1);w.position.set(-1.05,.66,.95);o.add(w);
   o.beads=Array.from({length:n},(_,i)=>S.ball(.1,clay('#FFF6EA'),[.62+(i-(n-1)/2)*.3,.2,.7],{to:o,cast:false}));o.k=k;o.n=n;o.got=0;o.userData.mid=[0,.6,.6];return o}
 
-T.game('mess3d',{name:'어질러진 집에서 찾기',en:'Messy house search',max:8,look:{sky:['#FBE9D6','#FFF6EA'],shadow:12},
+T.game('mess3d',{name:'어질러진 집에서 찾기',en:'Messy house search',flow:1,max:8,look:{sky:['#FBE9D6','#FFF6EA'],shadow:12},
   build(g){B.base(g)},
   async play(g,lv){
     const wh=HOME[M.__findAt]?M.__findAt:C.pickNew('mess3d',HOMES),Q=HOME[wh],n=COUNT[lv-1],need=[[3,2],[5,5],[5,5,5]][lv-1]||[5,5,5,5],cats=shuf(Q.cat.filter(k=>CAT[k])),aim=cats.slice(0,need.length),oth=cats.slice(need.length),many=[24,34,44,52,54,56,58,60][lv-1];
@@ -288,7 +288,7 @@ function panel(g,x,Q){const o=S.group([x,4.15,0],g.scene),wood=clay('#FFFDF7',{r
   for(const s of[-1,1]){S.box(.24,PH+.44,1.1,wood,[s*(PW/2+.1),0,-.3],{to:o,round:.1});S.box(PW+.44,.24,1.1,wood,[0,s*(PH/2+.1),-.3],{to:o,round:.1})}
   for(const y of[-.78,-2.95]){S.box(PW-.02,.2,1.15,clay(Q.c[0],{rough:.85}),[0,y,-.15],{to:o,round:.06});S.box(PW-.02,.14,.12,clay(Q.c[1],{rough:.85}),[0,y-.06,.44],{to:o,round:.05})}
   return o}
-T.game('diff3d',{name:'틀린 그림 찾기',en:'Spot the difference',max:5,look:{sky:['#F9DCE6','#FFF3E0','#E6F1FC'],shadow:12},
+T.game('diff3d',{name:'틀린 그림 찾기',en:'Spot the difference',flow:1,max:5,look:{sky:['#F9DCE6','#FFF3E0','#E6F1FC'],shadow:12},
   build(g){B.base(g)},
   async play(g,lv){
     const Q=THEME[DL[lv-1]],n=[3,5,6,7,8][lv-1],PX=3.42;let pa,cell=[],df=[],star=[];
@@ -319,6 +319,6 @@ T.game('diff3d',{name:'틀린 그림 찾기',en:'Spot the difference',max:5,look
 });
 /* 놀이에서 나오는 모든 말(목소리 녹음용) */
 const lines=()=>{const L=[];const add=(k,e)=>L.push([k,e]);for(const k in IT){const w=wordOf(k),f=IT[k];add(...w.say);add(f[0]+'!',cap(f[1])+'!');add(K.josa(f[0],'은','는')+' 어디 숨었지?',whereEn(f[1]));add(f[0]+'! 어디 있을까?',cap(f[1])+(many(f[1])?'! Where are they?':'! Where is it?'))}for(const k of TINT)for(const c of CK)add(...wCol(k,c).say);for(const k of SIZE)for(const b of[0,1])add(...wSize(k,b).say);for(const k of TURN)add(...wTurn(k).say);for(const k in FIVE)add(...FIVE[k]);for(const k in CAT){const q=CAT[k];add(q[0]+'!',cap(q[1])+'!');add(K.josa(q[0],'을','를')+' 찾아 담자!','Find the '+q[1]+'!');for(const v of kindsOf(k))add(...mWord(k,v).say)}for(const k in HOME)add(...HOME[k].say);[['다 담았다!','All packed!'],['방이 깨끗해졌네! 고마워!','The room is tidy now! Thank you!']].forEach(q=>add(...q));for(const o of[SCENE,THEME])for(const k in o)add(...o[k].say);
-  [['와! 다 찾았다!','Wow! You found them all!'],['눈이 정말 좋구나!','You have sharp eyes!'],['또 어디가 다를까?','What else is different?'],['두 그림이 어디가 다를까? 콕!','What is different? Tap it!'],['와! 다른 곳을 다 찾았다!','Wow! You found them all!']].forEach(q=>add(...q));return L};
+  [['새 그림을 찾아볼까?','Shall we try a new picture?'],['새 그림이 나온다!','Here comes a new picture!'],['와! 다 찾았다!','Wow! You found them all!'],['눈이 정말 좋구나!','You have sharp eyes!'],['또 어디가 다를까?','What else is different?'],['두 그림이 어디가 다를까? 콕!','What is different? Tap it!'],['와! 다른 곳을 다 찾았다!','Wow! You found them all!']].forEach(q=>add(...q));return L};
 M.FIND={glass,CAT,MB,HOME,crate,IT,thing,big,seek,lines,panel,THEME,SCENE};
 })();
