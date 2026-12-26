@@ -18,7 +18,7 @@ let bad=0;const ok=(n,c,i)=>{if(!c)bad++;console.log((c?'통과':'실패')+' | '
   const L=await isl();ok('섬 여섯 개가 한 화면에 다 보이고 110px 이상, 서로 안 겹침',L.length===6&&L.every(o=>o.x>=0&&o.y>=-2&&o.r<=1180&&o.b<=822&&o.r-o.x>=110)&&L.every((a,i)=>L.slice(i+1).every(q=>a.r<=q.x+2||q.r<=a.x+2||a.b<=q.y+12||q.b<=a.y+12)),L.map(o=>o.id).join());
   const towns=await p.evaluate(()=>ML.W3D.towns),all=Object.values(towns).flat(),games=await p.evaluate(()=>Object.keys(ML.T3.games));
   ok('모든 놀이가 꼭 한 섬에 있음('+games.length+')',games.every(k=>all.filter(x=>x===k).length===1)&&all.length===games.length,games.filter(k=>!all.includes(k)).join());
-  ok('섬과 놀이마다 음악이 있음',await p.evaluate(()=>[...Object.keys(ML.W3D.towns).map(t=>ML.TUNE.TOWN[t]),...Object.keys(ML.T3.games).filter(k=>!['band3d','dance3d'].includes(k)).map(k=>ML.TUNE.GAME[k])].every(m=>ML.TUNE.TUNES[m])));
+  ok('섬과 놀이마다 음악이 있음',await p.evaluate(()=>[...Object.keys(ML.W3D.towns).map(t=>ML.TUNE.TOWN[t]),...Object.keys(ML.T3.games).filter(k=>!['band3d','dance3d','xylo3d'].includes(k)).map(k=>ML.TUNE.GAME[k])].every(m=>ML.TUNE.TUNES[m])));
   const enter=async t=>{const o=(await isl()).find(q=>q.id===t);await tap((o.x+o.r)/2,o.y+(o.b-o.y)*.45);await p.waitForFunction(t=>ML.W3D.town===t&&ML.T3.G&&!ML.ISLE.open,t,{timeout:9000}).catch(()=>{});await p.waitForTimeout(800);return await p.evaluate(()=>ML.W3D.town)===t&&await p.locator('.w3host').isVisible()};
   const isIsle=()=>p.waitForFunction(()=>ML.ISLE.open&&!ML.W3D.town,null,{timeout:9000}).then(()=>true,()=>false);
   const only=process.argv[2]?process.argv[2].split(','):Object.keys(towns);

@@ -20,7 +20,7 @@ const TUNES={
   seol:{bpm:92,key:2,per:8,tone:'pluck',amb:'bird',ch:'1 6 2 1 4 1 4 6 1 3 4 1 6 2 5 1',m:'5 6 8*4|6 5 3*4|2 3 5 6|5*8|8 6 5 6|8 9 8*4|6 5 3 5|6*8|5 6 8 9|10*4 9 8|6 5 6 8|5*8|3 5 6 5|3 2 1*4|2 3 5 3|1*6 0'},
   calm:{bpm:84,key:0,per:8,tone:'bell',ch:'1 5 6 3 4 1 4 5 1 5 6 3 4 5 1 1',m:'5*4 3*4|2*4 5*4|8*4 6*4|5*8|6*4 4*4|5*4 3*4|4 3 2*4|5*8|3*4 5*4|7*4 9*4|8*8|7*4 5*4|6 8 6*4|5 7 9*4|8*8|0*8'}
 };
-/* 놀이마다 정해진 곡. 이야기 놀이(STORY)는 지금 보이는 배경 그림을 따르고, 여기 없는 놀이(음악대·춤추는 무대)는 스스로 연주하므로 음악이 쉽니다 */
+/* 놀이마다 정해진 곡. 이야기 놀이(STORY)는 지금 보이는 배경 그림을 따르고, 여기 없는 놀이(음악대·춤추는 무대·실로폰)는 스스로 연주하므로 음악이 쉽니다 */
 const GAME={snow3d:'snow',seol3d:'seol',house3d:'garden',princess3d:'ball',dress3d:'ball',face3d:'ball',nail3d:'ball',hair3d:'garden',bath3d:'sea',cake3d:'kitchen',burger3d:'kitchen',pizza3d:'kitchen',pasta3d:'kitchen',cook3d:'kitchen',ice3d:'kitchen',market3d:'market',claw3d:'night',ride3d:'night',maze3d:'forest',farm3d:'village',fire3d:'village',tidy3d:'market',day3d:'calm',doctor3d:'calm',paint3d:'calm',count3d:'garden',shapes3d:'garden',words3d:'calm',photo3d:'calm',safari3d:'garden',pair3d:'garden',xmas3d:'night',mermaid3d:'sea',ball3d:'ball',uni3d:'garden',gem3d:'ball',draw3d:'calm',trace3d:'garden',bread3d:'kitchen'};
 const PIC={castle:'garden',undersea:'sea',wood:'forest',hall:'ball',park:'night',cave:'night',savanna:'village',snowland:'calm'},STORY={safari3d:1,mermaid3d:1,ball3d:1,uni3d:1,gem3d:1};
 const TOWN={cook:'kitchen',salon:'garden',story:'ball',park:'night',school:'calm',myroom:'market'};
