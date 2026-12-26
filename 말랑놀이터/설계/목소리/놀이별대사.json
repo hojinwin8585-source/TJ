@@ -2840,102 +2840,6 @@
 ],
 [
 "ko",
-"요리 섬!"
-],
-[
-"en",
-"Yummy island!"
-],
-[
-"ko",
-"공주 섬!"
-],
-[
-"en",
-"Princess island!"
-],
-[
-"ko",
-"이야기 섬!"
-],
-[
-"en",
-"Story island!"
-],
-[
-"ko",
-"놀이공원 섬!"
-],
-[
-"en",
-"Funfair island!"
-],
-[
-"ko",
-"배움 섬!"
-],
-[
-"en",
-"Learning island!"
-],
-[
-"ko",
-"토토네 섬!"
-],
-[
-"en",
-"Toto's island!"
-],
-[
-"ko",
-"으로 가자!"
-],
-[
-"en",
-"Off to the!"
-],
-[
-"ko",
-"어느 섬에 갈까?"
-],
-[
-"en",
-"Which island?"
-],
-[
-"ko",
-"눈이 와요! 어느 섬에 갈까?"
-],
-[
-"en",
-"It is snowing! Which island?"
-],
-[
-"ko",
-"안녕! 어느 섬에 갈까?"
-],
-[
-"en",
-"Hi! Which island?"
-],
-[
-"ko",
-"말랑 놀이터! 출발!"
-],
-[
-"en",
-"Let's go!"
-],
-[
-"ko",
-"옆으로 돌려 주세요! 출발!"
-],
-[
-"en",
-"Turn it sideways! Let's go!"
-],
-[
-"ko",
 "처음부터 다시 할까?"
 ],
 [
@@ -3983,6 +3887,10 @@
 "출발!"
 ],
 [
+"en",
+"Let's go!"
+],
+[
 "ko",
 "길을 따라 쓱! 가 보자!"
 ],
@@ -4845,6 +4753,18 @@
 [
 "en",
 "From the beginning!"
+],
+[
+"ko",
+"어느 섬에 갈까?"
+],
+[
+"en",
+"Which island?"
+],
+[
+"ko",
+"말랑 놀이터! 출발!"
 ],
 [
 "ko",
@@ -24543,6 +24463,144 @@
 [
 "en",
 "Toto too!"
+]
+],
+"first": [
+[
+"ko",
+"요리 섬!"
+],
+[
+"en",
+"Yummy island!"
+],
+[
+"ko",
+"공주 섬!"
+],
+[
+"en",
+"Princess island!"
+],
+[
+"ko",
+"이야기 섬!"
+],
+[
+"en",
+"Story island!"
+],
+[
+"ko",
+"놀이공원 섬!"
+],
+[
+"en",
+"Funfair island!"
+],
+[
+"ko",
+"배움 섬!"
+],
+[
+"en",
+"Learning island!"
+],
+[
+"ko",
+"토토네 섬!"
+],
+[
+"en",
+"Toto's island!"
+],
+[
+"ko",
+"으로 가자!"
+],
+[
+"en",
+"Off to the!"
+],
+[
+"ko",
+"어느 섬에 갈까?"
+],
+[
+"en",
+"Which island?"
+],
+[
+"ko",
+"눈이 와요! 어느 섬에 갈까?"
+],
+[
+"en",
+"It is snowing! Which island?"
+],
+[
+"ko",
+"안녕! 어느 섬에 갈까?"
+],
+[
+"en",
+"Hi! Which island?"
+],
+[
+"ko",
+"말랑 놀이터! 출발!"
+],
+[
+"en",
+"Let's go!"
+],
+[
+"ko",
+"옆으로 돌려 주세요! 출발!"
+],
+[
+"en",
+"Turn it sideways! Let's go!"
+],
+[
+"ko",
+"요리 섬으로 가자!"
+],
+[
+"en",
+"Off to the Yummy island!"
+],
+[
+"ko",
+"공주 섬으로 가자!"
+],
+[
+"en",
+"Off to the Princess island!"
+],
+[
+"ko",
+"이야기 섬으로 가자!"
+],
+[
+"en",
+"Off to the Story island!"
+],
+[
+"ko",
+"놀이공원 섬으로 가자!"
+],
+[
+"en",
+"Off to the Funfair island!"
+],
+[
+"ko",
+"배움 섬으로 가자!"
+],
+[
+"en",
+"Off to the Learning island!"
 ]
 ],
 "food": [

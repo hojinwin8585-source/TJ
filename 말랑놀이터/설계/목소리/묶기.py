@@ -20,7 +20,7 @@ fam=lambda p:FILE.get(p,p)
 for k,ps in use.items():
     fs={fam(p) for p in ps}
     # 한 놀이만 쓰는 말은 그 놀이 묶음, 같은 파일의 여러 놀이가 쓰면 파일 묶음, 요리 놀이들이 함께 쓰면 food, 그 밖은 base
-    t='base' if 'base' in ps else next(iter(ps)) if len(ps)==1 else next(iter(fs)) if len(fs)==1 else 'food' if fs<=FOOD|{'food'} else None if len(fs)<4 else 'base'
+    t='first' if 'first' in ps else 'base' if 'base' in ps else next(iter(ps)) if len(ps)==1 else next(iter(fs)) if len(fs)==1 else 'food' if fs<=FOOD|{'food'} else None if len(fs)<4 else 'base'
     for p in ([t] if t else ps):out.setdefault(p,{})[k]=1
 tot=0
 for p,ks in sorted(out.items()):

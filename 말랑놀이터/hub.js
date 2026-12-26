@@ -231,6 +231,8 @@ function dropCarrots(){
     dropT.push(setTimeout(()=>{c.remove();renderBasket(before+i+1)},500))},700+i*650));
   if(!n)renderBasket(have);
 }
+/* 3D 마을이 떠 있을 때는 예전 첫 화면의 안내를 말하지 않음 */
+const flatHome=()=>M.current()==='home'&&!(M.W3D&&M.W3D.mode==='3d');
 function greet(force){
   const nm=M.CAST&&M.CAST.hero&&M.CAST.hero.name?M.CAST.hero.name+', ':'';const m=ms.find(x=>!x.done);
   if(allDone)say(`${nm}오늘 놀이를 다 했어요! 최고야!`,'You finished today\'s play! Great job!');
@@ -252,10 +254,10 @@ games.home.enter=()=>{he();
   /* today's three plays done: a quiet celebration and one gift, once a day */
   let gift=null;if(allDone&&R)gift=R.todayGift();
   const now=Date.now();
-  if(gift){renderGift();setTimeout(()=>{if(M.current()!=='home')return;if(al)al.play('hop');try{M.tone(784,.3,'sine',.07);M.tone(1046,.45,'sine',.07,.22)}catch(e){}
+  if(gift){renderGift();setTimeout(()=>{if(!flatHome())return;if(al)al.play('hop');try{M.tone(784,.3,'sine',.07);M.tone(1046,.45,'sine',.07,.22)}catch(e){}
     say('오늘 놀이를 다 했어요! 선물이 왔어요! 내 방에 가 볼까?','You finished today\'s play! A present came! Let\'s go to your room!')},700);lastGreet=now}
-  else if(now-lastGreet>45000){lastGreet=now;setTimeout(()=>{if(M.current()==='home')greet()},600)}
-  if(isXmas()&&XM.voice&&now-lastXmasSay>XMAS_SAY_GAP){lastXmasSay=now;setTimeout(()=>{if(M.current()==='home')say(XM.voice.ko,XM.voice.en,true)},2600)}
+  else if(now-lastGreet>45000){lastGreet=now;setTimeout(()=>{if(flatHome())greet()},600)}
+  if(isXmas()&&XM.voice&&now-lastXmasSay>XMAS_SAY_GAP){lastXmasSay=now;setTimeout(()=>{if(flatHome())say(XM.voice.ko,XM.voice.en,true)},2600)}
   if(HG)HG.start({type:'tap',wait:true,after:IDLE,quiet:true,at:()=>{const r=startBtn.getBoundingClientRect(),hr=home.getBoundingClientRect();return[r.left-hr.left+r.width*.5,r.top-hr.top+r.height*.45]}});
 };
 games.home.exit=()=>{if(HG)HG.stop();dropT.forEach(clearTimeout);dropT=[];if(al){al.detach();al=null}};
