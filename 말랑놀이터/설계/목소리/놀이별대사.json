@@ -13071,6 +13071,30 @@
 [
 "en",
 "My little house!"
+],
+[
+"ko",
+"한 바퀴!"
+],
+[
+"en",
+"Once around!"
+],
+[
+"ko",
+"두 바퀴!"
+],
+[
+"en",
+"Twice around!"
+],
+[
+"ko",
+"세 바퀴! 짠!"
+],
+[
+"en",
+"Three times! Ta-da!"
 ]
 ],
 "bath3d": [
@@ -44801,6 +44825,14 @@
 [
 "en",
 "Where is the!"
+],
+[
+"ko",
+"국자로 빙글빙글! 저어 주자!"
+],
+[
+"en",
+"Stir with the ladle! Round and round!"
 ]
 ],
 "shapes3d": [

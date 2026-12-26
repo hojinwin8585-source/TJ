@@ -34,7 +34,7 @@ function elder(g,gran,at,ry){
 /* 복주머니 */
 function pouch(c){const o=new TH.Group();S.lathe('pouch',[[0,0],[.45,.08],[.56,.35],[.48,.6],[.2,.72],[.3,.84],[0,.86]],clay(c,{rough:.6}),[0,0,0],{to:o});S.ring(.21,.05,gold(),[0,.72,0],{to:o,r:[PI/2,0,0]});S.cookie('flower',q=>SHAPE.flower(q),.08,gold(),[0,.36,.5],{to:o,s:.16});o.userData.mid=[0,.4,.5];return o}
 /* 떡국 냄비와 대접 */
-function pot(to,p){const o=S.group(p,to);S.lathe('tpot',[[0,0],[1.05,0],[1.15,.2],[1.15,1],[1.22,1.06],[1.08,1.08],[0,1.0]],clay('#7A6A68',{rough:.4,env:.8}),[0,0,0],{to:o});for(const s of[-1,1])S.caps(.08,.36,clay('#4A3A38'),[1.28*s,.9,0],{to:o,r:[0,0,PI/2]});const soup=S.cyl(1.05,1.05,.06,clay('#F3E6C8',{rough:.3,env:1}),[0,.86,0],{to:o,cast:false});o.soup=soup;o.in=S.group([0,.92,0],o);o.userData.mid=[0,1,.5];return o}
+function pot(to,p){const o=S.group(p,to);S.lathe('tpot',[[0,0],[1.05,0],[1.15,.2],[1.15,1],[1.22,1.06],[1.08,1.08],[1.05,1.0],[1.03,.72],[0,.7]],clay('#7A6A68',{rough:.4,env:.8}),[0,0,0],{to:o});for(const s of[-1,1])S.caps(.08,.36,clay('#4A3A38'),[1.28*s,.9,0],{to:o,r:[0,0,PI/2]});const soup=S.cyl(1.05,1.05,.06,clay('#F3E6C8',{rough:.3,env:1}),[0,.86,0],{to:o,cast:false});o.soup=soup;o.in=S.group([0,.92,0],o);o.userData.mid=[0,1,.5];return o}
 function bowl(to,p){const o=S.group(p,to);S.lathe('tbowl',[[0,0],[.5,0],[.82,.28],[.95,.6],[.86,.62],[.72,.35],[0,.3]],clay('#FFFDF7',{rough:.25}),[0,0,0],{to:o});S.ring(.9,.04,clay('#5C70C4'),[0,.5,0],{to:o,r:[PI/2,0,0],cast:false});S.cyl(.82,.82,.04,clay('#F3E6C8',{rough:.3}),[0,.5,0],{to:o,cast:false});o.top=S.group([0,.54,0],o);o.userData.mid=[0,.4,.5];return o}
 const tteok=(to,p,k=1)=>S.ball(1,clay('#FFFFFF',{rough:.5}),p,{to,s:[.26*k,.07*k,.18*k],r:[0,Math.random()*3,0]});
 const mandu=(to,p)=>{const o=S.group(p,to);S.ball(1,clay('#FFF6E6',{rough:.6}),[0,0,0],{to:o,s:[.36,.22,.26]});for(let i=0;i<4;i++)S.ball(.06,clay('#FFF6E6'),[-.18+i*.12,.17,0],{to:o,cast:false});return o};
@@ -129,9 +129,9 @@ T.game('seol3d',{name:'설날',en:'Lunar New Year',max:5,look:{sky:['#F6E7D3','#
     /* 3. 떡국 끓이기 */
     let pt,bl,pl;
     await B.scene(g,()=>{C.room(g,{tile:['#F7EEDF','#EEDFC8'],floorTile:['#F7F1E6','#E9DDCB'],lower:'#E3C9A6',lowerH:1.5,z:-4.2});buttumak(g);C.table(g.scene,[0,0,.6],3.6,1.4);
-      pt=pot(g.scene,[-.8,1.4,.6]);pl=S.group([2.2,1.42,1.4],g.scene);S.cyl(.9,.8,.1,cream(),[0,.05,0],{to:pl});for(let i=0;i<7;i++)tteok(pl,[(Math.random()-.5)*1,.16+i*.02,(Math.random()-.5)*.7]);pl.userData.mid=[0,.3,.5];
+      pt=pot(g.scene,[-.75,1.4,.7]);pt.scale.setScalar(1.42);pl=S.group([2.2,1.42,1.4],g.scene);S.cyl(.9,.8,.1,cream(),[0,.05,0],{to:pl});for(let i=0;i<7;i++)tteok(pl,[(Math.random()-.5)*1,.16+i*.02,(Math.random()-.5)*.7]);pl.userData.mid=[0,.3,.5];
       toto=C.animal(g,'bunny',{at:[-4.2,0,2.2],s:.85,ry:.6});hb=hanbok(toto);hb.top(TOP[look.t][0]);hb.skirt(SKIRT[look.s][0]);
-      g.every(()=>{if(Math.random()<.04)g.puff('steam',[-.8,2.5,.6],{n:1,size:.22,spread:.4,v:[0,.8,0],life:2})})},{eye:[0,5.6,14.2],look:[0,1.55,0]});
+      g.every(()=>{if(Math.random()<.04)g.puff('steam',[-.8,2.5,.6],{n:1,size:.22,spread:.4,v:[0,.8,0],life:2})})},{eye:[0,6.6,13.2],look:[0,1.5,.2]});
     await g.tell('설날에는 떡국을 먹어요!','On New Year we eat rice cake soup!',1.4);
     await g.tap(pl,{near:300,line:['떡을 콕! 냄비에 넣자!','Tap the rice cakes! Into the pot!']});
     for(let i=0;i<4;i++){const q=tteok(g.scene,[2.2,1.7,1.4],1.2);await g.fly(q,pt.in.localToWorld(new V3((i-1.5)*.4,0,(i%2-.5)*.4)),.35,1.2);g.scene.remove(q);tteok(pt.in,[(i-1.5)*.4,0,(i%2-.5)*.4],1.2);snd.plop();g.puff('drop',pt.in,{n:3,size:.08,spread:.5})}
@@ -140,7 +140,7 @@ T.game('seol3d',{name:'설날',en:'Lunar New Year',max:5,look:{sky:['#F6E7D3','#
       for(let i=0;i<3;i++){await g.tap(mp,{near:300,quiet:i>0,line:['만두도 콕! 하나씩 넣자!','Dumplings too! One by one!']});const q=ms[i];q.visible=false;const f=mandu(g.scene,[2.2+(i-1)*.55,1.72,1.4]);await g.fly(f,pt.in.localToWorld(new V3((i-1)*.5,.05,.2)),.35,1.1);g.scene.remove(f);mandu(pt.in,[(i-1)*.5,.05,.2]);snd.plop();M.tone([523,659,784][i],.28,'triangle',.12);g.say(['하나!','둘!','셋!'][i],['One!','Two!','Three!'][i]);await g.wait(.3)}
       gone(g,[mp])}
     const ld=S.group([.6,2.4,1.5],g.scene);S.caps(.06,1.6,clay('#C98A62'),[0,.5,0],{to:ld,r:[0,0,-.5]});S.ball(1,clay('#C98A62'),[-.42,-.28,0],{to:ld,s:[.28,.12,.28]});g.pop(ld);
-    await g.rub(pt,3,{tool:ld,toolOff:[0,.6,.4],radius:1.4,time:2.4,line:['쓱쓱 저어 주자!','Stir, stir!'],sfx:'water',on:()=>{if(Math.random()<.3)g.puff('steam',pt.in,{n:1,size:.2,spread:.5,v:[0,.9,0]})}});gone(g,[ld]);snd.sparkle();g.say('보글보글 다 됐다!','Bubble bubble, all done!');await g.wait(.8);
+    const sw=[...pt.in.children].map(c=>[c,Math.atan2(c.position.z,c.position.x),Math.hypot(c.position.x,c.position.z)]);let sa=0;await M.STIR(g,pt,{tool:ld,top:pt.in,r:1.02,pals:[toto],near:320,toolOff:[0,.45,.1],radius:.95,line:['국자로 빙글빙글! 저어 주자!','Stir with the ladle! Round and round!'],sfx:'water',on:(q,k,m,h,da)=>{sa+=da*.8;sw.forEach(([c,a,r])=>{c.position.x=Math.cos(a+sa)*r;c.position.z=Math.sin(a+sa)*r});if(Math.random()<.3)g.puff('steam',pt.in,{n:1,size:.2,spread:.5,v:[0,.9,0]})}});gone(g,[ld]);snd.sparkle();g.say('보글보글 다 됐다!','Bubble bubble, all done!');await g.wait(.8);
     /* 대접에 담고 고명 얹기 */
     bl=bowl(g.scene,[1.9,1.42,1.6]);g.pop(bl);for(let i=0;i<4;i++)tteok(bl.top,[(i-1.5)*.32,0,(i%2-.5)*.3]);if(lv>=4)mandu(bl.top,[0,.06,.05]);snd.plop();await g.wait(.5);
     const nt=lv>=5?2:1,used=[];
