@@ -208,6 +208,7 @@ function addFX(g){
 
 /* ---------- hands ---------- */
 let P=null;   // the one finger we follow
+const SEEN={};   // 놀이마다 그 손놀림을 몇 번째 하는지(처음 한 번만 손이 일찍 나와 보여 줌)
 const PICK=/골라|어떤|무슨|누구|누가|어느|뭐|무엇|제일/;
 const HOW={tap:['여기를 콕 눌러 봐!','Tap right here!',/콕|눌러|누르|톡/],pick:['하나를 콕 골라 봐!','Tap the one you like!',/골라|콕|눌러/],hold:['여기를 꾹 눌러 봐!','Press and hold!',/꾹|눌러/],rub:['손가락으로 쓱쓱 문질러 봐!','Rub it with your finger!',/문질|쓱쓱|손가락/],stir:['손가락으로 빙글빙글 돌려 봐!','Go round and round!',/빙글|돌려/],cut:['손가락으로 쓱 그어 봐!','Swipe with your finger!',/그어|쓱/],drag:['손가락으로 끌어다 놓아 봐!','Drag it over there!',/끌어|옮겨|콕/]};
 const NEAR=140,NEAR3=110; // px: how close counts as touching (one thing / a choice of three)
@@ -245,36 +246,41 @@ function loose(p){
   const h=under(G.live.map(l=>l.o),p.x,p.y,40);if(!h)return false;const l=G.live.find(q=>q.o===h.o);if(l){const n=performance.now();if(n-(l.last||0)<350)return true;l.last=n;l.f(h.p)}return true
 }
 function addHands(g){
-  g.hand=M.Guide.make(host,{say:M.say});g.idle=0;
+  /* 시작 전에는 아무 안내도 하지 않음: 막이 걷히고, 카메라가 멈추고, 하던 말이 끝나야 ready */
+  const VL=host.querySelector('.t3-veil');let vt=0,tk=0;
+  const ready=()=>{const s=g.step;if(!s)return false;if(VL&&!VL.classList.contains('off')){vt=g.t;return false}if(g.t-vt<.7)return false;for(const w of g.tweens)if(w.o===g.camPos)return false;if(g.talking()){if(!tk)tk=g.t;if(g.t-tk<8)return false}else tk=0;return g.t-(s.t0||0)>.35};
+  g.hand=M.Guide.make(host,{say:M.say,late:true,hold:()=>!ready()});g.idle=0;
   g.react=(o,f)=>{g.live.push({o,f:f||(()=>{snd.plop();g.squash(o)})});return o};
   g.unreact=o=>{g.live=g.live.filter(l=>l.o!==o)};
   const begin=(s)=>{g.step=s;s.t0=g.t;g.miss=Math.max(0,Math.floor((g.miss||0)-1));const L=s.line;
-    const w=s.how||(s.drag?'drag':s.strokes?'cut':s.stir?'stir':s.many&&s.many()?'pick':s.type),H=HOW[w]||HOW.tap,n=g.seen[w]=(g.seen[w]||0)+1,told=!!(L&&H[2].test(L[0]));s.nth=n;
+    const w=s.how||(s.drag?'drag':s.strokes?'cut':s.stir?'stir':s.many&&s.many()?'pick':s.type),H=HOW[w]||HOW.tap,key=g.id+w,n=SEEN[key]=(SEEN[key]||0)+1,told=!!(L&&H[2].test(L[0]));s.nth=n;
     s.tell=!told&&!s.quiz&&!s.quiet&&n<=2?H:null;
-    g.hand.start({type:'tap',kind:()=>s.drag||s.demoOn?'lead':s.type==='hold'?'hold':s.type==='rub'?'scrub':'tap',at:()=>handAt(s),ko:L&&L[0],en:L&&L[1],how:[H[0],H[1],told],repeat:5200,wait:!!s.quiz,after:s.quiz?6000:2600});
+    g.hand.start({type:'tap',kind:()=>s.drag||s.demoOn?'lead':s.type==='hold'?'hold':s.type==='rub'?'scrub':'tap',at:()=>handAt(s),ko:L&&L[0],en:L&&L[1],how:[H[0],H[1],told],repeat:7000,after:()=>s.quiz?6000:n===1&&!s.tch?1000:3600});
     if(L&&!s.quiet)M.say(L[0],L[1]||'',g.talking())};   // 앞말이 아직 나오는 중이면 끊지 않고 이어서
   const end=()=>{g.step=null;g.hand.stop()};
   /* ===== 어디를 · 무엇을 · 어떻게 =====
-     어디를: 만질 것에 두근거리는 빛 테두리. 처음 두 번과 오래 멈췄을 때는 나머지를 살짝 어둡게.
-     고르는 것: 테두리가 모두에 생기고 손이 하나씩 짚고 다님. 문제(o.one): 테두리만 모두에, 6초 멈추면 답에 손.
-     어떻게: 도구가 스스로 가서 시범을 보이고 돌아옴 + 말로 한마디(HOW) */
-  g.seen={};
-  const FO=document.createElement('div');FO.className='gfoc';FO.innerHTML='<div></div>'+'<i></i>'.repeat(8);host.appendChild(FO);const FD=FO.firstChild,FI=[...FO.querySelectorAll('i')],SZ=new WeakMap(),bv=new V3(),NO={dx:0,dy:0,w:150,h:150};
+     부모 말: 시작도 하기 전에 동그라미가 뜨면 방해됨 → 테두리와 어둡게 하기는 쓰지 않음.
+     1 말이 끝나면 만질 물건이 스스로 통통(고르는 것은 물결처럼 차례로, 문제도 모두 똑같이) 2 가만히 있을 때만 손이 나와 시범
+     3 물건을 들고 있는 동안에만 놓을 곳이 통통(물건이 없는 자리면 옅은 점선) 4 말로 한마디(HOW) */
+  const FO=document.createElement('div');FO.className='gfoc';FO.innerHTML='<i></i>'.repeat(4);host.appendChild(FO);const FI=[...FO.querySelectorAll('i')],SZ=new WeakMap(),bv=new V3(),NO={dx:0,dy:0,w:130,h:130,none:1};
   const area=o=>{if(o.isVector3)return NO;let c=SZ.get(o);if(c&&g.t-c.t<.4&&g.t>=c.t)return c;const r=canvas.getBoundingClientRect();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
     o.traverseVisible(m=>{if(!m.isMesh||m.userData.ghost||m.userData.nofoc||(m.material&&m.material.opacity<.08))return;const q=m.geometry;if(!q.boundingBox)q.computeBoundingBox();const b=q.boundingBox;for(let i=0;i<8;i++){bv.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(m.matrixWorld).project(g.cam);const x=(bv.x+1)/2*r.width,y=(1-bv.y)/2*r.height;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}});
-    const p=g.screen(center(o));if(x1<x0||x1-x0>r.width*.8)c={dx:0,dy:0,w:210,h:210};else c={dx:(x0+x1)/2-p[0],dy:(y0+y1)/2-p[1],w:Math.max(96,Math.min(r.width*.6,(x1-x0)*1.1+22)),h:Math.max(96,Math.min(r.height*.7,(y1-y0)*1.08+22))};c.t=g.t;SZ.set(o,c);return c};
+    const p=g.screen(center(o));if(x1<x0||x1-x0>r.width*.8)c={dx:0,dy:0,w:x1<x0?130:210,h:x1<x0?130:210,none:1};else c={dx:(x0+x1)/2-p[0],dy:(y0+y1)/2-p[1],w:Math.max(96,Math.min(r.width*.6,(x1-x0)*1.1+22)),h:Math.max(96,Math.min(r.height*.7,(y1-y0)*1.08+22))};c.t=g.t;SZ.set(o,c);return c};
   const pickOf=s=>{const m=s.many&&s.many();return m&&m.length>1?m:null},turnOf=(s,m)=>m[Math.floor(Math.max(0,g.t-s.t0)/1.15)%m.length];
   const handAt=s=>{if(s.demoOn){const c=g.screen(s.demo.T.getWorldPosition(tmpB));return c}const m=!s.quiz&&pickOf(s),o=m?turnOf(s,m):s.hintAt&&s.hintAt();if(!o)return[-200,-200];const c=g.screen(center(o)),a=area(o);return[c[0]+a.dx*.6,c[1]+a.dy*.6+Math.max(0,a.h/2-75)*.45]};
-  g.upd.add(()=>{const s=g.step;let on=0;
-    if(s){const hs=g.hand.state().on&&!P,m=pickOf(s),age=g.t-s.t0;
-      if(s.tell&&age>.7&&!P&&g.idle>.5&&!g.talking()){const h=s.tell;s.tell=null;g.say(h[0],h[1],true)}
-      if(g.nud&&g.t>g.nud&&!P){g.nud=0;if(!s.quiz)g.hand.nudge()}
-      const ls=s.quiz&&!hs?(age>.8&&!P&&m)||null:!hs?null:s.drag?[s.hintAt(),s.goalAt&&s.goalAt()]:m&&!s.quiz?(m.length>6?[turnOf(s,m)]:m):[s.hintAt&&s.hintAt()];
-      if(ls){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;const now=m&&!s.quiz?turnOf(s,m):null;ls.forEach((o,k)=>{if(!o||on>=FI.length||(!o.isVector3&&!vis(o)))return;const c=g.screen(center(o)),a=area(o),e=FI[on++],x=c[0]+a.dx,y=c[1]+a.dy;e.style.cssText=`display:block;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${a.w.toFixed(0)}px;height:${a.h.toFixed(0)}px`;e.className=(s.drag&&k===1?'to':'')+(ls.length>1&&!s.drag&&o!==now?' dim':'');X0=Math.min(X0,x-a.w/2);X1=Math.max(X1,x+a.w/2);Y0=Math.min(Y0,y-a.h/2);Y1=Math.max(Y1,y+a.h/2)});
-        const dark=on&&s.nth&&(s.nth<=2&&age<3.4||g.idle>5)&&X1-X0<canvas.clientWidth*.72;if(dark){FD.style.background=`radial-gradient(ellipse ${((X1-X0)*.78+50).toFixed(0)}px ${((Y1-Y0)*.78+50).toFixed(0)}px at ${((X0+X1)/2).toFixed(0)}px ${((Y0+Y1)/2).toFixed(0)}px,rgba(84,58,112,0) 70%,rgba(84,58,112,.21) 100%)`}FD.style.opacity=dark?1:0}
-      else FD.style.opacity=0}
-    else FD.style.opacity=0;
+  let BT=[];
+  g.upd.add(dt=>{const s=g.step;let on=0;BT=[];
+    if(s){const m=pickOf(s),ok=ready();if(P){s.tch=1;s.rd=0}else if(ok)s.rd=(s.rd||0)+dt;
+      if(ok&&s.tell&&!P&&g.idle>.5&&s.rd>.9){const h=s.tell;s.tell=null;g.say(h[0],h[1],true)}
+      if(ok&&g.nud&&g.t>g.nud&&!P){g.nud=0;if(!s.quiz)g.hand.nudge()}
+      const T=2.8,add=(o,d,t)=>{if(!o||o.isVector3||!vis(o)||BT.length>7)return;const a=area(o);if(a.none)return;const k=((t-d)%T)/.72;if(t<d||k<0||k>1)return;BT.push([o,Math.min(.1,17/Math.max(a.w,a.h))*Math.abs(Math.sin(k*Math.PI*2))*(1-k*.45)])};
+      const held=P&&s.goals&&s.goals();
+      if(held)held.slice(0,4).forEach((o,k)=>{add(o,k*.12,g.t%1e4+T);if((o.isVector3||area(o).none)&&on<FI.length&&(o.isVector3||vis(o))){const c=g.screen(center(o)),e=FI[on++];e.style.cssText=`display:block;left:${c[0].toFixed(1)}px;top:${c[1].toFixed(1)}px;width:130px;height:130px`}});
+      else if(!P&&s.nth&&s.rd>0&&!s.demoOn){const t=s.rd;if(m)m.forEach((o,k)=>add(o,.1+k*.17,t));else if(s.demo&&vis(s.demo.T))add(s.demo.T,.1,t);else{add(s.hintAt&&s.hintAt(),.1,t);if(s.drag)add(s.goalAt&&s.goalAt(),.85,t)}}}
     for(let i=on;i<FI.length;i++)if(FI[i].style.display!=='none')FI[i].style.display='none'});
+  /* 통통은 그리는 순간에만 크기를 키웠다가 되돌림: 놀이가 스스로 바꾸는 크기·자리와 부딪치지 않음 */
+  const sv=[];g.beat=()=>{for(const[o,k]of BT){if(!o.parent||k<.002)continue;const c=o.parent.worldToLocal(center(o).clone());sv.push([o,o.position.clone(),o.scale.clone()]);o.position.sub(c).multiplyScalar(1+k).add(c);o.scale.multiplyScalar(1+k)}};
+  g.unbeat=()=>{for(const[o,p,q]of sv){o.position.copy(p);o.scale.copy(q)}sv.length=0};
   /* 도구 시범: 제자리 → 문지를 곳으로 가서 쓱쓱(또는 빙글빙글) → 제자리 */
   g.upd.add(()=>{const s=g.step,D=s&&s.demo;if(!D)return;const T=D.T,ok=g.hand.state().on&&!P&&vis(T);
     if(!ok){if(s.demoOn){s.demoOn=false;if(T.position.distanceTo(D.last)<.02)T.position.copy(D.p0)}return}
@@ -323,7 +329,7 @@ function addHands(g){
     const drop=(it,t)=>{end();M.SFX?M.SFX.act('d',o):snd.plop();res({item:it,target:t})};
     const parentPos=(it,w)=>it.parent&&it.parent!==g.scene?it.parent.worldToLocal(w):w;
     const hint=()=>o.hint||its.find(i=>vis(i)&&tg.some(t=>okFor(i,t)));
-    begin({type:'tap',drag:true,line:o.line,quiet:o.quiet,pts:()=>[...its,...tg],hintAt:hint,goalAt:()=>{const i=hint();return i&&tg.find(t=>okFor(i,t))},
+    begin({type:'tap',drag:true,line:o.line,quiet:o.quiet,pts:()=>[...its,...tg],hintAt:hint,goalAt:()=>{const i=hint();return i&&tg.find(t=>okFor(i,t))},goals:()=>cur?tg.filter(t=>okFor(cur,t)):null,
       down:p=>{const h=under(o.also?[...its,...o.also]:its,p.x,p.y,o.pick);if(!h)return false;if(o.also&&o.also.includes(h.o)){end();snd.plop();res({item:h.o,target:null,also:true});return true}cur=h.o;from=cur.position.clone();const w=center(cur).clone();plane=w.clone();const q=onPlane(p.x,p.y,plane);off.copy(cur.getWorldPosition(new V3())).sub(q);snd.up();cur.userData.held=true;if(!(cur.userData.saidAt>g.t-6)){cur.userData.saidAt=g.t;g.called(its,o)(cur)}
         for(const w2 of g.tweens)if(w2.o===cur.position)g.tweens.delete(w2);o.lift&&o.lift(cur);return true},
       move:p=>{if(!cur)return;const q=onPlane(p.x,p.y,plane);if(!q)return;q.add(off);q.y+=.15;q.z+=.35;cur.position.copy(parentPos(cur,q));
@@ -354,7 +360,7 @@ function frame(now){
     const k=Math.min(1,w.t/w.d),e=w.e(k);for(const p in w.to)w.o[p]=w.from[p]===undefined?w.to[p]:lerp(w.from[p],w.to[p],e);if(k>=1){g.tweens.delete(w);w.r()}}
   for(const f of [...g.upd])f(dt,g.t);
   const s=g.sway;fitStep(g,dt);const c=g.camPos,l=g.camLook,k=g.fit;g.cam.position.set(l.x+(c.x-l.x)*k+Math.sin(g.t*.23)*.18*s,l.y+(c.y-l.y)*k+Math.sin(g.t*.31)*.07*s,l.z+(c.z-l.z)*k);g.cam.lookAt(g.camLook);
-  if(M.__t3NoDraw||window.__t3NoDraw){g.scene.updateMatrixWorld();g.cam.updateMatrixWorld()}else R.render(g.scene,g.cam);
+  if(M.__t3NoDraw||window.__t3NoDraw){g.scene.updateMatrixWorld();g.cam.updateMatrixWorld()}else{g.beat();R.render(g.scene,g.cam);g.unbeat()}
   /* a slow tablet gets fewer pixels, not fewer frames */
   if(real>.034)slow++;else slow=Math.max(0,slow-2);if(slow>45&&ratio>.8&&!M.__t3Ratio){ratio=Math.max(.8,ratio*.82);R.setPixelRatio(ratio);size();slow=0;if(!M.__t3NoDraw&&!window.__t3NoDraw)R.render(g.scene,g.cam)/* 크기를 바꾸면 화면이 비므로 바로 다시 그림 */}
 }
@@ -377,13 +383,9 @@ const css=`
 .t3 .t3-stars{position:absolute;z-index:29;right:calc(env(safe-area-inset-right,0px) + 20px);top:calc(env(safe-area-inset-top,0px) + 18px);padding:10px 16px;border-radius:999px;background:rgba(255,253,249,.85);display:flex;pointer-events:none}
 .t3 .t3-stars .mlp-star{width:36px;height:36px}
 .t3 .ghand{z-index:25;transform:scale(1)}
-.t3 .gfoc,.t3 .gfoc>div{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.t3 .gfoc{z-index:20}
-.t3 .gfoc>div{opacity:0;transition:opacity .5s}
+.t3 .gfoc{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:20}
 .t3 .gfoc i{display:none;position:absolute;transform:translate(-50%,-50%)}
-.t3 .gfoc i::before{content:'';position:absolute;inset:0;border-radius:44%;border:7px solid #FFFDF6;box-shadow:0 0 0 5px #FFC63A,0 0 30px 10px rgba(255,208,80,.75),inset 0 0 26px 4px rgba(255,226,130,.55);animation:gfoc 1.3s ease-in-out infinite}
-.t3 .gfoc i.dim::before{border-width:5px;box-shadow:0 0 0 3px #FFD873,0 0 16px 4px rgba(255,208,80,.45);opacity:.72;animation-duration:2.2s}
-.t3 .gfoc i.to::before{border-style:dashed;border-color:#FF8FB4;box-shadow:0 0 22px 8px rgba(255,170,200,.6)}
+.t3 .gfoc i::before{content:'';position:absolute;inset:0;border-radius:44%;border:5px dashed rgba(255,143,180,.75);animation:gfoc 1.3s ease-in-out infinite}
 @keyframes gfoc{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .t3 .t3-lv{font:700 24px/36px Jua,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#7A5B48;margin-right:10px;white-space:nowrap}
 .t3 .t3-stars span{display:flex}

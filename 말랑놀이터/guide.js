@@ -45,17 +45,18 @@ function make(host,opt={}){
   const kind=()=>cfg.kind?cfg.kind():cfg.type;
   function hide(){el.classList.remove('on')}
   const iv=setInterval(()=>{
-    if(!cfg||down||host.offsetParent===null||document.hidden)return;
+    if(!cfg||down||!host.getClientRects().length||document.hidden)return;
+    if(opt.hold&&opt.hold())return;   // 아직 시작 전(화면이 열리는 중, 말하는 중, 카메라가 움직이는 중)이면 기다림
     idle+=500;
     const g=GC();
-    if(idle>=(cfg.after||g.showAgainAfterIdleMs)&&!el.classList.contains('on'))show();
+    if(idle>=((typeof cfg.after==='function'?cfg.after():cfg.after)||g.showAgainAfterIdleMs)&&!el.classList.contains('on'))show();
     if(cfg.quiet)return;
     const H=cfg.how;   // [어떻게 하는지 한마디, 영어]
     if(idle>=(cfg.repeat||g.repeatVoiceAfterIdleMs)&&!reprompted){reprompted=true;nextCheer=idle+g.cheerEveryMs;if(cfg.ko)say(cfg.ko,cfg.en);if(H&&!H[2])say(H[0],H[1],!!cfg.ko)}
     if(reprompted&&cheers<g.maxCheersPerStep&&idle>=nextCheer){cheers++;nextCheer=idle+g.cheerEveryMs;const c=H&&cheers%2?H:CHEERS[(Math.random()*CHEERS.length)|0];say(c[0],c[1])}
   },500);
   return{
-    start(c){cfg=c;idle=0;reprompted=false;cheers=0;down=false;if(c.wait||GC().showAtStart===false)hide();else show()},
+    start(c){cfg=c;idle=0;reprompted=false;cheers=0;down=false;if(c.wait||opt.late||GC().showAtStart===false)hide();else show()},
     place,
     nudge(){down=false;show()},
     touch(){down=true;idle=0;hide()},
