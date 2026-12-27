@@ -129,6 +129,15 @@ const eyeTex=(c,s)=>tex('eye'+c+s,256,256,(x,w,h)=>{x.clearRect(0,0,w,h);x.save(
   x.lineWidth=11;for(const[a,b,q,d]of[[214,98,246,76],[203,80,232,50],[184,64,204,32]]){x.beginPath();x.moveTo(a,b);x.quadraticCurveTo(q-6,b,q,d);x.stroke()}
   x.lineWidth=5;x.strokeStyle='rgba(120,70,60,.6)';x.beginPath();x.moveTo(52,62);x.bezierCurveTo(90,28,150,20,186,38);x.stroke();x.restore()});
 const eyeGeo=(()=>{let q;return()=>{if(q)return q;q=new TH.PlaneGeometry(.46,.46,6,6);const a=q.attributes.position;for(let i=0;i<a.count;i++)a.setZ(i,-(a.getX(i)**2+a.getY(i)**2)*.72);q.computeVertexNormals();return q}})();
+/* 얼굴 앞면을 감싸는 얇은 막: 볼 터치, 화장, 팩이 여기에 그려짐. 그림판의 가운데 = 코, 한 변 = 1.42(머리 단위) */
+const faceGeo=()=>T.geo('faceshell',()=>{const q=new TH.SphereGeometry(1,56,44,0,Math.PI),a=q.attributes.position,u=q.attributes.uv;for(let i=0;i<a.count;i++){const y=a.getY(i),k=y<0?1-.2*Math.pow(-y,1.5):1,x=a.getX(i)*k;a.setX(i,x);u.setXY(i,x*.5+.5,y*.5+.5)}q.computeVertexNormals();return q});
+const blushTex=()=>tex('dollblush',256,256,(x,w,h)=>{x.clearRect(0,0,w,h);for(const s of[-1,1]){x.save();x.translate(w/2+s*71,h/2+46);x.scale(1,.74);const q=x.createRadialGradient(0,0,2,0,0,33);q.addColorStop(0,'rgba(255,125,145,.62)');q.addColorStop(.45,'rgba(255,135,155,.36)');q.addColorStop(1,'rgba(255,140,160,0)');x.fillStyle=q;x.fillRect(-40,-40,80,80);x.restore()}});
+/* 부드러운 눈썹과 도톰한 입술 */
+const browTex=()=>tex('dollbrow',128,48,(x,w,h)=>{x.clearRect(0,0,w,h);const q=x.createLinearGradient(0,0,w,0);q.addColorStop(0,'rgba(122,82,56,.55)');q.addColorStop(.3,'rgba(122,82,56,1)');q.addColorStop(1,'rgba(122,82,56,.75)');x.fillStyle=q;x.beginPath();x.moveTo(8,36);x.bezierCurveTo(30,8,76,2,122,26);x.bezierCurveTo(78,16,40,22,14,42);x.closePath();x.fill()});
+const lipTex=()=>tex('dolllip',256,128,(x,w,h)=>{x.clearRect(0,0,w,h);const c=w/2;x.fillStyle='#F08E9C';x.beginPath();x.moveTo(52,46);x.bezierCurveTo(84,44,100,36,c-10,42);x.quadraticCurveTo(c,49,c+10,42);x.bezierCurveTo(w-100,36,w-84,44,w-52,46);x.bezierCurveTo(w-84,90,w-104,98,c,98);x.bezierCurveTo(104,98,84,90,52,46);x.fill();x.strokeStyle='#B94E62';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(40,38);x.quadraticCurveTo(46,47,56,49);x.bezierCurveTo(96,72,w-96,72,w-56,49);x.quadraticCurveTo(w-46,47,w-40,38);x.stroke();x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(c+4,84,22,5,0,0,7);x.fill()});
+/* 감은 눈: 도톰한 선과 속눈썹(뒤집으면 자는 눈) */
+const shutTex=()=>tex('dollshut',256,150,(x,w,h)=>{x.clearRect(0,0,w,h);x.strokeStyle='#3A2420';x.lineCap='round';x.lineWidth=15;x.beginPath();x.moveTo(42,126);x.quadraticCurveTo(w/2,30,w-42,126);x.stroke();x.lineWidth=8;for(const[a,b,c,d]of[[46,118,20,102],[70,92,46,66],[104,76,92,44],[152,76,164,44],[186,92,210,66],[210,118,236,102]]){x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()}});
+const decal=(map,w,h,p,o)=>{const q=new TH.Mesh(T.geo('decal'+w+','+h,()=>{const G=new TH.PlaneGeometry(w,h,14,1),a=G.attributes.position;for(let i=0;i<a.count;i++)a.setZ(i,-a.getX(i)*a.getX(i)*.75);G.computeVertexNormals();return G}),new TH.MeshStandardMaterial({map,transparent:true,roughness:.35,envMapIntensity:.6,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-9}));q.position.set(...p);if(o.r)q.rotation.set(...o.r);q.renderOrder=3;o.to.add(q);return q};
 function doll(g,o={}){
   const root=new TH.Group(),sk=clay(o.skin||SKIN,{rim:.35}),ink=clay('#33231D',{rough:.18,env:1.4,rim:0}),white=clay('#FFFFFF',{rough:.3,glow:'#FFFFFF',glowI:.35,rim:0}),slip=clay('#FFFFFF');
   const bodyG=S.group([0,0,0],root);
@@ -140,12 +149,13 @@ function doll(g,o={}){
   const head=S.group([0,2.9,0],bodyG);head.scale.setScalar(.84);{const q=new TH.SphereGeometry(1,40,28),a=q.attributes.position;for(let i=0;i<a.count;i++){const y=a.getY(i),k=y<0?1-.2*Math.pow(-y,1.5):1;a.setX(i,a.getX(i)*k)}q.computeVertexNormals();T.mesh(q,sk,[0,0,0],{to:head,s:[.71,.71,.66]})}
   for(const s of [-1,1])S.ball(.11,sk,[.7*s,-.08,0],{to:head});
   const eyes=[],arcs=[];
-  for(const s of [-1,1]){const e=S.group([.265*s,-.05,.585],head);e.rotation.y=.38*s;eyes.push(e);const em=new TH.Mesh(eyeGeo(),new TH.MeshStandardMaterial({map:eyeTex(o.eye||'#8A5636',s),transparent:true,roughness:.25,envMapIntensity:.5,emissive:'#FFFFFF',emissiveIntensity:.1,emissiveMap:eyeTex(o.eye||'#8A5636',s),polygonOffset:true,polygonOffsetFactor:-2}));em.position.set(.012*s,.0,.075);e.add(em);
-    const a=S.arc(.095,.022,PI,ink,[.26*s,-.05,.63],{to:head,r:[0,.38*s,0],cast:false});a.visible=false;arcs.push(a);
-    S.ball(1,clay('#FF9DAA',{alpha:.7,rim:0}),[.43*s,-.27,.49],{to:head,s:[.12,.07,.035],r:[0,.7*s,0],cast:false})}
-  const brows=[-1,1].map(s=>{const b=S.caps(.016,.13,clay('#7A5238'),[.27*s,.2,.615],{to:head,r:[0,.38*s,PI/2],cast:false});return b});
+  for(const s of [-1,1]){const e=S.group([.265*s,-.05,.585],head);e.rotation.y=.38*s;eyes.push(e);const em=new TH.Mesh(eyeGeo(),new TH.MeshStandardMaterial({map:eyeTex(o.eye||'#8A5636',s),transparent:true,roughness:.25,envMapIntensity:.5,emissive:'#FFFFFF',emissiveIntensity:.1,emissiveMap:eyeTex(o.eye||'#8A5636',s),depthWrite:false,polygonOffset:true,polygonOffsetFactor:-9}));em.renderOrder=4;em.position.set(.012*s,.0,.075);e.add(em);
+    const a=S.group([.27*s,-.05,.625],head);a.rotation.set(0,.4*s,0);{const q=decal(shutTex(),.29,.17,[0,.02,.012],{to:a});q.material.side=TH.DoubleSide}a.visible=false;arcs.push(a);
+}
+  const blush=new TH.Mesh(faceGeo(),new TH.MeshStandardMaterial({map:blushTex(),transparent:true,roughness:.7,envMapIntensity:.4,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));blush.scale.set(.713,.713,.663);blush.renderOrder=1;head.add(blush);
+  const brows=[-1,1].map(s=>{const b=S.group([.27*s,.2,.628],head);b.rotation.set(0,.4*s,PI/2);const q=decal(browTex(),.2,.075,[0,0,0],{to:b,r:[0,0,-PI/2]});if(s<0)q.scale.x=-1,q.material.side=TH.DoubleSide;return b});
   S.ball(1,sk,[0,-.18,.655],{to:head,s:[.034,.028,.035],cast:false});
-  const smile=S.group([0,-.27,.625],head);S.ball(1,clay('#EE8C97',{rough:.3}),[0,-.074,-.004],{to:smile,s:[.055,.02,.015],cast:false});S.arc(.075,.017,PI,clay('#C75767'),[0,0,0],{to:smile,r:[-.15,0,PI],cast:false});
+  const smile=S.group([0,-.27,.625],head);decal(lipTex(),.3,.15,[0,-.035,.012],{to:smile,r:[.14,0,0]});
   const mouth=S.group([0,-.3,.6],head);S.ball(1,clay('#A8434F'),[0,0,0],{to:mouth,s:[.1,.09,.06],cast:false});mouth.visible=false;
   const arm=s=>{const a=S.group([.31*s,2.08,0],bodyG);S.caps(.095,.6,sk,[.12*s,-.4,0],{to:a,r:[0,0,.3*s]});S.ball(.125,sk,[.24*s,-.78,.02],{to:a});a.userData.rest=.18*s;a.rotation.z=.18*s;const h=S.group([.26*s,-.84,.08],a);a.userData.hand=h;return a};
   const armL=arm(-1),armR=arm(1);
@@ -153,7 +163,7 @@ function doll(g,o={}){
   root.scale.setScalar(o.s||1);if(o.at)root.position.set(...o.at);g.scene.add(root);root.userData.mid=[0,2,0];
   const a=actor(g,root,{openEyes:true,kind:'doll',body,bodyG,head,ears:null,eyes,arcs,brows:brows,smile,mouth,armL,armR,legL:legs[0],legR:legs[1],tail:null});
   const m0=a.mood;a.mood=m=>{m0(m);brows.forEach(b=>{b.visible=true;b.rotation.z=PI/2})};
-  a.socket=socket;a.slip=slipG;a.legs=legs;return a;
+  a.socket=socket;a.slip=slipG;a.legs=legs;a.blush=blush;return a;
 }
 
 /* ============================== fruit, food, vehicles, things (also the words) ============================== */
@@ -287,5 +297,5 @@ const NM={apple:['사과','apple'],orange:['오렌지','orange'],strawberry:['�
   bunny:['토끼','rabbit'],bear:['곰','bear'],cat:['고양이','cat'],dog:['강아지','dog'],duck:['오리','duck'],koala:['코알라','koala'],pig:['돼지','pig'],lion:['사자','lion'],tiger:['호랑이','tiger'],giraffe:['기린','giraffe'],zebra:['얼룩말','zebra'],monkey:['원숭이','monkey'],panda:['판다','panda'],fox:['여우','fox'],penguin:['펭귄','penguin'],polar:['북극곰','polar bear'],seal:['물범','seal'],reindeer:['순록','reindeer']};
 for(const k in THING){const f=THING[k];if(NM[k])THING[k]=(...a)=>{const o=f(...a);if(o&&o.userData)o.userData.nm=NM[k];return o}}
 const animalN=(g,k,o)=>{const a=animal(g,k,o);if(a&&a.root&&NM[k])a.root.userData.nm=NM[k];return a};
-M.C3={NM,garland,fab,rain,fabOK,fabName,PAL,RAIN,GLIT,animal:animalN,doll,THING,cloud,tree,pine,flower,fireTruck,room,windowBox,shelf,jar,plant,plate,table,ground,hill,planks,tiles,stripes,face,wheel,leaf,pickNew,KIND,INK};
+M.C3={faceGeo,NM,garland,fab,rain,fabOK,fabName,PAL,RAIN,GLIT,animal:animalN,doll,THING,cloud,tree,pine,flower,fireTruck,room,windowBox,shelf,jar,plant,plate,table,ground,hill,planks,tiles,stripes,face,wheel,leaf,pickNew,KIND,INK};
 })();

@@ -138,72 +138,9 @@ T.game('hair3d',{name:'동물 미용실',en:'Pet hair salon',max:5,look:{sky:['#
   }
 });
 
-/* ============================== 네일숍 ============================== */
-const POL=[['#F07FA0','분홍','Pink'],['#E5605A','빨강','Red'],['#F6B63F','노랑','Yellow'],['#6FB7E3','파랑','Blue'],['#8DC77F','초록','Green'],['#B08AE0','보라','Purple'],['#F8953F','주황','Orange'],['#4A5FB5','남색','Indigo'],['#A5E3CB','민트','Mint'],['#A6DAF5','하늘색','Sky blue'],['#FF8F7A','산호색','Coral'],['#FFC9A8','복숭아색','Peach'],['#F9B6CF','연분홍','Light pink'],['#D9C2F5','연보라','Lavender'],['#E9549A','진분홍','Hot pink'],['#C7DE6B','연두','Yellow green'],['#3FA9A5','청록','Teal'],['#FFFDF6','하양','White'],['#8A5A45','초콜릿색','Brown'],['#FBE88F','레몬색','Lemon']];
 const shuf=a=>a.slice().sort(()=>Math.random()-.5),GL=C.GLIT.filter(f=>/^g#/.test(f[0]));
-/* 진열대 두 줄에 열네 가지: 고운 색 여덟, 반짝이 다섯, 무지개 */
-const RACK=l=>[...shuf(l).slice(0,8),...shuf(GL).slice(0,5),['RAIN','무지개','Rainbow']];
 const six=l=>shuf([...shuf(l).slice(0,3),...shuf(GL).slice(0,2),['RAIN','무지개','Rainbow']]);const sixPos=i=>[-3.55+i*1.42,0,i%5?.35:0];
-async function rack(g,line){const cs=S.group([0,TOP,3.5],g.scene),w=clay('#FFFDFB',{rough:.35});S.box(8.9,.16,.95,w,[0,.02,.5],{to:cs,round:.06});S.box(8.9,1.1,.9,clay('#F6C6DA',{rough:.4}),[0,.45,-.45],{to:cs,round:.08});S.box(8.9,.1,.95,w,[0,1.02,-.45],{to:cs,round:.05});
-  const bt=RACK(POL).map((p,i)=>{const o=bottle(p[0],.82)(),r=i%7;o.position.set(-3.66+r*1.22,i<7?1.08:.1,i<7?-.42:.5);cs.add(o);o.p=p;o.userData.mid=[0,.5,.2];return o});cs.position.y=-4;g.tw(cs.position,{y:TOP-.05},.55,'back');await g.wait(.5);
-  const b=await g.tap(bt,{near:110,hint:bt[13],line});g.say(b.p[1]+'!',b.p[2]+'!');snd.sparkle();g.scene.attach(b);g.tw(cs.position,{y:-5},.5,'in').then(()=>g.scene.remove(cs));return b}
-/* 손톱 무늬: 손톱(반지름 1인 공으로 본) 겉면에 붙입니다 */
-const onNail=(n,x,z,o)=>{const y=Math.sqrt(Math.max(.05,1-x*x-z*z)),d=new V3(x,y,z);o.position.copy(d).multiplyScalar(1.01);o.lookAt(d.multiplyScalar(3));n.add(o);return o};
-const FLAT=(key,f,k)=>c=>{const h=new TH.Group(),q=S.cookie(key,f,.1,clay(c,{rough:.2,env:1}),null);q.scale.multiplyScalar(k);h.add(q);return h};
-const HEART=FLAT('heart',s=>SHAPE.heart(s),.24),STAR=FLAT('star',s=>SHAPE.star(s),.25),DOT=r=>c=>{const h=new TH.Group();S.ball(1,clay(c,{rough:.2}),[0,0,0],{to:h,s:[r,r,.05],cast:false});return h};
-const PAT=[['물방울','Dots',(n,c)=>{for(const[x,z]of[[0,.1],[-.42,-.25],[.42,-.25],[-.4,.5],[.4,.5],[0,-.55],[0,.75]])onNail(n,x,z,DOT(.13)(c))}],
-  ['하트','Hearts',(n,c)=>{for(const[x,z]of[[0,.05],[-.42,.52],[.42,.52],[-.4,-.4],[.4,-.4]])onNail(n,x,z,HEART(c))}],
-  ['별','Stars',(n,c)=>{for(const[x,z]of[[0,.3],[-.45,-.1],[.45,-.1],[0,-.5],[-.3,.75],[.3,.75]])onNail(n,x,z,STAR(c))}],
-  ['줄무늬','Stripes',(n,c)=>{for(const z of[-.45,-.05,.35,.72])S.ring(Math.sqrt(1-z*z)*1.0,.06,clay(c,{rough:.2}),[0,0,z],{to:n,cast:false})}],
-  ['하얀 끝','French tips',(n,c)=>{T.mesh(T.geo('frtip',()=>new TH.SphereGeometry(1.02,26,8,0,PI*2,0,1.02)),clay(c,{rough:.15,env:1.2}),[0,0,0],{to:n,r:[PI/2,0,0],cast:false})}],
-  ['꽃','Flowers',(n,c)=>{for(const[x,z]of[[0,.35],[-.42,-.25],[.42,-.25]]){for(let i=0;i<5;i++){const a=i/5*PI*2;onNail(n,x+Math.cos(a)*.14,z+Math.sin(a)*.14,DOT(.095)(c))}onNail(n,x,z,DOT(.075)('#FBC93F')).scale.setScalar(1.2)}}],
-  ['체크','Checks',(n,c)=>{for(const z of[-.3,.4])S.ring(Math.sqrt(1-z*z),.055,clay(c,{rough:.2}),[0,0,z],{to:n,cast:false});for(const x of[-.35,.35])S.ring(Math.sqrt(1-x*x),.055,clay(c,{rough:.2}),[x,0,0],{to:n,r:[0,PI/2,0],cast:false})}],
-  ['무지개 줄','Rainbow stripes',n=>{for(let i=0;i<6;i++){const z=-.55+i*.25;S.ring(Math.sqrt(1-z*z)*.97,.085,clay(C.RAIN[i][0],{rough:.2}),[0,0,z],{to:n,cast:false})}}]];
-/* 바탕이 밝으면 진분홍, 짙으면 하얀 무늬 */
-const PC=c=>{const h=(/#([0-9a-f]{6})/i.exec(c)||[0,'888888'])[1],n=[0,2,4].map(i=>parseInt(h.substr(i,2),16));return n[0]*.3+n[1]*.59+n[2]*.11>182?'#E9549A':'#FFFDF9'};
-const GEMS=[['별','Star',()=>S.cookie('star',s=>SHAPE.star(s),.25,clay('#FBD35E',{rough:.15,env:1.4}),null)],['하트','Heart',()=>S.cookie('heart',s=>SHAPE.heart(s),.25,clay('#EE6E86',{rough:.15,env:1.4}),null)],['진주','Pearl',()=>{const o=new TH.Group();S.ball(.62,clay('#FFFFFF',{rough:.08,env:1.6}),[0,0,0],{to:o});return o}],
-  ['꽃','Flower',()=>{const o=new TH.Group();for(let i=0;i<6;i++){const a=i/6*PI*2;S.ball(1,clay('#FFFDF7',{rough:.4}),[Math.cos(a)*.45,Math.sin(a)*.45,0],{to:o,s:[.33,.33,.16]})}S.ball(1,clay('#FBC93F'),[0,0,.08],{to:o,s:[.28,.28,.2]});return o}],
-  ['리본','Ribbon',()=>{const o=new TH.Group(),m=clay('#F2789A',{rough:.35});for(const s of[-1,1]){S.ball(1,m,[s*.45,0,0],{to:o,s:[.45,.36,.2],r:[0,0,s*.3]});S.caps(.12,.42,m,[s*.25,-.45,0],{to:o,r:[0,0,s*.5]})}S.ball(.22,clay('#E9549A'),[0,0,.1],{to:o});return o}],
-  ['딸기','Strawberry',()=>{const o=C.THING.strawberry();const h=new TH.Group();o.scale.multiplyScalar(1.25);h.add(o);return h}],
-  ['달','Moon',()=>{const o=new TH.Group();S.arc(.42,.2,PI*1.15,clay('#FBE08C',{rough:.15,env:1.4}),[0,0,0],{to:o,r:[0,0,1.2]});return o}],
-  ['나비','Butterfly',()=>{const o=new TH.Group();for(const s of[-1,1]){S.ball(1,clay('#8FD0F5',{rough:.2,env:1.1}),[s*.38,.2,0],{to:o,s:[.38,.42,.1],r:[0,0,-s*.5]});S.ball(1,clay('#C3A2F5',{rough:.2,env:1.1}),[s*.3,-.3,0],{to:o,s:[.28,.3,.1]})}S.caps(.09,.6,clay('#5B4A62'),[0,0,.06],{to:o});return o}]];
-if(M.S11)[[3,0,'파란 보석','Blue gem'],[0,1,'하트 보석','Heart gem']].forEach(([k,c,a,b])=>GEMS.push([a,b,()=>{const h=new TH.Group();h.add(M.S11.gem(k,c,.62));return h}]));
-const FUR={bear:['#C98F5E','#EBCBA4'],cat:['#F6B25C','#FFEBD0'],dog:['#F7E9D6','#FFDCC4'],bunny:['#FFFDFA','#FFC9D2']};
-T.game('nail3d',{name:'네일숍',en:'Nail shop',max:5,look:{sky:['#F3DDF0','#FFF6EE']},
-  build(g){
-    C.room(g,{stripe:['#FBEFF6','#F5E2EE'],lower:'#C9B2EA',lowerH:1.7,floor:['#EBCDA8','#E3C29B'],z:-4.4});C.windowBox(g.scene,[-5,5.7,-4.2],{w:2.6,h:2.4,curtain:'#F59BAE'});
-    C.shelf(g.scene,[4.5,5.5,-3.9],4.2,POL.slice(0,5).map(p=>bottle(p[0],.62)));counter(g,'#FBEBE6','#D9A0C4','#EBBBD6');S.box(6.4,.24,2.5,clay('#FFFDFB',{rough:.95}),[0,TOP+.1,2],{to:g.scene,round:.12});g.view([0,5.9,14.2],[0,2.7,0],0);
-  },
-  async play(g,lv){
-    const kind=pickKind('nail',['cat','bear','dog','bunny']),a=guest(g,kind,[0,.75,-1.6],1.1),[fc,pc]=FUR[kind],toto=kind==='bunny'?guest(g,'bear',[4.2,.25,-1.8],.85):guest(g,'bunny',[4.2,.25,-1.8],.85);
-    await g.tap(a.root,{line:['손톱을 예쁘게 해 주세요!','Pretty nails, please!']});a.mood('happy');a.wave(2);await g.wait(.7);
-    /* a big paw on the cushion */
-    const paw=S.group([0,TOP+.2,2.1],g.scene),fm=clay(fc,{rim:.5});S.ball(1,fm,[0,.35,-.35],{to:paw,s:[2.05,.62,1.05]});S.caps(.62,1,fm,[0,.1,-1.35],{to:paw,r:[1.45,0,0]});S.ball(1,clay(pc),[0,.42,-.1],{to:paw,s:[1.1,.6,.5],cast:false});
-    const nails=[-1.5,-.5,.5,1.5].map((x,i)=>{const t=S.group([x*1.02,.32,.62-Math.abs(x)*.17],paw);t.rotation.y=x*.16;S.ball(1,fm,[0,0,-.05],{to:t,s:[.5,.44,.68]});const m=clay('#FBE4DC',{own:1,rough:.42});const n=S.ball(1,m,[0,.22,.3],{to:t,s:[.36,.23,.46],r:[.5,0,0]});t.n=n;t.m=m;t.userData.mid=[0,.3,.4];t.i=i;return t});
-    paw.scale.setScalar(.74);paw.position.y=-3;g.tw(paw.position,{y:TOP+.2},.7,'back');a.armL.rotation.x=-.8;a.armR.rotation.x=-.8;g.view([0,6.7,9.7],[0,2.45,.8]);await g.wait(.7);a.look=paw;
-    /* color */
-    const b=await rack(g,['무슨 색이 좋아? 골라 봐!','Which color? Pick one!']);await g.fly(b,[3.7,TOP,2.6],.5,.8);
-    /* 2단계부터 두 번째 색: 손톱에 번갈아 */
-    let b2=null;if(lv>=2){b2=await rack(g,['두 번째 색도 골라 볼까?','Pick a second color!']);g.fly(b2,[-3.7,TOP,2.6],.5,.8)}
-    const br=new TH.Group();S.cyl(.17,.2,1.1,clay('#5B4A62',{rough:.3}),[0,1,0],{to:br});S.cyl(.045,.045,.4,clay('#D8DCE2',{rough:.2,env:1}),[0,.32,0],{to:br});const RB=b.p[0]==='RAIN',nc=i=>{const q=b2&&i%2?b2:b;return q.p[0]==='RAIN'?'gR':q.p[0]};S.ball(1,C.fab(RB?'R':b.p[0],{rough:.2}),[0,.05,0],{to:br,s:[.15,.24,.1]});nails.forEach(t=>{const f=C.fab(nc(t.i),{own:1,rough:.42});t.tgt=f.color.clone();t.m=f;f.userData.uG.k=f.userData.uG.value;f.userData.uG.value=0;if(nc(t.i)==='gR'){f.userData.uR.value.set(-.9,4.2,-1);f.userData.uN.value=0;t.rb=f.userData.uN}else f.color.set('#FBE4DC');t.n.material=f});br.rotation.z=-.35;br.position.set(3.7,TOP+1.2,2.8);g.add(br);g.pop(br);const bare=new TH.Color('#FBE4DC');
-    const paint=(t,k)=>{if(t.rb)t.rb.value=Math.floor(k*7.9);else t.m.color.copy(bare).lerp(t.tgt,clamp(k*1.15,0,1));t.m.userData.uG.value=t.m.userData.uG.k*k;t.m.roughness=lerp(.42,.12,k);t.m.envMapIntensity=lerp(.6,1.4,k)};const auto=async t=>{const k={k:0},st=g.every(()=>paint(t,k.k));snd.squish();await g.tw(k,{k:1},.45);st();paint(t,1);g.squash(t.n,.15);M.tone(520+t.i*90,.18,'sine',.09)};
-    await g.rub(nails[0],1.5,{tool:br,toolOff:[.1,.12,.2],radius:.7,line:['쓱쓱, 손톱을 칠하자!','Paint the nail!'],on:(q,k)=>{snd.squish();paint(nails[0],k)}});g.squash(nails[0].n,.15);a.mood('wow');for(const i of[1,2]){await g.rub(nails[i],1.3,{tool:br,time:1.7,toolOff:[.1,.12,.2],radius:.7,quiet:1,line:['다음 손톱도 쓱쓱!','Next nail!'],on:(q,k)=>{snd.squish();paint(nails[i],k)}});g.squash(nails[i].n,.15)}
-    await g.rub(nails[3],1.5,{tool:br,toolOff:[.1,.12,.2],radius:.7,line:['마지막 손톱도 쓱쓱!','One more nail!'],on:(q,k)=>{snd.squish();paint(nails[3],k)}});g.squash(nails[3].n,.15);br.visible=false;g.tw(b.position,{x:8},.5,'in');if(b2)g.tw(b2.position,{x:-8},.5,'in');a.mood('happy');
-    /* 무늬 고르기: 본보기 손톱 다섯 개. 고르면 손톱마다 톡톡 찍혀요 */
-    if(lv>=2){const base=b.p[0]==='RAIN'?'#B08AE0':b.p[0],pcx=PC(base),ps=shuf(PAT).slice(0,5).map((p,i)=>{const h=S.group([-3.3+i*1.65,TOP+.55,4],g.scene);const n=S.ball(1,C.fab(base,{rough:.2}),[0,0,0],{to:h,s:[.52,.3,.68],r:[.75,0,0]});p[2](n,pcx);S.cyl(.42,.5,.16,clay('#FFFDFB',{rough:.4}),[0,-.5,.05],{to:h});g.pop(h);h.p=p;h.userData.mid=[0,0,.4];return h});const p=await g.tap(ps,{near:150,line:['무슨 무늬를 그릴까?','Which pattern?']});g.say(p.p[0]+'!',p.p[1]+'!');ps.forEach(o=>o!==p&&g.tw(o.scale,{x:.01,y:.01,z:.01},.3,'in').then(()=>g.scene.remove(o)));g.fly(p,[0,TOP+2.6,2.6],.4,.4).then(()=>g.tw(p.scale,{x:.01,y:.01,z:.01},.4,'in'));await g.wait(.3);
-      for(const t of nails){p.p[2](t.n,PC(nc(t.i)));g.squash(t.n,.18);g.puff('spark',t.n,{n:3,size:.14,v:[0,1.1,.4]});M.tone(620+t.i*110,.18,'sine',.1);await g.wait(.16)}}
-    /* lamp */
-    const lp=S.group([0,7.5,2.7],g.scene);S.lathe('nlamp',[[0,.9],[.7,.86],[1.9,.35],[2.1,0],[1.95,-.02],[0,.1]],clay('#FFFDF9',{rough:.3}),[0,0,0],{to:lp,s:[.95,1,.55]});const lm=clay('#DCCBFA',{own:1,glow:'#B79AF0',glowI:.05});S.cyl(1.7,1.7,.08,lm,[0,.02,0],{to:lp,s:[.95,1,.55],cast:false});C.face(lp,.42,.98,1.3);g.tw(lp.position,{y:TOP+1.75},.6,'back');await g.wait(.5);
-    await g.hold([lp,paw],1,{hint:lp,near:320,line:['꾹! 반짝반짝 말리자!','Press! Dry and shine!'],on:k=>{lm.emissiveIntensity=.05+k*.55;if(Math.random()<.4)g.puff('spark',[rnd(-1.8,1.8),TOP+1,2.8],{n:1,size:.12,v:[0,.7,.2]})}});g.tw(lp.position,{y:9},.6,'in');nails.forEach((t,i)=>g.wait(i*.09).then(()=>{g.puff('spark',t.n,{n:3,size:.13,v:[0,1.2,.4]});M.tone(880+i*110,.16,'sine',.08)}));await g.tell('반짝반짝! 예쁘다!','Shiny! So pretty!',1.4);
-    /* gems */
-    const GM=shuf(GEMS).slice(0,5),mk=i=>{const h=new TH.Group(),x=GM[i][2]();h.add(x);return h};const gs=GM.map((_,i)=>{const o=mk(i);o.position.set(-3.3+i*1.65,TOP+.65,4);g.add(o);g.pop(o,.6);o.gi=i;return o});
-    const put=async(o,t)=>{g.tw(o.scale,{x:.24,y:.24,z:.24},.4);await g.fly(o,t.n.getWorldPosition(new V3()).add(new V3(0,.24,.1)),.4,.6);o.rotation.x=-.9;t.attach(o);snd.plop();g.squash(t.n,.12)};
-    const r=await g.drag(gs,nails,{near:150,line:['보석을 손톱에 콕!','Put a gem on a nail!']});g.say(GM[r.item.gi][0]+'!',GM[r.item.gi][1]+'!');await put(r.item,r.target);gs.forEach(o=>o!==r.item&&g.tw(o.scale,{x:.01,y:.01,z:.01},.3,'in'));for(const t of nails)if(t!==r.target){const o=mk(lv>=3?(r.item.gi+t.i)%5:r.item.gi);o.position.set(rnd(-2,2),TOP+2.4,4);o.scale.setScalar(.5);g.add(o);await put(o,t)}
-    if(lv>=4){const rg=S.group([-3.4,TOP+.8,3.4],g.scene);S.ring(.52,.13,clay('#F6CB5C',{rough:.15,env:1.4}),[0,0,0],{to:rg});S.ball(.24,clay('#8CC8EC',{rough:.08,env:1.7}),[0,.6,.05],{to:rg});g.pop(rg);await g.drag(rg,nails,{near:200,line:['반지도 끼워 줄까?','And a ring?']}).then(async z=>{await g.fly(rg,z.target.localToWorld(new V3(0,.14,-.28)),.4,.6);z.target.attach(rg);snd.sparkle()})}
-    /* show off */
-    await g.tap([a.root,paw],{near:340,hint:paw,line:['다 됐다! 손 흔들어 봐!','All done! Wave your hand!']});g.view([0,5.6,13.2],[0,2.9,0]);a.look=null;a.mood('wow');await g.tw(paw.position,{y:TOP+1.9,z:2.2,x:-2.2},.7,'back');g.tw(paw.rotation,{x:-1.05},.5);const wv=g.every(()=>{paw.rotation.z=Math.sin(g.t*5)*.16});a.mood('happy');toto.clap();g.joy(new V3(-2,5.4,1.6));await g.tell('우와, 반짝이는 손톱! 고마워!','Wow, sparkly nails! Thank you!',2.8);wv();
-  }
-});
+/* 색 여섯 가지(고운 색 셋, 반짝이 둘, 무지개)와 매니큐어 병 */
 function bottle(c,k){return()=>{const o=new TH.Group();if(c==='RAIN')C.RAIN.slice().reverse().forEach((r,i)=>S.cyl((.471-i*.0086)*k,(.48-i*.0086)*k,.1*k,clay(r[0],{rough:.12,env:1.2}),[0,(.06+i*.1)*k,0],{to:o}));else S.cyl(.42*k,.48*k,.7*k,c[0]==='g'?C.fab(c):clay(c,{rough:.12,env:1.2}),[0,.36*k,0],{to:o});S.cyl(.2*k,.2*k,.14*k,clay('#FFFDF7'),[0,.76*k,0],{to:o});S.cyl(.17*k,.23*k,.7*k,clay('#5B4A62',{rough:.3}),[0,1.16*k,0],{to:o});if(k>.8)C.face(o,.38,.46,.85);return o}}
 M.S5={pan,scooper,cone,cup,scoop,bottle,FLAVOR,counter,guest,bite,NAME,TOP};
 })();
