@@ -172,15 +172,15 @@ T.game('fire3d',{name:'소방차 출동',en:'Fire truck, go!',max:5,look:{sky:['
     g.upd.add(()=>g.follow(g.camLook.x));g.view([-1.6,5,16.6],[-1.4,2.9,-1],0);
   },
   async play(g,lv){
-    const {cat,bear,toto,truck,tr}=g;
-    const nSm=lv>=5?2:lv===4?3:1;const smokes=[];
+    const {cat,bear,toto,truck,tr}=g,EX=M.PLUS&&M.PLUS.fire[lv];if(lv===5&&EX){await EX(g,{});return}
+    const nSm=EX?0:lv>=3?2:1;const smokes=[];
     const mk=(w,k)=>{const o=S.group([0,0,0],g.scene);g.wins[w].getWorldPosition(o.position);o.position.z+=.75;o.position.y+=.1;const m=clay('#E4E0E6',{own:1,rough:1,rim:.2,env:.5});for(const [x,y,z,r] of [[-.55,-.05,0,.5],[0,.22,.1,.62],[.55,0,0,.5],[.1,-.25,.22,.5],[-.25,.45,-.05,.36],[.35,.5,0,.32]])S.ball(r,m,[x,y,z],{to:o,cast:false});C.face(o,.12,.7,1.25);o.scale.setScalar(k);o.m=m;o.k0=k;o.w=w;return o};
     (lv>=3?[[0,1.05],[1,.85],[2,.7]]:[[2,1.05]]).slice(0,nSm).forEach(([w,k])=>smokes.push(mk(w,k)));
     g.upd.add(()=>smokes.forEach((o,i)=>{if(o.done)return;o.children.forEach((c,j)=>{c.userData.p0=c.userData.p0||c.position.clone();c.position.y=c.userData.p0.y+Math.sin(g.t*1.4+j+i)*.05});o.rotation.z=Math.sin(g.t*.9+i)*.06}));
     /* bell */
     const swing=g.every(()=>{g.bellB.rotation.z=Math.sin(g.t*3)*.18});
     await g.tap(g.bell,{near:150,line:['딸랑딸랑! 종을 쳐 봐!','Ring the bell!']});for(let i=0;i<3;i++){M.tone(880,.6,'sine',.14,i*.35);M.tone(1320,.4,'sine',.05,i*.35)}swing();cat.hop(2);toto.hop();
-    await g.tell('곰네 집에 연기가 왔어. 도와주자!',"Smoke at Bear's house. Let's help!",2.4);
+    if(EX&&lv===2)await g.tell('나무 위에서 야옹 소리가 나! 도와주자!','Meow from the tree top! Let us help!',2.4);else if(EX)await g.tell('숲속 모닥불이 너무 커졌대! 도와주자!','The campfire is too big! Let us help!',2.4);else await g.tell('곰네 집에 연기가 왔어. 도와주자!',"Smoke at Bear's house. Let's help!",2.4);
     /* helmet */
     const hel=S.group([4.4,1.2,1.6],g.scene),hm=clay('#F8C746',{rough:.3});S.lathe('helm',[[0,.62],[.42,.56],[.72,.3],[.8,0],[1.02,-.06],[1,-.12],[.72,-.1],[.7,-.02]],hm,[0,0,0],{to:hel});S.box(.18,.2,1.3,hm,[0,.5,0],{to:hel,round:.08});S.cookie('star',s=>SHAPE.star(s),.25,clay('#E5665E'),[0,.28,.72],{to:hel,s:.2,r:[-.3,0,0]});S.cyl(.8,.9,.9,clay('#D9A878'),[4.4,.45,1.6],{to:g.scene});g.pop(hel);
     const r=await g.drag(hel,[cat.head,toto.head],{line:['모자를 씌워 줘!','Put on the helmet!']});const who=r.target===cat.head?cat:toto;await g.fly(hel,who.head.localToWorld(new V3(0,.68,0)),.35,.4);who.head.attach(hel);g.tw(hel.scale,{x:1.08,y:1.08,z:1.08},.2);who.mood('happy');await who.hop(1,.4);if(who===toto){g.say('토토도 대원이야!','Toto too!')}
@@ -188,7 +188,7 @@ T.game('fire3d',{name:'소방차 출동',en:'Fire truck, go!',max:5,look:{sky:['
     await cat.walk([-.4,0,-.2],4);await g.tw(cat.root.scale,{x:.01,y:.01,z:.01},.3);cat.root.visible=false;
     /* drive: pull the truck to the right along the road */
     const drv=C.animal(g,'cat',{s:.42,quiet:true});truck.add(drv.root);drv.root.position.set(1.15,1.62,0);drv.root.rotation.y=PI/2;drv.mood('happy');{const h=hel.clone();drv.head.add(h);h.position.set(0,.68,0);h.rotation.set(0,0,0);h.scale.setScalar(1.08)}
-    await g.tw(truck.position,{z:1.4,x:-1},.9);g.view([1.5,4.8,14],[1.2,2,0]);await g.wait(1);let x=-1;const END=21.4;const dogStop=lv>=2&&lv<5?11:null;let dog=null;if(dogStop!=null)dog=C.animal(g,'dog',{at:[14.6,0,4.2],s:.85,ry:PI});
+    await g.tw(truck.position,{z:1.4,x:-1},.9);g.view([1.5,4.8,14],[1.2,2,0]);await g.wait(1);let x=-1;const END=21.4;const dogStop=lv===3?11:null;let dog=null;if(dogStop!=null)dog=C.animal(g,'dog',{at:[14.6,0,4.2],s:.85,ry:PI});
     const goal=new V3();let first=true,mv=0;const roll=g.every(dt=>{mv=lerp(mv,0,dt*3)});
     const driveTo=async lim=>{if(x<lim-.05)await driveStep(lim)};
     const driveStep=lim=>new Promise(res=>{let target=x;const s={type:'tap',drag:true,hintAt:()=>truck,goalAt:()=>goal.set(x+4.4,1,1.4)};
@@ -200,6 +200,7 @@ T.game('fire3d',{name:'소방차 출동',en:'Fire truck, go!',max:5,look:{sky:['
     if(dogStop!=null){await driveTo(dogStop);dog.wave(2);
       await g.tap([truck,dog.root],{hint:truck,near:260,line:['강아지가 건너요. 멈춰!','Puppy is crossing. Stop!']});[523,392].forEach((f,i)=>M.tone(f,.2,'triangle',.12,i*.2));dog.mood('happy');await dog.walk([14.6,0,-1.6],2.6,PI*.0);await dog.wave(1);await g.tell('고마워! 다시 출발!','Thank you! Go!',1)}
     await driveTo(END);
+    if(EX){if(lv===4)drv.root.visible=false;await EX(g,{hel});roll();return}
     /* at Bear's house: everyone is outside, smiling */
     g.view([24.6,5.4,16.2],[24.8,3.5,-1.2]);bear.root.position.set(29.8,0,1.3);bear.mood('happy');bear.wave(3);await g.tell('웃는 연기다! 물로 간질간질!','A smiling smoke! Tickle it with water!',2.3);
     const hero=C.animal(g,'cat',{at:[23.6,0,1.9],s:.8,ry:.6});const h2=hel.clone();h2.scale.setScalar(1.08);hero.head.add(h2);h2.position.set(0,.68,0);h2.rotation.set(0,0,0);drv.root.visible=false;g.pop(hero.root,.8);
@@ -219,7 +220,7 @@ T.game('fire3d',{name:'소방차 출동',en:'Fire truck, go!',max:5,look:{sky:['
     toto.root.position.set(22.4,0,2.2);const guests=[bear,hero,toto];await Promise.all([bear.walk([28.4,0,2],4),hero.walk([24.8,0,2],3),toto.walk([26.6,0,2],4)]);g.view([26.6,4.2,12.4],[26.6,1.9,1]);
     const bk=S.group([26.6,0,4.4],g.scene);S.cyl(1.3,1.1,.5,clay('#D9A878'),[0,.4,0],{to:bk});S.ring(1.3,.12,clay('#C98A62'),[0,.66,0],{to:bk,r:[PI/2,0,0]});let br=[0,1,2].map(i=>{const o=S.group([26.6+(i-1)*.78,.95,4.4],g.scene);S.ball(1,clay('#E9A85C',{rough:.6}),[0,0,0],{to:o,s:[.42,.32,.36]});for(let j=-1;j<2;j++)S.caps(.03,.24,clay('#FBE0B0'),[j*.17,.29-Math.abs(j)*.05,.04],{to:o,r:[PI/2,0,.5],cast:false});return o});
     let hungry=guests.slice(),q=0;hungry.forEach(a=>a.mood('ah'));while(br.length){const r2=await g.drag(br,hungry.map(a=>a.head),{near:230,quiet:q++>0,line:['같이 빵 먹자! 하나씩!','Bread for everyone!']});br=br.filter(b=>b!==r2.item);const a=hungry.find(h=>h.head===r2.target);hungry=hungry.filter(h=>h!==a);await g.fly(r2.item,a.head.localToWorld(new V3(0,-.3,1.2)),.3,.4);const e=a.eat();await g.tw(r2.item.scale,{x:.02,y:.02,z:.02},.5,'in');g.scene.remove(r2.item);await e;a.mood('happy');if(q===1&&br.length===2){const b=br.shift(),a2=hungry.shift();await g.fly(b,a2.head.localToWorld(new V3(0,-.3,1.2)),.4,.8);const e2=a2.eat();await g.tw(b.scale,{x:.02,y:.02,z:.02},.5,'in');g.scene.remove(b);await e2;a2.mood('happy')}}
-    if(lv>=5){g.view([22.4,4.4,13],[22,2,1]);g.truck.userData.mid=[0,1.1,0];const sp=new TH.Group();S.box(1.1,.6,.7,clay('#FBD35E',{rough:1}),[0,0,0],{to:sp,round:.2});sp.position.set(25,1,3.4);g.add(sp);g.pop(sp);await g.rub(truck,3,{tool:sp,toolOff:[0,.1,.5],radius:1.6,line:['소방차도 쓱쓱 씻자!','Wash the fire truck!'],on:q3=>{snd.squish();g.puff('foam',q3,{n:1,spread:.3,size:.2,life:1.4,v:[0,.3,.4]});if(Math.random()<.3)g.puff('bubble',q3,{n:1,size:.18})}});g.scene.remove(sp);g.puff('spark',truck,{n:12,spread:1.6,size:.12});snd.sparkle()}
+    if(lv>=9){g.view([22.4,4.4,13],[22,2,1]);g.truck.userData.mid=[0,1.1,0];const sp=new TH.Group();S.box(1.1,.6,.7,clay('#FBD35E',{rough:1}),[0,0,0],{to:sp,round:.2});sp.position.set(25,1,3.4);g.add(sp);g.pop(sp);await g.rub(truck,3,{tool:sp,toolOff:[0,.1,.5],radius:1.6,line:['소방차도 쓱쓱 씻자!','Wash the fire truck!'],on:q3=>{snd.squish();g.puff('foam',q3,{n:1,spread:.3,size:.2,life:1.4,v:[0,.3,.4]});if(Math.random()<.3)g.puff('bubble',q3,{n:1,size:.18})}});g.scene.remove(sp);g.puff('spark',truck,{n:12,spread:1.6,size:.12});snd.sparkle()}
     guests.forEach(a=>a.dance(true));g.joy(new V3(26.4,4.4,2));await g.tell('도와줘서 고마워! 최고야!','Thanks for helping! Great job!',3);guests.forEach(a=>a.dance(false));roll();
   }
 });

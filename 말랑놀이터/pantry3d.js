@@ -141,15 +141,16 @@ async function show(g,it,k,o={}){const seen=g.seenFood||(g.seenFood=new Set()),F
 /* 무엇이든 눈앞에 크게: 비누, 옷, 왕관도 */
 async function spot(g,it,say,full,o={}){
   const box=new TH.Box3().setFromObject(it),sz=box.getSize(new V3()),mid=box.getCenter(new V3()).sub(it.getWorldPosition(new V3())),dir=g.cam.getWorldDirection(new V3()),D=8,H=2*D*Math.tan(g.cam.fov*PI/360),s=(full?.46:.34)*H/Math.max(sz.x,sz.y,.3),s0=it.scale.x,at=g.cam.position.clone().addScaledVector(dir,D).sub(mid.clone().multiplyScalar(s)),ry=it.rotation.y;
+  if(it.userData.photo)it.userData.photo.visible=false;
   const h=halo();h.position.copy(g.cam.position).addScaledVector(dir,D+2.2);h.quaternion.copy(g.cam.quaternion);h.scale.setScalar(.01);g.scene.add(h);const z=H*1.18;g.tw(h.scale,{x:z,y:z,z:1},.45,'out');const st=g.every(dt=>{h.rotateZ(dt*.25)});
-  snd.whoosh();g.tw(it.scale,{x:s0*s,y:s0*s,z:s0*s},.5,'out');await g.fly(it,at,.5,.3);snd.sparkle();g.tw(it.rotation,{y:ry+PI*2},full?1.8:.9,'io').then(()=>{it.rotation.y=ry});
+  snd.whoosh();g.tw(it.scale,{x:s0*s,y:s0*s,z:s0*s},.5,'out');await g.fly(it,at,.5,.3);snd.sparkle();if(it.userData.photo)g.tw(it.rotation,{z:.12},.25).then(()=>g.tw(it.rotation,{z:-.1},.35)).then(()=>g.tw(it.rotation,{z:0},.3));else g.tw(it.rotation,{y:ry+PI*2},full?1.8:.9,'io').then(()=>{it.rotation.y=ry});
   await g.tell(say[0],say[1],full?2.3:1);
   st();g.tw(h.scale,{x:.01,y:.01},.3,'in').then(()=>g.scene.remove(h));if(o.back){g.tw(it.scale,{x:s0,y:s0,z:s0},.4)}}
 /* 추천 표시: 하트가 콩닥콩닥 */
 const badge=(g,o,p=[.5,.6,.35])=>{const b=S.group(p,o);S.cookie('heart',z=>SHAPE.heart(z),.25,clay('#F0607F',{rough:.3,glow:'#7A1030',glowI:.25}),[0,0,0],{to:b,s:.2,cast:false});S.cookie('heartw',z=>SHAPE.heart(z),.2,clay('#FFFDF6'),[0,-.01,-.05],{to:b,s:.26,cast:false});g.every(()=>{b.scale.setScalar(1+Math.max(0,Math.sin(g.t*4))*.25)});b.userData.st=1;b.userData.badge=1;return b};
 /* go to the fridge, take what you like (at least min, at most max), touch the basket when it is enough.
    returns the names in the order they were taken */
-async function visit(g,o){const f=o.fridge||fridge(g.scene,o.at,{c:o.c}),P=f.position,R=f.rotation.y||0,list=(l=>{const rc=(o.rec||[]).filter(k=>o.keys.includes(k)),miss=rc.filter(k=>!l.some(q=>q.k===k));for(const k of miss){const i=l.findIndex(q=>!rc.includes(q.k)&&!q.own);if(i>=0)l[i]={k,own:false};else l[l.length-1]={k,own:false}}return miss.length?shuf(l):l})(fill(o.keys,Math.min(9,o.n||9))),pool=shuf(o.keys.filter(k=>!list.some(q=>q.k===k))),min=Math.min(o.min||1,list.length),max=Math.min(o.max||5,o.keys.length);
+async function visit(g,o){if(M.PK)await M.PK.wait(2500);const f=o.fridge||fridge(g.scene,o.at,{c:o.c}),P=f.position,R=f.rotation.y||0,list=(l=>{const rc=(o.rec||[]).filter(k=>o.keys.includes(k)),miss=rc.filter(k=>!l.some(q=>q.k===k));for(const k of miss){const i=l.findIndex(q=>!rc.includes(q.k)&&!q.own);if(i>=0)l[i]={k,own:false};else l[l.length-1]={k,own:false}}return miss.length?shuf(l):l})(fill(o.keys,Math.min(9,o.n||9))),pool=shuf(o.keys.filter(k=>!list.some(q=>q.k===k))),min=Math.min(o.min||1,list.length),max=Math.min(o.max||5,o.keys.length);
   if(o.back!==false&&!o.fridge){S.box(16,9,.3,clay(o.wall||'#FFF6E6',{rough:.95,rim:0}),[P.x,4.4,P.z-1.7],{to:g.scene,cast:false,round:.02})}
   const at=(x,y,z)=>f.localToWorld(new V3(x,y,z));f.updateMatrixWorld(true);const e=at(1.15,4.3,15.2),l=at(1.15,3.05,0);
   await g.view([e.x,e.y,e.z],[l.x,l.y,l.z],1.1);if(o.tap!==false)await g.tap(f,{near:300,line:o.line||['냉장고를 콕! 뭐가 있을까?',"Tap the fridge! What's inside?"]});else g.say('냉장고에 뭐가 있을까?',"What's in the fridge?");await f.open(g);

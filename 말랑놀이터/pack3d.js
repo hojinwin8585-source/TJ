@@ -49,6 +49,17 @@ const U={strawberry:['한 팩','a pack of strawberries'],egg:['한 판','a carto
   milk:['한 통','a carton of milk'],cheese:['한 조각','a piece of cheese'],butter:['한 개','some butter'],yogurt:['한 개','a yogurt'],tofu:['한 모','a block of tofu'],bread:['한 봉지','a loaf of bread'],baguette:['한 개','a baguette'],croissant:['세 개','three croissants'],donut:['한 상자','a box of donuts'],muffin:['세 개','three muffins'],cookie:['한 봉지','a pack of cookies'],
   cereal:['한 상자','a box of cereal'],jam:['한 병','a jar of jam'],honey:['한 병','a jar of honey'],tuna:['한 캔','a can of tuna'],noodle:['한 봉지','a pack of noodles'],rice:['한 봉지','a bag of rice']};
 const TPL=new Map();
-function pack(k,size=1){const z=size*(REL[k]||1);let o;if(PACK[k]){if(!TPL.has(k))TPL.set(k,bake(norm(PACK[k](),1)));const t=TPL.get(k);const c=t.clone();c.scale.setScalar(z);o=G0();o.add(c);o.userData.h=t.userData.h*z}else o=food(k,z);o.k=k;return o}
-M.PK={pack,PACK,REL,ask:k=>[FOOD[k][0]+' '+(U[k]?U[k][0]:''),U[k]?U[k][1]:FOOD[k][1]]};
+/* ---------- 고를 때는 진짜 사진 ----------
+   foodpic.js (배경을 떼어 낸 식자재 사진)를 놀이가 시작될 때 한 번만 받아 둡니다. 사진은 늘 카메라를 바라보고 서 있고, 못 받았으면 빚은 모형을 씁니다 */
+const PIC={};let pj=null;
+function pics(){return pj||(pj=new Promise(r=>{const e=document.createElement('script');e.src='foodpic.js';e.onerror=()=>{pj=null;e.remove();r(false)};e.onload=()=>{const d=M.FOODPIC||{};Promise.all(Object.keys(d).map(k=>{const i=new Image();i.src='data:image/webp;base64,'+d[k];return(i.decode?i.decode():new Promise(q=>i.onload=q)).then(()=>{PIC[k]=i}).catch(()=>{})})).then(()=>{delete M.FOODPIC;r(true)})};document.head.appendChild(e)}))}
+const wait=(ms=4000)=>Promise.race([pics(),new Promise(r=>setTimeout(r,ms))]);
+const cq=new TH.Quaternion(),rq=new TH.Quaternion(),ax=new V3(0,0,1),vp=new V3(),vs=new V3(),dq=new TH.Quaternion();
+function face2(r,sc,cam){this.matrixWorld.decompose(vp,dq,vs);cam.getWorldQuaternion(cq);let z=0;for(let p=this.parent;p&&!p.isScene;p=p.parent)z+=p.rotation.z;cq.multiply(rq.setFromAxisAngle(ax,z));this.matrixWorld.compose(vp,cq,vs)}
+function photo(k,size=1){const i=PIC[k];if(!i)return null;const a=i.width/i.height,w=a>=1?1:a,h=a>=1?1/a:1,o=G0(),ph=S.group([0,0,0],o);
+  const t=tex('fp-'+k,i.width,i.height,x=>x.drawImage(i,0,0));t.wrapS=t.wrapT=TH.ClampToEdgeWrapping;t.premultiplyAlpha=true;const m=T.mesh(new TH.PlaneGeometry(w,h),new TH.MeshBasicMaterial({map:t,transparent:true,premultipliedAlpha:true,alphaTest:.04,toneMapped:false,side:TH.DoubleSide,fog:false}),[0,0,.02],{to:ph,cast:false});m.onBeforeRender=face2;m.frustumCulled=false;m.renderOrder=2;
+  const b=T.mesh(new TH.CircleGeometry(.5,24),new TH.MeshBasicMaterial({color:'#6B4A3A',transparent:true,opacity:.17,depthWrite:false}),[0,-h/2+.012,0],{to:ph,cast:false,r:[-PI/2,0,0]});b.scale.set(w*.86,.34,1);
+  ph.scale.setScalar(size);o.userData.h=h*size;o.userData.photo=b;return o}
+function pack(k,size=1){const z=size*(REL[k]||1);let o=photo(k,z*1.14);if(o){o.k=k;return o}if(PACK[k]){if(!TPL.has(k))TPL.set(k,bake(norm(PACK[k](),1)));const t=TPL.get(k);const c=t.clone();c.scale.setScalar(z);o=G0();o.add(c);o.userData.h=t.userData.h*z}else o=food(k,z);o.k=k;return o}
+M.PK={pack,photo,pics,wait,PIC,PACK,REL,ask:k=>[FOOD[k][0]+' '+(U[k]?U[k][0]:''),U[k]?U[k][1]:FOOD[k][1]]};
 })();

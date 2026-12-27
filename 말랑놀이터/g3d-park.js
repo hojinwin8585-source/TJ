@@ -186,7 +186,7 @@ T.game('market3d',{name:'시장 놀이',en:'Market day',max:5,look:{sky:['#8FCDF
       q.items.forEach((o,j)=>{const h=S.group([(j-(n-1)/2)*2.6,2.35,4.4],g.scene);S.cyl(1,1.05,.16,clay('#FFFDF7'),[0,-1.02,0],{to:h});S.ring(1,.07,clay('#F6CB5C'),[0,-.96,0],{to:h,r:[PI/2,0,0]});o.position.y=(o.userData.h||1)/2-.94;h.add(o);h.it=o.it;h.userData.mid=[0,-.2,.3];q.items[j]=h;g.pop(h,1,.35+j*.1)});await g.wait(.4);
       await K.ask(g,q.items,q.right,q.line,{near:170});g.say(`딩동댕! ${q.yes}!`,'Yes! Well done!');who.clap();const A=q.items[q.right];gone(g,q.items.filter(o=>o!==A));await g.wait(.8);await K.earn(g,A.position,coinHome(),lv<=3?3:2);gone(g,[A,tb]);await g.wait(.3);g.scene.remove(tb);toto.root.visible=bk.visible=true};
     for(let s=0;s<N;s++){seen.push(d.k);left=left.filter(q=>q!==d);const D=d;await g.wait(.25);
-      const who=await B.scene(g,()=>{const o=S.group([0,0,0],g.scene);PLACE[D.k](g,o);if(D.k!=='mart')stall(g,0,D,D.inside);bake(o);if(D.k==='mart')fz=freezer(g);
+      if(M.PK)await M.PK.wait(2500);const who=await B.scene(g,()=>{const o=S.group([0,0,0],g.scene);PLACE[D.k](g,o);if(D.k!=='mart')stall(g,0,D,D.inside);bake(o);if(D.k==='mart')fz=freezer(g);
         const w=C.animal(g,D.who,{at:[0,.85,-1.1],s:1.02});w.root.userData.gy=.85;if(D.k==='bakery'){const h=S.group([0,.95,0],w.head);S.cyl(.5,.46,.5,clay('#FFFFFF'),[0,0,0],{to:h});for(let i=0;i<6;i++)S.ball(.34,clay('#FFFFFF'),[Math.cos(i*1.05)*.34,.42,Math.sin(i*1.05)*.3],{to:h})}toto=C.animal(g,'bunny',{at:[-5.2,0,4.4],s:.78,ry:.4});cart(-3.5);return w},{eye:[0,5.4,18.4],look:[0,3.45,.6]});
       await g.tell(D.ko+'! 어서 오세요!',D.en+'! Welcome!',1.3);who.wave(2);who.mood('happy');
       if(s===0||(lv>=3&&s===1&&!(lv===3&&fz))){qz++;await quiz(who)}await g.view([0,5.4,17],[0,3.45,.6],.8);

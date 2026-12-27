@@ -111,6 +111,7 @@ T.game('hair3d',{name:'동물 미용실',en:'Pet hair salon',max:5,look:{sky:['#
     S.cyl(1.05,1.05,.18,clay('#D9A878'),[4.4,1.5,1.6],{to:g.scene});S.cyl(.2,.42,1.45,clay('#C08E60'),[4.4,.7,1.6],{to:g.scene});g.toto=guest(g,'bunny',[-4.9,0,.4],.82,{ry:.5});g.view([0,5.2,15],[0,2.9,0],0);
   },
   async play(g,lv){
+    const EX=M.PLUS&&M.PLUS.hair[lv];if(EX){await EX(g);return}
     const kind=pickKind('hair',['dog','cat','bear']),a=guest(g,kind,[0,1.12,.55],1),toto=g.toto,HC={dog:'#D9AE84',cat:'#F0A44E',bear:'#A8713F'}[kind];const h=mop(a,HC);a.mood('sad');toto.look=a.head;
     const lf=[0,1,2].map(i=>{const o=S.ball(1,clay('#8FC485'),[rnd(-.6,.6),.95+i*.08,.35-i*.25],{to:a.head,s:[.22,.05,.14],r:[0,i,.4]});return o});
     await g.tap(a.root,{near:260,line:['머리가 뻗쳤네! 예쁘게 해 줄까?','What wild hair! Shall we fix it?']});a.shake(.7);snd.giggle();await g.wait(.8);g.view([0,5,11.4],[0,3.1,.3]);
@@ -142,5 +143,5 @@ const shuf=a=>a.slice().sort(()=>Math.random()-.5),GL=C.GLIT.filter(f=>/^g#/.tes
 const six=l=>shuf([...shuf(l).slice(0,3),...shuf(GL).slice(0,2),['RAIN','무지개','Rainbow']]);const sixPos=i=>[-3.55+i*1.42,0,i%5?.35:0];
 /* 색 여섯 가지(고운 색 셋, 반짝이 둘, 무지개)와 매니큐어 병 */
 function bottle(c,k){return()=>{const o=new TH.Group();if(c==='RAIN')C.RAIN.slice().reverse().forEach((r,i)=>S.cyl((.471-i*.0086)*k,(.48-i*.0086)*k,.1*k,clay(r[0],{rough:.12,env:1.2}),[0,(.06+i*.1)*k,0],{to:o}));else S.cyl(.42*k,.48*k,.7*k,c[0]==='g'?C.fab(c):clay(c,{rough:.12,env:1.2}),[0,.36*k,0],{to:o});S.cyl(.2*k,.2*k,.14*k,clay('#FFFDF7'),[0,.76*k,0],{to:o});S.cyl(.17*k,.23*k,.7*k,clay('#5B4A62',{rough:.3}),[0,1.16*k,0],{to:o});if(k>.8)C.face(o,.38,.46,.85);return o}}
-M.S5={pan,scooper,cone,cup,scoop,bottle,FLAVOR,counter,guest,bite,NAME,TOP};
+M.S5={pan,scooper,cone,cup,scoop,bottle,FLAVOR,counter,guest,bite,NAME,TOP,mop};
 })();

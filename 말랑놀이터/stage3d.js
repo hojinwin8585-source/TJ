@@ -359,7 +359,7 @@ function frame(now){
   for(const w of [...g.tweens]){w.t+=dt;if(w.t<0)continue;if(!w.from){w.from={};for(const k in w.to)w.from[k]=w.o[k]}
     const k=Math.min(1,w.t/w.d),e=w.e(k);for(const p in w.to)w.o[p]=w.from[p]===undefined?w.to[p]:lerp(w.from[p],w.to[p],e);if(k>=1){g.tweens.delete(w);w.r()}}
   for(const f of [...g.upd])f(dt,g.t);
-  const s=g.sway;fitStep(g,dt);const c=g.camPos,l=g.camLook,k=g.fit;g.cam.position.set(l.x+(c.x-l.x)*k+Math.sin(g.t*.23)*.18*s,l.y+(c.y-l.y)*k+Math.sin(g.t*.31)*.07*s,l.z+(c.z-l.z)*k);g.cam.lookAt(g.camLook);
+  const s=g.sway;fitStep(g,dt);const c=g.camPos,l=g.camLook,k=g.fit*(g.wide||1);g.cam.position.set(l.x+(c.x-l.x)*k+Math.sin(g.t*.23)*.18*s,l.y+(c.y-l.y)*k+Math.sin(g.t*.31)*.07*s,l.z+(c.z-l.z)*k);g.cam.lookAt(g.camLook);
   if(M.__t3NoDraw||window.__t3NoDraw){g.scene.updateMatrixWorld();g.cam.updateMatrixWorld()}else{g.beat();R.render(g.scene,g.cam);g.unbeat()}
   /* a slow tablet gets fewer pixels, not fewer frames */
   if(real>.034)slow++;else slow=Math.max(0,slow-2);if(slow>45&&ratio>.8&&!M.__t3Ratio){ratio=Math.max(.8,ratio*.82);R.setPixelRatio(ratio);size();slow=0;if(!M.__t3NoDraw&&!window.__t3NoDraw)R.render(g.scene,g.cam)/* 크기를 바꾸면 화면이 비므로 바로 다시 그림 */}
@@ -405,7 +405,7 @@ function game(id,def){
   const starsEl=sec.querySelector('.t3-stars span'),lvEl=sec.querySelector('.t3-lv'),veil=sec.querySelector('.t3-veil');let stopAfter=null;
   M.games[id]={
     enter(){
-      veil.classList.remove('off');const g=open(sec,def.look);g.id=id;g.sec=sec;starsEl.innerHTML=M.Progress.stars(id);if(window.ML_VOX)ML_VOX.need(id);
+      veil.classList.remove('off');const g=open(sec,def.look);g.id=id;g.sec=sec;starsEl.innerHTML=M.Progress.stars(id);if(window.ML_VOX)ML_VOX.need(id);if(M.PK&&/^(cook|market|pizza|burger|pasta)3d$/.test(id))M.PK.pics();const w0=def.look&&def.look.wide;g.wide=w0||(/^(find|mess|diff|laby|photo|pair|trace|draw)3d$/.test(id)?1:1.15);/* 부모 말: 너무 확대되어 가깝다 → 한 걸음 물러난 카메라. 화면을 꽉 채워 짠 찾기 놀이는 그대로 */
       const run=async()=>{
         await def.build(g);if(M.RM)M.RM.deco(g);requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));
         while(g.alive){
