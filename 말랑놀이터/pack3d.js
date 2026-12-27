@@ -60,6 +60,6 @@ function photo(k,size=1){const i=PIC[k];if(!i)return null;const a=i.width/i.heig
   const t=tex('fp-'+k,i.width,i.height,x=>x.drawImage(i,0,0));t.wrapS=t.wrapT=TH.ClampToEdgeWrapping;t.premultiplyAlpha=true;const m=T.mesh(new TH.PlaneGeometry(w,h),new TH.MeshBasicMaterial({map:t,transparent:true,premultipliedAlpha:true,alphaTest:.04,toneMapped:false,side:TH.DoubleSide,fog:false}),[0,0,.02],{to:ph,cast:false});m.onBeforeRender=face2;m.frustumCulled=false;m.renderOrder=2;
   const b=T.mesh(new TH.CircleGeometry(.5,24),new TH.MeshBasicMaterial({color:'#6B4A3A',transparent:true,opacity:.17,depthWrite:false}),[0,-h/2+.012,0],{to:ph,cast:false,r:[-PI/2,0,0]});b.scale.set(w*.86,.34,1);
   ph.scale.setScalar(size);o.userData.h=h*size;o.userData.photo=b;return o}
-function pack(k,size=1){const z=size*(REL[k]||1);let o=photo(k,z*1.14);if(o){o.k=k;return o}if(PACK[k]){if(!TPL.has(k))TPL.set(k,bake(norm(PACK[k](),1)));const t=TPL.get(k);const c=t.clone();c.scale.setScalar(z);o=G0();o.add(c);o.userData.h=t.userData.h*z}else o=food(k,z);o.k=k;return o}
+function pack(k,size=1){const z=size*(REL[k]||1);let o=photo(PIC['p_'+k]?'p_'+k:k,z*1.14);if(o){o.k=k;return o}if(PACK[k]){if(!TPL.has(k))TPL.set(k,bake(norm(PACK[k](),1)));const t=TPL.get(k);const c=t.clone();c.scale.setScalar(z);o=G0();o.add(c);o.userData.h=t.userData.h*z}else o=food(k,z);o.k=k;return o}
 M.PK={pack,photo,pics,wait,PIC,PACK,REL,ask:k=>[FOOD[k][0]+' '+(U[k]?U[k][0]:''),U[k]?U[k][1]:FOOD[k][1]]};
 })();
