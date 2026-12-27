@@ -208,6 +208,8 @@ function addFX(g){
 
 /* ---------- hands ---------- */
 let P=null;   // the one finger we follow
+const PICK=/골라|어떤|무슨|누구|누가|어느|뭐|무엇|제일/;
+const HOW={tap:['여기를 콕 눌러 봐!','Tap right here!',/콕|눌러|누르|톡/],pick:['하나를 콕 골라 봐!','Tap the one you like!',/골라|콕|눌러/],hold:['여기를 꾹 눌러 봐!','Press and hold!',/꾹|눌러/],rub:['손가락으로 쓱쓱 문질러 봐!','Rub it with your finger!',/문질|쓱쓱|손가락/],stir:['손가락으로 빙글빙글 돌려 봐!','Go round and round!',/빙글|돌려/],cut:['손가락으로 쓱 그어 봐!','Swipe with your finger!',/그어|쓱/],drag:['손가락으로 끌어다 놓아 봐!','Drag it over there!',/끌어|옮겨|콕/]};
 const NEAR=140,NEAR3=110; // px: how close counts as touching (one thing / a choice of three)
 const far=()=>G&&G.miss>=1?1.4:1;   // after a miss everything gets easier to reach (설계/3D/터치상담.md)
 function toRay(x,y){const r=canvas.getBoundingClientRect();tmp2.set((x-r.left)/r.width*2-1,-((y-r.top)/r.height)*2+1);ray.setFromCamera(tmp2,G.cam);return ray}
@@ -232,7 +234,7 @@ function bindInput(){
     P={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:performance.now(),last:performance.now(),moved:0};G.hand.touch();G.idle=0;
     const s=G.step;let used=false;if(s&&G.t-s.t0<.3)used=true;                       // a hurried double tap must not skip the next step
     else if(!s&&G.skip){G.skip();loose(P)}
-    else if(s&&s.down){used=s.down(P);if(!used&&!loose(P)){G.miss=(G.miss||0)+1;if(s.missed)s.missed(P,G.miss)}else if(!used)G.miss=(G.miss||0)+.34}
+    else if(s&&s.down){used=s.down(P);if(!used&&!loose(P)){G.miss=(G.miss||0)+1;G.nud=G.t+.5;if(s.missed)s.missed(P,G.miss)}else if(!used)G.miss=(G.miss||0)+.34}
     else loose(P)});
   canvas.addEventListener('pointermove',e=>{if(!P||e.pointerId!==P.id||!G)return;P.moved+=Math.hypot(e.clientX-P.x,e.clientY-P.y);P.dx=e.clientX-P.x;P.dy=e.clientY-P.y;P.x=e.clientX;P.y=e.clientY;P.last=performance.now();G.idle=0;if(G.step&&G.step.move)G.step.move(P);if(G.onMove)G.onMove(P)});
   const up=e=>{if(!P||e.pointerId!==P.id)return;const q=P;P=null;if(!G)return;G.hand.release();if(G.step&&G.step.up)G.step.up(q);if(G.onUp)G.onUp(q)};
@@ -247,18 +249,44 @@ function addHands(g){
   g.react=(o,f)=>{g.live.push({o,f:f||(()=>{snd.plop();g.squash(o)})});return o};
   g.unreact=o=>{g.live=g.live.filter(l=>l.o!==o)};
   const begin=(s)=>{g.step=s;s.t0=g.t;g.miss=Math.max(0,Math.floor((g.miss||0)-1));const L=s.line;
-    const at=()=>{const a=s.hintAt();if(!a)return[-200,-200];const c=g.screen(center(a));return c};
-    g.hand.start({type:s.type==='tap'?'tap':s.type==='hold'?'hold':s.type==='rub'?'scrub':'tap',at,ko:L&&L[0],en:L&&L[1],after:2600});
+    const w=s.how||(s.drag?'drag':s.strokes?'cut':s.stir?'stir':s.many&&s.many()?'pick':s.type),H=HOW[w]||HOW.tap,n=g.seen[w]=(g.seen[w]||0)+1,told=!!(L&&H[2].test(L[0]));s.nth=n;
+    s.tell=!told&&!s.quiz&&!s.quiet&&n<=2?H:null;
+    g.hand.start({type:'tap',kind:()=>s.drag||s.demoOn?'lead':s.type==='hold'?'hold':s.type==='rub'?'scrub':'tap',at:()=>handAt(s),ko:L&&L[0],en:L&&L[1],how:[H[0],H[1],told],repeat:5200,wait:!!s.quiz,after:s.quiz?6000:2600});
     if(L&&!s.quiet)M.say(L[0],L[1]||'',g.talking())};   // 앞말이 아직 나오는 중이면 끊지 않고 이어서
-  const end=()=>{g.step=null;g.hand.stop();glow(null)};
-  /* a calm bob on what to touch (one thing at a time) */
-  let gl=null;const glow=o=>{if(gl&&gl!==o)gl.userData.glowY=0;gl=o};
+  const end=()=>{g.step=null;g.hand.stop()};
+  /* ===== 어디를 · 무엇을 · 어떻게 =====
+     어디를: 만질 것에 두근거리는 빛 테두리. 처음 두 번과 오래 멈췄을 때는 나머지를 살짝 어둡게.
+     고르는 것: 테두리가 모두에 생기고 손이 하나씩 짚고 다님. 문제(o.one): 테두리만 모두에, 6초 멈추면 답에 손.
+     어떻게: 도구가 스스로 가서 시범을 보이고 돌아옴 + 말로 한마디(HOW) */
+  g.seen={};
+  const FO=document.createElement('div');FO.className='gfoc';FO.innerHTML='<div></div>'+'<i></i>'.repeat(8);host.appendChild(FO);const FD=FO.firstChild,FI=[...FO.querySelectorAll('i')],SZ=new WeakMap(),bv=new V3(),NO={dx:0,dy:0,w:150,h:150};
+  const area=o=>{if(o.isVector3)return NO;let c=SZ.get(o);if(c&&g.t-c.t<.4&&g.t>=c.t)return c;const r=canvas.getBoundingClientRect();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+    o.traverseVisible(m=>{if(!m.isMesh||m.userData.ghost||m.userData.nofoc||(m.material&&m.material.opacity<.08))return;const q=m.geometry;if(!q.boundingBox)q.computeBoundingBox();const b=q.boundingBox;for(let i=0;i<8;i++){bv.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(m.matrixWorld).project(g.cam);const x=(bv.x+1)/2*r.width,y=(1-bv.y)/2*r.height;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}});
+    const p=g.screen(center(o));if(x1<x0||x1-x0>r.width*.8)c={dx:0,dy:0,w:210,h:210};else c={dx:(x0+x1)/2-p[0],dy:(y0+y1)/2-p[1],w:Math.max(96,Math.min(r.width*.6,(x1-x0)*1.1+22)),h:Math.max(96,Math.min(r.height*.7,(y1-y0)*1.08+22))};c.t=g.t;SZ.set(o,c);return c};
+  const pickOf=s=>{const m=s.many&&s.many();return m&&m.length>1?m:null},turnOf=(s,m)=>m[Math.floor(Math.max(0,g.t-s.t0)/1.15)%m.length];
+  const handAt=s=>{if(s.demoOn){const c=g.screen(s.demo.T.getWorldPosition(tmpB));return c}const m=!s.quiz&&pickOf(s),o=m?turnOf(s,m):s.hintAt&&s.hintAt();if(!o)return[-200,-200];const c=g.screen(center(o)),a=area(o);return[c[0]+a.dx*.6,c[1]+a.dy*.6+Math.max(0,a.h/2-75)*.45]};
+  g.upd.add(()=>{const s=g.step;let on=0;
+    if(s){const hs=g.hand.state().on&&!P,m=pickOf(s),age=g.t-s.t0;
+      if(s.tell&&age>.7&&!P&&g.idle>.5&&!g.talking()){const h=s.tell;s.tell=null;g.say(h[0],h[1],true)}
+      if(g.nud&&g.t>g.nud&&!P){g.nud=0;if(!s.quiz)g.hand.nudge()}
+      const ls=s.quiz&&!hs?(age>.8&&!P&&m)||null:!hs?null:s.drag?[s.hintAt(),s.goalAt&&s.goalAt()]:m&&!s.quiz?(m.length>6?[turnOf(s,m)]:m):[s.hintAt&&s.hintAt()];
+      if(ls){let X0=1e9,X1=-1e9,Y0=1e9,Y1=-1e9;const now=m&&!s.quiz?turnOf(s,m):null;ls.forEach((o,k)=>{if(!o||on>=FI.length||(!o.isVector3&&!vis(o)))return;const c=g.screen(center(o)),a=area(o),e=FI[on++],x=c[0]+a.dx,y=c[1]+a.dy;e.style.cssText=`display:block;left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${a.w.toFixed(0)}px;height:${a.h.toFixed(0)}px`;e.className=(s.drag&&k===1?'to':'')+(ls.length>1&&!s.drag&&o!==now?' dim':'');X0=Math.min(X0,x-a.w/2);X1=Math.max(X1,x+a.w/2);Y0=Math.min(Y0,y-a.h/2);Y1=Math.max(Y1,y+a.h/2)});
+        const dark=on&&s.nth&&(s.nth<=2&&age<3.4||g.idle>5)&&X1-X0<canvas.clientWidth*.72;if(dark){FD.style.background=`radial-gradient(ellipse ${((X1-X0)*.78+50).toFixed(0)}px ${((Y1-Y0)*.78+50).toFixed(0)}px at ${((X0+X1)/2).toFixed(0)}px ${((Y0+Y1)/2).toFixed(0)}px,rgba(84,58,112,0) 70%,rgba(84,58,112,.21) 100%)`}FD.style.opacity=dark?1:0}
+      else FD.style.opacity=0}
+    else FD.style.opacity=0;
+    for(let i=on;i<FI.length;i++)if(FI[i].style.display!=='none')FI[i].style.display='none'});
+  /* 도구 시범: 제자리 → 문지를 곳으로 가서 쓱쓱(또는 빙글빙글) → 제자리 */
+  g.upd.add(()=>{const s=g.step,D=s&&s.demo;if(!D)return;const T=D.T,ok=g.hand.state().on&&!P&&vis(T);
+    if(!ok){if(s.demoOn){s.demoOn=false;if(T.position.distanceTo(D.last)<.02)T.position.copy(D.p0)}return}
+    if(!s.demoOn){for(const w of g.tweens)if(w.o===T.position)return;s.demoOn=true;D.p0=T.position.clone();D.t=g.t;D.last=D.p0.clone()}
+    const k=((g.t-D.t)%3.8)/3.8,c=center(D.o()),f=D.off,q=tmpA.set(c.x+f[0],c.y+f[1],c.z+f[2]),a=(k-.3)/.45*TAU*2;if(D.stir){q.x+=Math.cos(a)*D.r*.6;q.z+=Math.sin(a)*D.r*.6}else{q.x+=Math.sin(a)*D.r*.55;q.y+=Math.sin(a*.5)*D.r*.16}
+    const e=k<.1?0:k<.3?E.io((k-.1)/.2):k<.75?1:k<.92?1-E.io((k-.75)/.17):0;T.position.lerpVectors(D.p0,q,e);D.last.copy(T.position)});
   g.upd.add(dt=>{g.idle+=dt;if(g.step&&g.step.hintAt&&g.hand.state().on)g.hand.place();
     if(g.step&&g.step.drag&&g.hand.state().on&&!P){const s=g.step,a=s.hintAt(),b=s.goalAt&&s.goalAt();if(a&&b){const c1=g.screen(center(a)),c2=g.screen(center(b)),k=(g.t%2.4)/2.4,q=k<.15?0:k>.8?1:E.io((k-.15)/.65);const el=host.querySelector('.ghand');if(el){el.style.left=lerp(c1[0],c2[0],q)+'px';el.style.top=lerp(c1[1],c2[1],q)+'px';el.style.setProperty('opacity',k>.93?'0':'')}}}});
 
   /* 콕: returns the touched object. o.keep: list to choose from; wrong touches just wobble */
   g.tap=(objs,o={})=>new Promise(res=>{const list=Array.isArray(objs)?objs:[objs],nm=g.called(list.slice(),o);const done=(h)=>{end();nm(h);M.SFX?M.SFX.act('t',o):snd.plop();res(h);return true};
-    begin({type:'tap',line:o.line,quiet:o.quiet,pts:()=>list,hintAt:()=>o.hint||list.find(vis),down:p=>{const h=under(list,p.x,p.y,o.near);return h?done(h.o):false},missed:(p,n)=>{if(n>=3&&list.length===1)done(list[0])}})});
+    const free=!o.one&&list.length>1&&(!o.hint||PICK.test(o.line&&o.line[0]||''));begin({type:'tap',line:o.line,quiet:o.quiet,quiz:o.one&&list.length>1,many:()=>{if(!free&&!o.one)return null;const l=(o.among||list).filter(vis);return l.length>8?l.filter((x,i)=>i%Math.ceil(l.length/8)===0):l},pts:()=>list,hintAt:()=>o.hint||list.find(vis),down:p=>{const h=under(list,p.x,p.y,o.near);return h?done(h.o):false},missed:(p,n)=>{if(n>=3&&list.length===1)done(list[0])}})});
   /* 꾹: 손은 1초 안에 떼도 되고, 보글보글·지글지글은 눈으로 볼 만큼(o.time초) 이어집니다. 세 번 콕 해도 됩니다 */
   g.hold=(obj,sec,o={})=>new Promise(res=>{let k=0,want=0,down=false,over=false;const list=Array.isArray(obj)?obj:[obj];sec=Math.min(sec,1);const TM=Math.max(sec*.9,(o.time||2.3)*.62),lp=M.SFX&&M.SFX.during('h',o);
     const stop=g.every(dt=>{if(lp&&(down||k<want)&&!over)lp.on();if(down)want=Math.min(1,want+dt/sec*.7);if(k>=want){return}k=Math.min(want,k+dt/TM);o.on&&o.on(k,dt);if(k>=1&&!over){over=true;stop();end();o.off&&o.off();res()}});
@@ -281,7 +309,7 @@ function addHands(g){
     const at=p=>{const h=under(list,p.x,p.y,o.stir?260:EA&&!fresh?44:150);if(o.stir){if(!h&&!down)return null;const c=ctr(),q=onPlane(p.x,p.y,c.clone());if(!q)return null;q.y=c.y;if(q.distanceTo(c)>RS)q.sub(c).setLength(RS).add(c);return{q,h}}if(!h)return null;let q=h.p;if(h.near){q=onPlane(p.x,p.y,center(h.o).clone());if(!q)return null;const c=center(h.o).clone(),r=o.radius||1.1;if(q.distanceTo(c)>r)q=c.add(q.sub(c).setLength(r))}return{q,h}};
     const step=p=>{const a=at(p);if(!a){if(EA)lastP=null;return}if(EA&&lastH&&lastH.o!==a.h.o){lastP=null;bank=0}const d=lastP?lastP.distanceTo(a.q):0,da=o.stir&&lastP&&d?turn(lastP,a.q):0;lastP=a.q.clone();lastH=a.h;put(a.q,!d);bank=Math.min(need*(EA?.2:.12),bank+Math.min(d,.9));more(0,a.q,d,a.h,da)};
     let burst=0,fresh=false;const stop=g.every(dt=>{if(over)return;lean(dt);if(lp&&mv&&g.t-mv<.16)lp.on();if(burst>0&&lastP){const x=Math.min(burst,need*dt/TM);burst-=x;if(o.stir){const c=ctr(),w=Math.atan2(lastP.z-c.z,lastP.x-c.x)+x/need*18,r=Math.max(RS*.6,Math.hypot(lastP.x-c.x,lastP.z-c.z));lastP=new V3(c.x+Math.cos(w)*r,c.y,c.z+Math.sin(w)*r);put(lastP);more(x,lastP,x,lastH,x/need*18)}else more(x,lastP,x,lastH)}else if(bank>0&&lastP){const x=Math.min(bank,need*dt/TM);bank-=x;more(x,lastP,0,lastH)}else if(down&&lastP&&!o.stir)more(need*dt*.14,lastP,0,lastH)});
-    begin({type:'rub',line:o.line,pts:()=>T?[...list,T]:list,hintAt:()=>o.hint||list[0],down:p=>{const h=under(T?[...list,T]:list,p.x,p.y,150);if(!h)return false;down=true;lastP=null;o.press&&o.press();if(h.o===T){lastP=center(list[0]).clone();put(lastP,true)}else{fresh=true;step(p);fresh=false}return true},
+    begin({type:'rub',stir:o.stir,demo:T&&!o.nodemo?{T,o:()=>o.hint||list[0],off:o.toolOff||[0,.1,.55],r:RS,stir:o.stir}:null,line:o.line,pts:()=>T?[...list,T]:list,hintAt:()=>o.hint||list[0],down:p=>{const h=under(T?[...list,T]:list,p.x,p.y,150);if(!h)return false;down=true;lastP=null;o.press&&o.press();if(h.o===T){lastP=center(list[0]).clone();put(lastP,true)}else{fresh=true;step(p);fresh=false}return true},
       move:p=>{if(down)step(p)},up:p=>{if(down&&!over&&p.moved<24)burst=Math.max(burst,need*(EA?.5:.35));down=false;o.off&&o.off()},missed:(p,n)=>{if(n>=3){lastP=center(list[0]).clone();lastH={o:list[0],p:lastP};put(lastP,true);burst=Math.max(burst,need*(EA?.5:.35))}}})});
   /* 쓱싹: 아이가 손을 한 번 그을 때마다(또는 콕 할 때마다) 딱 한 번씩. 길게 한 번 그어도 한 번. n번 하면 끝. 저절로는 절대 나아가지 않습니다. o.on(i,n) 이 끝나야 다음 번이 됩니다 */
   g.strokes=(obj,n,o={})=>new Promise(res=>{const list=Array.isArray(obj)?obj:[obj];let i=0,q=0,busy=false,over=false,down=false,acc=0,lx=0,ly=0;
@@ -348,12 +376,20 @@ const css=`
 .t3 .t3-back svg{width:100%;height:100%;display:block}
 .t3 .t3-stars{position:absolute;z-index:29;right:calc(env(safe-area-inset-right,0px) + 20px);top:calc(env(safe-area-inset-top,0px) + 18px);padding:10px 16px;border-radius:999px;background:rgba(255,253,249,.85);display:flex;pointer-events:none}
 .t3 .t3-stars .mlp-star{width:36px;height:36px}
-.t3 .ghand{z-index:25;transform:scale(1.35)}
+.t3 .ghand{z-index:25;transform:scale(1)}
+.t3 .gfoc,.t3 .gfoc>div{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.t3 .gfoc{z-index:20}
+.t3 .gfoc>div{opacity:0;transition:opacity .5s}
+.t3 .gfoc i{display:none;position:absolute;transform:translate(-50%,-50%)}
+.t3 .gfoc i::before{content:'';position:absolute;inset:0;border-radius:44%;border:7px solid #FFFDF6;box-shadow:0 0 0 5px #FFC63A,0 0 30px 10px rgba(255,208,80,.75),inset 0 0 26px 4px rgba(255,226,130,.55);animation:gfoc 1.3s ease-in-out infinite}
+.t3 .gfoc i.dim::before{border-width:5px;box-shadow:0 0 0 3px #FFD873,0 0 16px 4px rgba(255,208,80,.45);opacity:.72;animation-duration:2.2s}
+.t3 .gfoc i.to::before{border-style:dashed;border-color:#FF8FB4;box-shadow:0 0 22px 8px rgba(255,170,200,.6)}
+@keyframes gfoc{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 .t3 .t3-lv{font:700 24px/36px Jua,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#7A5B48;margin-right:10px;white-space:nowrap}
 .t3 .t3-stars span{display:flex}
 .t3 .t3-veil{position:absolute;inset:0;background:#FBF6EE;z-index:28;opacity:1;pointer-events:none;transition:opacity .55s ease}
 .t3 .t3-veil.off{opacity:0}
-@media (max-height:480px){.t3 .t3-back{width:60px;height:60px;padding:12px}.t3 .t3-stars .mlp-star{width:26px;height:26px}.t3 .t3-lv{font-size:18px;line-height:26px}.t3 .ghand{transform:scale(.9)}}
+@media (max-height:480px){.t3 .t3-back{width:60px;height:60px;padding:12px}.t3 .t3-stars .mlp-star{width:26px;height:26px}.t3 .t3-lv{font-size:18px;line-height:26px}.t3 .ghand{transform:scale(.72)}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 

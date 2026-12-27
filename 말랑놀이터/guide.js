@@ -22,6 +22,7 @@ const css=`
 .ghand.on.circle .gm{animation:gcircle 1.5s linear infinite}
 .ghand.on.swipe .gm{animation:gswipe 1.6s ease-in-out infinite}
 .ghand.on.scrub .gm{animation:gscrub 1.8s ease-in-out infinite}
+.ghand.on.lead .gring{opacity:.95;transform:scale(.8)}
 .ghand.on.circle .gring,.ghand.on.swipe .gring,.ghand.on.scrub .gring{opacity:.9;transform:scale(.7)}
 @keyframes gtap{0%,100%{transform:translateY(-20px)}45%,60%{transform:translateY(0) scale(.93)}}
 @keyframes gring{0%,40%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
@@ -38,9 +39,10 @@ function make(host,opt={}){
   const el=document.createElement('div');el.className='ghand';el.innerHTML=`<div class="gr"><div class="gm"><span class="gring"></span><div class="gc"><div class="gh">${HAND}</div></div></div></div>`;host.appendChild(el);
   const gr=el.querySelector('.gr'),gc=el.querySelector('.gc');
   let cfg=null,down=false,idle=0,reprompted=false,cheers=0,nextCheer=0;
-  function place(){if(!cfg)return;const p=cfg.at?cfg.at():[host.clientWidth/2,host.clientHeight/2];el.style.left=p[0]+'px';el.style.top=p[1]+'px';
+  function place(){if(!cfg)return;if(cfg.kind&&el.classList.contains('on')&&!el.classList.contains(kind()))el.className='ghand on '+kind();const p=cfg.at?cfg.at():[host.clientWidth/2,host.clientHeight/2];el.style.left=p[0]+'px';el.style.top=p[1]+'px';
     const a=cfg.angle||0;gr.style.transform=`rotate(${a}deg)`;gc.style.transform=`rotate(${-a}deg)`;el.style.setProperty('--gs',(cfg.span||62)+'px')}
-  function show(){if(!cfg||down)return;if(!el.isConnected)host.appendChild(el);place();el.className='ghand on '+cfg.type}
+  function show(){if(!cfg||down)return;if(!el.isConnected)host.appendChild(el);place();el.className='ghand on '+kind()}
+  const kind=()=>cfg.kind?cfg.kind():cfg.type;
   function hide(){el.classList.remove('on')}
   const iv=setInterval(()=>{
     if(!cfg||down||host.offsetParent===null||document.hidden)return;
@@ -48,8 +50,9 @@ function make(host,opt={}){
     const g=GC();
     if(idle>=(cfg.after||g.showAgainAfterIdleMs)&&!el.classList.contains('on'))show();
     if(cfg.quiet)return;
-    if(idle>=g.repeatVoiceAfterIdleMs&&!reprompted){reprompted=true;nextCheer=idle+g.cheerEveryMs;if(cfg.ko)say(cfg.ko,cfg.en)}
-    if(reprompted&&cheers<g.maxCheersPerStep&&idle>=nextCheer){cheers++;nextCheer=idle+g.cheerEveryMs;const c=CHEERS[(Math.random()*CHEERS.length)|0];say(c[0],c[1])}
+    const H=cfg.how;   // [어떻게 하는지 한마디, 영어]
+    if(idle>=(cfg.repeat||g.repeatVoiceAfterIdleMs)&&!reprompted){reprompted=true;nextCheer=idle+g.cheerEveryMs;if(cfg.ko)say(cfg.ko,cfg.en);if(H&&!H[2])say(H[0],H[1],!!cfg.ko)}
+    if(reprompted&&cheers<g.maxCheersPerStep&&idle>=nextCheer){cheers++;nextCheer=idle+g.cheerEveryMs;const c=H&&cheers%2?H:CHEERS[(Math.random()*CHEERS.length)|0];say(c[0],c[1])}
   },500);
   return{
     start(c){cfg=c;idle=0;reprompted=false;cheers=0;down=false;if(c.wait||GC().showAtStart===false)hide();else show()},

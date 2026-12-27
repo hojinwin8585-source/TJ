@@ -268,10 +268,8 @@ T.game('princess3d',{name:'공주 옷방',en:'Princess room',max:5,look:{sky:['#
     /* the big mirror */
     const mir=g.mirror=S.group([-5.6,2.7,-2.8],g.roomG);mir.rotation.y=.5;S.ball(1,gold(),[0,0,-.06],{to:mir,s:[1.3,2.1,.12]});S.ball(1,clay('#E4F1F6',{rough:.03,env:1.6,rim:.1}),[0,0,0],{to:mir,s:[1.12,1.9,.12]});S.cookie('heart',s=>SHAPE.heart(s),.25,clay('#F592A8'),[0,2.15,.1],{to:mir,s:.32});S.caps(.12,3.6,gold(),[0,-1.4,-.4],{to:mir,r:[.2,0,0]});
     g.react(mir,()=>{snd.sparkle();g.puff('spark',mir,{n:6,spread:.9,size:.1})});
-    /* stand on the right with three big hooks */
-    const bar=S.group([4.3,0,-.6],g.roomG);S.cyl(.09,.09,6.4,clay('#E9BFA0'),[0,5.55,0],{to:bar,r:[0,0,PI/2]});for(const x of[-3.1,3.1]){S.cyl(.1,.1,5.5,clay('#E9BFA0'),[x,2.75,0],{to:bar});S.ball(.2,gold(),[x,5.55,0],{to:bar})}
     g.doll=C.doll(g,{at:[-.9,.36,0],s:1.22});const d=g.doll;sockets(d);
-    d.on={};g.toto=C.animal(g,'bunny',{at:[-4.5,0,1.4],s:.66,ry:.5});
+    d.on={};g.toto=C.animal(g,'bunny',{at:[-3.7,0,.9],s:.66,ry:.5});
     /* skirts and wings follow a little late */
     let ry=0,vel=0;g.upd.add((dt,t)=>{const w=d.root.rotation.y-ry;ry=d.root.rotation.y;vel=lerp(vel,clamp(w/dt,-8,8),.12);d.skirt.rotation.y=-vel*.05;const f=1+Math.min(.14,Math.abs(vel)*.025);d.skirt.scale.set(f,1-(f-1)*.6,f);d.socket.hair.rotation.y=-vel*.03;d.socket.back.children.forEach(c=>{if(c.userData.wing)c.rotation.y=c.userData.wing*(.35+Math.sin(t*(d.dancing?7:2.4))*(d.dancing?.4:.14))})});
     g.view([1.2,4.6,17.4],[1.1,3,0],0);
@@ -280,57 +278,72 @@ T.game('princess3d',{name:'공주 옷방',en:'Princess room',max:5,look:{sky:['#
     const d=g.doll;d.mood('idle');
     /* start hair so she is not bald: brown bob in her own colour; any hair can replace it */
     put('hair',HAIR[Math.random()*HAIR.length|0],true);
-    const OUT=M.OUT,place=OUT?OUT.pick():'ball';await g.tap(d.root,{line:OUT?OUT.PL[place].hi:['무도회 가자! 뭐 입을까?',"Let's go to the ball!"]});d.mood('happy');await d.spin(.9);d.mood('idle');
-    /* round buttons: six stands, then colours and sparkle cloth. The order is mixed anew each time; every page has something shiny */
+    const OUT=M.OUT,place=OUT?OUT.pick():'ball',hi=OUT?OUT.PL[place].hi:['무도회 가자! 뭐 입을까?',"Let's go to the ball!"];d.mood('happy');d.wave(1);await g.tell(hi[0],hi[1],1.6);d.spin(.9);d.mood('idle');
     const shiny=d=>/반짝|무지개|보석|유리|금빛|별|눈꽃/.test(d.n[0]),mixUp=l=>{const a=l.slice().sort(()=>Math.random()-.5),s=a.filter(shiny),o=a.filter(x=>!shiny(x)),r=[];while(s.length||o.length){for(const q of[s,o,o])if(q.length)r.push(q.shift())}return r};
-    const cloth=l=>l.map(f=>({spec:f[0],n:[f[1],f[2]]}));
-    const TAB=[...CAT.map(([k,l,n])=>[k,mixUp(l),n]),['color',cloth(C.PAL),['색깔','Colors']],['glit',cloth(C.GLIT),['반짝이 옷감','Sparkly cloth']]],SEQ=[0,...[7,1,3,2,6,5,4].sort(()=>Math.random()-.5)];let painted='dress',step=0;
-    const btn=TAB.map(([k,list],i)=>{const o=S.group([-6.9+(i%2)*1.5+(i>3?.0:0),0,0],null);if(i<4)o.position.set(1.95+i*1.42,1.12,2.5);else o.position.set(1.81+(i%4)*1.18,.58,5.2);S.cyl(.62,.62,.18,clay('#FFFDF7'),[0,0,0],{to:o,r:[PI/2,0,0]});if(k==='color')C.RAIN.forEach((c,j)=>S.ball(.15,clay(c[0],{rough:.3}),j<6?[Math.cos(j/6*PI*2)*.33,Math.sin(j/6*PI*2)*.33,.14]:[0,0,.16],{to:o,cast:false}));else if(k==='glit')S.cookie('star',s=>SHAPE.star(s),.25,C.fab('gR'),[0,0,.2],{to:o,s:.46});else{const m=display(k,list[0]);m.scale.setScalar(k==='dress'||k==='back'?.4:k==='hand'?.6:.42);m.position.z=k==='back'?.45:.16;o.add(m)}g.add(o);o.userData.cat=i;g.pop(o);return o});
-    const next=S.group([7.15,3.4,1.2],g.scene);S.cyl(.5,.5,.2,clay('#FFFDF7'),[0,0,0],{to:next,r:[PI/2,0,0]});S.cookie('chev',s=>{s.moveTo(-.14,-.26);s.lineTo(.2,0);s.lineTo(-.14,.26);s.closePath()},.1,clay('#F592A8'),[0,0,.16],{to:next});
-    const bell=S.group([-2.95,5.6,.6],g.scene);S.lathe('bell2',[[.27,0],[.25,.05],[.17,.16],[.14,.34],[.05,.42],[0,.42]],gold(),[0,-.3,0],{to:bell,s:2.1});S.ball(.17,gold(),[0,-.34,0],{to:bell});const bb=bow('#F592A8');bb.position.set(0,.72,.1);bell.add(bb);bell.visible=false;
-    let cat=0,page=0,shown=[],worn=0;const per=()=>cat>5?6:3,pages=()=>Math.ceil(TAB[cat][1].length/per());
-    function fill(dir=1){shown.forEach(o=>{g.tw(o.position,{x:o.position.x-3*dir},.25,'in').then(()=>g.scene.remove(o))});shown=[];const [k,list]=TAB[cat],N=per();for(let i=0;i<N;i++){const def=list[(page*N+i)%list.length];const o=N===6?swatch(def.spec):display(k,def);o.userData.def=def;o.userData.cat=k;const x=2.35+(i%3)*1.95,y=N===6?(i<3?4.55:2.95):3.55;o.position.set(x+3*dir,y,-.1+(1-Math.abs(i%3-1))*.25);g.scene.add(o);const s=k==='dress'?1.02:1.08;o.scale.setScalar(s);g.tw(o.position,{x},.45,'back',.08*i);if(N===3)S.arc(.16,.03,PI*1.4,clay('#C59A6C'),[0,k==='dress'?1.9:1.95,-.3],{to:o,cast:false});shown.push(o)}g.fit3=advise();
-      btn.forEach((b,i)=>g.tw(b.scale,(q=>({x:q,y:q,z:q}))((i===cat?1.14:.92)*(i<4?1:.84)),.3,'back'))}
-    /* 어울리는 것 추천: 지금 입은 드레스 색과 가장 가까운 것에 하트 */
-    const HUE=c=>{const m=/#[0-9A-Fa-f]{6}/.exec(c||'');return m?new TH.Color(m[0]):null},far=(a,b)=>Math.hypot(a.r-b.r,a.g-b.g,a.b-b.b);
-    function advise(){const w=d.on.dress;if(!worn||!w||cat===0||cat>5)return null;const c=HUE(w.mat&&w.mat.userData.spec)||HUE(w.def.c);let best=shown[0],bd=9;shown.forEach(o=>{const h=HUE(o.userData.def.c),x=h&&c?far(h,c):2;if(x<bd){bd=x;best=o}});M.PT.badge(g,best,[.62,.75,.6]);return best}
-    function swatch(v){const o=new TH.Group();S.ball(1,C.fab(v),[0,0,0],{to:o,s:[.68,.6,.4]});S.ball(1,C.fab(v),[0,.55,0],{to:o,s:[.24,.2,.2]});S.ring(.19,.05,clay('#FFFDF7'),[0,.45,0],{to:o,r:[PI/2,0,0]});return o}
+    const cloth=l=>l.map(f=>({spec:f[0],n:[f[1],f[2]]})),clean=l=>{const a=l.filter(f=>f[0]!=='gR').sort(()=>Math.random()-.5),r=l.filter(f=>f[0]==='gR');return[...r,...a]};
+    let painted='dress',worn=0;
     /* new cloth on the dress (or the hair, if that was the last thing chosen). A rainbow comes line by line, with the name of every colour */
-    async function dye(def){if(painted==='dress'&&!d.on.dress)put('dress',TAB[0][1][0],true);const w=d.on[painted],v=def.spec;snd.squish();g.puff('spark',painted==='hair'?d.head:d.skirt,{n:12,spread:1,size:.13});const m=refab(w,v);d.spin(1);worn++;
+    async function dye(def){if(painted==='dress'&&!d.on.dress)put('dress',DRESS[0],true);const w=d.on[painted],v=def.spec;snd.squish();g.puff('spark',painted==='hair'?d.head:d.skirt,{n:12,spread:1,size:.13});const m=refab(w,v);d.spin(1);worn++;
       if(/R$/.test(v)){m.userData.uN.value=0;for(let i=0;i<7;i++){m.userData.uN.value=i+1;const c=C.RAIN[i];M.tone([523,587,659,698,784,880,988][i],.22,'triangle',.12);await g.tell(c[1]+'!',c[2]+'!',.62)}}
       g.say(def.n[0]+'!',def.n[1]+'!');snd.sparkle();d.mood('happy');await g.wait(.6)}
     function put(k,def,quiet,color){const old=d.on[k];if(old){old.els.forEach(e=>{const w=e;w.parent&&w.parent.remove(w)})}const w=wear(d.q,k,def,color);d.on[k]=w;if(k==='dress')d.slip.visible=false;
       w.els.forEach(e=>{const s=e.scale.clone();e.scale.multiplyScalar(.2);g.tw(e.scale,{x:s.x,y:s.y,z:s.z},.5,'back')});if(quiet)return;worn++;
       g.puff('spark',{dress:d.body,hair:d.head,shoes:d.legL,crown:d.socket.crown,hand:d.socket.handR,back:d.socket.back}[k],{n:9,spread:.8,size:.1,life:1.1});snd.sparkle()}
-    fill();g.say('와, 많다! 골라 봐!','So many! Pick one!',true);
-    const live=g.every((dt)=>{shown.forEach((o,i)=>{if(!o.userData.held)o.rotation.y=Math.sin(g.t*.9+i)*.35});if(bell.visible)bell.rotation.z=Math.sin(g.t*2.2)*.12});
-    /* free dressing: drag or just tap; stands, next arrow, mirror and (after the first dress) the ball bell */
-    for(;;){
-      const wantBell=worn>=3;
-      const r=await g.drag(shown.slice(),d.root,{tapWorks:true,near:230,pick:80,quiet:true,also:[...btn,next,...(bell.visible?[bell]:[])],hint:wantBell&&bell.visible?bell:g.fit3&&shown.includes(g.fit3)?g.fit3:null,line:worn===0?['마음에 드는 옷을 콕 해 봐!','Tap the one you like!']:g.fit3&&!wantBell?['하트가 붙은 게 드레스랑 잘 어울려!','The one with a heart goes well with the dress!']:wantBell?['종을 딸랑 치면 출발이야!','Ring the bell and off we go!']:['또 뭐가 어울릴까?','What else?']});
-      if(r.also){
-        if(r.item===bell){M.tone(1047,.9,'sine',.16);M.tone(1568,.7,'sine',.08,.05);g.squash(bell);break}
-        if(r.item===next){g.squash(next);page=(page+1)%pages();snd.whoosh();fill(1);continue}
-        cat=r.item.userData.cat;page=0;const n=TAB[cat][2];g.say(n[0],n[1]);snd.whoosh();fill(1);continue}
-      const o=r.item,def=o.userData.def,k=o.userData.cat;shown=shown.filter(x=>x!==o);o.children.filter(c=>c.userData.badge).forEach(c=>o.remove(c));if(!def.spec)await M.PT.spot(g,o,[def.n[0]+'!'+(o===g.fit3?' 잘 어울려!':''),M.PT.cap(def.n[1])+'!'+(o===g.fit3?' A lovely match!':'')],o===g.fit3);await Promise.all([g.fly(o,d.root.position.clone().add(new V3(0,k==='shoes'?.4:k==='dress'||def.spec&&painted==='dress'?2:3.4,.8)),.3,.4),g.tw(o.scale,{x:.5,y:.5,z:.5},.3)]);g.scene.remove(o);if(def.spec)await dye(def);else{if(k==='dress'||k==='hair')painted=k;put(k,def)}
-      if(!def.spec)d.mood('wow');d.look=k==='shoes'?d.legs[0]:null;if(!def.spec)d.spin(1).then(()=>{d.mood('happy')});if(k==='back'||k==='hand')d.wave(1);if(worn%3===0)g.toto.clap();
-      if(!bell.visible){bell.visible=true;g.pop(bell)}await g.wait(.7);
-      /* after dressing one stand the next stand comes by itself, the child can always go back */
-      if(worn<=SEQ.length-1){step=(step+1)%SEQ.length;cat=SEQ[step];page=cat===7?0:Math.random()*pages()|0;fill(1)}else{page=(page+1)%pages();fill(1)}
-    }
-    live();shown.forEach(o=>g.scene.remove(o));btn.forEach(o=>{o.visible=false});next.visible=false;d.look=null;
+    /* ===== 한 번에 한 가지씩: 꾸밀 곳을 크게 보여 주고, 오른쪽 쟁반에서 고르고, 마음에 들면 초록 단추 ===== */
+    const lens=g.cam;if(!lens.parent)g.scene.add(lens);const gone=(g,l)=>l.forEach(o=>g.tw(o.scale,{x:.01,y:.01,z:.01},.3,'in').then(()=>{o.visible=false}));
+    const near=(y,D,up=.2,d=1)=>{const x=-.9+.3*D*Math.tan(lens.fov*PI/360)*Math.max(1.2,lens.aspect);return g.view([x,y+up,D],[x,y,0],d)};
+    const Z=8,HH=Z*Math.tan(lens.fov*PI/360),ZK=.42,tr=S.group([0,-.18*ZK,-Z*ZK],lens),flat=o=>{o.traverse(m=>{m.castShadow=false;m.receiveShadow=false});return o};tr.scale.setScalar(ZK);let off=3;
+    const rr=(w,h,r)=>s=>{s.moveTo(-w+r,-h);s.lineTo(w-r,-h);s.quadraticCurveTo(w,-h,w,-h+r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(-w+r,h);s.quadraticCurveTo(-w,h,-w,h-r);s.lineTo(-w,-h+r);s.quadraticCurveTo(-w,-h,-w+r,-h)};
+    S.cookie('traya',rr(.93,2,.4),.06,clay('#F59BC0',{rough:.35}),[0,0,-.75],{to:tr,cast:false});S.cookie('trayb',rr(.82,1.89,.32),.06,clay('#FBDCE8',{rough:.6}),[0,0,-.68],{to:tr,cast:false});
+    const more=S.group([0,-1.6,-.2],tr);S.cyl(.24,.24,.12,clay('#F592A8',{rough:.35}),[0,0,0],{to:more,r:[PI/2,0,0]});S.cookie('chevd',s=>{s.moveTo(-.13,.05);s.lineTo(0,-.1);s.lineTo(.13,.05);s.closePath()},.05,clay('#FFFDF7'),[0,0,.1],{to:more});
+    const ok=S.group([-1.5,-1.35,0],tr);S.cyl(.46,.46,.16,clay('#FFFDF7'),[0,0,-.04],{to:ok,r:[PI/2,0,0]});S.cyl(.39,.39,.2,clay('#4CC38A',{rough:.3,env:1.1}),[0,0,0],{to:ok,r:[PI/2,0,0]});S.caps(.055,.13,clay('#FFFFFF'),[-.11,-.03,.13],{to:ok,r:[0,0,.75]});S.caps(.055,.3,clay('#FFFFFF'),[.07,.04,.13],{to:ok,r:[0,0,-.65]});ok.visible=false;flat(tr);
+    const live=g.every(dt=>{off=lerp(off,tr.open?0:3,Math.min(1,dt*7));tr.position.x=(HH*lens.aspect-1.08+off)*ZK;tr.visible=off<2.8;cells.forEach((c,i)=>{if(c.children[0]&&!c.st)c.children[0].rotation.y=Math.sin(g.t*.9+i)*.35});if(ok.visible)ok.rotation.z=Math.sin(g.t*3)*.08});
+    let cells=[];
+    const box=new TH.Box3(),v3=new V3(),fitIn=(o,k)=>{o.updateMatrixWorld(true);box.setFromObject(o);const z=box.getSize(v3.clone()),m=box.getCenter(new V3());const w=new TH.Group();o.position.sub(m);w.add(o);w.scale.setScalar(k/Math.max(z.x,z.y,.05));return w};
+    const show=(list,mk,pg,cols)=>{const n=cols===2?8:3,N=Math.min(n,list.length);cells.forEach(c=>{tr.remove(c)});cells=[];for(let i=0;i<N;i++){const def=list[(pg*n+i)%list.length],c=S.group(cols===2?[i%2?.4:-.4,1.42-(i>>1)*.78,-.1]:[0,1.27-i*1.15,-.1],tr);c.def=def;c.add(fitIn(mk(def),cols===2?.6:.98));flat(c);g.pop(c,1,i*.05);cells.push(c)}more.visible=list.length>n};
+    /* 지금 입은 드레스 색과 가장 가까운 것에 하트 */
+    const HUE=c=>{const m=/#[0-9A-Fa-f]{6}/.exec(c||'');return m?new TH.Color(m[0]):null},far=(a,b)=>Math.hypot(a.r-b.r,a.g-b.g,a.b-b.b);
+    const advise=()=>{const w=d.on.dress;if(!w)return null;const c=HUE(w.mat&&w.mat.userData.spec)||HUE(w.def.c);let best=null,bd=1.2;cells.forEach(o=>{const h=HUE(o.def.c);if(!h||!c)return;const x=far(h,c);if(x<bd){bd=x;best=o}});if(best){const b=S.group([.42,.36,.3],best);b.scale.setScalar(.75);M.PT.badge(g,b,[0,0,0])}return best};
+    let nth=0;
+    async function choose(k,list,line,mk,cols){nth++;let pg=0,any=false;const go=()=>{show(list,mk,pg,cols);return cols===2||k==='dress'||k==='hair'?null:advise()};let rec=go();tr.open=true;await g.wait(.45);
+      for(;;){const h=await g.tap([...cells,...(more.visible?[more]:[]),...(any?[ok]:[])],{near:cols===2?95:125,noname:1,among:any?null:cells,hint:any?ok:undefined,quiet:any&&nth>2,line:any?['마음에 들면 초록 단추를 콕!','Tap the green button if you like it!']:line});
+        if(h===ok){g.squash(ok,.2);M.tone(784,.2,'triangle',.12);M.tone(1175,.3,'triangle',.1,.12);break}
+        if(h===more){g.squash(more);pg++;snd.whoosh();rec=go();await g.wait(.25);continue}
+        const def=h.def,o=h.children[0],good=h===rec;h.st=1;g.scene.attach(o);if(cols!==2)await M.PT.spot(g,o,[def.n[0]+'!'+(good?' 잘 어울려!':''),M.PT.cap(def.n[1])+'!'+(good?' A lovely match!':'')],false);
+        const y={shoes:.7,hair:4.1,crown:4.8}[k]||2.4;await Promise.all([g.fly(o,[-.9,y,.9],.3,.3),g.tw(o.scale,{x:.05,y:.05,z:.05},.3,'in')]);g.scene.remove(o);
+        if(def.spec){await dye(def)}else{if(k==='dress')painted=k;put(k,def);d.mood('wow');if(k==='dress'||k==='back')d.spin(1).then(()=>d.mood('happy'));else g.wait(.8).then(()=>d.mood('happy'));if(k==='hand')d.wave(1)}
+        if(h.parent&&!h.children.length){const q=fitIn(mk(def),cols===2?.6:.98);h.add(flat(q));h.st=0;g.pop(h)}if(!any){any=true;ok.visible=true;g.pop(ok)}await g.wait(.5)}
+      ok.visible=false;tr.open=false;worn++;await g.wait(.25)}
+    /* 얼굴 가까이: 색을 고르고 붓으로 쓱쓱 */
+    const pan=c=>{const o=new TH.Group();S.cyl(.5,.5,.16,clay('#F6CB5C',{rough:.25,metal:.3}),[0,0,0],{to:o,r:[PI/2,0,0]});S.cyl(.42,.42,.2,C.fab(c.spec),[0,0,0],{to:o,r:[PI/2,0,0]});return o};
+    const COL=l=>l.map(([c,ko,en])=>({spec:c,n:[ko,en]})),hd=d.head;
+    async function paint(k){nth++;const eye=k==='eye',list=COL(mixCol(eye));await near(3.86,5.1,.05,.9);d.look=null;show(list,pan,0,1);more.visible=false;tr.open=true;await g.wait(.4);
+      const h=await g.tap(cells,{near:140,noname:1,line:eye?['눈은 무슨 색으로 칠할까?','What color for her eyes?']:['무슨 색 입술이 좋아?','Which lip color?']}),c=h.def;g.say(c.n[0]+'!',c.n[1]+'!');tr.open=false;const w=S.group([.75,3.15,1.7],g.scene);
+      if(eye){S.caps(.045,.75,clay('#B48AE8',{rough:.3}),[.3,-.36,.08],{to:w,r:[0,0,.7]});S.ring(.09,.03,clay('#F6CB5C',{rough:.2,metal:.3}),[.09,-.1,.03],{to:w,r:[PI/2,0,.7]});S.ball(1,C.fab(c.spec),[0,0,0],{to:w,s:[.13,.15,.11],r:[0,0,.7]})}else{S.caps(.09,.3,clay('#5B4A62',{rough:.3}),[.2,-.24,0],{to:w,r:[0,0,.7]});S.cyl(.085,.085,.12,clay('#F6CB5C',{rough:.2}),[.07,-.08,0],{to:w,r:[0,0,.7]});S.caps(.07,.1,C.fab(c.spec),[0,0,0],{to:w,r:[0,0,.7]})}g.pop(w);await g.wait(.3);
+      const G=S.group(eye?[0,0,0]:[0,-.27,.655],hd),m=C.fab(c.spec,{own:1,rough:.25});G.userData.mid=eye?[0,0,.62]:[0,0,.03];
+      if(eye){(d.shade||[]).forEach(o=>hd.remove(o));d.shade=[G];const sh=[-1,1].map(s=>S.ball(1,m,[.272*s,.035,.555],{to:G,s:[.01,.01,.05],r:[0,.38*s,.1*s],cast:false}));await g.rub(G,1.8,{tool:w,toolOff:[.02,0,.25],radius:.42,line:['붓으로 쓱쓱, 눈을 칠하자!','Brush, brush! Paint her eyes!'],on:(q,k)=>{sh.forEach(b=>b.scale.set(.02+.165*k,.02+.17*k,.05));if(Math.random()<.25)g.puff('spark',q,{n:1,size:.07,v:[0,.6,.4]})}})}
+      else{if(d.lip)hd.remove(d.lip);d.lip=G;for(const s of[-1,1])S.ball(1,m,[.05*s,.02,0],{to:G,s:[.075,.035,.03],r:[0,0,-.25*s],cast:false});S.ball(1,m,[0,-.025,0],{to:G,s:[.1,.04,.035],cast:false});G.scale.setScalar(.01);if(!d.lipOn){d.lipOn=1;g.every(()=>{d.smile.visible=false;d.mouth.visible=false})}await g.rub(hd,1.6,{tool:w,toolOff:[.02,0,.2],radius:.2,hint:G,line:['입술에 쓱쓱! 예쁘게 칠하자!','Paint the lips! Swish, swish!'],on:(q,k)=>{G.scale.setScalar(.3+.7*k)}})}
+      gone(g,[w]);snd.sparkle();g.puff('star',G,{n:6,size:.1,spread:.4});d.mood('happy');await g.tell(eye?'눈이 반짝반짝!':'입술이 반짝반짝!',eye?'Sparkly eyes!':'Shiny lips!',.9);worn++}
+    const mixCol=eye=>[...C.GLIT.filter(q=>/^g#/.test(q[0])).sort(()=>Math.random()-.5).slice(0,eye?2:1),...(eye?[['#B48AE8','보라','Purple'],['#6DB9EE','하늘색','Sky blue'],['#F58CB4','분홍','Pink']]:[['#E8616B','빨강','Red'],['#F2849E','분홍','Pink'],['#F0906A','주황','Orange']]).sort(()=>Math.random()-.5)].slice(0,3).sort(()=>Math.random()-.5);
+    const LINE={hair:['어떤 머리가 좋을까?','Which hair?'],dress:['어떤 드레스를 입을까?','Which dress?'],shoes:['어떤 신발을 신을까?','Which shoes?'],crown:['머리에 무엇을 쓸까?','What goes on her head?'],hand:['손에 무엇을 들까?','What will she hold?'],back:['어떤 날개를 달까?','Which wings?'],glit:['어떤 반짝이 옷감이 좋을까?','Which sparkly cloth?'],color:['무슨 색 옷이 좋을까?','Which color?']},VIEW={hair:[3.75,8.2],crown:[4,8.2],shoes:[1.35,7,.9],dress:[2.75,12],glit:[2.6,11.5],color:[2.6,11.5],hand:[2.75,11.5],back:[2.8,12]};
+    /* 단계마다 하는 일이 다름 */
+    for(const k of [['hair','dress','crown','shoes'],['eye','dress','glit','back'],['hair','lip','dress','shoes','crown'],['eye','lip','hair','dress','color','hand'],['hair','eye','dress','shoes','crown','back']][lv-1]){
+      if(k==='eye'||k==='lip'){await paint(k);continue}
+      const V=VIEW[k];d.root.rotation.y=0;await near(V[0],V[1],V[2],.9);if(k==='glit')await choose(k,clean(cloth(C.GLIT).map(x=>[x.spec,...x.n])).map(f=>({spec:f[0],n:[f[1],f[2]]})),LINE[k],x=>swatch(x.spec),2);else if(k==='color')await choose(k,cloth(C.PAL),LINE[k],x=>swatch(x.spec),2);else await choose(k,mixUp(CAT.find(c=>c[0]===k)[1]),LINE[k],x=>display(k,x))}
+    function swatch(v){const o=new TH.Group();S.ball(1,C.fab(v),[0,0,0],{to:o,s:[.68,.6,.4]});S.ball(1,C.fab(v),[0,.55,0],{to:o,s:[.24,.2,.2]});S.ring(.19,.05,clay('#FFFDF7'),[0,.45,0],{to:o,r:[PI/2,0,0]});return o}
+    await near(2.75,12.4,.4,.9);live();lens.remove(tr);d.look=null;
     /* extras by level: paint, stamps, guests */
-    if(!d.on.dress)put('dress',TAB[0][1][0],true);
-    if(lv>=2){const sh=S.group([3.4,2.2,1.4],g.scene);S.cyl(.42,.5,1,C.fab('g#B48AE8'),[0,0,0],{to:sh});S.ball(.44,gold(),[0,.52,0],{to:sh,s:[1,.55,1]});C.face(sh,.02,.49,.95);g.pop(sh);const w=d.on.dress,v=w.mat.userData.spec;if(v[0]!=='g')refab(w,'g'+v).userData.uG.value=0;const u=w.mat.userData.uG,u0=u.value;
+    if(!d.on.dress)put('dress',DRESS[0],true);
+    if(lv===2||lv===4){const sh=S.group([2.3,2.2,1.4],g.scene);S.cyl(.42,.5,1,C.fab('g#B48AE8'),[0,0,0],{to:sh});S.ball(.44,gold(),[0,.52,0],{to:sh,s:[1,.55,1]});C.face(sh,.02,.49,.95);g.pop(sh);const w=d.on.dress,v=w.mat.userData.spec;if(v[0]!=='g')refab(w,'g'+v).userData.uG.value=0;const u=w.mat.userData.uG,u0=u.value;
       await g.rub(d.root,3,{tool:sh,toolOff:[.1,1,.7],hint:d.skirt,line:['톡톡, 반짝이 가루를 뿌리자!','Sprinkle the sparkles!'],on:(q,k)=>{sh.rotation.z=PI+Math.sin(g.t*14)*.25;u.value=lerp(u0,1.35,k);snd.squish();if(Math.random()<.3)g.puff(Math.random()<.5?'spark':'star',q,{n:1,size:.1,v:[0,-.8,.5]})}});g.tw(sh.position,{x:8,y:7},.6,'in');d.spin();snd.sparkle();await g.tell('반짝반짝!','Sparkle, sparkle!',1.1)}
-    if(lv>=3){const st=[['heart','하트','heart','#FFFDF7'],['star','별','star','#FBE08C'],['flower','꽃','flower','#FFD3DC']].map(([k,ko,en,c],i)=>{const o=S.group([2.6+i*1.9,1.9,1],g.scene);S.cyl(.42,.42,.22,clay('#E9BFA0'),[0,-.1,0],{to:o});S.caps(.13,.3,clay('#E9BFA0'),[0,.25,0],{to:o});S.cookie(k,s=>SHAPE[k](s),.25,clay(c),[0,-.05,.42],{to:o,s:.34});g.pop(o);return Object.assign(o,{k,ko,en,c})});
+    if(lv===3){const st=[['heart','하트','heart','#FFFDF7'],['star','별','star','#FBE08C'],['flower','꽃','flower','#FFD3DC']].map(([k,ko,en,c],i)=>{const o=S.group([1.5+i*1.25,1.9,1.2],g.scene);S.cyl(.42,.42,.22,clay('#E9BFA0'),[0,-.1,0],{to:o});S.caps(.13,.3,clay('#E9BFA0'),[0,.25,0],{to:o});S.cookie(k,s=>SHAPE[k](s),.25,clay(c),[0,-.05,.42],{to:o,s:.34});g.pop(o);return Object.assign(o,{k,ko,en,c})});
       const s=await g.tap(st,{line:['도장을 골라 봐!','Pick a stamp!']});g.say(s.ko+' 도장!',s.en+' stamp!');st.filter(x=>x!==s).forEach(x=>g.tw(x.position,{y:9},.7,'in'));g.floorStamps=st.filter(x=>x!==s).map(x=>[x.k,x.c]);
       for(let i=0;i<5;i++){await g.tap(d.root,{hint:d.skirt,quiet:i>0,near:300,line:['치마에 콕! 하나씩 찍자!','Tap the dress! One by one!']});const a=PI/2+[-.45,.4,0,-.05,-.8,.85,-.5,.5][i],y=[.02,-.12,-.42,.3,-.3,-.45,-.55,-.6][i];M.tone([523,587,659,784,880,1047,1175,1319][i],.16,'triangle',.1);const r=.62+(.5-y)*.42;const z=S.cookie(s.k,q=>SHAPE[s.k](q),.25,clay(s.c,{rough:.35}),[Math.cos(a)*r,y,Math.sin(a)*r*.92+.04],{to:d.skirt,s:.02,r:[-.3,PI/2-a,0]});d.on.dress.els.push(z);g.tw(z.scale,{x:.2,y:.2,z:.3},.35,'back');snd.plop();g.squash(d.skirt,.05)}
       g.scene.remove(s)}
     await g.tell('내가 다 골랐어! 가자!',"All dressed! Let's go!",1.5);
     /* ================= the ball ================= */
     const veil=g.sec.querySelector('.t3-veil');veil.classList.remove('off');await g.wait(.65);
-    g.roomG.visible=false;bell.visible=false;const kept=()=>{try{M.store.set('mallang_3d_princess',Object.fromEntries(Object.entries(d.on).map(([k,w])=>[k,[CAT.find(c=>c[0]===k)[1].indexOf(w.def),w.mat?w.mat.userData.spec:0]])))}catch(e){}};
+    g.roomG.visible=false;const kept=()=>{try{M.store.set('mallang_3d_princess',Object.fromEntries(Object.entries(d.on).map(([k,w])=>[k,[CAT.find(c=>c[0]===k)[1].indexOf(w.def),w.mat?w.mat.userData.spec:0]])))}catch(e){}};
     if(place!=='ball'){await OUT.go(g,place,{d,toto:g.toto});kept();return}
     ballroom(g);d.root.position.set(0,.02,0);d.root.rotation.y=0;g.toto.root.position.set(-3,0,.4);g.toto.root.scale.setScalar(.8);g.toto.root.rotation.y=.4;g.view([0,4.4,14.5],[0,2.7,0],0);await g.wait(.25);veil.classList.add('off');g.view([0,3.9,11.6],[0,2.5,0],2);
     const guests=(lv>=5?['bear','cat','dog']:lv===4?['bear']:[]).map((k,i)=>{const a=C.animal(g,k,{at:[3+i*1.7,0,.2-i*.9],s:.78,ry:-.4});return a});

@@ -13207,6 +13207,62 @@
 [
 "ko",
 "미로 찾기!"
+],
+[
+"ko",
+"여기를 콕 눌러 봐!"
+],
+[
+"en",
+"Tap right here!"
+],
+[
+"ko",
+"하나를 콕 골라 봐!"
+],
+[
+"en",
+"Tap the one you like!"
+],
+[
+"ko",
+"여기를 꾹 눌러 봐!"
+],
+[
+"en",
+"Press and hold!"
+],
+[
+"ko",
+"손가락으로 쓱쓱 문질러 봐!"
+],
+[
+"en",
+"Rub it with your finger!"
+],
+[
+"ko",
+"손가락으로 빙글빙글 돌려 봐!"
+],
+[
+"en",
+"Go round and round!"
+],
+[
+"ko",
+"손가락으로 쓱 그어 봐!"
+],
+[
+"en",
+"Swipe with your finger!"
+],
+[
+"ko",
+"손가락으로 끌어다 놓아 봐!"
+],
+[
+"en",
+"Drag it over there!"
 ]
 ],
 "bath3d": [
@@ -44045,6 +44101,334 @@
 [
 "en",
 "Princess updo! A lovely match!"
+],
+[
+"ko",
+"마음에 들면 초록 단추를 콕!"
+],
+[
+"en",
+"Tap the green button if you like it!"
+],
+[
+"ko",
+"눈은 무슨 색으로 칠할까?"
+],
+[
+"en",
+"What color for her eyes?"
+],
+[
+"ko",
+"무슨 색 입술이 좋아?"
+],
+[
+"en",
+"Which lip color?"
+],
+[
+"ko",
+"붓으로 쓱쓱, 눈을 칠하자!"
+],
+[
+"en",
+"Brush, brush! Paint her eyes!"
+],
+[
+"ko",
+"입술에 쓱쓱! 예쁘게 칠하자!"
+],
+[
+"en",
+"Paint the lips! Swish, swish!"
+],
+[
+"ko",
+"하늘색!"
+],
+[
+"en",
+"Sky blue!"
+],
+[
+"ko",
+"어떤 머리가 좋을까?"
+],
+[
+"en",
+"Which hair?"
+],
+[
+"ko",
+"어떤 드레스를 입을까?"
+],
+[
+"en",
+"Which dress?"
+],
+[
+"ko",
+"어떤 신발을 신을까?"
+],
+[
+"en",
+"Which shoes?"
+],
+[
+"ko",
+"머리에 무엇을 쓸까?"
+],
+[
+"en",
+"What goes on her head?"
+],
+[
+"ko",
+"손에 무엇을 들까?"
+],
+[
+"en",
+"What will she hold?"
+],
+[
+"ko",
+"어떤 날개를 달까?"
+],
+[
+"en",
+"Which wings?"
+],
+[
+"ko",
+"어떤 반짝이 옷감이 좋을까?"
+],
+[
+"en",
+"Which sparkly cloth?"
+],
+[
+"ko",
+"무슨 색 옷이 좋을까?"
+],
+[
+"en",
+"Which color?"
+],
+[
+"ko",
+"종 치마!"
+],
+[
+"en",
+"Bell skirt!"
+],
+[
+"ko",
+"긴 치마!"
+],
+[
+"en",
+"Long skirt!"
+],
+[
+"ko",
+"풍선 치마!"
+],
+[
+"en",
+"Balloon skirt!"
+],
+[
+"ko",
+"발레 치마!"
+],
+[
+"en",
+"Ballet skirt!"
+],
+[
+"ko",
+"층층 치마!"
+],
+[
+"en",
+"Layer skirt!"
+],
+[
+"ko",
+"꽃잎 치마!"
+],
+[
+"en",
+"Petal skirt!"
+],
+[
+"ko",
+"퐁퐁 소매!"
+],
+[
+"en",
+"Puffy sleeves!"
+],
+[
+"ko",
+"날개 소매!"
+],
+[
+"en",
+"Flutter sleeves!"
+],
+[
+"ko",
+"꽃 목걸이 윗옷!"
+],
+[
+"en",
+"Flower top!"
+],
+[
+"ko",
+"긴 소매!"
+],
+[
+"en",
+"Long sleeves!"
+],
+[
+"ko",
+"리본 윗옷!"
+],
+[
+"en",
+"Ribbon top!"
+],
+[
+"en",
+"Flowers!"
+],
+[
+"ko",
+"리본!"
+],
+[
+"en",
+"Ribbons!"
+],
+[
+"ko",
+"치마를 골라 봐!"
+],
+[
+"en",
+"Pick a skirt!"
+],
+[
+"ko",
+"윗옷도 골라 봐!"
+],
+[
+"en",
+"Now pick a top!"
+],
+[
+"ko",
+"우와, 하얀 드레스다!"
+],
+[
+"en",
+"Wow, a white dress!"
+],
+[
+"ko",
+"어디에 퐁당 할까?"
+],
+[
+"en",
+"Which pot? Dip it!"
+],
+[
+"ko",
+"또 퐁당! 무슨 색이 될까?"
+],
+[
+"en",
+"Dip again! What color comes?"
+],
+[
+"ko",
+"반짝이 물감이다! 퐁당!"
+],
+[
+"en",
+"Sparkly paint! Dip it!"
+],
+[
+"ko",
+"또 물들일까? 다 됐으면 친구를 콕!"
+],
+[
+"en",
+"Again? Or tap your friend!"
+],
+[
+"ko",
+"무엇을 달아 줄까?"
+],
+[
+"en",
+"What shall we add?"
+],
+[
+"ko",
+"드레스에 콕! 하나씩 달자!"
+],
+[
+"ko",
+"친구에게 입혀 주자!"
+],
+[
+"en",
+"Dress her up!"
+],
+[
+"ko",
+"우와! 내가 만든 드레스!"
+],
+[
+"en",
+"Wow! My own dress!"
+],
+[
+"ko",
+"친구들도 똑같은 드레스야!"
+],
+[
+"en",
+"Matching dresses!"
+],
+[
+"ko",
+"빙글빙글, 다 같이 춤추자!"
+],
+[
+"en",
+"Spin! Let's all dance!"
+],
+[
+"ko",
+"눈이 반짝반짝!"
+],
+[
+"en",
+"Sparkly eyes!"
+],
+[
+"ko",
+"입술이 반짝반짝!"
+],
+[
+"en",
+"Shiny lips!"
 ]
 ],
 "ride": [
@@ -50529,6 +50913,38 @@
 [
 "en",
 "Where is the!"
+],
+[
+"ko",
+"쓱쓱, 갈기를 빗어 주자!"
+],
+[
+"en",
+"Brush the mane!"
+],
+[
+"ko",
+"쓱쓱, 앞머리를 칠하자!"
+],
+[
+"en",
+"Paint the bangs!"
+],
+[
+"ko",
+"쓱쓱, 갈기를 칠하자!"
+],
+[
+"en",
+"Paint the mane!"
+],
+[
+"ko",
+"쓱쓱, 꼬리를 칠하자!"
+],
+[
+"en",
+"Paint the tail!"
 ]
 ],
 "words3d": [

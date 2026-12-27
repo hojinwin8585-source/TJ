@@ -163,7 +163,7 @@ async function visit(g,o){const f=o.fridge||fridge(g.scene,o.at,{c:o.c}),P=f.pos
 /* ============================== 퀴즈 ==============================
    items 가운데 right 를 누르면 끝. 다른 것을 누르면 그것의 이름을 알려 주고, 맞는 것이 한 발 다가옵니다. 틀렸다는 소리는 없습니다 */
 async function ask(g,items,right,line,o={}){let miss=0;const R=items[right];
-  for(;;){const h=await g.tap(items,{near:o.near||150,line,quiet:miss>0,hint:R});if(h===R)break;miss++;g.squash(h,.12);g.tw(h.rotation,{z:.16},.1).then(()=>g.tw(h.rotation,{z:-.12},.16)).then(()=>g.tw(h.rotation,{z:0},.2));if(h.it)g.say(h.it[0],h.it[1]);await g.wait(1.1);g.tw(R.position,{z:R.position.z+(miss<3?.5:0)},.4);g.squash(R,.14);g.say(line[0],line[1])}
+  for(;;){const h=await g.tap(items,{near:o.near||150,line,quiet:miss>0,hint:R,one:miss<2});if(h===R)break;miss++;g.squash(h,.12);g.tw(h.rotation,{z:.16},.1).then(()=>g.tw(h.rotation,{z:-.12},.16)).then(()=>g.tw(h.rotation,{z:0},.2));if(h.it)g.say(h.it[0],h.it[1]);await g.wait(1.1);g.tw(R.position,{z:R.position.z+(miss<3?.5:0)},.4);g.squash(R,.14);g.say(line[0],line[1])}
   snd.sparkle();g.puff('star',R,{n:8,size:.18,spread:.6,v:[0,1.8,.6]});g.puff('heart',R,{n:5,size:.16,spread:.6});return miss}
 const COLOR={red:['빨간색','red'],yellow:['노란색','yellow'],green:['초록색','green'],orange:['주황색','orange'],purple:['보라색','purple']};
 /* one question about food; spots = where the 2–3 answers stand */
@@ -178,7 +178,7 @@ function quiz(lv,last){const K=Object.keys(FOOD).filter(k=>!['seaweed','rice','n
   return{kind:kd,items,right,line,yes}}
 
 /* 끝 화면(end3d.js)이 권할 다른 놀이: 비슷한 놀이 가운데 요즘 안 한 것. 그림은 마을의 그 가게 모습 */
-const LIKE=[['princess3d','house3d','dress3d','gem3d','ball3d','face3d','nail3d','hair3d','uni3d','dance3d','draw3d'],['pizza3d','burger3d','ice3d','cake3d','pasta3d','market3d','cook3d','bread3d'],['bath3d','house3d','doctor3d','hair3d','tidy3d','day3d','farm3d'],['snow3d','seol3d','xmas3d','mermaid3d','ride3d','claw3d','safari3d','fire3d','maze3d','ball3d'],['find3d','mess3d','laby3d','diff3d','count3d','shapes3d','words3d','photo3d','band3d','paint3d','pair3d','xylo3d','draw3d','trace3d']];
+const LIKE=[['princess3d','house3d','dress3d','gem3d','ball3d','face3d','nail3d','hair3d','pet3d','uni3d','dance3d','draw3d'],['pizza3d','burger3d','ice3d','cake3d','pasta3d','market3d','cook3d','bread3d'],['bath3d','house3d','doctor3d','hair3d','tidy3d','day3d','farm3d'],['snow3d','seol3d','xmas3d','mermaid3d','ride3d','claw3d','safari3d','fire3d','maze3d','ball3d'],['find3d','mess3d','laby3d','diff3d','count3d','shapes3d','words3d','photo3d','band3d','paint3d','pair3d','xylo3d','draw3d','trace3d']];
 let recent=[];
 const icon=(g,id)=>{const o=G0(),h=M.W3D&&M.W3D.house&&M.W3D.house(id);if(h)h.build(g,o);if(!o.children.length)S.cookie('star',s=>SHAPE.star(s),.25,clay('#F6CE62'),[0,0,0],{to:o});return o};
 function other(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);const all=[...new Set(LIKE.flat())],near=LIKE.filter(l=>l.includes(id)).flat(),ok=l=>l.filter(x=>x!==id&&!recent.includes(x)&&T.games[x]),l=ok(Math.random()<.65&&ok(near).length?near:all);return l[Math.random()*l.length|0]||'princess3d'}

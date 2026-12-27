@@ -260,7 +260,7 @@ function fab(spec,o={}){
   const gl=spec[0]==='g',b=gl?spec.slice(1):spec,rb=b==='R',pt=!rb&&b[0]!=='#'?b[0]:null,col=rb?'#FFFFFF':pt?b.slice(1):b;
   const m=clay(pt?'#FFFFFF':col,{own:1,rough:gl?.3:o.rough==null?.6:o.rough,env:gl?1.05:.55,map:pt?pattern(pt,col):null});m.userData={spec};const uN=m.userData.uN={value:7},uG=m.userData.uG={value:gl?1:0},uM=m.userData.uM={value:new TH.Matrix4()},uR=m.userData.uR={value:new TH.Vector3(0,1,0)};
   m.onBeforeCompile=s=>{s.uniforms.uT=T.TU;s.uniforms.uN=uN;s.uniforms.uG=uG;s.uniforms.uM=uM;s.uniforms.uR=uR;
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vFab;varying float vRn;uniform mat4 uM;uniform vec3 uR;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFab=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));vRn=uR.z>.5?(uR.x-(uM*modelMatrix*vec4(position,1.)).y)/uR.y:(1.-position.y)*3.5;');
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vFab;varying float vRn;uniform mat4 uM;uniform vec3 uR;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFab=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));vRn=uR.z>.5?(uR.x-(uM*modelMatrix*vec4(position,1.)).y)/uR.y:uR.z<-.5?(1.+position.z)*uR.y+uR.x:(1.-position.y)*3.5;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
 varying vec3 vFab;varying float vRn;uniform float uT,uN,uG;
 float fh(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
