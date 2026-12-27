@@ -232,7 +232,7 @@ const HAIR=[
   {n:['동글 머리','two buns'],c:1,b(q,m){cap(q,m);for(const s of[-1,1]){S.ball(.33,m,[.56*s,.68,-.12],{to:q.hair});S.ring(.2,.05,clay('#F592A8'),[.47*s,.52,-.1],{to:q.hair,r:[PI/2,.7*s,0]})}}},
   {n:['땋은 머리','braid'],c:2,b(q,m){cap(q,m);for(let i=0;i<6;i++)S.ball(1,m,[.62-i*.0+Math.sin(i)*.03,-.35-i*.23,.22+i*.015],{to:q.hair,s:[.2-i*.012,.16,.18-i*.01],r:[0,0,i%2?.35:-.35]});S.ball(.1,clay('#8FC3E6'),[.64,-1.68,.3],{to:q.hair});S.ball(1,m,[.64,-1.84,.3],{to:q.hair,s:[.12,.15,.11]})}},
   {n:['높이 묶은 머리','ponytail'],c:3,b(q,m){cap(q,m);S.ring(.17,.07,clay('#E8766D'),[0,.66,-.52],{to:q.hair,r:[.9,0,0]});for(let i=0;i<7;i++){const x=(i-3)*.1;S.lock([[x*.3,.68,-.55],[x*1.4,.95,-.85],[x*2.3,.45,-1.18],[x*2.6,-.25,-1.05],[x*2.1+.08,-.8,-1.12],[x*2.6,-1.15,-.98]],.2,m,{to:q.hair,tip:.12})}}},
-  {n:['단발머리','bob hair'],c:4,b(q,m){cap(q,m);S.lathe('bob',[[.62,.1],[.8,-.1],[.84,-.42],[.74,-.62],[.66,-.6],[.7,-.3]],m,[0,.02,-.17],{to:q.hair,s:[1,1,.8]});}}
+  {n:['단발머리','bob hair'],c:4,b(q,m){cap(q,m);/* 턱 앞은 비워 둠: 옆과 뒤에만 짧은 머리카락 */S.ball(1,m,[0,-.12,-.3],{to:q.hair,s:[.74,.56,.5]});for(let k=0;k<2;k++)waves(q,m,15,.56-k*.05,.23-k*.03,-.02,2.75);for(const x of[-1,1])S.lock([[.6*x,.5,.2],[.76*x,.12,.17],[.8*x,-.2,.12],[.74*x,-.5,.1]],.17,m,{to:q.hair,root:.8,tip:.45,flat:.7,n:18})}}
 ];
 HAIR.push(
   {n:['무지개 머리','rainbow hair'],c:'g#F7A8C6',b(q,m){cap(q,m);const rc=i=>{const h=C.fab(new Array(1).fill(C.RAIN[i%7][0])[0],{own:1,rough:.45});h.map=strand();return h},cs=C.RAIN.map((_,i)=>rc(i));for(let k=0;k<2;k++)for(let i=0;i<14;i++){const a=(i/13-.5)*2.9,x=Math.sin(a)*(k?.6:.68),z=-Math.cos(a)*(k?.42:.54)-.04,s=Math.sign(x)||1,L=(k?1.35:1.75)*(1-.1*Math.abs(Math.sin(i*1.7)));S.lock([[x*.8,.4,z*.9],[x*1.08,0,z*1.12],[x*1.26,-L*.35,z*1.05],[x*1.04,-L*.66,z*1.12],[x*1.3+.05*s,-L*.88,z],[x*1.1,-L,z*.94+.06]],.17,cs[(i+k*3)%7],{to:q.hair,root:.7,tip:.14,n:22})}
@@ -247,10 +247,10 @@ const CAT=[['dress',DRESS,['드레스','Dresses']],['hair',HAIR,['머리','Hair'
 function wear(q,cat,def,color){
   const before=new Set();const roots=[q.dress,q.skirt,q.armL,q.armR,q.hair,q.crown,q.back,q.handR,...(q.legs||[]),...(q.feet||[])].filter(Boolean);roots.forEach(r=>r.children.forEach(c=>before.add(c)));
   const mat=cat==='dress'?C.fab(color||def.c,{own:1,rough:.6}):cat==='hair'?C.fab(color||(typeof def.c==='string'?def.c:HAIRC[def.c]),{own:1,rough:.5}):null;if(cat==='hair'&&!mat.map){mat.map=strand();mat.needsUpdate=true}def.b(q,mat);
-  const els=[];roots.forEach(r=>r.children.forEach(c=>{if(!before.has(c))els.push(c)}));const w={els,mat,def,cat,ref:cat==='hair'?q.hair:q.dress};if(mat&&/R$/.test(mat.userData.spec))C.rain(mat,w.ref,els);return w;
+  const els=[];roots.forEach(r=>r.children.forEach(c=>{if(!before.has(c))els.push(c)}));const w={els,mat,def,cat,ref:cat==='hair'?q.hair:q.dress};if(mat&&C.tall(mat.userData.spec))C.rain(mat,w.ref,els);return w;
 }
 /* change only the cloth of something she already wears */
-function refab(w,spec){const m=C.fab(spec,{own:1,rough:.6});if(w.cat==='hair'&&!m.map)m.map=strand();w.els.forEach(e=>e.traverse(o=>{if(o.material===w.mat)o.material=m}));w.mat=m;if(/R$/.test(spec))C.rain(m,w.ref,w.els);return m}
+function refab(w,spec){const m=C.fab(spec,{own:1,rough:.6});if(w.cat==='hair'&&!m.map)m.map=strand();w.els.forEach(e=>e.traverse(o=>{if(o.material===w.mat)o.material=m}));w.mat=m;if(C.tall(spec))C.rain(m,w.ref,w.els);return m}
 /* a copy to look at on the stand, centred at 0 */
 function display(cat,def,color){
   const o=new TH.Group(),h=new TH.Group();o.add(h);const G=()=>{const x=new TH.Group();h.add(x);return x};
@@ -261,7 +261,7 @@ function display(cat,def,color){
 }
 /* where each piece goes on a doll (d.q) */
 function sockets(d){d.skirt=S.group([0,0,0],d.socket.dress);d.q={dress:d.socket.dress,skirt:d.skirt,armL:d.armL,armR:d.armR,hair:d.socket.hair,crown:d.socket.crown,back:d.socket.back,handR:d.socket.handR,legs:d.legs,feet:d.socket.feet};return d}
-M.P3={sockets,DRESS,HAIR,SHOES,CROWN,HAND,BACK,CAT,wear,refab,display,bow};
+M.P3={H:{bodice,bell,long,tutu,hem,sash,sleeves,pearls,around,belt,royal,gold,both,shoe,wing,cap,waves,strand,lathe},sockets,DRESS,HAIR,SHOES,CROWN,HAND,BACK,CAT,wear,refab,display,bow};
 
 T.game('princess3d',{name:'공주 옷방',en:'Princess room',max:5,look:{sky:['#F1DDEB','#FBF3EA'],top:0xFFF6FB,ground:0xF0D0D8},
   build(g){
@@ -278,12 +278,12 @@ T.game('princess3d',{name:'공주 옷방',en:'Princess room',max:5,look:{sky:['#
     g.view([1.2,4.6,17.4],[1.1,3,0],0);
   },
   async play(g,lv){
-    const d=g.doll;d.mood('idle');
+    M.PT.hud(g);const d=g.doll;d.mood('idle');
     /* start hair so she is not bald: brown bob in her own colour; any hair can replace it */
-    put('hair',HAIR[Math.random()*HAIR.length|0],true);
+    {const ha=HAIR.filter(h=>!M.SHOP.cost(h));put('hair',ha[Math.random()*ha.length|0],true)}
     const OUT=M.OUT,place=OUT?OUT.pick():'ball',hi=OUT?OUT.PL[place].hi:['무도회 가자! 뭐 입을까?',"Let's go to the ball!"];d.mood('happy');d.wave(1);await g.tell(hi[0],hi[1],1.6);d.spin(.9);d.mood('idle');
     const shiny=d=>/반짝|무지개|보석|유리|금빛|별|눈꽃/.test(d.n[0]),mixUp=l=>{const a=l.slice().sort(()=>Math.random()-.5),s=a.filter(shiny),o=a.filter(x=>!shiny(x)),r=[];while(s.length||o.length){for(const q of[s,o,o])if(q.length)r.push(q.shift())}return r};
-    const cloth=l=>l.map(f=>({spec:f[0],n:[f[1],f[2]]})),clean=l=>{const a=l.filter(f=>f[0]!=='gR').sort(()=>Math.random()-.5),r=l.filter(f=>f[0]==='gR');return[...r,...a]};
+    const cloth=l=>l.map(f=>({spec:f[0],n:[f[1],f[2]],cat:'cloth',u:M.SHOP.clothU(f[0])})),clean=l=>{const a=l.filter(f=>f[0]!=='gR').sort(()=>Math.random()-.5),r=l.filter(f=>f[0]==='gR');return[...r,...a]};
     let painted='dress',worn=0;
     /* new cloth on the dress (or the hair, if that was the last thing chosen). A rainbow comes line by line, with the name of every colour */
     async function dye(def){if(painted==='dress'&&!d.on.dress)put('dress',DRESS[0],true);const w=d.on[painted],v=def.spec;snd.squish();g.puff('spark',painted==='hair'?d.head:d.skirt,{n:12,spread:1,size:.13});const m=refab(w,v);d.spin(1);worn++;
@@ -303,15 +303,16 @@ T.game('princess3d',{name:'공주 옷방',en:'Princess room',max:5,look:{sky:['#
     const live=g.every(dt=>{off=lerp(off,tr.open?0:3,Math.min(1,dt*7));tr.position.x=(HH*lens.aspect-1.08+off)*ZK;tr.visible=off<2.8;cells.forEach((c,i)=>{if(c.children[0]&&!c.st)c.children[0].rotation.y=Math.sin(g.t*.9+i)*.35});if(ok.visible)ok.rotation.z=Math.sin(g.t*3)*.08});
     let cells=[];
     const box=new TH.Box3(),v3=new V3(),fitIn=(o,k)=>{o.updateMatrixWorld(true);box.setFromObject(o);const z=box.getSize(v3.clone()),m=box.getCenter(new V3());const w=new TH.Group();o.position.sub(m);w.add(o);w.scale.setScalar(k/Math.max(z.x,z.y,.05));return w};
-    const show=(list,mk,pg,cols)=>{const n=cols===2?8:3,N=Math.min(n,list.length);cells.forEach(c=>{tr.remove(c)});cells=[];for(let i=0;i<N;i++){const def=list[(pg*n+i)%list.length],c=S.group(cols===2?[i%2?.29:-.47,1.42-(i>>1)*.78,-.1]:[-.09,1.27-i*1.15,-.1],tr);c.def=def;c.add(fitIn(mk(def),cols===2?.6:.98));flat(c);g.pop(c,1,i*.05);cells.push(c)}more.visible=list.length>n};
+    const show=(list,mk,pg,cols)=>{const n=cols===2?8:3,N=Math.min(n,list.length);cells.forEach(c=>{tr.remove(c)});cells=[];for(let i=0;i<N;i++){const def=list[(pg*n+i)%list.length],u=M.SHOP.cost(def),c=S.group(cols===2?[i%2?.29:-.47,1.42-(i>>1)*.78,-.1]:[-.09,1.27-i*1.15,-.1],tr);c.def=def;c.add(fitIn(mk(def),cols===2?.6:.98));if(u){const t=c.tag=M.SHOP.tag(u);t.position.set(cols===2?0:.3,cols===2?-.31:-.4,.42);t.scale.setScalar(cols===2?.72:1);c.add(t)}flat(c);g.pop(c,1,i*.05);cells.push(c)}more.visible=list.length>n};
     /* 지금 입은 드레스 색과 가장 가까운 것에 하트 */
     const HUE=c=>{const m=/#[0-9A-Fa-f]{6}/.exec(c||'');return m?new TH.Color(m[0]):null},far=(a,b)=>Math.hypot(a.r-b.r,a.g-b.g,a.b-b.b);
-    const advise=()=>{const w=d.on.dress;if(!w)return null;const c=HUE(w.mat&&w.mat.userData.spec)||HUE(w.def.c);let best=null,bd=1.2;cells.forEach(o=>{const h=HUE(o.def.c);if(!h||!c)return;const x=far(h,c);if(x<bd){bd=x;best=o}});if(best){const b=S.group([.42,.36,.3],best);b.scale.setScalar(.75);M.PT.badge(g,b,[0,0,0])}return best};
+    const advise=()=>{const w=d.on.dress;if(!w)return null;const c=HUE(w.mat&&w.mat.userData.spec)||HUE(w.def.c);let best=null,bd=1.2;cells.forEach(o=>{if(M.SHOP.cost(o.def))return;const h=HUE(o.def.c);if(!h||!c)return;const x=far(h,c);if(x<bd){bd=x;best=o}});if(best){const b=S.group([.42,.36,.3],best);b.scale.setScalar(.75);M.PT.badge(g,b,[0,0,0])}return best};
     let nth=0;
     async function choose(k,list,line,mk,cols){nth++;let pg=0,any=false;const go=()=>{show(list,mk,pg,cols);return cols===2||k==='dress'||k==='hair'?null:advise()};let rec=go();tr.open=true;await g.wait(.45);
-      for(;;){const h=await g.tap([...cells,...(more.visible?[more]:[]),...(any?[ok]:[])],{near:cols===2?95:125,noname:1,among:any?null:cells,hint:any?ok:undefined,quiet:any&&nth>2,line:any?['마음에 들면 초록 단추를 콕!','Tap the green button if you like it!']:line});
+      for(;;){const h=await g.tap([...cells,...(more.visible?[more]:[]),...(any?[ok]:[])],{near:cols===2?95:125,noname:1,among:any?null:cells,hint:any?ok:cells.find(c=>!M.SHOP.cost(c.def)),quiet:any&&nth>2,line:any?['마음에 들면 초록 단추를 콕!','Tap the green button if you like it!']:line});
         if(h===ok){g.squash(ok,.2);M.tone(784,.2,'triangle',.12);M.tone(1175,.3,'triangle',.1,.12);break}
         if(h===more){g.squash(more);pg++;snd.whoosh();rec=go();await g.wait(.25);continue}
+        if(M.SHOP.cost(h.def)&&!await M.SHOP.buy(g,h,h.def))continue;
         const def=h.def,o=h.children[0],good=h===rec;h.st=1;g.scene.attach(o);if(cols!==2)await M.PT.spot(g,o,[def.n[0]+'!'+(good?' 잘 어울려!':''),M.PT.cap(def.n[1])+'!'+(good?' A lovely match!':'')],false);
         const y={shoes:.7,hair:4.1,crown:4.8}[k]||2.4;await Promise.all([g.fly(o,[-.9,y,.9],.3,.3),g.tw(o.scale,{x:.05,y:.05,z:.05},.3,'in')]);g.scene.remove(o);
         if(def.spec){await dye(def)}else{if(k==='dress')painted=k;put(k,def);d.mood('wow');if(k==='dress'||k==='back')d.spin(1).then(()=>d.mood('happy'));else g.wait(.8).then(()=>d.mood('happy'));if(k==='hand')d.wave(1)}
@@ -323,7 +324,7 @@ T.game('princess3d',{name:'공주 옷방',en:'Princess room',max:5,look:{sky:['#
     /* 단계마다 하는 일이 다름 */
     for(const k of [['hair','dress','crown','shoes'],['eye','dress','glit','back'],['hair','lip','dress','shoes','crown'],['eye','lip','hair','dress','color','hand'],['hair','eye','dress','shoes','crown','back']][lv-1]){
       if(k==='eye'||k==='lip'){await paint(k);continue}
-      const V=VIEW[k];d.root.rotation.y=0;await near(V[0],V[1],V[2],.9);if(k==='glit')await choose(k,clean(cloth(C.GLIT).map(x=>[x.spec,...x.n])).map(f=>({spec:f[0],n:[f[1],f[2]]})),LINE[k],x=>swatch(x.spec),2);else if(k==='color')await choose(k,cloth(C.PAL),LINE[k],x=>swatch(x.spec),2);else await choose(k,mixUp(CAT.find(c=>c[0]===k)[1]),LINE[k],x=>display(k,x))}
+      const V=VIEW[k];d.root.rotation.y=0;await near(V[0],V[1],V[2],.9);if(k==='glit')await choose(k,(l=>[l.find(x=>x.spec==='gR'),...M.SHOP.mix(l.filter(x=>x.spec!=='gR'),8)])(cloth([...C.GLIT,...C.DUO,...C.PATS])),LINE[k],x=>swatch(x.spec),2);else if(k==='color')await choose(k,M.SHOP.mix(cloth([...C.PAL,...C.DUO.filter(x=>x[0][0]==='o')]),8),LINE[k],x=>swatch(x.spec),2);else await choose(k,M.SHOP.mix(mixUp(CAT.find(c=>c[0]===k)[1]),3,1),LINE[k],x=>display(k,x))}
     function swatch(v){const o=new TH.Group();S.ball(1,C.fab(v),[0,0,0],{to:o,s:[.68,.6,.4]});S.ball(1,C.fab(v),[0,.55,0],{to:o,s:[.24,.2,.2]});S.ring(.19,.05,clay('#FFFDF7'),[0,.45,0],{to:o,r:[PI/2,0,0]});return o}
     await near(2.75,12.4,.4,.9);live();lens.remove(tr);d.look=null;
     /* extras by level: paint, stamps, guests */
@@ -408,7 +409,7 @@ T.game('dress3d',{name:'드레스 공방',en:'Dress workshop',max:5,look:{sky:['
     g.tw(g.st.position,{x:-9},.7,'in');g.body.visible=false;g.tw(f.scale,{x:1.35,y:1.35,z:1.35},.7);const HOME=new V3(.2,4.15,.4);const hang=S.group([0,1.05,0],f);S.arc(.42,.05,PI,gold(),[0,-.1,0],{to:hang});S.cyl(.03,.03,3,gold(),[0,1.8,0],{to:hang});g.tw(f.position,{x:HOME.x,y:HOME.y,z:HOME.z},.8);
     let pots=[];const setPots=async vs=>{pots.forEach(o=>g.tw(o.position,{y:-3},.35,'in').then(()=>g.scene.remove(o)));pots=vs.map((v,i)=>{const o=pot(v[0]);o.v=v;o.position.set(-3.9+i*3.4,-3,3);g.scene.add(o);g.tw(o.position,{y:.02},.5,'back',i*.1);return o});await g.wait(.6)};
     g.tw(g.toto.root.position,{x:-6},.4);
-    const plain=mixOnce(C.PAL.slice(0,16).filter(c=>c[1]!=='하양')),glit=mixOnce(C.GLIT.filter(x=>/^g#/.test(x[0]))),rb=C.GLIT.filter(x=>/^g?R$/.test(x[0]));
+    const plain=mixOnce([...C.PAL.slice(0,16).filter(c=>c[1]!=='하양'),...C.DUO.filter(x=>x[0][0]==='o')]),glit=mixOnce([...C.GLIT.filter(x=>/^g#/.test(x[0])),...C.DUO.filter(x=>/^go/.test(x[0])),...C.PATS]),rb=C.GLIT.filter(x=>/^g?R$/.test(x[0]));
     async function dip(o,v){const m0=v||o.v;await g.fly(f,new V3(o.position.x,4.6,2.7),.45,.4);await g.tw(f.position,{y:1.7},.45,'in');snd.squish();g.puff('drop',new V3(o.position.x,1.5,3.2),{n:10,spread:.8,size:.15,v:[0,2,.4]});g.squash(o,.1);f.visible=false;await g.wait(.35);spec=m0[0];sew();const rn=/R$/.test(spec);if(rn)now.mat.userData.uN.value=0;f.visible=true;snd.up();await g.tw(f.position,{y:4.6},.6,'out');await g.fly(f,HOME.clone(),.45,.2);
       if(rn){for(let i=0;i<7;i++){now.mat.userData.uN.value=i+1;const c=C.RAIN[i];M.tone([523,587,659,698,784,880,988][i],.22,'triangle',.12);await g.tell(c[1]+'!',c[2]+'!',.6)}}
       snd.sparkle();g.puff('spark',f,{n:9,spread:1,size:.12});return m0}

@@ -11,6 +11,7 @@ const css=document.createElement('style');css.textContent=`
 .te-steps{display:flex;align-items:center;gap:12px;background:#FFFDF8;border-radius:999px;padding:10px 20px;box-shadow:0 6px 16px rgba(91,74,66,.14)}
 .te-steps i{font-style:normal;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:23px;background:#F3E8D8;color:#B8A28C}
 .te-steps i.ok{background:#FBD35E;color:#7A4B12}.te-steps i.now{background:#F7A35C;color:#fff;box-shadow:0 0 0 5px rgba(247,163,92,.28)}
+.te-coin{position:absolute;z-index:30;left:calc(50% - 26px + var(--x));top:46%;width:52px;height:52px;pointer-events:none;animation:tecoin .55s cubic-bezier(.3,1.6,.5,1) both;transition:left .5s cubic-bezier(.5,0,.7,1),top .5s cubic-bezier(.5,-.4,.7,1)}.te-coin svg{width:100%;height:100%;display:block}@keyframes tecoin{0%{transform:translateY(60px) scale(0)}100%{transform:none}}
 .te-row{display:flex;gap:min(2.6vw,30px);align-items:stretch}
 .te-card{position:relative;width:min(27vw,300px);border:0;border-radius:32px;padding:12px 12px 14px;background:#FFFDF8;box-shadow:0 9px 0 var(--d),0 18px 28px rgba(91,74,66,.2);font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:8px;transform:scale(.6);opacity:0;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}
 .t3-end.on .te-card{transform:none;opacity:1}
@@ -45,12 +46,14 @@ async function ask(g,def,lv){
   const el=document.createElement('div');el.className='t3-end';
   el.innerHTML=`<div class="te-steps">${Array.from({length:max},(_,i)=>`<i class="${i+1===lv?'now':i+1<lv?'ok':''}">${i+1}</i>`).join('')}</div><div class="te-row">${C.map(c=>{const im=pic(g,c.p,c.b);return`<button type="button" class="te-card" data-k="${c.k}" aria-label="${c.name}" style="--c:${c.c};--d:${c.d};--b:${c.b}"><span class="te-pic">${im?`<img alt="" src="${im}">`:''}</span><span class="te-name">${c.name}</span><span class="te-sub">${c.sub}</span><span class="te-badge">${I[c.k]}</span></button>`}).join('')}</div>`;
   g.sec.appendChild(el);void el.offsetWidth;el.classList.add('on');T.snd.up();
+  /* 놀이를 끝낼 때마다 동전 3~5개: 옷장·네일숍에서 새 것을 여는 데 씀 */
+  {const n=3+(lv>2)+(lv>4);K.hud(g);const chip=g.sec.querySelector('.t3-coin');chip.classList.add('te-top');for(let i=0;i<n;i++){const c=document.createElement('span');c.className='te-coin';c.innerHTML=K.COINSVG;c.style.setProperty('--x',(i-(n-1)/2)*92+'px');g.sec.appendChild(c);setTimeout(()=>{if(!g.alive||!c.isConnected)return;const a=c.getBoundingClientRect(),b=chip.getBoundingClientRect(),k=g.sec.getBoundingClientRect().width/(g.sec.offsetWidth||1)||1;void k;c.classList.add('go');c.style.left=(chip.offsetLeft+4)+'px';c.style.top=(chip.offsetTop+4)+'px';void a;void b;T.snd.fx('coin',{v:.5})},750+i*170);setTimeout(()=>{c.remove();K.purse.add(1)},1250+i*170)}}
   let pick=null,go;const chosen=new Promise(r=>go=r),over=()=>!!pick||!g.alive;const t0=performance.now();
   el.addEventListener('click',e=>{const b=e.target.closest('.te-card');if(!b||pick||performance.now()-t0<350)return;pick=b.dataset.k;b.classList.add('te-hop');go(pick)});
   const cards=[...el.querySelectorAll('.te-card')];
-  const read=async first=>{if(first)await speak(g,'참 잘했어요!','Well done!',2.2,over);for(let i=0;i<3&&!over();i++){cards.forEach((b,j)=>b.classList.toggle('te-hop',i===j));T.snd.pop&&T.snd.pop();await speak(g,C[i].q[0],C[i].q[1],2.6,over)}if(!over())cards.forEach(b=>b.classList.remove('te-hop'))};
+  const read=async first=>{if(first)await speak(g,'참 잘했어요! 동전을 받았어!','Well done! Coins for you!',2.2,over);for(let i=0;i<3&&!over();i++){cards.forEach((b,j)=>b.classList.toggle('te-hop',i===j));T.snd.pop&&T.snd.pop();await speak(g,C[i].q[0],C[i].q[1],2.6,over)}if(!over())cards.forEach(b=>b.classList.remove('te-hop'))};
   /* flow: 깨면 다음 단계가 이어서 나오는 놀이(찾기). 다음 카드가 통통 튀는 동안 다른 카드를 고르지 않으면 저절로 넘어감 */
-  if(flow)(async()=>{cards[0].classList.add('te-go');await speak(g,'참 잘했어요!','Well done!',2.2,over);if(over())return;cards[0].classList.add('te-hop');await speak(g,C[0].q[0],C[0].q[1],2.6,over);await g.wait(2.6);if(!over()){pick='next';go('next')}})();
+  if(flow)(async()=>{cards[0].classList.add('te-go');await speak(g,'참 잘했어요! 동전을 받았어!','Well done! Coins for you!',2.2,over);if(over())return;cards[0].classList.add('te-hop');await speak(g,C[0].q[0],C[0].q[1],2.6,over);await g.wait(2.6);if(!over()){pick='next';go('next')}})();
   else (async()=>{await read(true);await g.wait(7);if(!over())await read(false);await g.wait(9);if(!over()){pick='home';go('home')}})();
   await chosen;if(!g.alive)return null;
   const P=M.Progress,at=P.get(id).level;let r=null;

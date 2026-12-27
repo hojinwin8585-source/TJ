@@ -13263,6 +13263,14 @@
 [
 "en",
 "Drag it over there!"
+],
+[
+"ko",
+"참 잘했어요! 동전을 받았어!"
+],
+[
+"en",
+"Well done! Coins for you!"
 ]
 ],
 "bath3d": [
@@ -45109,6 +45117,1130 @@
 [
 "en",
 "Gold!"
+],
+[
+"ko",
+"체리색!"
+],
+[
+"en",
+"Cherry!"
+],
+[
+"ko",
+"복숭아색!"
+],
+[
+"ko",
+"초콜릿색!"
+],
+[
+"en",
+"Chocolate!"
+],
+[
+"ko",
+"연분홍!"
+],
+[
+"en",
+"Light pink!"
+],
+[
+"ko",
+"포도색!"
+],
+[
+"en",
+"Grape!"
+],
+[
+"ko",
+"산호색!"
+],
+[
+"en",
+"Coral!"
+],
+[
+"ko",
+"귤 반짝이!"
+],
+[
+"ko",
+"진분홍 반짝이!"
+],
+[
+"en",
+"Hot pink sparkle!"
+],
+[
+"ko",
+"인어 반짝이!"
+],
+[
+"en",
+"Mermaid sparkle!"
+],
+[
+"ko",
+"솜사탕!"
+],
+[
+"en",
+"Cotton candy!"
+],
+[
+"ko",
+"인어!"
+],
+[
+"en",
+"Mermaid!"
+],
+[
+"ko",
+"노을!"
+],
+[
+"en",
+"Sunset!"
+],
+[
+"ko",
+"밤하늘!"
+],
+[
+"en",
+"Night sky!"
+],
+[
+"ko",
+"복숭아!"
+],
+[
+"ko",
+"포도!"
+],
+[
+"ko",
+"레몬 라임!"
+],
+[
+"en",
+"Lemon lime!"
+],
+[
+"ko",
+"초콜릿 우유!"
+],
+[
+"en",
+"Chocolate milk!"
+],
+[
+"ko",
+"오로라!"
+],
+[
+"en",
+"Aurora!"
+],
+[
+"ko",
+"벚꽃!"
+],
+[
+"en",
+"Cherry blossom!"
+],
+[
+"en",
+"Apricot!"
+],
+[
+"ko",
+"딸기색!"
+],
+[
+"en",
+"Strawberry!"
+],
+[
+"ko",
+"귤색!"
+],
+[
+"en",
+"Tangerine!"
+],
+[
+"ko",
+"솜사탕 드레스!"
+],
+[
+"en",
+"Cotton candy dress!"
+],
+[
+"ko",
+"유니콘 드레스!"
+],
+[
+"en",
+"Unicorn dress!"
+],
+[
+"ko",
+"인어 비늘 드레스!"
+],
+[
+"en",
+"Mermaid scale dress!"
+],
+[
+"ko",
+"노을 드레스!"
+],
+[
+"en",
+"Sunset dress!"
+],
+[
+"ko",
+"딸기 우유 드레스!"
+],
+[
+"en",
+"Strawberry milk dress!"
+],
+[
+"ko",
+"분홍 체크 앞치마 드레스!"
+],
+[
+"en",
+"Pink checked dress!"
+],
+[
+"ko",
+"파랑 체크 드레스!"
+],
+[
+"en",
+"Blue checked dress!"
+],
+[
+"ko",
+"꽃무늬 드레스!"
+],
+[
+"en",
+"Flower print dress!"
+],
+[
+"ko",
+"하늘 꽃 드레스!"
+],
+[
+"en",
+"Sky flower dress!"
+],
+[
+"ko",
+"꿀벌 드레스!"
+],
+[
+"en",
+"Bee dress!"
+],
+[
+"ko",
+"사탕 드레스!"
+],
+[
+"en",
+"Candy dress!"
+],
+[
+"ko",
+"우주 드레스!"
+],
+[
+"en",
+"Space dress!"
+],
+[
+"ko",
+"벚꽃 드레스!"
+],
+[
+"en",
+"Cherry blossom dress!"
+],
+[
+"ko",
+"포도 주스 드레스!"
+],
+[
+"en",
+"Grape juice dress!"
+],
+[
+"ko",
+"레몬 라임 드레스!"
+],
+[
+"en",
+"Lemon lime dress!"
+],
+[
+"ko",
+"바다 물결 드레스!"
+],
+[
+"en",
+"Ocean wave dress!"
+],
+[
+"ko",
+"오로라 드레스!"
+],
+[
+"en",
+"Aurora dress!"
+],
+[
+"ko",
+"나비 발레복!"
+],
+[
+"en",
+"Butterfly tutu!"
+],
+[
+"ko",
+"초콜릿 드레스!"
+],
+[
+"en",
+"Chocolate dress!"
+],
+[
+"ko",
+"별 요정 드레스!"
+],
+[
+"en",
+"Star fairy dress!"
+],
+[
+"ko",
+"솜사탕 여왕 드레스!"
+],
+[
+"en",
+"Cotton candy gown!"
+],
+[
+"ko",
+"오로라 여왕 드레스!"
+],
+[
+"en",
+"Aurora gown!"
+],
+[
+"ko",
+"루비 여왕 드레스!"
+],
+[
+"en",
+"Ruby gown!"
+],
+[
+"ko",
+"별밤 여왕 드레스!"
+],
+[
+"en",
+"Starry gown!"
+],
+[
+"ko",
+"인어 머리!"
+],
+[
+"en",
+"Mermaid hair!"
+],
+[
+"ko",
+"솜사탕 양갈래!"
+],
+[
+"en",
+"Cotton candy pigtails!"
+],
+[
+"ko",
+"양쪽 땋은 머리!"
+],
+[
+"en",
+"Two braids!"
+],
+[
+"ko",
+"꼬불꼬불 머리!"
+],
+[
+"en",
+"Curly hair!"
+],
+[
+"ko",
+"반짝 금빛 긴 머리!"
+],
+[
+"en",
+"Long golden hair!"
+],
+[
+"ko",
+"분홍 단발머리!"
+],
+[
+"en",
+"Pink bob hair!"
+],
+[
+"ko",
+"반만 묶은 머리!"
+],
+[
+"en",
+"Half-up hair!"
+],
+[
+"ko",
+"보라 물결 머리!"
+],
+[
+"en",
+"Purple wavy hair!"
+],
+[
+"ko",
+"무지개 양갈래!"
+],
+[
+"en",
+"Rainbow pigtails!"
+],
+[
+"ko",
+"인형 머리!"
+],
+[
+"en",
+"Doll curls!"
+],
+[
+"ko",
+"하트 왕관!"
+],
+[
+"en",
+"Heart crown!"
+],
+[
+"ko",
+"공주 티아라!"
+],
+[
+"en",
+"Princess tiara!"
+],
+[
+"ko",
+"딸기 머리핀!"
+],
+[
+"en",
+"Strawberry clip!"
+],
+[
+"ko",
+"나비 머리핀!"
+],
+[
+"en",
+"Butterfly clip!"
+],
+[
+"ko",
+"유니콘 머리띠!"
+],
+[
+"en",
+"Unicorn band!"
+],
+[
+"ko",
+"조개 왕관!"
+],
+[
+"en",
+"Seashell crown!"
+],
+[
+"ko",
+"꽃 달린 큰 모자!"
+],
+[
+"en",
+"Big flower hat!"
+],
+[
+"ko",
+"생일 고깔모자!"
+],
+[
+"en",
+"Birthday hat!"
+],
+[
+"ko",
+"하늘 리본!"
+],
+[
+"en",
+"Sky blue ribbon!"
+],
+[
+"ko",
+"물방울 리본!"
+],
+[
+"en",
+"Polka dot ribbon!"
+],
+[
+"ko",
+"체크 리본!"
+],
+[
+"en",
+"Checked ribbon!"
+],
+[
+"ko",
+"무지개 왕관!"
+],
+[
+"en",
+"Rainbow crown!"
+],
+[
+"ko",
+"구름 머리띠!"
+],
+[
+"en",
+"Cloud band!"
+],
+[
+"ko",
+"여왕님 왕관!"
+],
+[
+"en",
+"Queen's crown!"
+],
+[
+"ko",
+"토끼 모자!"
+],
+[
+"en",
+"Bunny hat!"
+],
+[
+"ko",
+"인어 구두!"
+],
+[
+"en",
+"Mermaid shoes!"
+],
+[
+"ko",
+"하트 부츠!"
+],
+[
+"en",
+"Heart boots!"
+],
+[
+"ko",
+"나비 구두!"
+],
+[
+"en",
+"Butterfly shoes!"
+],
+[
+"ko",
+"딸기 구두!"
+],
+[
+"en",
+"Strawberry shoes!"
+],
+[
+"ko",
+"솜사탕 부츠!"
+],
+[
+"en",
+"Cotton candy boots!"
+],
+[
+"en",
+"Bear slippers!"
+],
+[
+"ko",
+"롤러스케이트!"
+],
+[
+"en",
+"Roller skates!"
+],
+[
+"ko",
+"눈꽃 부츠!"
+],
+[
+"en",
+"Snow boots!"
+],
+[
+"ko",
+"별 샌들!"
+],
+[
+"en",
+"Star sandals!"
+],
+[
+"ko",
+"구름 신발!"
+],
+[
+"en",
+"Cloud shoes!"
+],
+[
+"ko",
+"무지개 구두!"
+],
+[
+"en",
+"Rainbow shoes!"
+],
+[
+"ko",
+"여왕님 구두!"
+],
+[
+"en",
+"Queen's shoes!"
+],
+[
+"ko",
+"요술 거울!"
+],
+[
+"en",
+"Magic mirror!"
+],
+[
+"ko",
+"공주 양산!"
+],
+[
+"en",
+"Princess parasol!"
+],
+[
+"ko",
+"빨간 장미!"
+],
+[
+"en",
+"Red rose!"
+],
+[
+"ko",
+"아기 곰인형!"
+],
+[
+"en",
+"Teddy bear!"
+],
+[
+"ko",
+"아이스크림!"
+],
+[
+"en",
+"Ice cream!"
+],
+[
+"ko",
+"반짝 마이크!"
+],
+[
+"en",
+"Sparkly microphone!"
+],
+[
+"ko",
+"별 등불!"
+],
+[
+"en",
+"Star lantern!"
+],
+[
+"ko",
+"유니콘 풍선!"
+],
+[
+"en",
+"Unicorn balloon!"
+],
+[
+"ko",
+"과일 바구니!"
+],
+[
+"en",
+"Fruit basket!"
+],
+[
+"ko",
+"눈꽃 지팡이!"
+],
+[
+"en",
+"Snowflake wand!"
+],
+[
+"ko",
+"하트 요술봉!"
+],
+[
+"en",
+"Heart wand!"
+],
+[
+"ko",
+"잠자리 날개!"
+],
+[
+"en",
+"Dragonfly wings!"
+],
+[
+"ko",
+"하트 날개!"
+],
+[
+"en",
+"Heart wings!"
+],
+[
+"ko",
+"솜사탕 날개!"
+],
+[
+"en",
+"Cotton candy wings!"
+],
+[
+"ko",
+"유니콘 날개!"
+],
+[
+"en",
+"Unicorn wings!"
+],
+[
+"ko",
+"아기 용 날개!"
+],
+[
+"en",
+"Baby dragon wings!"
+],
+[
+"ko",
+"나뭇잎 날개!"
+],
+[
+"en",
+"Leaf wings!"
+],
+[
+"ko",
+"별빛 망토!"
+],
+[
+"en",
+"Starlight cape!"
+],
+[
+"ko",
+"벚꽃 망토!"
+],
+[
+"en",
+"Blossom cape!"
+],
+[
+"ko",
+"토끼 가방!"
+],
+[
+"en",
+"Bunny backpack!"
+],
+[
+"ko",
+"공작 날개!"
+],
+[
+"en",
+"Peacock tail!"
+],
+[
+"ko",
+"솜사탕 색!"
+],
+[
+"ko",
+"유니콘 색!"
+],
+[
+"en",
+"Unicorn colors!"
+],
+[
+"ko",
+"인어 색!"
+],
+[
+"en",
+"Mermaid colors!"
+],
+[
+"ko",
+"노을 색!"
+],
+[
+"en",
+"Sunset colors!"
+],
+[
+"ko",
+"딸기 우유 색!"
+],
+[
+"en",
+"Strawberry milk!"
+],
+[
+"ko",
+"레몬 라임 색!"
+],
+[
+"ko",
+"바다 물결 색!"
+],
+[
+"en",
+"Ocean waves!"
+],
+[
+"ko",
+"별밤 색!"
+],
+[
+"en",
+"Starry night!"
+],
+[
+"en",
+"Peach colors!"
+],
+[
+"en",
+"Grape colors!"
+],
+[
+"ko",
+"오로라 색!"
+],
+[
+"en",
+"Aurora colors!"
+],
+[
+"ko",
+"보물 색!"
+],
+[
+"en",
+"Treasure colors!"
+],
+[
+"ko",
+"블루베리 색!"
+],
+[
+"en",
+"Blueberry colors!"
+],
+[
+"ko",
+"수박 색!"
+],
+[
+"en",
+"Watermelon colors!"
+],
+[
+"ko",
+"초코 딸기 색!"
+],
+[
+"en",
+"Choco strawberry!"
+],
+[
+"ko",
+"벚꽃 색!"
+],
+[
+"ko",
+"공주님 색!"
+],
+[
+"en",
+"Princess colors!"
+],
+[
+"ko",
+"사과 사탕 색!"
+],
+[
+"en",
+"Candy apple!"
+],
+[
+"ko",
+"분홍 체크!"
+],
+[
+"en",
+"Pink checks!"
+],
+[
+"ko",
+"파랑 체크!"
+],
+[
+"en",
+"Blue checks!"
+],
+[
+"ko",
+"분홍 꽃무늬!"
+],
+[
+"en",
+"Pink flowers!"
+],
+[
+"ko",
+"하늘 꽃무늬!"
+],
+[
+"en",
+"Blue flowers!"
+],
+[
+"ko",
+"빨간 하트 무늬!"
+],
+[
+"en",
+"Red hearts!"
+],
+[
+"ko",
+"금빛 별 무늬!"
+],
+[
+"en",
+"Golden stars!"
+],
+[
+"ko",
+"사탕 줄무늬!"
+],
+[
+"en",
+"Candy stripes!"
+],
+[
+"ko",
+"꿀벌 줄무늬!"
+],
+[
+"en",
+"Bee stripes!"
+],
+[
+"ko",
+"파란 물방울!"
+],
+[
+"ko",
+"초코 물방울!"
+],
+[
+"en",
+"Choco dots!"
+],
+[
+"ko",
+"노란 꽃무늬!"
+],
+[
+"en",
+"Yellow flowers!"
+],
+[
+"ko",
+"보라 반짝 체크!"
+],
+[
+"en",
+"Purple sparkle checks!"
+],
+[
+"ko",
+"보라 반짝 하트!"
+],
+[
+"en",
+"Purple sparkle hearts!"
+],
+[
+"ko",
+"민트 반짝 꽃!"
+],
+[
+"en",
+"Mint sparkle flowers!"
+],
+[
+"ko",
+"무지개!"
+],
+[
+"en",
+"Rainbow!"
+],
+[
+"ko",
+"밤하늘 반짝이!"
+],
+[
+"en",
+"Starry sparkle!"
+],
+[
+"ko",
+"하얀 반짝이!"
+],
+[
+"en",
+"White sparkle!"
+],
+[
+"ko",
+"연두 반짝이!"
+],
+[
+"en",
+"Lime sparkle!"
+],
+[
+"en",
+"Navy sparkle!"
+],
+[
+"ko",
+"살구 반짝이!"
+],
+[
+"en",
+"Peach sparkle!"
+],
+[
+"ko",
+"초코 반짝이!"
+],
+[
+"en",
+"Chocolate sparkle!"
+],
+[
+"ko",
+"체리 반짝이!"
+],
+[
+"en",
+"Cherry sparkle!"
+],
+[
+"ko",
+"동전이 모자라요! 놀이를 하면 또 받아요!"
+],
+[
+"en",
+"Not enough coins! Play and get more!"
+],
+[
+"ko",
+"토토가 동전을 선물할게!"
+],
+[
+"en",
+"Coins from Toto!"
+],
+[
+"ko",
+"짠! 열렸다!"
+],
+[
+"en",
+"Ta-da! Unlocked!"
 ]
 ],
 "ride": [
@@ -61021,6 +62153,422 @@
 [
 "en",
 "Welcome, poodle!"
+],
+[
+"ko",
+"나비 머리띠!"
+],
+[
+"en",
+"Butterfly!"
+],
+[
+"ko",
+"하트 더듬이!"
+],
+[
+"en",
+"Heart antennae!"
+],
+[
+"ko",
+"토끼 귀 머리띠!"
+],
+[
+"en",
+"Bunny ears!"
+],
+[
+"ko",
+"유니콘 머리띠!"
+],
+[
+"en",
+"Unicorn!"
+],
+[
+"ko",
+"체리 머리띠!"
+],
+[
+"en",
+"Cherries!"
+],
+[
+"ko",
+"구름 머리띠!"
+],
+[
+"en",
+"Cloud!"
+],
+[
+"ko",
+"꿀벌 더듬이!"
+],
+[
+"en",
+"Bee antennae!"
+],
+[
+"ko",
+"공주 티아라!"
+],
+[
+"en",
+"Tiara!"
+],
+[
+"ko",
+"도넛 머리띠!"
+],
+[
+"en",
+"Donut!"
+],
+[
+"ko",
+"체크 리본 머리띠!"
+],
+[
+"en",
+"Checked bow!"
+],
+[
+"ko",
+"물방울 리본 머리띠!"
+],
+[
+"en",
+"Dotted bow!"
+],
+[
+"ko",
+"왕관!"
+],
+[
+"en",
+"Royal crown!"
+],
+[
+"ko",
+"소방관 모자!"
+],
+[
+"en",
+"Firefighter hat!"
+],
+[
+"ko",
+"털실 모자!"
+],
+[
+"en",
+"Knit hat!"
+],
+[
+"ko",
+"딸기 모자!"
+],
+[
+"en",
+"Strawberry hat!"
+],
+[
+"ko",
+"해적 모자!"
+],
+[
+"en",
+"Pirate hat!"
+],
+[
+"ko",
+"우주 헬멧!"
+],
+[
+"en",
+"Space helmet!"
+],
+[
+"ko",
+"꽃 모자!"
+],
+[
+"en",
+"Flower hat!"
+],
+[
+"ko",
+"개구리 모자!"
+],
+[
+"en",
+"Frog hat!"
+],
+[
+"ko",
+"꽃목걸이!"
+],
+[
+"en",
+"Flower necklace!"
+],
+[
+"ko",
+"하트 스카프!"
+],
+[
+"en",
+"Heart scarf!"
+],
+[
+"ko",
+"체크 스카프!"
+],
+[
+"en",
+"Checked scarf!"
+],
+[
+"ko",
+"보석 목걸이!"
+],
+[
+"en",
+"Jewel necklace!"
+],
+[
+"ko",
+"별 메달!"
+],
+[
+"en",
+"Star medal!"
+],
+[
+"ko",
+"솜사탕 목도리!"
+],
+[
+"en",
+"Fluffy scarf!"
+],
+[
+"ko",
+"딸기 목걸이!"
+],
+[
+"en",
+"Strawberry necklace!"
+],
+[
+"ko",
+"레이스 턱받이!"
+],
+[
+"en",
+"Lace bib!"
+],
+[
+"ko",
+"무지개 진주!"
+],
+[
+"en",
+"Rainbow pearls!"
+],
+[
+"ko",
+"솜사탕 치마!"
+],
+[
+"en",
+"Cotton candy skirt!"
+],
+[
+"ko",
+"인어 치마!"
+],
+[
+"en",
+"Mermaid skirt!"
+],
+[
+"ko",
+"딸기 치마!"
+],
+[
+"en",
+"Strawberry skirt!"
+],
+[
+"ko",
+"체크 치마!"
+],
+[
+"en",
+"Checked skirt!"
+],
+[
+"ko",
+"꽃무늬 치마!"
+],
+[
+"en",
+"Flower skirt!"
+],
+[
+"ko",
+"꿀벌 치마!"
+],
+[
+"en",
+"Bee skirt!"
+],
+[
+"ko",
+"별밤 치마!"
+],
+[
+"en",
+"Starry skirt!"
+],
+[
+"ko",
+"노을 치마!"
+],
+[
+"en",
+"Sunset skirt!"
+],
+[
+"ko",
+"민트 치마!"
+],
+[
+"en",
+"Mint skirt!"
+],
+[
+"ko",
+"오로라 치마!"
+],
+[
+"en",
+"Aurora skirt!"
+],
+[
+"ko",
+"하트 안경!"
+],
+[
+"en",
+"Heart glasses!"
+],
+[
+"ko",
+"별 안경!"
+],
+[
+"en",
+"Star glasses!"
+],
+[
+"ko",
+"꽃 안경!"
+],
+[
+"en",
+"Flower glasses!"
+],
+[
+"ko",
+"무지개 선글라스!"
+],
+[
+"en",
+"Rainbow sunglasses!"
+],
+[
+"ko",
+"연두!"
+],
+[
+"en",
+"Light green!"
+],
+[
+"ko",
+"파랑!"
+],
+[
+"en",
+"Blue!"
+],
+[
+"ko",
+"민트 반짝이!"
+],
+[
+"en",
+"Mint sparkle!"
+],
+[
+"ko",
+"빨강 반짝이!"
+],
+[
+"en",
+"Red sparkle!"
+],
+[
+"ko",
+"솜사탕 색!"
+],
+[
+"en",
+"Cotton candy!"
+],
+[
+"ko",
+"인어 색!"
+],
+[
+"en",
+"Mermaid!"
+],
+[
+"ko",
+"노을 색!"
+],
+[
+"en",
+"Sunset!"
+],
+[
+"ko",
+"동전이 모자라요! 놀이를 하면 또 받아요!"
+],
+[
+"en",
+"Not enough coins! Play and get more!"
+],
+[
+"ko",
+"토토가 동전을 선물할게!"
+],
+[
+"en",
+"Coins from Toto!"
+],
+[
+"ko",
+"짠! 열렸다!"
+],
+[
+"en",
+"Ta-da! Unlocked!"
 ]
 ],
 "beauty": [
@@ -62047,6 +63595,1842 @@
 [
 "en",
 "Shooting stars!"
+],
+[
+"ko",
+"강아지!"
+],
+[
+"en",
+"Puppy!"
+],
+[
+"ko",
+"인어 비늘!"
+],
+[
+"en",
+"Mermaid scales!"
+],
+[
+"ko",
+"별 요정!"
+],
+[
+"en",
+"Star fairy!"
+],
+[
+"en",
+"Honeybee!"
+],
+[
+"ko",
+"하트 공주!"
+],
+[
+"en",
+"Heart princess!"
+],
+[
+"ko",
+"판다!"
+],
+[
+"en",
+"Panda!"
+],
+[
+"ko",
+"유니콘!"
+],
+[
+"en",
+"Unicorn!"
+],
+[
+"ko",
+"얼음 공주!"
+],
+[
+"en",
+"Ice princess!"
+],
+[
+"ko",
+"빨간 보석!"
+],
+[
+"en",
+"Ruby!"
+],
+[
+"ko",
+"초록 보석!"
+],
+[
+"en",
+"Emerald!"
+],
+[
+"ko",
+"보라 보석!"
+],
+[
+"en",
+"Purple gem!"
+],
+[
+"ko",
+"체리!"
+],
+[
+"en",
+"Cherry!"
+],
+[
+"ko",
+"왕관!"
+],
+[
+"en",
+"Crown!"
+],
+[
+"ko",
+"구름!"
+],
+[
+"en",
+"Cloud!"
+],
+[
+"ko",
+"눈송이!"
+],
+[
+"en",
+"Snowflake!"
+],
+[
+"ko",
+"도넛!"
+],
+[
+"en",
+"Donut!"
+],
+[
+"ko",
+"아이스크림!"
+],
+[
+"en",
+"Ice cream!"
+],
+[
+"ko",
+"병아리!"
+],
+[
+"en",
+"Chick!"
+],
+[
+"ko",
+"반짝 별똥별!"
+],
+[
+"en",
+"Shooting star!"
+],
+[
+"ko",
+"체리색!"
+],
+[
+"ko",
+"복숭아색!"
+],
+[
+"en",
+"Peach!"
+],
+[
+"ko",
+"초콜릿색!"
+],
+[
+"en",
+"Chocolate!"
+],
+[
+"ko",
+"포도색!"
+],
+[
+"en",
+"Grape!"
+],
+[
+"ko",
+"보라 반짝이!"
+],
+[
+"en",
+"Purple sparkle!"
+],
+[
+"ko",
+"귤 반짝이!"
+],
+[
+"en",
+"Orange sparkle!"
+],
+[
+"ko",
+"진분홍 반짝이!"
+],
+[
+"en",
+"Hot pink sparkle!"
+],
+[
+"ko",
+"인어 반짝이!"
+],
+[
+"en",
+"Mermaid sparkle!"
+],
+[
+"ko",
+"솜사탕!"
+],
+[
+"en",
+"Cotton candy!"
+],
+[
+"ko",
+"인어!"
+],
+[
+"en",
+"Mermaid!"
+],
+[
+"ko",
+"노을!"
+],
+[
+"en",
+"Sunset!"
+],
+[
+"ko",
+"밤하늘!"
+],
+[
+"en",
+"Night sky!"
+],
+[
+"ko",
+"복숭아!"
+],
+[
+"ko",
+"포도!"
+],
+[
+"ko",
+"레몬 라임!"
+],
+[
+"en",
+"Lemon lime!"
+],
+[
+"ko",
+"초콜릿 우유!"
+],
+[
+"en",
+"Chocolate milk!"
+],
+[
+"ko",
+"오로라!"
+],
+[
+"en",
+"Aurora!"
+],
+[
+"ko",
+"벚꽃!"
+],
+[
+"en",
+"Cherry blossom!"
+],
+[
+"ko",
+"딸기색!"
+],
+[
+"ko",
+"귤색!"
+],
+[
+"en",
+"Tangerine!"
+],
+[
+"ko",
+"딸기 무늬!"
+],
+[
+"en",
+"Strawberries!"
+],
+[
+"ko",
+"체리 무늬!"
+],
+[
+"en",
+"Cherries!"
+],
+[
+"ko",
+"눈송이 무늬!"
+],
+[
+"en",
+"Snowflakes!"
+],
+[
+"ko",
+"구름 무늬!"
+],
+[
+"en",
+"Clouds!"
+],
+[
+"ko",
+"달과 별!"
+],
+[
+"en",
+"Moon and stars!"
+],
+[
+"ko",
+"발자국 무늬!"
+],
+[
+"en",
+"Paw prints!"
+],
+[
+"ko",
+"음표 무늬!"
+],
+[
+"en",
+"Music notes!"
+],
+[
+"ko",
+"나비 무늬!"
+],
+[
+"en",
+"Butterflies!"
+],
+[
+"ko",
+"아기 표범 무늬!"
+],
+[
+"en",
+"Leopard spots!"
+],
+[
+"ko",
+"지그재그!"
+],
+[
+"en",
+"Zigzag!"
+],
+[
+"ko",
+"색종이 조각!"
+],
+[
+"en",
+"Confetti!"
+],
+[
+"ko",
+"비늘 무늬!"
+],
+[
+"en",
+"Scales!"
+],
+[
+"ko",
+"반짝 물방울!"
+],
+[
+"en",
+"Sparkly dots!"
+],
+[
+"ko",
+"색동 줄무늬!"
+],
+[
+"en",
+"Rainbow stripes!"
+],
+[
+"ko",
+"개구리!"
+],
+[
+"en",
+"Frog!"
+],
+[
+"ko",
+"해바라기!"
+],
+[
+"en",
+"Sunflower!"
+],
+[
+"ko",
+"인어 꼬리!"
+],
+[
+"en",
+"Mermaid tail!"
+],
+[
+"ko",
+"꿀꿀이!"
+],
+[
+"en",
+"Piggy!"
+],
+[
+"ko",
+"레몬!"
+],
+[
+"en",
+"Lemon!"
+],
+[
+"ko",
+"눈사람!"
+],
+[
+"en",
+"Snowman!"
+],
+[
+"ko",
+"레몬색!"
+],
+[
+"ko",
+"라임색!"
+],
+[
+"en",
+"Lime!"
+],
+[
+"ko",
+"블루베리색!"
+],
+[
+"en",
+"Blueberry!"
+],
+[
+"ko",
+"우유색!"
+],
+[
+"en",
+"Milk!"
+],
+[
+"ko",
+"바다색!"
+],
+[
+"en",
+"Ocean blue!"
+],
+[
+"ko",
+"숲색!"
+],
+[
+"en",
+"Forest green!"
+],
+[
+"ko",
+"자두색!"
+],
+[
+"en",
+"Plum!"
+],
+[
+"ko",
+"벚꽃색!"
+],
+[
+"ko",
+"검정!"
+],
+[
+"en",
+"Black!"
+],
+[
+"ko",
+"모래색!"
+],
+[
+"en",
+"Sand!"
+],
+[
+"ko",
+"뽀글뽀글! 발을 씻자!"
+],
+[
+"en",
+"Bubble, bubble! Wash the hand!"
+],
+[
+"en",
+"Butterfly is done!"
+],
+[
+"en",
+"Kitty is done!"
+],
+[
+"en",
+"Tiger is done!"
+],
+[
+"en",
+"Bunny is done!"
+],
+[
+"en",
+"Rainbow is done!"
+],
+[
+"ko",
+"강아지 완성!"
+],
+[
+"en",
+"Puppy is done!"
+],
+[
+"ko",
+"인어 비늘 완성!"
+],
+[
+"ko",
+"별 요정 완성!"
+],
+[
+"en",
+"Star fairy is done!"
+],
+[
+"ko",
+"꿀벌 완성!"
+],
+[
+"en",
+"Honeybee is done!"
+],
+[
+"ko",
+"딸기 완성!"
+],
+[
+"en",
+"Strawberry is done!"
+],
+[
+"ko",
+"하트 공주 완성!"
+],
+[
+"en",
+"Heart princess is done!"
+],
+[
+"ko",
+"판다 완성!"
+],
+[
+"en",
+"Panda is done!"
+],
+[
+"ko",
+"유니콘 완성!"
+],
+[
+"en",
+"Unicorn is done!"
+],
+[
+"ko",
+"얼음 공주 완성!"
+],
+[
+"en",
+"Ice princess is done!"
+],
+[
+"ko",
+"솜사탕 드레스!"
+],
+[
+"en",
+"Cotton candy dress!"
+],
+[
+"ko",
+"유니콘 드레스!"
+],
+[
+"en",
+"Unicorn dress!"
+],
+[
+"ko",
+"인어 비늘 드레스!"
+],
+[
+"en",
+"Mermaid scale dress!"
+],
+[
+"ko",
+"노을 드레스!"
+],
+[
+"en",
+"Sunset dress!"
+],
+[
+"ko",
+"딸기 우유 드레스!"
+],
+[
+"en",
+"Strawberry milk dress!"
+],
+[
+"ko",
+"분홍 체크 앞치마 드레스!"
+],
+[
+"en",
+"Pink checked dress!"
+],
+[
+"ko",
+"파랑 체크 드레스!"
+],
+[
+"en",
+"Blue checked dress!"
+],
+[
+"ko",
+"꽃무늬 드레스!"
+],
+[
+"en",
+"Flower print dress!"
+],
+[
+"ko",
+"하늘 꽃 드레스!"
+],
+[
+"en",
+"Sky flower dress!"
+],
+[
+"ko",
+"꿀벌 드레스!"
+],
+[
+"en",
+"Bee dress!"
+],
+[
+"ko",
+"사탕 드레스!"
+],
+[
+"en",
+"Candy dress!"
+],
+[
+"ko",
+"우주 드레스!"
+],
+[
+"en",
+"Space dress!"
+],
+[
+"ko",
+"벚꽃 드레스!"
+],
+[
+"en",
+"Cherry blossom dress!"
+],
+[
+"ko",
+"포도 주스 드레스!"
+],
+[
+"en",
+"Grape juice dress!"
+],
+[
+"ko",
+"레몬 라임 드레스!"
+],
+[
+"en",
+"Lemon lime dress!"
+],
+[
+"ko",
+"바다 물결 드레스!"
+],
+[
+"en",
+"Ocean wave dress!"
+],
+[
+"ko",
+"오로라 드레스!"
+],
+[
+"en",
+"Aurora dress!"
+],
+[
+"ko",
+"나비 발레복!"
+],
+[
+"en",
+"Butterfly tutu!"
+],
+[
+"ko",
+"초콜릿 드레스!"
+],
+[
+"en",
+"Chocolate dress!"
+],
+[
+"ko",
+"별 요정 드레스!"
+],
+[
+"en",
+"Star fairy dress!"
+],
+[
+"ko",
+"솜사탕 여왕 드레스!"
+],
+[
+"en",
+"Cotton candy gown!"
+],
+[
+"ko",
+"오로라 여왕 드레스!"
+],
+[
+"en",
+"Aurora gown!"
+],
+[
+"ko",
+"루비 여왕 드레스!"
+],
+[
+"en",
+"Ruby gown!"
+],
+[
+"ko",
+"별밤 여왕 드레스!"
+],
+[
+"en",
+"Starry gown!"
+],
+[
+"ko",
+"인어 머리!"
+],
+[
+"en",
+"Mermaid hair!"
+],
+[
+"ko",
+"솜사탕 양갈래!"
+],
+[
+"en",
+"Cotton candy pigtails!"
+],
+[
+"ko",
+"양쪽 땋은 머리!"
+],
+[
+"en",
+"Two braids!"
+],
+[
+"ko",
+"꼬불꼬불 머리!"
+],
+[
+"en",
+"Curly hair!"
+],
+[
+"ko",
+"반짝 금빛 긴 머리!"
+],
+[
+"en",
+"Long golden hair!"
+],
+[
+"ko",
+"분홍 단발머리!"
+],
+[
+"en",
+"Pink bob hair!"
+],
+[
+"ko",
+"반만 묶은 머리!"
+],
+[
+"en",
+"Half-up hair!"
+],
+[
+"ko",
+"보라 물결 머리!"
+],
+[
+"en",
+"Purple wavy hair!"
+],
+[
+"ko",
+"무지개 양갈래!"
+],
+[
+"en",
+"Rainbow pigtails!"
+],
+[
+"ko",
+"인형 머리!"
+],
+[
+"en",
+"Doll curls!"
+],
+[
+"ko",
+"하트 왕관!"
+],
+[
+"en",
+"Heart crown!"
+],
+[
+"ko",
+"공주 티아라!"
+],
+[
+"en",
+"Princess tiara!"
+],
+[
+"ko",
+"딸기 머리핀!"
+],
+[
+"en",
+"Strawberry clip!"
+],
+[
+"ko",
+"나비 머리핀!"
+],
+[
+"en",
+"Butterfly clip!"
+],
+[
+"ko",
+"곰 귀 머리띠!"
+],
+[
+"en",
+"Bear ears!"
+],
+[
+"ko",
+"유니콘 머리띠!"
+],
+[
+"en",
+"Unicorn band!"
+],
+[
+"ko",
+"조개 왕관!"
+],
+[
+"en",
+"Seashell crown!"
+],
+[
+"ko",
+"꽃 달린 큰 모자!"
+],
+[
+"en",
+"Big flower hat!"
+],
+[
+"ko",
+"생일 고깔모자!"
+],
+[
+"en",
+"Birthday hat!"
+],
+[
+"ko",
+"하늘 리본!"
+],
+[
+"en",
+"Sky blue ribbon!"
+],
+[
+"ko",
+"물방울 리본!"
+],
+[
+"en",
+"Polka dot ribbon!"
+],
+[
+"ko",
+"체크 리본!"
+],
+[
+"en",
+"Checked ribbon!"
+],
+[
+"ko",
+"무지개 왕관!"
+],
+[
+"en",
+"Rainbow crown!"
+],
+[
+"ko",
+"구름 머리띠!"
+],
+[
+"en",
+"Cloud band!"
+],
+[
+"ko",
+"여왕님 왕관!"
+],
+[
+"en",
+"Queen's crown!"
+],
+[
+"ko",
+"토끼 모자!"
+],
+[
+"en",
+"Bunny hat!"
+],
+[
+"ko",
+"인어 구두!"
+],
+[
+"en",
+"Mermaid shoes!"
+],
+[
+"ko",
+"하트 부츠!"
+],
+[
+"en",
+"Heart boots!"
+],
+[
+"ko",
+"나비 구두!"
+],
+[
+"en",
+"Butterfly shoes!"
+],
+[
+"ko",
+"딸기 구두!"
+],
+[
+"en",
+"Strawberry shoes!"
+],
+[
+"ko",
+"솜사탕 부츠!"
+],
+[
+"en",
+"Cotton candy boots!"
+],
+[
+"ko",
+"곰 슬리퍼!"
+],
+[
+"en",
+"Bear slippers!"
+],
+[
+"ko",
+"롤러스케이트!"
+],
+[
+"en",
+"Roller skates!"
+],
+[
+"ko",
+"눈꽃 부츠!"
+],
+[
+"en",
+"Snow boots!"
+],
+[
+"ko",
+"별 샌들!"
+],
+[
+"en",
+"Star sandals!"
+],
+[
+"ko",
+"구름 신발!"
+],
+[
+"en",
+"Cloud shoes!"
+],
+[
+"ko",
+"무지개 구두!"
+],
+[
+"en",
+"Rainbow shoes!"
+],
+[
+"ko",
+"여왕님 구두!"
+],
+[
+"en",
+"Queen's shoes!"
+],
+[
+"ko",
+"요술 거울!"
+],
+[
+"en",
+"Magic mirror!"
+],
+[
+"ko",
+"공주 양산!"
+],
+[
+"en",
+"Princess parasol!"
+],
+[
+"ko",
+"빨간 장미!"
+],
+[
+"en",
+"Red rose!"
+],
+[
+"ko",
+"아기 곰인형!"
+],
+[
+"ko",
+"반짝 마이크!"
+],
+[
+"en",
+"Sparkly microphone!"
+],
+[
+"ko",
+"별 등불!"
+],
+[
+"en",
+"Star lantern!"
+],
+[
+"ko",
+"유니콘 풍선!"
+],
+[
+"en",
+"Unicorn balloon!"
+],
+[
+"ko",
+"과일 바구니!"
+],
+[
+"en",
+"Fruit basket!"
+],
+[
+"ko",
+"눈꽃 지팡이!"
+],
+[
+"en",
+"Snowflake wand!"
+],
+[
+"ko",
+"하트 요술봉!"
+],
+[
+"en",
+"Heart wand!"
+],
+[
+"ko",
+"잠자리 날개!"
+],
+[
+"en",
+"Dragonfly wings!"
+],
+[
+"ko",
+"하트 날개!"
+],
+[
+"en",
+"Heart wings!"
+],
+[
+"ko",
+"솜사탕 날개!"
+],
+[
+"en",
+"Cotton candy wings!"
+],
+[
+"ko",
+"유니콘 날개!"
+],
+[
+"en",
+"Unicorn wings!"
+],
+[
+"ko",
+"아기 용 날개!"
+],
+[
+"en",
+"Baby dragon wings!"
+],
+[
+"ko",
+"나뭇잎 날개!"
+],
+[
+"en",
+"Leaf wings!"
+],
+[
+"ko",
+"별빛 망토!"
+],
+[
+"en",
+"Starlight cape!"
+],
+[
+"ko",
+"벚꽃 망토!"
+],
+[
+"en",
+"Blossom cape!"
+],
+[
+"ko",
+"토끼 가방!"
+],
+[
+"en",
+"Bunny backpack!"
+],
+[
+"ko",
+"공작 날개!"
+],
+[
+"en",
+"Peacock tail!"
+],
+[
+"ko",
+"솜사탕 색!"
+],
+[
+"ko",
+"유니콘 색!"
+],
+[
+"en",
+"Unicorn colors!"
+],
+[
+"ko",
+"인어 색!"
+],
+[
+"en",
+"Mermaid colors!"
+],
+[
+"ko",
+"노을 색!"
+],
+[
+"en",
+"Sunset colors!"
+],
+[
+"ko",
+"딸기 우유 색!"
+],
+[
+"en",
+"Strawberry milk!"
+],
+[
+"ko",
+"레몬 라임 색!"
+],
+[
+"ko",
+"바다 물결 색!"
+],
+[
+"en",
+"Ocean waves!"
+],
+[
+"ko",
+"별밤 색!"
+],
+[
+"en",
+"Starry night!"
+],
+[
+"en",
+"Peach colors!"
+],
+[
+"en",
+"Grape colors!"
+],
+[
+"ko",
+"오로라 색!"
+],
+[
+"en",
+"Aurora colors!"
+],
+[
+"ko",
+"보물 색!"
+],
+[
+"en",
+"Treasure colors!"
+],
+[
+"en",
+"Blueberry colors!"
+],
+[
+"ko",
+"수박 색!"
+],
+[
+"en",
+"Watermelon colors!"
+],
+[
+"ko",
+"초코 딸기 색!"
+],
+[
+"en",
+"Choco strawberry!"
+],
+[
+"ko",
+"공주님 색!"
+],
+[
+"en",
+"Princess colors!"
+],
+[
+"ko",
+"사과 사탕 색!"
+],
+[
+"en",
+"Candy apple!"
+],
+[
+"ko",
+"분홍 체크!"
+],
+[
+"en",
+"Pink checks!"
+],
+[
+"ko",
+"파랑 체크!"
+],
+[
+"en",
+"Blue checks!"
+],
+[
+"ko",
+"분홍 꽃무늬!"
+],
+[
+"en",
+"Pink flowers!"
+],
+[
+"ko",
+"하늘 꽃무늬!"
+],
+[
+"en",
+"Blue flowers!"
+],
+[
+"ko",
+"빨간 하트 무늬!"
+],
+[
+"en",
+"Red hearts!"
+],
+[
+"ko",
+"금빛 별 무늬!"
+],
+[
+"en",
+"Golden stars!"
+],
+[
+"ko",
+"사탕 줄무늬!"
+],
+[
+"en",
+"Candy stripes!"
+],
+[
+"ko",
+"꿀벌 줄무늬!"
+],
+[
+"en",
+"Bee stripes!"
+],
+[
+"ko",
+"파란 물방울!"
+],
+[
+"en",
+"Blue dots!"
+],
+[
+"ko",
+"초코 물방울!"
+],
+[
+"en",
+"Choco dots!"
+],
+[
+"ko",
+"노란 꽃무늬!"
+],
+[
+"en",
+"Yellow flowers!"
+],
+[
+"ko",
+"보라 반짝 체크!"
+],
+[
+"en",
+"Purple sparkle checks!"
+],
+[
+"ko",
+"보라 반짝 하트!"
+],
+[
+"en",
+"Purple sparkle hearts!"
+],
+[
+"ko",
+"민트 반짝 꽃!"
+],
+[
+"en",
+"Mint sparkle flowers!"
+],
+[
+"ko",
+"은빛 반짝이!"
+],
+[
+"en",
+"Silver sparkle!"
+],
+[
+"ko",
+"하늘 반짝이!"
+],
+[
+"en",
+"Blue sparkle!"
+],
+[
+"ko",
+"민트 반짝이!"
+],
+[
+"en",
+"Mint sparkle!"
+],
+[
+"ko",
+"하트 무늬!"
+],
+[
+"ko",
+"별 무늬!"
+],
+[
+"ko",
+"물방울 무늬!"
+],
+[
+"en",
+"Polka dots!"
+],
+[
+"ko",
+"밤하늘 반짝이!"
+],
+[
+"en",
+"Starry sparkle!"
+],
+[
+"ko",
+"하트 반짝이!"
+],
+[
+"en",
+"Heart sparkle!"
+],
+[
+"ko",
+"빨강 물방울!"
+],
+[
+"en",
+"Red dots!"
+],
+[
+"ko",
+"초록 줄무늬!"
+],
+[
+"en",
+"Green stripes!"
+],
+[
+"ko",
+"주황 반짝이!"
+],
+[
+"ko",
+"하얀 반짝이!"
+],
+[
+"en",
+"White sparkle!"
+],
+[
+"ko",
+"연두 반짝이!"
+],
+[
+"en",
+"Lime sparkle!"
+],
+[
+"ko",
+"남색 반짝이!"
+],
+[
+"en",
+"Navy sparkle!"
+],
+[
+"ko",
+"살구 반짝이!"
+],
+[
+"en",
+"Peach sparkle!"
+],
+[
+"ko",
+"초코 반짝이!"
+],
+[
+"en",
+"Chocolate sparkle!"
+],
+[
+"ko",
+"체리 반짝이!"
+],
+[
+"en",
+"Cherry sparkle!"
+],
+[
+"ko",
+"동전이 모자라요! 놀이를 하면 또 받아요!"
+],
+[
+"en",
+"Not enough coins! Play and get more!"
+],
+[
+"ko",
+"토토가 동전을 선물할게!"
+],
+[
+"en",
+"Coins from Toto!"
+],
+[
+"ko",
+"짠! 열렸다!"
+],
+[
+"en",
+"Ta-da! Unlocked!"
+],
+[
+"ko",
+"하트 보석 반지!"
+],
+[
+"en",
+"Heart gem ring!"
+],
+[
+"ko",
+"별 반지!"
+],
+[
+"en",
+"Star ring!"
+],
+[
+"ko",
+"꽃 반지!"
+],
+[
+"en",
+"Flower ring!"
+],
+[
+"ko",
+"파란 보석 반지!"
+],
+[
+"en",
+"Blue gem ring!"
+],
+[
+"ko",
+"나비 반지!"
+],
+[
+"en",
+"Butterfly ring!"
+],
+[
+"ko",
+"진주 반지!"
+],
+[
+"en",
+"Pearl ring!"
+],
+[
+"ko",
+"빨간 보석 반지!"
+],
+[
+"en",
+"Ruby ring!"
+],
+[
+"ko",
+"초록 보석 반지!"
+],
+[
+"en",
+"Emerald ring!"
+],
+[
+"ko",
+"보라 보석 반지!"
+],
+[
+"en",
+"Purple gem ring!"
+],
+[
+"ko",
+"딸기 반지!"
+],
+[
+"en",
+"Strawberry ring!"
+],
+[
+"ko",
+"체리 반지!"
+],
+[
+"en",
+"Cherry ring!"
+],
+[
+"ko",
+"왕관 반지!"
+],
+[
+"en",
+"Crown ring!"
+],
+[
+"ko",
+"곰돌이 반지!"
+],
+[
+"en",
+"Teddy bear ring!"
+],
+[
+"ko",
+"무지개 반지!"
+],
+[
+"en",
+"Rainbow ring!"
+],
+[
+"ko",
+"도넛 반지!"
+],
+[
+"en",
+"Donut ring!"
+],
+[
+"ko",
+"아이스크림 반지!"
+],
+[
+"en",
+"Ice cream ring!"
+],
+[
+"ko",
+"유니콘 반지!"
+],
+[
+"en",
+"Unicorn ring!"
+],
+[
+"ko",
+"병아리 반지!"
+],
+[
+"en",
+"Chick ring!"
+],
+[
+"ko",
+"반짝 별똥별 반지!"
+],
+[
+"en",
+"Shooting star ring!"
+],
+[
+"ko",
+"리본 반지!"
+],
+[
+"en",
+"Ribbon ring!"
+],
+[
+"ko",
+"달 반지!"
+],
+[
+"en",
+"Moon ring!"
+],
+[
+"ko",
+"조개 반지!"
+],
+[
+"en",
+"Shell ring!"
+],
+[
+"en",
+"Flower is done!"
+],
+[
+"en",
+"Mermaid is done!"
+],
+[
+"en",
+"Bubble, bubble! Wash the paw!"
 ]
 ]
 }

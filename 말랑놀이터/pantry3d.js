@@ -76,9 +76,9 @@ function bits(k,n=5){const o=G0(),c=FOOD[k][2],r=/banana|cucumber|carrot|sausage
 
 /* ============================== 동전 지갑 ============================== */
 const KEY='mallang_purse';
-const load=()=>{const v=M.store.get(KEY,null),o={c:0,f:{}};if(v&&typeof v==='object'){o.c=clamp(v.c|0,0,99);for(const k in v.f||{})if(FOOD[k]&&v.f[k]>0)o.f[k]=Math.min(9,v.f[k]|0)}return o};
+const load=()=>{const v=M.store.get(KEY,null),o={c:0,f:{}};if(v&&typeof v==='object'){o.c=clamp(v.c|0,0,999);for(const k in v.f||{})if(FOOD[k]&&v.f[k]>0)o.f[k]=Math.min(9,v.f[k]|0)}return o};
 const save=p=>M.store.set(KEY,p);
-const purse={get coins(){return load().c},add(n){const p=load();p.c=clamp(p.c+n,0,99);save(p);chip();return p.c},stock:()=>load().f,put(k,n=1){const p=load();p.f[k]=Math.min(9,(p.f[k]||0)+n);save(p)},use(k){const p=load();if(p.f[k]){p.f[k]--;if(!p.f[k])delete p.f[k];save(p);return true}return false}};
+const purse={get coins(){return load().c},add(n){const p=load();p.c=clamp(p.c+n,0,999);save(p);chip();return p.c},stock:()=>load().f,put(k,n=1){const p=load();p.f[k]=Math.min(9,(p.f[k]||0)+n);save(p)},use(k){const p=load();if(p.f[k]){p.f[k]--;if(!p.f[k])delete p.f[k];save(p);return true}return false}};
 /* how many coins there are, as a picture and a number, next to the back button */
 const css=document.createElement('style');css.textContent=`.t3-coin{position:absolute;z-index:29;left:calc(env(safe-area-inset-left,0px) + 108px);top:calc(env(safe-area-inset-top,0px) + 20px);height:64px;padding:0 20px 0 10px;border-radius:999px;background:rgba(255,253,249,.88);display:flex;align-items:center;gap:8px;font:34px/1 var(--display);color:#7A5A2A;pointer-events:none}
 .t3-coin svg{width:46px;height:46px;display:block}.t3-coin.up{animation:t3coin .5s ease}@keyframes t3coin{40%{transform:scale(1.18)}}
@@ -184,5 +184,5 @@ const icon=(g,id)=>{const o=G0(),h=M.W3D&&M.W3D.house&&M.W3D.house(id);if(h)h.bu
 function other(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,8);const all=[...new Set(LIKE.flat())],near=LIKE.filter(l=>l.includes(id)).flat(),ok=l=>l.filter(x=>x!==id&&!recent.includes(x)&&T.games[x]),l=ok(Math.random()<.65&&ok(near).length?near:all);return l[Math.random()*l.length|0]||'princess3d'}
 /* 영어 낱말 앞의 a, an (여럿이거나 셀 수 없으면 없음) */
 const an=w=>/s$/.test(w)&&!/^(bus|octopus)$/.test(w)||/^(rice|bread|milk|cheese|tofu|bacon|meat|fish|corn|broccoli|lettuce|seaweed|butter|jam|honey|cereal|yogurt|squid|tea|ramen)$/.test(w)?w:(/^[aeiou]/.test(w)&&!/^uni/.test(w)?'an ':'a ')+w;
-M.PT={halo,an,other,icon,show,spot,badge,FACT,bake,FOOD,food,bits,norm,purse,hud,coin,earn,fireworks,burst,fridge,basket,visit,fill,ask,quiz,NUM,josa,batchim,cap};
+M.PT={COINSVG,halo,an,other,icon,show,spot,badge,FACT,bake,FOOD,food,bits,norm,purse,hud,coin,earn,fireworks,burst,fridge,basket,visit,fill,ask,quiz,NUM,josa,batchim,cap};
 })();

@@ -256,18 +256,26 @@ function ground(g,c='#A9D38F',c2='#BFE0A2'){const o=S.group([0,0,0],g.scene);S.b
 function hill(to,x,z,rx,ry,c){return S.ball(1,clay(c,{rough:1,rim:.1,env:.25}),[x,-.4,z],{to,s:[rx,ry,rx*.5],cast:false})}
 
 /* ============================== cloth: 단색 · 반짝이 · 무지개 · 무늬 ==============================
-   옷감 이름(spec) = [g 반짝이] + [d 물방울 | s 줄 | h 하트 | t 별] + '#색'  또는  [g]R(빨주노초파남보 일곱 줄). 예: 'g#f27ca8', 'gR', 'h#ffe08a' */
-const fabOK=v=>typeof v==='string'&&/^g?(?:[dsht]?#[0-9a-f]{6}|R)$/i.test(v);
+   옷감 이름(spec) = [g 반짝이] + [d 물방울 | s 줄 | h 하트 | t 별 | p 체크 | f 꽃] + '#바탕색' + ['#무늬색'], o#위#아래 (두 색이 스르르 섞임)  또는  [g]R(빨주노초파남보 일곱 줄). 예: 'g#f27ca8', 'gR', 'h#ffe08a' */
+const fabOK=v=>typeof v==='string'&&/^g?(?:[dshtpf]?#[0-9a-f]{6}(?:#[0-9a-f]{6})?|o#[0-9a-f]{6}#[0-9a-f]{6}|R)$/i.test(v)&&!/^g?#[0-9a-f]{6}#/i.test(v);
 const RAIN=[['#EE5F5B','빨강','Red'],['#F8953F','주황','Orange'],['#FBD23F','노랑','Yellow'],['#6CC070','초록','Green'],['#57A8E8','파랑','Blue'],['#4A5FB5','남색','Indigo'],['#A070D6','보라','Purple']];
 const PAL=[...RAIN,['#F58CB4','분홍','Pink'],['#A6DAF5','하늘색','Sky blue'],['#A5E3CB','민트','Mint'],['#C5E072','연두','Lime'],['#FFFDF8','하양','White'],['#E0457F','자두색','Magenta'],['#2FA8A0','청록','Teal'],['#FBC3A1','살구색','Peach'],['#CDB4F2','연보라','Lavender'],['#9A6A44','갈색','Brown'],['#55505E','까망','Black']];
-const GLIT=[['gR','무지개 반짝이','Rainbow sparkle'],['g#F7C948','금빛 반짝이','Gold sparkle'],['g#F58CB4','분홍 반짝이','Pink sparkle'],['g#D3DCE8','은빛 반짝이','Silver sparkle'],['g#8CCBF2','하늘 반짝이','Blue sparkle'],['g#B48AE8','보라 반짝이','Purple sparkle'],['R','무지개','Rainbow'],['g#EE5F6B','빨강 반짝이','Red sparkle'],['g#7ED9BE','민트 반짝이','Mint sparkle'],['h#F9B9CC','하트 무늬','Hearts'],['t#5C70C4','별 무늬','Stars'],['d#F8D46A','물방울 무늬','Polka dots'],['s#8CCBF2','줄무늬','Stripes'],['gt#4A5FB5','밤하늘 반짝이','Starry sparkle'],['gh#EE6F92','하트 반짝이','Heart sparkle'],['d#EE7C77','빨강 물방울','Red dots'],['s#A5D98F','초록 줄무늬','Green stripes'],['g#F8A24F','주황 반짝이','Orange sparkle']];
+const GLIT=[['gR','무지개 반짝이','Rainbow sparkle'],['g#F7C948','금빛 반짝이','Gold sparkle'],['g#F58CB4','분홍 반짝이','Pink sparkle'],['g#D3DCE8','은빛 반짝이','Silver sparkle'],['g#8CCBF2','하늘 반짝이','Blue sparkle'],['g#B48AE8','보라 반짝이','Purple sparkle'],['R','무지개','Rainbow'],['g#EE5F6B','빨강 반짝이','Red sparkle'],['g#7ED9BE','민트 반짝이','Mint sparkle'],['h#F9B9CC','하트 무늬','Hearts'],['t#5C70C4','별 무늬','Stars'],['d#F8D46A','물방울 무늬','Polka dots'],['s#8CCBF2','줄무늬','Stripes'],['gt#4A5FB5','밤하늘 반짝이','Starry sparkle'],['gh#EE6F92','하트 반짝이','Heart sparkle'],['d#EE7C77','빨강 물방울','Red dots'],['s#A5D98F','초록 줄무늬','Green stripes'],['g#F8A24F','주황 반짝이','Orange sparkle'],['g#FFF8EE','하얀 반짝이','White sparkle'],['g#C5E072','연두 반짝이','Lime sparkle'],['g#4A5FB5','남색 반짝이','Navy sparkle'],['g#FBC3A1','살구 반짝이','Peach sparkle'],['g#9A6A44','초코 반짝이','Chocolate sparkle'],['g#E0457F','체리 반짝이','Cherry sparkle']];
+/* 색 조합: 위에서 아래로 두 색이 섞임 */
+const DUO=[['o#F9A8CF#9CD4F7','솜사탕 색','Cotton candy'],['go#CDB4F2#FBB8DA','유니콘 색','Unicorn colors'],['go#57D0C0#8E7BE0','인어 색','Mermaid colors'],['o#F8A23F#E0559B','노을 색','Sunset colors'],['o#F27FA6#FFF1F4','딸기 우유 색','Strawberry milk'],['o#FBE04F#8BCF6B','레몬 라임 색','Lemon lime'],['go#A6E4F5#3F7FD0','바다 물결 색','Ocean waves'],['go#4A4FA8#C45FC8','별밤 색','Starry night'],['o#FFD29A#F88FA0','복숭아 색','Peach colors'],['o#CFA9F2#7A4FC0','포도 색','Grape colors'],['go#7ED9BE#B48AE8','오로라 색','Aurora colors'],['go#F7C948#F0608F','보물 색','Treasure colors'],['o#5B79D8#C7B2F5','블루베리 색','Blueberry colors'],['o#F2616B#7CC46E','수박 색','Watermelon colors'],['o#8A5A44#F7A3B8','초코 딸기 색','Choco strawberry'],['o#FFFDF8#F9B6CF','벚꽃 색','Cherry blossom'],['go#F58CB4#F7C948','공주님 색','Princess colors'],['o#EE5F5B#FBD23F','사과 사탕 색','Candy apple']];
+/* 두 색 무늬 */
+const PATS=[['p#FFF4F7#F58CB4','분홍 체크','Pink checks'],['p#F2FAFF#57A8E8','파랑 체크','Blue checks'],['f#FFFDF7#F58CB4','분홍 꽃무늬','Pink flowers'],['f#BFE6FA#FFFDF7','하늘 꽃무늬','Blue flowers'],['h#FFF4F7#EE5F7B','빨간 하트 무늬','Red hearts'],['t#3A4690#F7C948','금빛 별 무늬','Golden stars'],['s#FFFDF7#EE5F6B','사탕 줄무늬','Candy stripes'],['s#F7C948#5A4640','꿀벌 줄무늬','Bee stripes'],['d#FFFDF7#57A8E8','파란 물방울','Blue dots'],['d#8A5A44#F9C6DA','초코 물방울','Choco dots'],['f#FBE08C#F8953F','노란 꽃무늬','Yellow flowers'],['gp#CDB4F2#FFFDF7','보라 반짝 체크','Purple sparkle checks'],['gh#CDB4F2#8F5FD0','보라 반짝 하트','Purple sparkle hearts'],['gf#A5E3CB#FFFDF7','민트 반짝 꽃','Mint sparkle flowers']];
+const tall=v=>/R$|^g?o#/.test(v||'');
 const FABS=new Map();
-const pattern=(k,c)=>tex('fab'+k+c,128,128,(x,w,h)=>{x.fillStyle=c;x.fillRect(0,0,w,h);x.fillStyle='#FFFDF7';const one=(px,py,r)=>{x.beginPath();
+const pattern=(k,cc)=>tex('fab'+k+cc,128,128,(x,w,h)=>{const c=cc.slice(0,7);x.fillStyle=c;x.fillRect(0,0,w,h);x.fillStyle=cc.slice(7)||'#FFFDF7';
+  if(k==='p'){x.globalAlpha=.42;for(const i of[0,64]){x.fillRect(i,0,32,h);x.fillRect(0,i,w,32)}x.globalAlpha=1;return}
+  if(k==='f'){for(const[a,b]of[[32,32],[96,96]]){for(let i=0;i<5;i++){const t=i/5*Math.PI*2-1.57;x.beginPath();x.arc(a+Math.cos(t)*12,b+Math.sin(t)*12,9,0,7);x.fill()}x.save();x.fillStyle='#FBD35E';x.beginPath();x.arc(a,b,6.5,0,7);x.fill();x.restore()}return}
+const one=(px,py,r)=>{x.beginPath();
     if(k==='d')x.arc(px,py,r*.8,0,PI*2);else if(k==='h'){x.moveTo(px,py+r);x.bezierCurveTo(px-r*1.7,py-r*.2,px-r*.8,py-r*1.4,px,py-r*.4);x.bezierCurveTo(px+r*.8,py-r*1.4,px+r*1.7,py-r*.2,px,py+r)}else for(let i=0;i<10;i++){const a=-PI/2+i*PI/5,q=(i%2?.5:1.15)*r;x[i?'lineTo':'moveTo'](px+Math.cos(a)*q,py+Math.sin(a)*q)}x.fill()};
   if(k==='s')for(let i=0;i<4;i++)x.fillRect(i*32,0,14,h);else{one(32,32,17);one(96,96,17)}},k==='s'?5:6,k==='s'?1:4);
 function fab(spec,o={}){
   if(!fabOK(spec))spec='#FFFDF8';const key=o.own?null:spec+(o.rough||'');if(key&&FABS.has(key))return FABS.get(key);
-  const gl=spec[0]==='g',b=gl?spec.slice(1):spec,rb=b==='R',pt=!rb&&b[0]!=='#'?b[0]:null,col=rb?'#FFFFFF':pt?b.slice(1):b;
+  const gl=spec[0]==='g',b=gl?spec.slice(1):spec,rb=b==='R',duo=b[0]==='o',pt=!rb&&!duo&&b[0]!=='#'?b[0]:null,col=rb||duo?'#FFFFFF':pt?b.slice(1):b,dA=duo&&new TH.Color(b.slice(1,8)),dB=duo&&new TH.Color(b.slice(8)),v3s=q=>`vec3(${q.r.toFixed(4)},${q.g.toFixed(4)},${q.b.toFixed(4)})`;
   const m=clay(pt?'#FFFFFF':col,{own:1,rough:gl?.3:o.rough==null?.6:o.rough,env:gl?1.05:.55,map:pt?pattern(pt,col):null});m.userData={spec};const uN=m.userData.uN={value:7},uG=m.userData.uG={value:gl?1:0},uM=m.userData.uM={value:new TH.Matrix4()},uR=m.userData.uR={value:new TH.Vector3(0,1,0)};
   m.onBeforeCompile=s=>{s.uniforms.uT=T.TU;s.uniforms.uN=uN;s.uniforms.uG=uG;s.uniforms.uM=uM;s.uniforms.uR=uR;
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vFab;varying float vRn;uniform mat4 uM;uniform vec3 uR;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFab=position*vec3(length(modelMatrix[0].xyz),length(modelMatrix[1].xyz),length(modelMatrix[2].xyz));vRn=uR.z>.5?(uR.x-(uM*modelMatrix*vec4(position,1.)).y)/uR.y:uR.z<-.5?(1.+position.z)*uR.y+uR.x:(1.-position.y)*3.5;');
@@ -275,19 +283,19 @@ function fab(spec,o={}){
 varying vec3 vFab;varying float vRn;uniform float uT,uN,uG;
 float fh(vec3 p){p=fract(p*.3183099+vec3(.71,.113,.419));p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 vec3 band(float i){${RAIN.map((c,i)=>{const q=new TH.Color(c[0]);return`if(i<${i}.5)return vec3(${q.r.toFixed(4)},${q.g.toFixed(4)},${q.b.toFixed(4)});`}).join('')}return vec3(1.);}`)
-     .replace('#include <color_fragment>',`#include <color_fragment>\n${rb?'float bi=clamp(floor(vRn),0.,6.);diffuseColor.rgb=bi<uN?band(bi):vec3(.98,.96,.94);':''}`)
+     .replace('#include <color_fragment>',`#include <color_fragment>\n${rb?'float bi=clamp(floor(vRn),0.,6.);diffuseColor.rgb=bi<uN?band(bi):vec3(.98,.96,.94);':duo?`diffuseColor.rgb=mix(${v3s(dA)},${v3s(dB)},smoothstep(.9,5.6,vRn));`:''}`)
      .replace('#include <opaque_fragment>',`float rimF=pow(1.0-clamp(dot(normalize(vViewPosition),normal),0.0,1.0),3.0);outgoingLight+=diffuseColor.rgb*rimF*.42;
 if(uG>.001){vec3 gp=vFab*13.;vec3 gc=floor(gp);float h=fh(gc);vec3 go=(vec3(fh(gc+1.7),fh(gc+3.1),fh(gc+5.3))-.5)*.5;float gd=length(fract(gp)-.5-go);
 float gs=smoothstep(.36,.1,gd)*step(.38,h);float tw=.35+.65*pow(.5+.5*sin(uT*(.8+h*1.1)+h*43.+dot(normal,vec3(2.,3.,1.))*4.),2.);
 vec3 gcx=h>.86?vec3(1.,.78,.9):h>.7?vec3(.78,.93,1.):h>.55?vec3(1.,.93,.7):vec3(1.);outgoingLight+=gcx*gs*tw*.75*uG;}
 #include <opaque_fragment>`)};
-  m.customProgramCacheKey=()=>'fab'+(rb?'R':'');if(key)FABS.set(key,m);return m}
+  m.customProgramCacheKey=()=>'fab'+(rb?'R':duo?b:'');if(key)FABS.set(key,m);return m}
 /* one rainbow over a whole dress (or head of hair), whatever it is sewn from: all seven colours from top to hem, seen from ref */
 function rain(m,ref,els){let top=ref;while(top.parent)top=top.parent;top.updateMatrixWorld(true);const inv=ref.matrixWorld.clone().invert(),v=new TH.Vector3(),mx=new TH.Matrix4();let lo=1e9,hi=-1e9,first=null;
   els.forEach(e=>e.traverse(o=>{if(!o.isMesh||o.material!==m)return;first=first||o;const g=o.geometry;g.boundingBox||g.computeBoundingBox();const b=g.boundingBox;mx.multiplyMatrices(inv,o.matrixWorld);for(let i=0;i<8;i++){v.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(mx);lo=Math.min(lo,v.y);hi=Math.max(hi,v.y)}}));
   if(!first||hi-lo<.05)return;m.userData.uR.value.set(hi,(hi-lo)/7,1);first.frustumCulled=false;first.onBeforeRender=()=>m.userData.uM.value.copy(ref.matrixWorld).invert()}
 /* spoken name of a cloth */
-function fabName(v){const f=[...GLIT,...PAL].find(q=>q[0].toLowerCase()===String(v).toLowerCase());return f?[f[1],f[2]]:['예쁜 색','Pretty color']}
+function fabName(v){const f=[...GLIT,...PAL,...DUO,...PATS].find(q=>q[0].toLowerCase()===String(v).toLowerCase());return f?[f[1],f[2]]:['예쁜 색','Pretty color']}
 
 /* pick with memory: never the same twice in a row */
 const last={};const pickNew=(k,a)=>{let v;do v=a[Math.random()*a.length|0];while(a.length>1&&v===last[k]);last[k]=v;return v};
@@ -297,5 +305,5 @@ const NM={apple:['사과','apple'],orange:['오렌지','orange'],strawberry:['�
   bunny:['토끼','rabbit'],bear:['곰','bear'],cat:['고양이','cat'],dog:['강아지','dog'],duck:['오리','duck'],koala:['코알라','koala'],pig:['돼지','pig'],lion:['사자','lion'],tiger:['호랑이','tiger'],giraffe:['기린','giraffe'],zebra:['얼룩말','zebra'],monkey:['원숭이','monkey'],panda:['판다','panda'],fox:['여우','fox'],penguin:['펭귄','penguin'],polar:['북극곰','polar bear'],seal:['물범','seal'],reindeer:['순록','reindeer']};
 for(const k in THING){const f=THING[k];if(NM[k])THING[k]=(...a)=>{const o=f(...a);if(o&&o.userData)o.userData.nm=NM[k];return o}}
 const animalN=(g,k,o)=>{const a=animal(g,k,o);if(a&&a.root&&NM[k])a.root.userData.nm=NM[k];return a};
-M.C3={faceGeo,NM,garland,fab,rain,fabOK,fabName,PAL,RAIN,GLIT,animal:animalN,doll,THING,cloud,tree,pine,flower,fireTruck,room,windowBox,shelf,jar,plant,plate,table,ground,hill,planks,tiles,stripes,face,wheel,leaf,pickNew,KIND,INK};
+M.C3={faceGeo,NM,garland,fab,rain,fabOK,fabName,tall,PAL,RAIN,GLIT,DUO,PATS,animal:animalN,doll,THING,cloud,tree,pine,flower,fireTruck,room,windowBox,shelf,jar,plant,plate,table,ground,hill,planks,tiles,stripes,face,wheel,leaf,pickNew,KIND,INK};
 })();
