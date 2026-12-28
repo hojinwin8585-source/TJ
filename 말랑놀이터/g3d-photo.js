@@ -69,7 +69,7 @@ T.game('photo3d',{name:'사진 낱말카드',en:'Photo word cards',max:5,look:{s
     gp[0]=GO[0];go.position.set(...GO);g.tw(toto.root.position,{x:home},.7,'io');
     const [k]=th,cards=th.cards,bd=board(g),seen=[];g.pop(bd);bd.visible=false;gone(g,[g.cam3]);
     /* 한 장씩 보기 */
-    const slot=i=>[(i%2?1:-1)*4.55,6.35-(i>>1)*1.02,-.2];
+    const slot=i=>[(i%2?1:-1)*4.55,(g.vh&&g.vh<=480?5.3:6.35)-(i>>1)*1.02,-.2];
     const show=async(c,from=9)=>{const o=await card(c,6.7,4.55);o.position.set(from,4.45,.5);g.scene.add(o);snd.whoosh();toto.look=o;await g.tw(o.position,{x:0},.5,'out');bd.set(c);if(!bd.visible)g.pop(bd);return o};
     for(let i=0;i<cards.length;i++){const c=cards[i],o=await show(c);M.PHOTO.now=c;g.squash(o,.03);await word(g,c,null,i>1);if(!go.visible||go.scale.x<.5){go.visible=true;g.pop(go)}
       for(;;){const h=await g.tap([o,go,...seen],{hint:go,near:170,quiet:i>1,line:i?['또 볼까?','One more?']:['다음 사진도 콕!','Tap for the next!']});if(h===go)break;g.squash(h,.05);g.puff('heart',h,{n:4,size:.16,spread:.8});if(h===o)toto.hop(1,.35);else bd.set(h.c);await word(g,h.c);if(h!==o)bd.set(c)}

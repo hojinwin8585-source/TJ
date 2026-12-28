@@ -25,7 +25,7 @@ const posy=(x,a,b,r,c,m='#FBC93F')=>{x.fillStyle=c;for(let k=0;k<5;k++){const q=
 
 const E2=(x,a,b,r,q,f,t=0)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,r,q,t,0,7);x.fill()};
 /* ============================== 오른쪽 쟁반 ============================== */
-function tray(g){const lens=g.cam;if(!lens.parent)g.scene.add(lens);const Z=8,ZK=.42,HH=Z*Math.tan(lens.fov*PI/360),tr=S.group([0,-.18*ZK,-Z*ZK],lens),flat=o=>{o.traverse(m=>{m.castShadow=false;m.receiveShadow=false});return o};tr.scale.setScalar(ZK);let off=3,cells=[];
+function tray(g){const lens=g.cam;if(!lens.parent)g.scene.add(lens);const Z=8,ZK=.42,HH=Z*Math.tan(lens.fov*PI/360),tr=S.group([0,(g.vh&&g.vh<=480?-.36:-.18)*ZK,-Z*ZK],lens),flat=o=>{o.traverse(m=>{m.castShadow=false;m.receiveShadow=false});return o};tr.scale.setScalar(ZK*(g.vh&&g.vh<=480?.9:1));let off=3,cells=[];
   const rr=(w,h,r)=>s=>{s.moveTo(-w+r,-h);s.lineTo(w-r,-h);s.quadraticCurveTo(w,-h,w,-h+r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(-w+r,h);s.quadraticCurveTo(-w,h,-w,h-r);s.lineTo(-w,-h+r);s.quadraticCurveTo(-w,-h,-w+r,-h)};
   S.cookie('traya',rr(.93,2,.4),.06,clay('#F59BC0',{rough:.35}),[0,0,-.75],{to:tr,cast:false});S.cookie('trayb',rr(.82,1.89,.32),.06,clay('#FBDCE8',{rough:.6}),[0,0,-.68],{to:tr,cast:false});
   const ok=S.group([-1.5,-1.35,0],tr);S.cyl(.46,.46,.16,clay('#FFFDF7'),[0,0,-.04],{to:ok,r:[PI/2,0,0]});S.cyl(.39,.39,.2,clay('#4CC38A',{rough:.3,env:1.1}),[0,0,0],{to:ok,r:[PI/2,0,0]});S.caps(.055,.13,clay('#FFFFFF'),[-.11,-.03,.13],{to:ok,r:[0,0,.75]});S.caps(.055,.3,clay('#FFFFFF'),[.07,.04,.13],{to:ok,r:[0,0,-.65]});ok.visible=false;const more=M.SHOP.arrow();more.position.set(-1.5,.05,0);more.visible=false;tr.add(more);flat(tr);tr.visible=false;

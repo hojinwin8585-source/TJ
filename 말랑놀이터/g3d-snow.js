@@ -140,7 +140,7 @@ function board(g,sm,o){return new Promise(res=>{
   const st={t0:g.t,type:'tap',get drag(){return !bell},pts:()=>[...items.filter(w=>w.visible),sm.o,...(bell?[bell]:[]),...(bag?[bag]:[])],hintAt:()=>bell||need(),goalAt:()=>{const w=need();if(!w||bell)return null;const s=D[w.k].s;return s==='free'?(w.k==='eye'||w.k==='carrot'?sm.top:sm.bc):s==='arm'?sm.bc:sm.sk[s]},
     down:p=>{if(held)return true;
       if(bell&&T.under([bell],p.x,p.y,80)){snd.fx('ovenbell',{v:.5});g.squash(bell,.2);done();return true}
-      if(bag&&T.under([bag],p.x,p.y,70)){set=ORDER[(ORDER.indexOf(set)+1)%4];g.squash(bag,.2);snd.whoosh();gone(g,items);o.keys=SETS[set].slice();fill();g.say('다른 꾸미기!','More things!');return true}
+      /* 작은 화면에서는 바구니와 쟁반이 가까움: 쟁반 물건을 바로 눌렀으면 물건이 먼저 */const hit=T.under(items.filter(w=>w.visible&&w.q),p.x,p.y,HIT.tray);if(bag&&!(hit&&!hit.near)&&T.under([bag],p.x,p.y,70)){set=ORDER[(ORDER.indexOf(set)+1)%4];g.squash(bag,.2);snd.whoosh();gone(g,items);o.keys=SETS[set].slice();fill();g.say('다른 꾸미기!','More things!');return true}
       const h=T.under(items.filter(w=>w.visible&&w.q),p.x,p.y,HIT.tray),c=T.canvas.getBoundingClientRect();
       const put1=sm.free.concat(Object.values(sm.sl),Object.values(sm.arm)).filter(Boolean),f=h&&!h.near?null:T.under(put1,p.x,p.y,HIT.put);
       if(f&&(!h||h.near)){const q=f.o;sm.drop(q);sm.smile();lift(q,null,p);show(p);return true}

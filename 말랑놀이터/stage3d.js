@@ -353,7 +353,7 @@ function fitStep(g,dt){if(g.t<(g.vEnd||0))return;g.fN=(g.fN||0)+1;if(g.fN%3&&!g.
 const rgt=new V3(),fwd=new V3();
 function edgeStep(g,dt){if(/^(find|mess|diff)3d$/.test(g.id))return;g.eN=(g.eN||0)+1;const look=g.eN%6===0&&g.t>=(g.vEnd||0)+.3,s=g.step,tg=look&&s&&s.pts?[...s.pts(),...(s.goalAt?[s.goalAt()]:[])]:[];
   for(const o of g.ac||[]){const u=o.userData;if(look){let x=0;const h=u.head||o;if(o.parent===g.scene&&vis(o)&&!u.held&&!tg.some(t=>{for(;t&&t.isObject3D;t=t.parent)if(t===o)return true;return false})){const b=boxOf(g,h,'e');if(b){const w=b[2]-b[0],iw=Math.min(1,b[2])-Math.max(-1,b[0]),it=Math.min(1,b[3])-Math.max(-1,b[1]);
-      if(w<1.2&&it>.05&&iw>0&&iw<w*.97){const L=b[0]<-1;if(iw>=w*.6)x=L?-.975-b[0]:.975-b[2];else{const f=boxOf(g,o,'e')||b;x=L?-1.03-Math.max(f[2],b[2]):1.03-Math.min(f[0],b[0])}
+      const t=b[3]-b[1],low=b[1]<-1&&it<t*.88/* 밑에서 이마만 보임 */;if(w<1.2&&it>.05&&iw>0&&(iw<w*.97||low)){const L=low&&iw>=w*.97?b[0]+b[2]<0:b[0]<-1;if(iw>=w*.6&&!low)x=L?-.975-b[0]:.975-b[2];else{const f=boxOf(g,o,'e')||b;x=L?-1.03-Math.max(f[2],b[2]):1.03-Math.min(f[0],b[0])}
         g.cam.getWorldDirection(fwd);rgt.setFromMatrixColumn(g.cam.matrixWorld,0);h.getWorldPosition(fb);x*=fb.sub(g.cam.position).dot(fwd)/g.cam.projectionMatrix.elements[0]}}}
       /* 걷는 중이면 기다림 */const p=u.ndP;u.ndP=o.position.x;u.ndX=p!==undefined&&Math.abs(p-o.position.x)>.05?0:x}
     if(u.ndX===undefined)continue;const n=u.ndg||(u.ndg=new V3());if(u.ndX||n.lengthSq()>1e-5){if(!u.ndR)u.ndR=new V3(1,0,0);if(u.ndX)u.ndR.copy(rgt);const c=n.dot(u.ndR),q=Math.min(1,dt*6);n.copy(u.ndR).multiplyScalar(c+(u.ndX-c)*q)}}}

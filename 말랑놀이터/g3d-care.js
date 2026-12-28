@@ -297,7 +297,7 @@ T.game('princess3d',{name:'공주 옷방',en:'Princess room',max:5,look:{sky:['#
     /* ===== 한 번에 한 가지씩: 꾸밀 곳을 크게 보여 주고, 오른쪽 쟁반에서 고르고, 마음에 들면 초록 단추 ===== */
     const lens=g.cam;if(!lens.parent)g.scene.add(lens);const gone=(g,l)=>l.forEach(o=>g.tw(o.scale,{x:.01,y:.01,z:.01},.3,'in').then(()=>{o.visible=false}));
     const near=(y,D,up=.2,d=1)=>{const x=-.9+.3*D*Math.tan(lens.fov*PI/360)*Math.max(1.2,lens.aspect);return g.view([x,y+up,D],[x,y,0],d)};
-    const Z=8,HH=Z*Math.tan(lens.fov*PI/360),ZK=.42,tr=S.group([0,-.18*ZK,-Z*ZK],lens),flat=o=>{o.traverse(m=>{m.castShadow=false;m.receiveShadow=false});return o};tr.scale.setScalar(ZK);let off=3;
+    const Z=8,HH=Z*Math.tan(lens.fov*PI/360),ZK=.42,tr=S.group([0,(g.vh&&g.vh<=480?-.36:-.18)*ZK,-Z*ZK],lens),flat=o=>{o.traverse(m=>{m.castShadow=false;m.receiveShadow=false});return o};tr.scale.setScalar(ZK*(g.vh&&g.vh<=480?.9:1));let off=3;
     const rr=(w,h,r)=>s=>{s.moveTo(-w+r,-h);s.lineTo(w-r,-h);s.quadraticCurveTo(w,-h,w,-h+r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(-w+r,h);s.quadraticCurveTo(-w,h,-w,h-r);s.lineTo(-w,-h+r);s.quadraticCurveTo(-w,-h,-w+r,-h)};
     S.cookie('traya',rr(.93,2,.4),.06,clay('#F59BC0',{rough:.35}),[0,0,-.75],{to:tr,cast:false});S.cookie('trayb',rr(.82,1.89,.32),.06,clay('#FBDCE8',{rough:.6}),[0,0,-.68],{to:tr,cast:false});
     const more=S.group([0,-1.63,-.2],tr);S.cyl(.24,.24,.12,clay('#F592A8',{rough:.35}),[0,0,0],{to:more,r:[PI/2,0,0]});S.cookie('chevd',s=>{s.moveTo(-.13,.05);s.lineTo(0,-.1);s.lineTo(.13,.05);s.closePath()},.05,clay('#FFFDF7'),[0,0,.1],{to:more});
