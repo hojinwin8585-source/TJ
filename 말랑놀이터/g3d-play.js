@@ -65,7 +65,7 @@ T.game('pizza3d',{name:'피자 가게',en:'Pizza shop',max:5,look:{sky:['#FBE6CC
   },
   async play(g,lv){
     const cx=-.2,cz=1.6,Y=TOPY+.1,mainK=lv>=5?'bear':'bear';
-    const bear=C.animal(g,mainK,{at:[lv>=5?-3.7:-3.9,.25,-1.5],s:1.05});const others=lv>=5?[C.animal(g,'cat',{at:[-1.9,.25,-1.6],s:.95}),C.animal(g,'dog',{at:[2.5,.25,-1.6],s:.92})]:[];
+    const bear=C.animal(g,mainK,{at:[lv>=5?-3.1:-3.9,.25,-1.5],s:1.05});const others=lv>=5?[C.animal(g,'cat',{at:[1,.25,-1.6],s:.95}),C.animal(g,'dog',{at:[3,.25,-1.5],s:.92})]:[];
     const toto=C.animal(g,'bunny',{at:[lv>=5?-5.5:2.5,.25,-1.6],s:.9,ry:lv>=5?.4:-.15});const all=[bear,...others,toto];all.forEach(a=>{a.root.userData.gy=.25});bear.mood('sad');
     /* the tummy rumbles */
     const rum=g.every(()=>{const k=(g.t%2.2);bear.body.position.x=k<.5?Math.sin(g.t*40)*.03:0;if(k<.5&&!rum.d){rum.d=1;snd.slide(110,80,.4,.12,'triangle')}else if(k>.5)rum.d=0});
