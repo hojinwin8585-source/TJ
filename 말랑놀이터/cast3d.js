@@ -70,7 +70,7 @@ function animal(g,kind,o={}){
 
 /* ---------- the living part, shared by animals and the princess ---------- */
 function actor(g,root,p){
-  root.userData.mid=root.userData.mid||[0,1.7,0];
+  root.userData.actor=1;root.userData.head=p.head;root.userData.eyes=p.eyes;root.userData.mid=root.userData.mid||[0,1.7,0];
   const a=Object.assign({root,moodName:'idle',busy:0,look:null,dancing:false,offset:Math.random()*9,asleep:false},p);
   let blink=1+Math.random()*3,blinkT=0,chew=0,talk=0,lx=0,ly=0,lz=0;const by=p.bodyG.position.y;
   const setEye=k=>p.eyes.forEach(e=>{e.scale.y=k});

@@ -26,7 +26,7 @@ T.game('count3d',{name:'과일 세기',en:'Count the fruit',max:5,look:{sky:['#A
     const bk=S.group([3.6,0,1.9],g.scene),bw=n>3?1.75:1.5;S.lathe('bk'+bw,[[0,0],[bw*.8,0],[bw*.95,.5],[bw,1.05],[bw*.9,1.05],[bw*.85,.72],[0,.72]],clay('#D9A878',{rough:.85}),[0,0,0],{to:bk});for(let i=0;i<3;i++)S.ring(bw*(.87+i*.055),.07,clay('#C08E60'),[0,.24+i*.38,0],{to:bk,r:[PI/2,0,0]});
     const pos=[[],[[0,0]],[[-.55,.05],[.55,.05]],[[-.6,-.3],[.6,-.3],[0,.55]],[[-.6,-.45],[.6,-.45],[-.6,.55],[.6,.55]],[[-.75,-.5],[.75,-.5],[-.75,.6],[.75,.6],[0,.05]]][n];
     const dents=lv===5?[]:pos.map(([x,z])=>S.cyl(.4,.34,.07,clay('#8F6846',{own:1,rim:0}),[x,.76,z],{to:bk,cast:false}));g.pop(bk);bk.userData.mid=[0,.9,0];
-    let bub=null;if(lv===5){bub=S.group([-3.1,3.9,1.2],g.scene);S.ball(1,clay('#FFFFFF',{rough:.8}),[0,0,-.15],{to:bub,s:[1.35,.85,.12]});S.ball(.16,clay('#FFFFFF'),[-.95,-.95,0],{to:bub});for(let i=0;i<n;i++){const f=C.THING[k]();f.scale.setScalar(.62);f.position.set((i-(n-1)/2)*.72,0,.25);bub.add(f)}g.pop(bub)}
+    let bub=null;if(lv===5){bub=S.group([-5,5.15,.9],g.scene);S.ball(1,clay('#FFFFFF',{rough:.8}),[0,0,-.15],{to:bub,s:[1.35,.85,.12]});S.ball(.16,clay('#FFFFFF'),[-.95,-.95,0],{to:bub});for(let i=0;i<n;i++){const f=C.THING[k]();f.scale.setScalar(.62);f.position.set((i-(n-1)/2)*.72,0,.25);bub.add(f)}g.pop(bub)}
     /* ripen: little green buds swell while the tree is stroked */
     const show=lv===5?3:n,SP=[[-1.75,-.35,1.35],[0,.55,1.85],[1.75,-.3,1.4],[-.85,1.6,1.25],[1,1.65,1.2]];
     const fr=[];for(let i=0;i<show;i++){const o=C.THING[k]();o.position.set(...SP[i]);g.top.add(o);o.scale.setScalar(.25);o.userData.g=S.ball(.56,clay('#A9CF7C',{own:1}),[0,0,0],{to:o});fr.push(o)}

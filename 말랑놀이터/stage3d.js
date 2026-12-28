@@ -42,7 +42,7 @@ function init(){
 }
 function size(){
   if(!R||!host)return;const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;
-  R.setSize(w,h,false);if(G){G.cam.aspect=w/h;fitFov();G.cam.updateProjectionMatrix()}
+  R.setSize(w,h,false);if(G){G.vw=w;G.vh=h;G.cam.aspect=w/h;fitFov();G.cam.updateProjectionMatrix()}
 }
 /* the scenes are composed for 4:3 ~ 16:10; a narrower window gets a wider lens so nothing falls off the sides */
 function fitFov(){const a=G.cam.aspect,base=G.fov||32,want=1.38;G.cam.fov=a>=want?base:2*Math.atan(Math.tan(base*PI/360)*want/a)*180/PI}
@@ -140,7 +140,7 @@ function newStage(look={}){
   const sun=new TH.DirectionalLight(look.sun||0xFFF3E0,look.sunI||1.75);sun.position.set(...(look.sunAt||[-5,11,8]));sun.castShadow=true;
   const sw=look.shadow||9;Object.assign(sun.shadow.camera,{left:-sw,right:sw,top:sw,bottom:-sw,near:1,far:40});sun.shadow.mapSize.set(1536,1536);sun.shadow.bias=-.0006;sun.shadow.normalBias=.035;sun.shadow.radius=5;scene.add(sun,sun.target);
   const cam=new TH.PerspectiveCamera(32,1.4,.1,120);
-  const g={scene,cam,sun,hemi,fov:look.fov||32,alive:true,t:0,tweens:new Set(),upd:new Set(),live:[],step:null,free:true,round:0,timers:new Set(),camPos:new V3(0,4,13),camLook:new V3(0,2,0),fit:1,sway:look.sway==null?1:look.sway,shake:0};
+  const g={scene,cam,sun,hemi,fov:look.fov||32,alive:true,t:0,tweens:new Set(),upd:new Set(),live:[],step:null,free:true,round:0,timers:new Set(),camPos:new V3(0,4,13),camLook:new V3(0,2,0),fit:1,sx:0,sy:0,snap:6,sway:look.sway==null?1:look.sway,shake:0};
   g.add=o=>{scene.add(o);return o};
   g.never=new Promise(()=>{});
   g.wait=s=>new Promise(r=>{const h={left:s,f:r};g.timers.add(h)});
@@ -157,7 +157,7 @@ function newStage(look={}){
     return go({x:b.x*(1+k),y:b.y*(1-k),z:b.z*(1+k)},.1,'out').then(()=>{if(sqz.get(o)!==me)return;if([...g.tweens].some(w=>w.o===s&&'x'in w.to)){sqz.delete(o);return}return go({x:b.x,y:b.y,z:b.z},.4,'back').then(()=>{if(sqz.get(o)===me)sqz.delete(o)})})};
   g.fly=(o,to,d=.6,h=1.2)=>{const a=o.position.clone(),b=to.isVector3?to.clone():new V3(...to),k={t:0};
     const stop=g.every(()=>{o.position.lerpVectors(a,b,k.t);o.position.y+=Math.sin(k.t*PI)*h});return g.tw(k,{t:1},d,'io').then(()=>{stop();o.position.copy(b)})};
-  g.view=(p,l,d=1.4)=>{if(d)g.tw(g,{fit:1},d);else g.fit=1;if(!d){g.camPos.set(...p);g.camLook.set(...l);return Promise.resolve()}return Promise.all([g.tw(g.camPos,{x:p[0],y:p[1],z:p[2]},d),g.tw(g.camLook,{x:l[0],y:l[1],z:l[2]},d)])};
+  g.view=(p,l,d=1.4)=>{if(d){const[f,x,y]=aimAt(g,p,l);g.vEnd=g.t+d;g.tw(g,{fit:f,sx:x,sy:y},d)}else{g.fit=1;g.sx=g.sy=0;g.snap=6;g.vEnd=0}if(!d){g.camPos.set(...p);g.camLook.set(...l);return Promise.resolve()}return Promise.all([g.tw(g.camPos,{x:p[0],y:p[1],z:p[2]},d),g.tw(g.camLook,{x:l[0],y:l[1],z:l[2]},d)])};
   g.world=(o,v=new V3())=>o.isVector3?v.copy(o):Array.isArray(o)?v.set(...o):o.getWorldPosition(v);
   g.screen=o=>{const v=g.world(o,tmpA).project(cam),r=canvas.getBoundingClientRect();return[(v.x+1)/2*r.width,(1-v.y)/2*r.height]};
   let saidN=0;g.say=(ko,en,q)=>{saidN++;M.say(ko,en||'',q)};
@@ -279,7 +279,7 @@ function addHands(g){
       else if(!P&&s.nth&&s.rd>0&&!s.demoOn){const t=s.rd;if(m)m.forEach((o,k)=>add(o,.1+k*.17,t));else if(s.demo&&vis(s.demo.T))add(s.demo.T,.1,t);else{add(s.hintAt&&s.hintAt(),.1,t);if(s.drag)add(s.goalAt&&s.goalAt(),.85,t)}}}
     for(let i=on;i<FI.length;i++)if(FI[i].style.display!=='none')FI[i].style.display='none'});
   /* 통통은 그리는 순간에만 크기를 키웠다가 되돌림: 놀이가 스스로 바꾸는 크기·자리와 부딪치지 않음 */
-  const sv=[];g.beat=()=>{for(const[o,k]of BT){if(!o.parent||k<.002)continue;const c=o.parent.worldToLocal(center(o).clone());sv.push([o,o.position.clone(),o.scale.clone()]);o.position.sub(c).multiplyScalar(1+k).add(c);o.scale.multiplyScalar(1+k)}};
+  const sv=[];g.beat=()=>{for(const o of g.ac||[]){const n=o.userData.ndg;if(n&&n.lengthSq()>1e-5&&o.parent===g.scene){sv.push([o,o.position.clone(),o.scale.clone()]);o.position.add(n)}}for(const[o,k]of BT){if(!o.parent||k<.002)continue;const c=o.parent.worldToLocal(center(o).clone());sv.push([o,o.position.clone(),o.scale.clone()]);o.position.sub(c).multiplyScalar(1+k).add(c);o.scale.multiplyScalar(1+k)}};
   g.unbeat=()=>{for(const[o,p,q]of sv){o.position.copy(p);o.scale.copy(q)}sv.length=0};
   /* 도구 시범: 제자리 → 문지를 곳으로 가서 쓱쓱(또는 빙글빙글) → 제자리 */
   g.upd.add(()=>{const s=g.step,D=s&&s.demo;if(!D)return;const T=D.T,ok=g.hand.state().on&&!P&&vis(T);
@@ -347,8 +347,37 @@ function addHands(g){
 }
 
 /* whatever has to be touched now must be on the screen, with room for a finger: if not, the camera backs up a little */
-function fitStep(g,dt){const s=g.step;if(!s||!s.pts)return;let m=0;for(const o of s.pts()){if(!o||(!o.isVector3&&(!vis(o)||o.userData.held)))continue;const v=tmpA.copy(center(o)).project(g.cam);m=Math.max(m,Math.abs(v.x)/.84,Math.abs(v.y)/.84)}
-  if(m>1.005&&g.fit<1.9)g.fit=Math.min(1.9,g.fit+Math.min(.9,(m-1)*2.4)*Math.min(dt,.1)+.0005)}
+function fitStep(g,dt){if(g.t<(g.vEnd||0))return;g.fN=(g.fN||0)+1;if(g.fN%3&&!g.snap)return;const n=frameNeed(g);if(!n)return;
+  const q=g.snap?1:Math.min(1,dt*3*4.5);if(n.k>1.004)g.fit=Math.min(1.9,g.fit*(1+(n.k-1)*q));if(Math.abs(n.x)>.004)g.sx=clamp(g.sx+n.x*q,-.5,.5);if(Math.abs(n.y)>.004)g.sy=clamp(g.sy+n.y*q,-.4,.4);if(g.snap)g.snap--}
+/* 화면 가장자리에 얼굴이 반만 걸린 친구: 조금 걸렸으면 안으로, 많이 걸렸으면 화면 밖으로 살짝 비켜 줌(그릴 때만) */
+const rgt=new V3(),fwd=new V3();
+function edgeStep(g,dt){if(/^(find|mess|diff)3d$/.test(g.id))return;g.eN=(g.eN||0)+1;const look=g.eN%6===0&&g.t>=(g.vEnd||0)+.3,s=g.step,tg=look&&s&&s.pts?[...s.pts(),...(s.goalAt?[s.goalAt()]:[])]:[];
+  for(const o of g.ac||[]){const u=o.userData;if(look){let x=0;const h=u.head||o;if(o.parent===g.scene&&vis(o)&&!u.held&&!tg.some(t=>{for(;t&&t.isObject3D;t=t.parent)if(t===o)return true;return false})){const b=boxOf(g,h,'e');if(b){const w=b[2]-b[0],iw=Math.min(1,b[2])-Math.max(-1,b[0]),it=Math.min(1,b[3])-Math.max(-1,b[1]);
+      if(w<1.2&&it>.05&&iw>0&&iw<w*.97){const L=b[0]<-1;if(iw>=w*.6)x=L?-.975-b[0]:.975-b[2];else{const f=boxOf(g,o,'e')||b;x=L?-1.03-Math.max(f[2],b[2]):1.03-Math.min(f[0],b[0])}
+        g.cam.getWorldDirection(fwd);rgt.setFromMatrixColumn(g.cam.matrixWorld,0);h.getWorldPosition(fb);x*=fb.sub(g.cam.position).dot(fwd)/g.cam.projectionMatrix.elements[0]}}}
+      /* 걷는 중이면 기다림 */const p=u.ndP;u.ndP=o.position.x;u.ndX=p!==undefined&&Math.abs(p-o.position.x)>.05?0:x}
+    if(u.ndX===undefined)continue;const n=u.ndg||(u.ndg=new V3());if(u.ndX||n.lengthSq()>1e-5){if(!u.ndR)u.ndR=new V3(1,0,0);if(u.ndX)u.ndR.copy(rgt);const c=n.dot(u.ndR),q=Math.min(1,dt*6);n.copy(u.ndR).multiplyScalar(c+(u.ndX-c)*q)}}}
+/* 화면 담기: 만질 것·놓을 곳의 전체 크기와, 화면에 있는 친구들의 머리(귀, 모자까지)가 가장자리에 잘리지 않게. 살짝 옮겨 보고, 그래도 안 되면 물러남 */
+const EXT=new WeakMap(),DIR=[];for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)for(let c=-1;c<2;c++)if(a||b||c)DIR.push(new V3(a,b,c));
+function hull(o,key){const e=EXT.get(o);if(e&&e.key===key)return e.p;o.updateWorldMatrix(true,true);const inv=o.matrixWorld.clone().invert(),m4=new TH.Matrix4(),best=DIR.map(()=>-1e9),p=DIR.map(()=>null),v=new V3();
+  (function walk(m){if(!m.visible||m.userData.ghost||m.userData.st)return;const gm=m.isMesh&&m.geometry&&m.geometry.attributes.position,mt=m.material;if(gm&&!(mt&&mt.transparent&&mt.opacity<.3)){m4.multiplyMatrices(inv,m.matrixWorld);const st=Math.max(1,Math.floor(gm.count/70));for(let i=0;i<gm.count;i+=st){v.fromBufferAttribute(gm,i).applyMatrix4(m4);for(let d=0;d<26;d++){const k=v.dot(DIR[d]);if(k>best[d]){best[d]=k;p[d]=v.clone()}}}}for(const c of m.children)walk(c)})(o);
+  const r=p.filter(Boolean);EXT.set(o,{key,p:r});return r}
+const fb=new V3();
+function boxOf(g,o,key){const b=[9,9,-9,-9];const add=q=>{q.project(g.cam);if(q.z>1)return;b[0]=Math.min(b[0],q.x);b[1]=Math.min(b[1],q.y);b[2]=Math.max(b[2],q.x);b[3]=Math.max(b[3],q.y)};if(o.isVector3)add(fb.copy(o));else for(const p of hull(o,key))add(fb.copy(p).applyMatrix4(o.matrixWorld));return b[2]<b[0]?null:b}
+const onLens=(g,o)=>{for(;o;o=o.parent)if(o===g.cam)return true;return false};
+function frameNeed(g){if(/^(find|mess|diff)3d$/.test(g.id))return null;const s=g.step,L=[],key=s?s.t0:0;let k=1,lens=false;
+  if(g.t>(g.acT||0)){g.acT=g.t+.6;g.ac=[];(function f(o,d){for(const c of o.children){if(!c.visible)continue;if(c.userData.actor)g.ac.push(c);else if(d<4)f(c,d+1)}})(g.scene,0)}
+  if(s&&s.pts){const l=s.pts().slice();if(s.goalAt)l.push(s.goalAt());if(s.keep)l.push(...s.keep());for(const o of l){if(o&&!o.isVector3&&onLens(g,o)){lens=true;continue}if(!o||(!o.isVector3&&(!o.parent||!vis(o)||o.userData.held)))continue;const b=boxOf(g,o,key);if(b&&!((b[2]-b[0])*(b[3]-b[1])>2)&&!(b[0]>1.6||b[2]<-1.6||b[1]>1.6||b[3]<-1.6&&!o.isVector3)||b&&s.goalAt&&l.length<4)L.push(b)}}
+  /* 옷장 쟁반처럼 화면에 붙은 것이 있으면 카메라를 옮기지 않음(쟁반도 따라 움직이므로) */if(lens)return g.sx||g.sy?{k:1,x:-g.sx,y:-g.sy}:null;
+  for(const o of g.ac||[]){if(!o.parent||!vis(o))continue;const h=o.userData.head||o,b=boxOf(g,h,key);if(!b)continue;const w=b[2]-b[0],t=b[3]-b[1],iw=Math.min(1,b[2])-Math.max(-1,b[0]),it=Math.min(1,b[3])-Math.max(-1,b[1]);if(iw<w*.55||it<t*.55||w>1.5||t>1.5)continue;{/* 오른쪽 위 단계 표시, 왼쪽 위 뒤로 단추 밑으로 */const vw=g.vw||1000,vh=g.vh||700,sm=vh<=480,hy=(sm?64:84)/vh*2-.045,rx=1-(sm?210:270)/vw*2,lx=-1+(sm?84:104)/vw*2;/* 친구 때문에 화면이 많이 밀리지 않게: 모자라는 만큼은 edgeStep이 친구를 옮김 */L.push([Math.max(b[0],-1.12),Math.max(b[1],-.93),Math.min(b[2],1.12),b[3]+hy*Math.max(clamp((b[2]-rx)/.12,0,1),clamp((lx-b[0])/.12,0,1))])}}
+  if(!L.length)return null;const B=[9,9,-9,-9];for(const b of L){B[0]=Math.min(B[0],b[0]);B[1]=Math.min(B[1],b[1]);B[2]=Math.max(B[2],b[2]);B[3]=Math.max(B[3],b[3])}
+  const X=.965,Y=.955;k=Math.max((B[2]-B[0])/(2*X),(B[3]-B[1])/(2*Y),1);const f=1/k,cx=(B[0]+B[2])/2,cy=(B[1]+B[3])/2;let x=0,y=0;
+  if(k>1.001){x=-cx;y=-cy;if(B[2]-B[0]<2*X)x=B[0]<-X?-X-B[0]:B[2]>X?X-B[2]:0;if(B[3]-B[1]<2*Y)y=B[1]<-Y?-Y-B[1]:B[3]>Y?Y-B[3]:0}else{x=B[0]<-X?-X-B[0]:B[2]>X?X-B[2]:0;y=B[1]<-Y?-Y-B[1]:B[3]>Y?Y-B[3]:0}
+  return{k,x,y}}
+/* 카메라를 이 자리로 옮기면 무엇이 잘릴지 미리 보고, 가는 길에 함께 맞춤 */
+function shiftCam(g){const w=g.vw||1000,h=g.vh||700;if(g.sx||g.sy)g.cam.setViewOffset(w,h,-g.sx*w/2,g.sy*h/2,w,h);else if(g.cam.view&&g.cam.view.enabled)g.cam.clearViewOffset()}
+function putCam(g,sw){const c=g.camPos,l=g.camLook,k=g.fit*(g.wide||1),s=sw?g.sway:0;g.cam.position.set(l.x+(c.x-l.x)*k+Math.sin(g.t*.23)*.18*s,l.y+(c.y-l.y)*k+Math.sin(g.t*.31)*.07*s,l.z+(c.z-l.z)*k);g.cam.lookAt(l);shiftCam(g)}
+function aimAt(g,p,l){const c0=g.camPos.clone(),l0=g.camLook.clone(),o=[g.fit,g.sx,g.sy];g.camPos.set(...p);g.camLook.set(...l);g.fit=1;g.sx=g.sy=0;const st=g.step;g.step=null;for(let i=0;i<4;i++){putCam(g);g.cam.updateMatrixWorld();const n=frameNeed(g);if(!n)break;g.fit=Math.min(1.5,g.fit*n.k);g.sx=clamp(g.sx+n.x,-.5,.5);g.sy=clamp(g.sy+n.y,-.4,.4)}const r=[g.fit,g.sx,g.sy];g.step=st;g.camPos.copy(c0);g.camLook.copy(l0);[g.fit,g.sx,g.sy]=o;putCam(g);g.cam.updateMatrixWorld();return r}
 
 /* ---------- loop ---------- */
 function frame(now){
@@ -359,7 +388,7 @@ function frame(now){
   for(const w of [...g.tweens]){w.t+=dt;if(w.t<0)continue;if(!w.from){w.from={};for(const k in w.to)w.from[k]=w.o[k]}
     const k=Math.min(1,w.t/w.d),e=w.e(k);for(const p in w.to)w.o[p]=w.from[p]===undefined?w.to[p]:lerp(w.from[p],w.to[p],e);if(k>=1){g.tweens.delete(w);w.r()}}
   for(const f of [...g.upd])f(dt,g.t);
-  const s=g.sway;fitStep(g,dt);const c=g.camPos,l=g.camLook,k=g.fit*(g.wide||1);g.cam.position.set(l.x+(c.x-l.x)*k+Math.sin(g.t*.23)*.18*s,l.y+(c.y-l.y)*k+Math.sin(g.t*.31)*.07*s,l.z+(c.z-l.z)*k);g.cam.lookAt(g.camLook);
+  fitStep(g,dt);putCam(g,1);edgeStep(g,dt);
   if(M.__t3NoDraw||window.__t3NoDraw){g.scene.updateMatrixWorld();g.cam.updateMatrixWorld()}else{g.beat();R.render(g.scene,g.cam);g.unbeat()}
   /* a slow tablet gets fewer pixels, not fewer frames */
   if(real>.034)slow++;else slow=Math.max(0,slow-2);if(slow>45&&ratio>.8&&!M.__t3Ratio){ratio=Math.max(.8,ratio*.82);R.setPixelRatio(ratio);size();slow=0;if(!M.__t3NoDraw&&!window.__t3NoDraw)R.render(g.scene,g.cam)/* 크기를 바꾸면 화면이 비므로 바로 다시 그림 */}

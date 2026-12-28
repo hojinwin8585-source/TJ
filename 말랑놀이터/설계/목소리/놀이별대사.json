@@ -13271,6 +13271,54 @@
 [
 "en",
 "Well done! Coins for you!"
+],
+[
+"ko",
+"요리하기 전에 손부터 뽀득뽀득!"
+],
+[
+"en",
+"Wash your hands first! Scrub, scrub!"
+],
+[
+"ko",
+"깨끗해졌다!"
+],
+[
+"en",
+"All clean!"
+],
+[
+"ko",
+"물에 살살, 깨끗이 씻자!"
+],
+[
+"en",
+"Rinse them in the water!"
+],
+[
+"ko",
+"빨간 손잡이를 콕! 불을 켜자!"
+],
+[
+"en",
+"Tap the red knob! Turn on the heat!"
+],
+[
+"ko",
+"뜨거우니까 조심!"
+],
+[
+"en",
+"Careful, it is hot!"
+],
+[
+"ko",
+"기름을 쪼르륵!"
+],
+[
+"en",
+"A little oil!"
 ]
 ],
 "bath3d": [
@@ -19149,6 +19197,14 @@
 [
 "en",
 "Your wish will come true!"
+],
+[
+"ko",
+"물부터 살살 끼얹자!"
+],
+[
+"en",
+"Pour some water first!"
 ]
 ],
 "claw3d": [
@@ -32277,6 +32333,14 @@
 [
 "en",
 "Strawberry sauce!"
+],
+[
+"ko",
+"고기를 올리자! 치익!"
+],
+[
+"en",
+"On goes the patty! Sizzle!"
 ]
 ],
 "house": [
@@ -41909,6 +41973,66 @@
 [
 "en",
 "Rainbow sprinkles!"
+],
+[
+"ko",
+"물이 보글보글 끓어요!"
+],
+[
+"en",
+"The water is boiling!"
+],
+[
+"ko",
+"불을 켜고 구워 보자!"
+],
+[
+"en",
+"Turn on the grill!"
+],
+[
+"ko",
+"밥도 쏟아 넣자!"
+],
+[
+"en",
+"Now the rice!"
+],
+[
+"ko",
+"구운 빵 위에 재료를 올리자!"
+],
+[
+"en",
+"Now put it on the toast!"
+],
+[
+"ko",
+"뒤집개로 접시에 담자!"
+],
+[
+"en",
+"Lift it onto the plate!"
+],
+[
+"ko",
+"컵에 쪼르륵 따르자!"
+],
+[
+"en",
+"Pour it into the cups!"
+],
+[
+"ko",
+"국자로 그릇에 담자!"
+],
+[
+"en",
+"Fill the bowls!"
+],
+[
+"ko",
+"그릇에 예쁘게 담자!"
 ]
 ],
 "pasta": [
@@ -42047,6 +42171,54 @@
 [
 "en",
 "Peppers and eggplant make it colorful!"
+],
+[
+"ko",
+"불을 켜자! 물을 끓이자!"
+],
+[
+"en",
+"Heat on! Boil the water!"
+],
+[
+"ko",
+"물이 보글보글 끓어요!"
+],
+[
+"en",
+"The water is boiling!"
+],
+[
+"ko",
+"소금도 톡톡!"
+],
+[
+"en",
+"A pinch of salt!"
+],
+[
+"ko",
+"체에 받쳐 물을 쪼르륵 빼자!"
+],
+[
+"en",
+"Drain the water!"
+],
+[
+"ko",
+"재료를 볶자! 지글지글!"
+],
+[
+"en",
+"Fry them up! Sizzle!"
+],
+[
+"ko",
+"이제 면을 넣자! 풍덩!"
+],
+[
+"en",
+"Now the pasta! Splash!"
 ]
 ],
 "pasta3d": [
@@ -44235,6 +44407,14 @@
 [
 "en",
 "Pink rosé sauce!"
+],
+[
+"ko",
+"재료를 준비하자!"
+],
+[
+"en",
+"Get the toppings ready!"
 ]
 ],
 "princess3d": [
@@ -49559,6 +49739,22 @@
 [
 "en",
 "Green onion!"
+],
+[
+"ko",
+"치마는 무슨 색으로 할까?"
+],
+[
+"en",
+"What color skirt?"
+],
+[
+"ko",
+"저고리도 골라 볼까?"
+],
+[
+"en",
+"And a jacket?"
 ]
 ],
 "seol3d": [
@@ -50789,6 +50985,38 @@
 [
 "en",
 "Heart gem!"
+],
+[
+"ko",
+"매끈매끈해졌다!"
+],
+[
+"en",
+"So smooth!"
+],
+[
+"ko",
+"물을 칙칙! 머리를 자를 준비!"
+],
+[
+"en",
+"Spritz, spritz! Ready to cut!"
+],
+[
+"ko",
+"싹둑싹둑, 잘 잘랐다! 이제 말리자!"
+],
+[
+"en",
+"Nice cut! Now dry it!"
+],
+[
+"ko",
+"보송보송 다 말랐다!"
+],
+[
+"en",
+"All dry and fluffy!"
 ]
 ],
 "snow": [
@@ -53241,6 +53469,14 @@
 [
 "en",
 "Tuna can! It goes over here!"
+],
+[
+"ko",
+"책 정리 끝! 이제 창문을 닦자!"
+],
+[
+"en",
+"Books are done! Now the window!"
 ]
 ],
 "uni": [
@@ -56823,6 +57059,14 @@
 [
 "en",
 "Purple!"
+],
+[
+"ko",
+"빵을 만들기 전에 손부터 뽀득뽀득!"
+],
+[
+"en",
+"Wash your hands before baking!"
 ]
 ],
 "more": [
@@ -57761,6 +58005,22 @@
 [
 "en",
 "Ding! All baked!"
+],
+[
+"ko",
+"반죽아, 쑥쑥 부풀어라!"
+],
+[
+"en",
+"Rise, little dough!"
+],
+[
+"ko",
+"빵을 만들기 전에 손부터 뽀득뽀득!"
+],
+[
+"en",
+"Wash your hands before baking!"
 ]
 ],
 "find": [

@@ -35,7 +35,7 @@ const CRY={pig:['꿀꿀! 돼지!','Oink! A pig!',()=>{for(const i of[0,1]){M.ton
 const LIKE={pig:['apple','사과','an apple'],duck:['corn','옥수수','corn'],cat:['fish','생선','a fish'],dog:['bone','뼈다귀','a bone'],bunny:['carrot','당근','a carrot']};
 for(const k in CRY){const f=CRY[k][2];CRY[k][2]=()=>cry(k,f)}
 async function hide(g,lv){
-    const n=lv>=2?3:2,ks=shuf(Object.keys(CRY)).slice(0,n),P=n===3?[-3.6,0,3.6]:[-2.3,2.3],toto=ks.includes('bunny')?null:guest(g,'bunny',[-6.2,0,1.6],.7,{ry:.5});
+    const n=lv>=2?3:2,ks=shuf(Object.keys(CRY)).slice(0,n),P=n===3?[-3.6,0,3.6]:[-2.3,2.3],toto=ks.includes('bunny')?null:guest(g,'bunny',[-6.1,0,-1.2],.7,{ry:.5});
     /* who hides? three hay bales, three voices */
     const an=ks.map((k,i)=>{const a=C.animal(g,k,{at:[P[i],-2.6,-.4],s:.92});a.K=k;return a}),hay=P.map((x,i)=>{const o=S.group([x,0,.6],g.scene);S.cyl(1.05,1.05,1.7,clay('#F2CE74',{rough:1}),[0,1.05,0],{to:o,r:[0,0,PI/2]});for(const q of[-.5,.5])S.ring(1.06,.05,clay('#D9A548'),[q,1.05,0],{to:o,r:[0,PI/2,0]});for(let k=0;k<7;k++)S.caps(.03,.5,clay('#F8DD93'),[rnd(-.8,.8),rnd(1.7,2),rnd(-.4,.4)],{to:o,r:[rnd(-.7,.7),0,rnd(-.8,.8)]});o.userData.mid=[0,1,.6];o.i=i;return o});
     const wig=g.every(()=>hay.forEach((h,i)=>{if(!h.open)h.rotation.z=Math.max(0,Math.sin(g.t*2.2-i*2.1)-.75)*Math.sin(g.t*26)*.12}));const left=hay.slice();
@@ -52,7 +52,7 @@ async function hide(g,lv){
 
 /* ============================== 2 달걀 줍기 ============================== */
 async function eggs(g){
-  const toto=helper(g),H=[-2.6,.6,3.8].map((x,i)=>{const n=S.group([x,0,-.2],g.scene);S.lathe('nest',[[0,.1],[.8,.1],[1.1,.55],[1.25,.5],[1.15,0],[0,0]],clay('#D9B25E',{rough:1}),[0,0,0],{to:n});for(let j=0;j<16;j++)S.caps(.035,.7,clay(j%2?'#F2CE74':'#E3B95A'),[Math.cos(j*.39)*1.08,.42,Math.sin(j*.39)*1.08],{to:n,r:[PI/2,0,j*.39+.5],cast:false});const h=hen(g,['#FFFDF7','#D08B5B','#FFFDF7'][i]);h.scale.setScalar(1.25);h.position.set(x,.35,-.2);g.scene.add(h);h.n=n;g.unreact(h);return h});
+  const toto=helper(g,-5.3,-1),H=[-2.6,.6,3.8].map((x,i)=>{const n=S.group([x,0,-.2],g.scene);S.lathe('nest',[[0,.1],[.8,.1],[1.1,.55],[1.25,.5],[1.15,0],[0,0]],clay('#D9B25E',{rough:1}),[0,0,0],{to:n});for(let j=0;j<16;j++)S.caps(.035,.7,clay(j%2?'#F2CE74':'#E3B95A'),[Math.cos(j*.39)*1.08,.42,Math.sin(j*.39)*1.08],{to:n,r:[PI/2,0,j*.39+.5],cast:false});const h=hen(g,['#FFFDF7','#D08B5B','#FFFDF7'][i]);h.scale.setScalar(1.25);h.position.set(x,.35,-.2);g.scene.add(h);h.n=n;g.unreact(h);return h});
   const N=[1,2,2],C2=['#FFF3DF','#F0C9A0','#FFFDF7','#F7D9C4','#E9B98E'],E=[];let c=0;H.forEach((h,i)=>{for(let j=0;j<N[i];j++){const e=S.lathe('eggl',[[0,-.42],[.2,-.39],[.34,-.2],[.36,0],[.28,.26],[.14,.42],[0,.46]],clay(C2[c++],{rough:.35}),[h.position.x+(j-(N[i]-1)/2)*.62,.62,.05],{to:g.scene});e.visible=false;e.h=h;e.rotation.z=rnd(-.3,.3);E.push(e)}});
   const bk=basket(1);bk.position.set(-.2,0,3.7);g.scene.add(bk);g.view([.4,5.1,12.8],[.4,1.7,.6],0);const left=H.slice(),got=[];
   await g.tell('암탉이 알을 낳았대!','The hens laid eggs!',1);
@@ -67,7 +67,7 @@ async function eggs(g){
 
 /* ============================== 3 우유 짜기 ============================== */
 async function milk(g){if(g.far)g.far.visible=false;
-  const toto=helper(g,-5.6,2.2,.85),cw=cow(g);cw.position.set(.5,0,-.4);cw.scale.setScalar(1.12);g.scene.add(cw);g.view([.3,5,13],[.3,2.1,.4],0);cw.moo();
+  const toto=helper(g,-5.2,-.6,.85),cw=cow(g);cw.position.set(.5,0,-.4);cw.scale.setScalar(1.12);g.scene.add(cw);g.view([.3,5,13],[.3,2.1,.4],0);cw.moo();
   const F=[['건초','hay',()=>{const o=G0();for(let i=0;i<16;i++)S.caps(.045,1,clay(i%2?'#F2CE74':'#DDB557'),[rnd(-.3,.3),rnd(-.1,.1),rnd(-.15,.15)],{to:o,r:[0,0,rnd(-.5,.5)]});S.ring(.34,.07,clay('#C08E60'),[0,0,0],{to:o,r:[PI/2,0,0],s:[1,.6,1]});return o}],['풀','grass',()=>{const o=G0();for(let i=0;i<12;i++)S.ball(1,clay(i%2?'#7FC06A':'#9ACB86'),[(i-5.5)*.09,.1,(i%3-1)*.1],{to:o,s:[.07,.6,.05],r:[0,0,-(i-5.5)*.1]});return o}],['옥수수','corn',()=>K.norm(food('corn'),1)]].map(([ko,en,f],i)=>{const o=S.group([-2+i*2.4,1,4.6],g.scene);o.add(f());o.userData.nm=[ko,en];g.pop(o);return o});
   const f=(await g.drag(F,cw.h,{near:280,line:['젖소가 배고프대! 무엇을 줄까?','The cow is hungry! What to feed?']})).item;gone(g,F.filter(o=>o!==f));await g.fly(f,cw.h.localToWorld(new V3(0,-.6,1.3)),.4,.4);for(let i=0;i<3;i++){snd.munch();g.squash(cw.h,.07);const s=f.scale.x*.66;await g.tw(f.scale,{x:s,y:s,z:s},.32)}gone(g,[f]);cw.moo();await g.tell('음매! 맛있어!','Moo! Yummy!',.9);
   /* 양동이 놓고 쭉쭉 */
@@ -82,7 +82,7 @@ async function milk(g){if(g.far)g.far.visible=false;
 
 /* ============================== 4 양털 깎기 ============================== */
 async function wool(g){
-  const toto=helper(g,-5.2,1.6,.85),sh=sheep(g);sh.position.set(.4,0,.2);sh.scale.setScalar(1.35);g.scene.add(sh);g.view([.3,4.8,12],[.3,2.1,.4],0);sh.baa();
+  const toto=helper(g,-5,-.7,.85),sh=sheep(g);sh.position.set(.4,0,.2);sh.scale.setScalar(1.35);g.scene.add(sh);g.view([.3,4.8,12],[.3,2.1,.4],0);sh.baa();
   await g.tap(sh,{near:300,line:['매애~ 털이 너무 많아 더워!','Baa! So much wool! So hot!']});sh.baa();
   const cl=G0();S.box(.7,1.2,.5,clay('#6FB7E3',{rough:.3}),[0,.7,0],{to:cl,round:.2});S.box(.86,.26,.42,clay('#BAC3D0',{rough:.25,env:1}),[0,.02,0],{to:cl,round:.06});for(let i=0;i<6;i++)S.cone(.06,.24,clay('#E4EAF1',{rough:.2,env:1.2}),[-.34+i*.136,-.2,0],{to:cl,r:[PI,0,0]});C.face(cl,.8,.26,.8);cl.rotation.set(1,0,.5);cl.position.set(3.7,1.6,3);g.scene.add(cl);g.pop(cl);
   const pile=S.group([-2.6,0,3],g.scene);let fell=0;const P=shuf(sh.puffs),drop=p=>{const w=p.getWorldPosition(new V3());g.scene.attach(p);const i=fell++;g.tw(p.scale,{x:p.scale.x*.85,y:p.scale.y*.85,z:p.scale.z*.85},.3);g.fly(p,[-2.6+Math.cos(i*2.4)*(.35+i*.025),.25+Math.floor(i/9)*.32,3+Math.sin(i*2.4)*(.3+i*.02)],.55,1.2)};

@@ -107,11 +107,11 @@ T.game('seol3d',{name:'설날',en:'Lunar New Year',max:5,look:{sky:['#F6E7D3','#
     await g.tell('오늘은 설날이에요!','It is Lunar New Year!',1.2);toto.hop(1,.4);
     await g.tell('토토에게 예쁜 한복을 입혀 주자!','Let us dress Toto in a hanbok!',1.3);
     const cloth=(c,w)=>{const q=new TH.Group();S.ball(1,clay(c,{rough:.75}),[0,w?-.1:0,0],{to:q,s:w?[.7,.55,.4]:[.6,.4,.4]});if(!w)for(const s of[-1,1])S.box(.1,.36,.05,cream(),[.1*s,.12,.38],{to:q,round:.02,r:[0,0,.5*s]});return q};
-    const tp=await pick(TOP,k=>cloth(TOP[k][0],0),['저고리는 무슨 색으로 할까?','What color jacket?']);g.say(TOP[tp.k][1]+' 저고리!','A '+TOP[tp.k][2].toLowerCase()+' jacket!');
-    await g.fly(tp,toto.bodyG.getWorldPosition(new V3()).add(new V3(0,1.4,.6)),.5,1);gone(g,[tp]);hb.top(TOP[tp.k][0]);look.t=tp.k;snd.sparkle();g.puff('spark',toto.head,{n:10,size:.14,spread:1});toto.mood('happy');await g.wait(.8);
-    if(lv>=2){const sk=await pick(SKIRT,k=>cloth(SKIRT[k][0],1),['치마도 골라 볼까?','And a skirt?']);g.say(SKIRT[sk.k][1]+' 치마!','A '+SKIRT[sk.k][2].toLowerCase()+' skirt!');
+    if(lv>=2){const sk=await pick(SKIRT,k=>cloth(SKIRT[k][0],1),['치마는 무슨 색으로 할까?','What color skirt?']);g.say(SKIRT[sk.k][1]+' 치마!','A '+SKIRT[sk.k][2].toLowerCase()+' skirt!');
       await g.fly(sk,toto.bodyG.getWorldPosition(new V3()).add(new V3(0,.6,.7)),.5,1);gone(g,[sk]);hb.skirt(SKIRT[sk.k][0]);look.s=sk.k}
     else{hb.skirt(SKIRT[0][0]);look.s=0}
+    const tp=await pick(TOP,k=>cloth(TOP[k][0],0),lv>=2?['저고리도 골라 볼까?','And a jacket?']:['저고리는 무슨 색으로 할까?','What color jacket?']);g.say(TOP[tp.k][1]+' 저고리!','A '+TOP[tp.k][2].toLowerCase()+' jacket!');
+    await g.fly(tp,toto.bodyG.getWorldPosition(new V3()).add(new V3(0,1.4,.6)),.5,1);gone(g,[tp]);hb.top(TOP[tp.k][0]);look.t=tp.k;snd.sparkle();g.puff('spark',toto.head,{n:10,size:.14,spread:1});toto.mood('happy');await g.wait(.8);
     snd.sparkle();toto.spin&&toto.spin(.8);await g.tell('와! 색동 한복이 예뻐요!','Wow! A beautiful hanbok!',1.4);
     /* 2. 세배하고 복주머니 받기 */
     await B.scene(g,()=>{room();gp=elder(g,false,[-1.7,0,-.6],.15);gm=elder(g,true,[1.7,0,-.6],-.15);
@@ -122,7 +122,7 @@ T.game('seol3d',{name:'설날',en:'Lunar New Year',max:5,look:{sky:['#F6E7D3','#
     await g.tw(toto.bodyG.rotation,{x:.9},.25);await g.wait(.3);await g.tw(toto.bodyG.rotation,{x:0},.4,'back');
     await g.tell('새해 복 많이 받으세요!','Happy New Year!',1.4);
     gp.mood('happy');gm.mood('happy');gp.clap(2);gm.clap(2);await g.tell('우리 토토, 착하구나!','What a kind bunny!',1.2);
-    const pc=pouch('#E5605A'),pw=S.group([1.1,1.6,1.4],g.scene);pw.add(pc);pw.userData.mid=[0,.4,.5];pc.scale.setScalar(1.3);g.pop(pw);snd.up();
+    g.tw(toto.root.position,{x:-3.7,z:2},.7);g.tw(toto.root.rotation,{y:.55},.6);await g.wait(.6);const pc=pouch('#E5605A'),pw=S.group([0,.75,2.4],g.scene);pw.add(pc);pw.userData.mid=[0,.4,.5];pc.scale.setScalar(1.3);g.pop(pw);snd.up();
     await g.tap(pw,{near:320,line:['복주머니를 콕! 열어 보자!','Tap the lucky pouch!']});
     g.squash(pw,.2);const st=S.group([1.1,2.2,1.6],g.scene);S.cookie('star',q=>SHAPE.star(q),.25,gold(),[0,0,0],{to:st,s:.42});g.pop(st);g.tw(st.position,{y:3.4},.7,'back');g.every(dt=>{st.rotation.y+=dt*1.6});
     g.joy(st);await g.tell('반짝반짝 복이 나왔어요!','Sparkly good luck!',1.4);gone(g,[pw]);
