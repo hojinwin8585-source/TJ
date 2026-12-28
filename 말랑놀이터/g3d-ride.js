@@ -64,7 +64,7 @@ function car(to,c,front){const o=S.group([0,0,0],to),m=clay(c,{rough:.25,env:1})
 /* 놀이공원 광장: 놀이기구들이 받침 위에 */
 function plaza(g,left,ks){let ps;M.BG.back(g,'castle',{z:-19,k:.72});C.ground(g,LAWN);S.cyl(11.5,11.7,.08,clay('#FBE9D2',{rough:.9,rim:0}),[0,.02,2.5],{to:g.scene,cast:false,s:[1.2,1,.62]});balloon(g,[-9.5,11.6,-9],'#8CC8EC',.9);balloon(g,[10,12,-10],'#FBD35E',.9);if(M.BG.lush)M.BG.lush(g,{back:[-5.4,-8],front:[8,9.2],x0:-14,x1:14,seed:52,fly:3,turf:[-10,11]});
   const n=left.length,sp=n>3?3.95:5,its=left.map((k,i)=>{const o=S.group([(i-(n-1)/2)*sp,0,.4+(i%2)*.7],g.scene);S.cyl(1.95,2.1,.36,clay(['#F9C6D6','#CDE6FA','#FBE3A8','#D9CDF5'][i%4],{rough:.4}),[0,.18,0],{to:o});S.ring(1.96,.07,clay('#F6CB5C',{rough:.25,metal:.3}),[0,.36,0],{to:o,r:[PI/2,0,0]});const q=S.group([0,.36,0],o);RIDE[k].mini(g,q);o.k=k;o.userData.mid=[0,1.9,.8];return o});
-  ps=pals(g,-1.1,4.9,2,.6,ks);return{its,ps}}
+  ps=n<4?[-6.3,-4.8,6.2].map((x,i)=>i?C.animal(g,ks[i-1][0],{at:[x,0,2.6+(i===1)*.5],s:.66,ry:x<0?.3:-.3}):C.animal(g,'bunny',{at:[x,0,2.6],s:.66,ry:.3})):pals(g,-1.1,4.9,2,.6,ks);return{its,ps}}
 T.game('ride3d',{name:'놀이기구 타기',en:'Funfair rides',max:5,look:{sky:['#8FCDF0','#E3F3F0','#FFF3DC'],shadow:14},
   build(g){M.BG.base(g)},
   async play(g,lv){const N=lv<=2?2:3,ks=shuf(FR);M.__rd=M.__rd||[];let left=shuf(Object.keys(RIDE)).sort((a,b)=>M.__rd.lastIndexOf(a)-M.__rd.lastIndexOf(b));if(M.__rides)left=M.__rides.concat(left.filter(k=>!M.__rides.includes(k)));

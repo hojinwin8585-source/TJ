@@ -215,7 +215,7 @@ T.game('fire3d',{name:'소방차 출동',en:'Fire truck, go!',max:5,look:{sky:['
     wat();g.scene.remove(noz);
     if(lv>=4&&nSm===3){await g.tap(g.wins,{hint:g.wins[0],near:260,line:['창문을 콕 열자!','Open the window!']});for(let i=0;i<3;i++){const w=g.wins[i];await g.wait(.2);g.tw(w.children[1].scale,{y:.15},.4);g.tw(w.children[1].position,{y:.45},.4);snd.whoosh()}}
     /* flowers */
-    g.view([26.6,4.4,13],[26.4,2.4,0]);const f0=await g.tap(g.buds,{near:260,line:['꽃을 콕!','Tap a flower!']});for(const f of [f0,...g.buds.filter(b=>b!==f0)]){await g.wait(.22);M.tone([523,659,784][g.buds.indexOf(f)],.3,'triangle',.12);const hd=f.userData.head;g.tw(hd.scale,{x:1,y:1,z:1},.5,'back');snd.sparkle();g.puff('spark',hd,{n:5,size:.09})}
+    g.view([27.2,4.4,13],[27,2.4,0]);g.tw(bear.root.position,{x:31.5,z:.2},.7);const f0=await g.tap(g.buds,{near:260,line:['꽃을 콕!','Tap a flower!']});for(const f of [f0,...g.buds.filter(b=>b!==f0)]){await g.wait(.22);M.tone([523,659,784][g.buds.indexOf(f)],.3,'triangle',.12);const hd=f.userData.head;g.tw(hd.scale,{x:1,y:1,z:1},.5,'back');snd.sparkle();g.puff('spark',hd,{n:5,size:.09})}
     const bow=S.group([26,-1,-8],g.scene);['#F7A6AE','#F9C79A','#FBE39A','#B4DDAE','#AFD5F0','#C9B5F0'].forEach((c,i)=>S.arc(9-i*.42,.22,PI,clay(c,{alpha:.75,rim:0}),[0,0,0],{to:bow,cast:false}));g.tw(bow.position,{y:.5},1.6,'out');await g.tell('꽃이 피었네!','Flowers!',1);
     /* warm bread for everyone */
     toto.root.position.set(22.4,0,2.2);const guests=[bear,hero,toto];await Promise.all([bear.walk([28.4,0,2],4),hero.walk([24.8,0,2],3),toto.walk([26.6,0,2],4)]);g.view([26.6,4.2,12.4],[26.6,1.9,1]);
