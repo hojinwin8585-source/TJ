@@ -16,7 +16,7 @@ const LABY=[12,22,26,38,38,52,55,60];
 const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|princess3d|dress3d|gem3d|seol3d|cake3d|xylo3d|bread3d|snow3d|uni3d|pet3d)$/;
 (async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-  const jobs=[];for(const m of modes)for(const g of games)for(const l of (FIND[g]&&g!=='diff3d'?(m==='normal'?[1,2,3,4,5,8]:[1,3,6]):g==='mermaid3d'?[1,2,3,4,5,6,7]:g==='laby3d'?(m==='normal'?[1,2,3,4,5,6,7,8]:[1,4,8]):g==='doctor3d'?[1,2,3,4,5,6,7]:g==='ball3d'||g==='farm3d'||g==='pet3d'?[1,2,3,4,5,6]:m==='normal'?[1,2,3,4,5]:[1,3,5]))jobs.push([g,l,m]);
+  const jobs=[];for(const m of modes)for(const g of games)for(const l of (FIND[g]&&g!=='diff3d'?(m==='normal'?[1,2,3,4,5,8]:[1,3,6]):g==='mermaid3d'?[1,2,3,4,5,6,7]:g==='laby3d'?(m==='normal'?[1,2,3,4,5,6,7,8]:[1,4,8]):g==='doctor3d'?[1,2,3,4,5,6,7]:g==='ball3d'||g==='farm3d'||g==='pet3d'||g==='draw3d'?[1,2,3,4,5,6]:m==='normal'?[1,2,3,4,5]:[1,3,5]))jobs.push([g,l,m]);
   let bad=0,ok=0;
   async function one([id,lv,mode]){
     const cx=await b.newContext({viewport:TURN?{width:820,height:1180}:{width:1180,height:820},hasTouch:true});const p=await cx.newPage();const errs=[];
