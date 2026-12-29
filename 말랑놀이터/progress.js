@@ -43,7 +43,10 @@ function struggle(id,f){
 }
 /* P9 parent record: level, stars, the last day it was played, how many levels, whether the game uses the level engine */
 function info(id){const known=!!REG[id]||!!DB[id];if(!DB[id])return{level:1,clears:0,last:0,max:maxOf(id),known};const r=rec(id);return{level:r.level,clears:r.clears,last:r.last||0,max:maxOf(id),known}}
-function set(id,n){const r=rec(id);r.level=clamp(n,id);r.clears=0;r.struggles=0;r.hard=false;save();sync();return get(id)}
+/* 단계마다 다른 것을 만드는 놀이(def.tour): 문을 열 때마다 지난번과 다른 단계. 하다 말고 나가도 다음 것이 나옴. 어른이나 아이가 직접 고른 단계(set)는 그대로 */
+function tour(id){const r=rec(id);if(r.went===r.level)r.level=r.level%maxOf(id)+1;r.went=r.level;save();sync();return r.level}
+function step(id,lv){const r=rec(id);r.level=clamp(lv%maxOf(id)+1,id);save();sync()}
+function set(id,n){const r=rec(id);r.went=0;r.level=clamp(n,id);r.clears=0;r.struggles=0;r.hard=false;save();sync();return get(id)}
 function register(id,o={}){
   const fresh=!DB[id];REG[id]=Object.assign({},REG[id],o);
   if(fresh&&o.seed>1){rec(id).level=clamp(o.seed,id);save()}else rec(id);
@@ -126,5 +129,5 @@ function sync(){
   block.querySelectorAll('.mlp-cl[data-game]').forEach(s=>{s.textContent=`(별 ${get(s.dataset.game).clears}/${NEED})`});
 }
 
-M.Progress={get,info,level,clear,struggle,set,register,stars,fillStars,moment,after,NEED,STARS,get games(){return Object.keys(REG)}};
+M.Progress={tour,step,get,info,level,clear,struggle,set,register,stars,fillStars,moment,after,NEED,STARS,get games(){return Object.keys(REG)}};
 })();

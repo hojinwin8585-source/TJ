@@ -101,7 +101,7 @@ const BOWC=['#F28CB0','#6FB7E3','#F6C95C','#9ACB86','#B79AE6'];
 function mop(a,c){
   const q=S.group([0,0,0],a.head),m=C.fab(c,{own:1,rough:.95}),t=[];for(let i=0;i<22;i++){const u=i/21,w=i*2.4,h=.28+.72*(1-u),r=Math.sqrt(1-h*h*.92),d=new V3(Math.cos(w)*r,h,Math.sin(w)*r*.9-.1);const s=S.group([d.x*.9,d.y*.82+.02,d.z*.85],q);if(d.z>.55&&d.y<.62)s.position.y+=.24;S.ball(1,m,[0,0,0],{to:s,s:[.3,.3,.3]});const sp=S.cone(.16,.62,m,[0,.38,0],{to:s});s.lookAt(s.position.clone().add(d));s.rotateX(PI/2+rnd(-.7,.7));s.rotateZ(rnd(-.6,.6));s.sp=sp;s.d=d;s.k=0;t.push(s)}
   return{q,m,t,comb(s){if(s.k)return false;s.k=1;return true},n:()=>t.filter(s=>s.k).length}}
-T.game('hair3d',{name:'동물 미용실',en:'Pet hair salon',max:5,look:{sky:['#D9ECDD','#FFF6E8']},
+T.game('hair3d',{name:'동물 미용실',en:'Pet hair salon',max:5,tour:1,look:{sky:['#D9ECDD','#FFF6E8']},
   build(g){
     C.room(g,{stripe:['#FBF0E0','#F6E5D2'],lower:'#A9D3BC',lowerH:1.6,floorTile:['#FBF4E8','#EBDDC9'],z:-4.2});C.windowBox(g.scene,[-5,5.6,-4],{w:2.5,h:2.3,curtain:'#F6C6A8'});C.shelf(g.scene,[4.9,5.4,-3.7],3.2,[C.jar('#F7B3C2'),C.jar('#9FD3EF'),C.plant(1),C.jar('#FBE3A0')]);
     /* round mirror with lights */

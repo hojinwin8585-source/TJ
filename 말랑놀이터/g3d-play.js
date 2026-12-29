@@ -149,7 +149,7 @@ function shapeCrust(k,m){const o=new TH.Group();const c=S.cookie('piz'+k,s=>edge
 function faceOn(g,pz,done){const f=S.group([0,.42,.25],pz);C.face(f,0,0,2.1);f.rotation.x=-PI/2+.15;g.pop(f,1,.3);snd.giggle();g.squash(pz,.06);g.wait(done?1:.9).then(()=>g.tw(f.scale,{x:.01,y:.01,z:.01},.25)).then(()=>pz.remove(f))}
 
 /* ============================== 소방차 출동 ============================== */
-T.game('fire3d',{name:'소방차 출동',en:'Fire truck, go!',max:5,look:{sky:['#9FD3EE','#D9EEF3','#F6F1DE'],shadow:12,fog:'#DDEEEF',fogNear:30,fogFar:75},
+T.game('fire3d',{name:'소방차 출동',en:'Fire truck, go!',max:5,tour:1,look:{sky:['#9FD3EE','#D9EEF3','#F6F1DE'],shadow:12,fog:'#DDEEEF',fogNear:30,fogFar:75},
   build(g){
     const pic=M.BG&&M.BG.out(g,'castle',{k:1});if(!pic)C.ground(g,'#A8D48E');const road=S.group([0,0,0],g.scene);S.box(90,.12,3.6,clay('#C9BFB6',{rough:1,rim:0}),[14,.02,1.4],{to:road,cast:false,round:.05});for(let i=0;i<30;i++)S.box(1.1,.04,.16,clay('#FFF8EA',{rim:0}),[-22+i*2.6,.09,1.4],{to:road,cast:false,round:.02});for(const z of[-.5,3.3])S.box(90,.2,.24,clay('#EFE6DA',{rim:0}),[14,.06,z],{to:road,cast:false,round:.05});
     if(!pic){C.hill(g.scene,-14,-15,13,6,'#B9DEA0');C.hill(g.scene,6,-17,16,7.5,'#ACD694');C.hill(g.scene,28,-15,14,6,'#BCE0A4');C.hill(g.scene,44,-16,15,7,'#ACD694')}

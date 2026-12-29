@@ -146,7 +146,7 @@ async function grow(g){
   toto.walk([-2.6,0,4],6,.5).then(()=>toto.hop(2,.5));g.joy(new V3(0,4,2));snd.fx('tada',{v:.35});await g.tell('내가 키운 '+q[1]+'! 정말 잘했어!','We grew '+q[2]+'! Well done!',2.4)}
 
 const JOB=[hide,eggs,milk,wool,turnip,grow];
-T.game('farm3d',{name:'동물 농장',en:'Animal farm',max:6,look:{sky:['#A9DCF2','#E4F4EE','#FFF6DF']},
+T.game('farm3d',{name:'동물 농장',en:'Animal farm',max:6,tour:1,look:{sky:['#A9DCF2','#E4F4EE','#FFF6DF']},
   build(g){
     if(!(M.BG&&M.BG.out(g,'wood',{x:4}))){C.ground(g,'#ABD68F');for(let i=0;i<5;i++)C.hill(g.scene,-14+i*7.5,-13,9,5+(i%3),['#C5E5AC','#B7DDA0','#CDE8B8'][i%3])}for(let i=0;i<3;i++){const c=C.cloud(1.1);c.position.set(-7+i*7,8.2+(i%2)*.7,-9);g.scene.add(c)}
     const b=S.group([-5.6,0,-4.2],g.scene),m=clay('#E58078');S.box(4.4,3.4,3,m,[0,1.7,0],{to:b,round:.15});S.cookie('barn',s=>{s.moveTo(-2.5,0);s.lineTo(2.5,0);s.lineTo(1.7,1.5);s.lineTo(0,2.3);s.lineTo(-1.7,1.5);s.closePath()},3,clay('#C96159'),[0,3.35,0],{to:b});S.box(1.9,2.2,.14,clay('#FFF8EC'),[0,1.1,1.5],{to:b,round:.05});for(const s of[-1,1])S.box(.14,2.6,.1,clay('#E58078'),[0,1.1,1.6],{to:b,r:[0,0,.72*s],round:.03});C.face(b,4.5,1.62,2);

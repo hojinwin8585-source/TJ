@@ -165,7 +165,7 @@ async function check(g,k){
   await g.drag(md,ch,{near:300,line:['씩씩해! 메달을 걸어 주자!','So brave! Here is a medal!']});await g.fly(md,at(ch,0,-.1,.05),.35,.3);a.bodyG.attach(md);g.tw(md.scale,{x:.75,y:.75,z:.75},.2);snd.fx('tada',{v:.4});await g.fly(a.root,[.4,0,2.6],.6,1.4);a.root.userData.gy=0;g.view([-.4,5.2,13],[-.4,2.5,.4]);a.spin(.9);toto.clap();g.joy(new V3(.4,3.8,2.6));await g.tell('튼튼 어린이! 참 잘했어요!','Healthy and strong! Well done!',2.4)}
 
 const CASE=[bump,cold,tooth,belly,eyes,leg,check];
-T.game('doctor3d',{name:'동물 병원',en:'Animal doctor',max:7,look:{sky:['#D8EEF0','#FFF8F0']},
+T.game('doctor3d',{name:'동물 병원',en:'Animal doctor',max:7,tour:1,look:{sky:['#D8EEF0','#FFF8F0']},
   build(g){
     C.room(g,{wall:'#F3F3E7',lower:'#A9DAD0',lowerH:1.7,floorTile:['#FBF8EF','#E8E6DA'],z:-4.2});C.windowBox(g.scene,[4.6,5.5,-4],{w:2.7,h:2.4,curtain:'#A9CDE6'});C.shelf(g.scene,[-4.7,5.4,-3.7],3.6,[C.jar('#F7B3C2'),C.jar('#9FD3EF'),C.jar('#FBE3A0'),C.plant(1)]);
     const h=S.group([0,6.5,-3.9],g.scene);S.cookie('heart',s=>SHAPE.heart(s),.25,clay('#F48FA6'),[0,0,0],{to:h,s:1});S.box(.24,.8,.1,white(),[0,.05,.28],{to:h,round:.04});S.box(.8,.24,.1,white(),[0,.05,.28],{to:h,round:.04});

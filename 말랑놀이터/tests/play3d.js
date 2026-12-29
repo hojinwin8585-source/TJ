@@ -16,7 +16,7 @@ const LABY=[12,22,26,38,38,52,55,60];
 const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|princess3d|dress3d|gem3d|seol3d|cake3d|xylo3d|bread3d|snow3d|uni3d|pet3d)$/;
 (async()=>{
   const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-  const jobs=[];for(const m of modes)for(const g of games)for(const l of (FIND[g]&&g!=='diff3d'?(m==='normal'?[1,2,3,4,5,8]:[1,3,6]):g==='mermaid3d'?[1,2,3,4,5,6,7]:g==='laby3d'?(m==='normal'?[1,2,3,4,5,6,7,8]:[1,4,8]):g==='doctor3d'?[1,2,3,4,5,6,7]:g==='ball3d'||g==='farm3d'||g==='pet3d'||g==='draw3d'?[1,2,3,4,5,6]:m==='normal'?[1,2,3,4,5]:[1,3,5]))jobs.push([g,l,m]);
+  const jobs=[];for(const m of modes)for(const g of games)for(const l of (FIND[g]&&g!=='diff3d'?(m==='normal'?[1,2,3,4,5,8]:[1,3,6]):g==='mermaid3d'?[1,2,3,4,5,6,7]:g==='laby3d'?(m==='normal'?[1,2,3,4,5,6,7,8]:[1,4,8]):g==='doctor3d'||g==='cake3d'?[1,2,3,4,5,6,7]:g==='ball3d'||g==='farm3d'||g==='pet3d'||g==='draw3d'?[1,2,3,4,5,6]:m==='normal'?[1,2,3,4,5]:[1,3,5]))jobs.push([g,l,m]);
   let bad=0,ok=0;
   async function one([id,lv,mode]){
     const cx=await b.newContext({viewport:TURN?{width:820,height:1180}:{width:1180,height:820},hasTouch:true});const p=await cx.newPage();const errs=[];
@@ -38,7 +38,7 @@ const COOK=/^(pasta3d|cook3d|burger3d|pizza3d|nail3d|bath3d|hair3d|face3d|prince
       else if(mode!=='tap'&&s.type==='hold')await p.waitForTimeout(420);
       await T('touchEnd',extra.length?[last]:[]);await p.waitForTimeout(s.type==='rub'||s.type==='hold'?150:40);
     }
-    const lim=id==='laby3d'?(mode==='normal'?LABY[lv-1]:99):FIND[id]?(FIND[id][lv-1]||20)+3:mode==='normal'?MAX[lv]+/* 부모님이 '실제 순서 그대로'를 부탁하셔서 요리 놀이는 손 씻기·씻기·불 켜기만큼 더 허용 */(COOK.test(id)?10:0):99,over=n>lim;if(!done||errs.length||over){bad++;console.log('X',id,lv+'단계',mode,done?'끝':'못 끝냄','터치',n,over?'(한도 '+lim+' 넘음)':'',[...new Set(errs)].slice(0,3).join(' | '),done?'':log.slice(-5).join(','))}
+    const lim=id==='laby3d'?(mode==='normal'?LABY[lv-1]:99):FIND[id]?(FIND[id][lv-1]||20)+3:mode==='normal'?MAX[lv]+/* 부모님이 '실제 순서 그대로'를 부탁하셔서 요리 놀이는 손 씻기·씻기·불 켜기만큼 더 허용 */(COOK.test(id)?10:0)+(id==='cake3d'?6:0)/* 케이크는 여러 번 자르고 셋이 나눠 먹음(부모님 부탁) */:99,over=n>lim;if(!done||errs.length||over){bad++;console.log('X',id,lv+'단계',mode,done?'끝':'못 끝냄','터치',n,over?'(한도 '+lim+' 넘음)':'',[...new Set(errs)].slice(0,3).join(' | '),done?'':log.slice(-5).join(','))}
     else{ok++;console.log('O',id,lv+'단계',mode,'터치',n,((Date.now()-t0)/1000).toFixed(0)+'초')}
     await cx.close();
   }

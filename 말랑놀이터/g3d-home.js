@@ -76,7 +76,7 @@ T.game('burger3d',{name:'햄버거 가게',en:'Burger shop',max:5,look:{sky:['#D
 /* ============================== 정리와 설거지 ============================== */
 /* 접시 무늬: 닦으면 나타나는 그림. 0 꽃, 1 하트, 2 별 */
 function dishArt(d,j){const c=['#F59BB1','#EE7C77','#FBC93F'][j%3],q=S.group([0,0,0],d);S.ring(1.02,.035,clay(['#74BCEB','#F59BB1','#8B7BE0'][j%3],{rough:.3}),[0,.12,0],{to:q,r:[PI/2,0,0],cast:false});S.cookie(['flw','heart','star'][j%3],s=>SHAPE[['flower','heart','star'][j%3]](s),.25,clay(c,{rough:.3}),[0,.09,0],{to:q,r:[-PI/2,0,0],s:[.42,.42,.08],cast:false});for(let i=0;i<8;i++){const a=i/8*PI*2;S.ball(1,clay(i%2?c:'#FBD35E',{rough:.3}),[Math.cos(a)*.78,.1,Math.sin(a)*.78],{to:q,s:[.07,.03,.07],cast:false})}q.userData.ghost=1}
-T.game('tidy3d',{name:'정리하고 반짝',en:'Clean up',max:5,look:{sky:['#DCEBF6','#FFF8EC']},
+T.game('tidy3d',{name:'정리하고 반짝',en:'Clean up',max:5,tour:1,look:{sky:['#DCEBF6','#FFF8EC']},
   build(g){C.room(g,{wall:'#F9EBD8',lower:'#A9CDE6',lowerH:1.6,floor:['#EBCDA8','#E3C29B'],z:-4.2});const n0=new Set(g.scene.children);C.windowBox(g.scene,[-4.6,5.5,-4],{w:2.7,h:2.4,curtain:'#A9D3BC'});C.shelf(g.scene,[4.6,5.4,-3.7],3.6,[C.jar('#F7B3C2'),C.plant(1),C.jar('#FBE3A0')]);g.deco=g.scene.children.filter(o=>!n0.has(o));g.view([0,6,14],[0,2,0],0)},
   async play(g,lv){
     const EX=M.PLUS&&M.PLUS.tidy[lv];if(EX){await EX(g);return}
@@ -107,7 +107,7 @@ T.game('tidy3d',{name:'정리하고 반짝',en:'Clean up',max:5,look:{sky:['#DCE
 });
 
 /* ============================== 아침과 밤 ============================== */
-T.game('day3d',{name:'굿모닝 굿나잇',en:'Good morning, good night',max:5,look:{sky:['#CFE6F6','#FFF4DC']},
+T.game('day3d',{name:'굿모닝 굿나잇',en:'Good morning, good night',max:5,tour:1,look:{sky:['#CFE6F6','#FFF4DC']},
   build(g){
     if(M.BG&&M.BG.base)M.BG.base(g);
     C.room(g,{stripe:['#FDF1DC','#F8E5C8'],lower:'#B7CDEB',lowerH:1.6,floor:['#EBCDA8','#E3C29B'],z:-4.2});g.win=S.group([3.9,5.3,-4],g.scene);S.box(3.4,3,.2,clay('#FFFBF3'),[0,0,0],{to:g.win,round:.12});g.sky=clay('#A6DAF2',{own:1,rim:0,glow:'#A6DAF2',glowI:.25});S.box(3,2.6,.1,g.sky,[0,0,.1],{to:g.win,cast:false,round:.06});g.sunO=C.THING.sun();g.sunO.scale.setScalar(.8);g.sunO.position.set(0,.1,.35);g.win.add(g.sunO);g.moonO=C.THING.moon();g.moonO.scale.setScalar(.85);g.moonO.position.set(0,.1,.35);g.win.add(g.moonO);g.win.userData.mid=[0,0,.3];

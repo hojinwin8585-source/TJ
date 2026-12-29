@@ -194,7 +194,7 @@ async function two(g,k1,k2){const a=await enter(g,k1,0,true),c=await enter(g,k2,
     gone(g,left);await g.wait(.3)}
   await bye(g,L)}
 
-T.game('pet3d',{name:'동물 꾸미기 가게',en:'Pet beauty shop',max:6,look:{sky:['#E4DDF6','#FFF1F2']},
+T.game('pet3d',{name:'동물 꾸미기 가게',en:'Pet beauty shop',max:6,tour:1,look:{sky:['#E4DDF6','#FFF1F2']},
   build(g){shop(g);wide(g,0)},
   async play(g,lv){const [k,k2]=shuf(['bear','cat','pig','koala','dog']);
     const one=C.pickNew('pet'+lv,['bear','cat','pig','koala','dog']);
