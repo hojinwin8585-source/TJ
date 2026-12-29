@@ -44415,6 +44415,54 @@
 [
 "en",
 "Get the toppings ready!"
+],
+[
+"ko",
+"두 조각!"
+],
+[
+"en",
+"Two pieces!"
+],
+[
+"ko",
+"네 조각!"
+],
+[
+"en",
+"Four pieces!"
+],
+[
+"ko",
+"여섯 조각!"
+],
+[
+"en",
+"Six pieces!"
+],
+[
+"ko",
+"여덟 조각!"
+],
+[
+"en",
+"Eight pieces!"
+],
+[
+"ko",
+"나도 한 조각 먹을래!"
+],
+[
+"en",
+"A slice for me!"
+],
+[
+"ko",
+"콕콕! 냠냠 먹자!"
+],
+[
+"en",
+"Tap, tap! Yum, yum!"
 ]
 ],
 "princess3d": [
@@ -57155,6 +57203,30 @@
 [
 "en",
 "Tap, tap! Yum, yum!"
+],
+[
+"ko",
+"무슨 케이크를 만들까? 골라 봐!"
+],
+[
+"en",
+"Which cake shall we make? You choose!"
+],
+[
+"ko",
+"다른 케이크를 만들까?"
+],
+[
+"en",
+"Another cake?"
+],
+[
+"ko",
+"또 골라 보자!"
+],
+[
+"en",
+"Choose again!"
 ]
 ],
 "more": [

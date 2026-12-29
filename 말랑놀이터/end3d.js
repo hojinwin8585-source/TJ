@@ -43,8 +43,9 @@ async function ask(g,def,lv){
   const C=[{k:'next',name:last?(flow?'새 그림':'처음부터'):st?'다음 이야기':'다음 단계',sub:nx+(st?'편':'단계'),c:'#F59A4E',d:'#E9C9A2',b:'#FFEFD9',p:id,q:last?(flow?['새 그림을 찾아볼까?','Shall we try a new picture?']:['처음부터 다시 할까?','Start from the beginning?']):st?['다음 이야기를 볼까?','The next story?']:['다음 단계로 갈까?','The next level?']},
     {k:'again',name:'한 번 더',sub:lv+(st?'편':'단계'),c:'#5FAEE6',d:'#BFD9EC',b:'#E4F3FC',p:id,q:['한 번 더 할까?','One more time?']},
     {k:'other',name:'다른 놀이',sub:nm,c:'#79BF78',d:'#C5DFBE',b:'#E9F6E2',p:to,q:['다른 놀이를 할까?','A different game?']}];
+  if(def.pick)Object.assign(C[0],{name:def.pick.name,sub:def.pick.sub,q:def.pick.q}),C[1].sub='똑같이';
   const el=document.createElement('div');el.className='t3-end';
-  el.innerHTML=`<div class="te-steps">${Array.from({length:max},(_,i)=>`<i class="${i+1===lv?'now':i+1<lv?'ok':''}">${i+1}</i>`).join('')}</div><div class="te-row">${C.map(c=>{const im=pic(g,c.p,c.b);return`<button type="button" class="te-card" data-k="${c.k}" aria-label="${c.name}" style="--c:${c.c};--d:${c.d};--b:${c.b}"><span class="te-pic">${im?`<img alt="" src="${im}">`:''}</span><span class="te-name">${c.name}</span><span class="te-sub">${c.sub}</span><span class="te-badge">${I[c.k]}</span></button>`}).join('')}</div>`;
+  el.innerHTML=`<div class="te-steps"${def.pick?' style="display:none"':''}>${Array.from({length:max},(_,i)=>`<i class="${i+1===lv?'now':i+1<lv?'ok':''}">${i+1}</i>`).join('')}</div><div class="te-row">${C.map(c=>{const im=pic(g,c.p,c.b);return`<button type="button" class="te-card" data-k="${c.k}" aria-label="${c.name}" style="--c:${c.c};--d:${c.d};--b:${c.b}"><span class="te-pic">${im?`<img alt="" src="${im}">`:''}</span><span class="te-name">${c.name}</span><span class="te-sub">${c.sub}</span><span class="te-badge">${I[c.k]}</span></button>`}).join('')}</div>`;
   g.sec.appendChild(el);void el.offsetWidth;el.classList.add('on');T.snd.up();
   /* 놀이를 끝낼 때마다 동전 3~5개: 옷장·네일숍에서 새 것을 여는 데 씀 */
   {const n=3+(lv>2)+(lv>4);K.hud(g);const chip=g.sec.querySelector('.t3-coin');chip.classList.add('te-top');for(let i=0;i<n;i++){const c=document.createElement('span');c.className='te-coin';c.innerHTML=K.COINSVG;c.style.setProperty('--x',(i-(n-1)/2)*92+'px');g.sec.appendChild(c);setTimeout(()=>{if(!g.alive||!c.isConnected)return;const a=c.getBoundingClientRect(),b=chip.getBoundingClientRect(),k=g.sec.getBoundingClientRect().width/(g.sec.offsetWidth||1)||1;void k;c.classList.add('go');c.style.left=(chip.offsetLeft+4)+'px';c.style.top=(chip.offsetTop+4)+'px';void a;void b;T.snd.fx('coin',{v:.5})},750+i*170);setTimeout(()=>{c.remove();K.purse.add(1)},1250+i*170)}}
@@ -57,7 +58,8 @@ async function ask(g,def,lv){
   else (async()=>{await read(true);await g.wait(7);if(!over())await read(false);await g.wait(9);if(!over()){pick='home';go('home')}})();
   await chosen;if(!g.alive)return null;
   const P=M.Progress,at=P.get(id).level;let r=null;
-  if(pick==='next'){if(at!==nx){P.set(id,nx);if(!last&&!st)first(id,nx)}await speak(g,last?(flow?'새 그림이 나온다!':'처음부터 다시!'):st?nx+'번째 이야기!':nx+'단계 시작!',last?(flow?'Here comes a new picture!':'From the beginning!'):st?'Story '+nx+'!':'Level '+nx+'!',1.8,()=>!g.alive)}
+  if(def.pick&&(pick==='next'||pick==='again')){const a=pick==='again',q=a?['한 번 더 하자!','One more time!']:def.pick.go;if(a)def.pick.again();await speak(g,q[0],q[1],1.6,()=>!g.alive)}
+  else if(pick==='next'){if(at!==nx){P.set(id,nx);if(!last&&!st)first(id,nx)}await speak(g,last?(flow?'새 그림이 나온다!':'처음부터 다시!'):st?nx+'번째 이야기!':nx+'단계 시작!',last?(flow?'Here comes a new picture!':'From the beginning!'):st?'Story '+nx+'!':'Level '+nx+'!',1.8,()=>!g.alive)}
   else if(pick==='again'){if(at!==lv)P.set(id,lv);await speak(g,'한 번 더 하자!','One more time!',1.6,()=>!g.alive)}
   else if(pick==='other'){r=to;await speak(g,ro(nm)+' 가자!',((T.games[to]||{}).en||'')+'!',2.2,()=>!g.alive)}
   else r='home';

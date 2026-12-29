@@ -438,9 +438,9 @@ function game(id,def){
       const run=async()=>{
         await def.build(g);if(M.RM)M.RM.deco(g);requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));
         while(g.alive){
-          const lv=M.__t3Level||(def.tour?M.Progress.tour(id):M.Progress.get(id).level);g.level=lv;g.round++;lvEl.textContent=lv+(def.story?'편':'단계');
+          const lv=M.__t3Level||(def.tour?M.Progress.tour(id):M.Progress.get(id).level);g.level=lv;g.round++;lvEl.textContent=def.pick?'':lv+(def.story?'편':'단계');
           await def.play(g,lv);if(!g.alive)return;
-          if(M.TUNE)M.TUNE.cheer();const r=M.Progress.clear(id);if(def.story&&!M.__t3Level){M.Progress.set(id,lv%def.max+1);r.up=r.full=false}else if(def.tour&&!M.__t3Level)M.Progress.step(id,lv);   // 이야기 놀이: 단계 = 다음 편 · tour: 다음에는 다른 것
+          if(M.TUNE)M.TUNE.cheer();const r=M.Progress.clear(id);if(def.story&&!M.__t3Level){M.Progress.set(id,lv%def.max+1);r.up=r.full=false}else if(def.tour&&!M.__t3Level)M.Progress.step(id,lv);if(def.pick)r.up=false;   // 이야기 놀이: 단계 = 다음 편 · tour: 다음에는 다른 것
           g.finished=(g.finished||0)+1;M.__t3Done=(M.__t3Done||0)+1;
           await new Promise(res=>{stopAfter=M.Progress.after(id,r,{starsEl,host:sec,thing:null,then:res})});
           await g.wait(.6);
