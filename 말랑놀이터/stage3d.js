@@ -434,7 +434,7 @@ function game(id,def){
   const starsEl=sec.querySelector('.t3-stars span'),lvEl=sec.querySelector('.t3-lv'),veil=sec.querySelector('.t3-veil');let stopAfter=null;
   M.games[id]={
     enter(){
-      veil.classList.remove('off');const g=open(sec,def.look);g.id=id;g.sec=sec;starsEl.innerHTML=M.Progress.stars(id);if(window.ML_VOX)ML_VOX.need(id);if(M.PK&&/^(cook|market|pizza|burger|pasta)3d$/.test(id))M.PK.pics();if(M.CUT&&/^(cook|market|pizza|burger|pasta|cake|ice|count|bread|ball|seol|doctor|day)3d$/.test(id))M.CUT.pics();const w0=def.look&&def.look.wide;g.wide=w0||(/^(find|mess|diff|laby|photo|pair|trace|draw)3d$/.test(id)?1:1.15);/* 부모 말: 너무 확대되어 가깝다 → 한 걸음 물러난 카메라. 화면을 꽉 채워 짠 찾기 놀이는 그대로 */
+      veil.classList.remove('off');const g=open(sec,def.look);g.id=id;g.sec=sec;starsEl.innerHTML=M.Progress.stars(id);if(window.ML_VOX)ML_VOX.need(id);if(M.PK&&/^(cook|market|pizza|burger|pasta|dumpling)3d$/.test(id))M.PK.pics();if(M.CUT&&/^(cook|market|pizza|burger|pasta|dumpling|cake|ice|count|bread|ball|seol|doctor|day)3d$/.test(id))M.CUT.pics();const w0=def.look&&def.look.wide;g.wide=w0||(/^(find|mess|diff|laby|photo|pair|trace|draw)3d$/.test(id)?1:1.15);/* 부모 말: 너무 확대되어 가깝다 → 한 걸음 물러난 카메라. 화면을 꽉 채워 짠 찾기 놀이는 그대로 */
       const run=async()=>{
         await def.build(g);if(M.RM)M.RM.deco(g);requestAnimationFrame(()=>setTimeout(()=>veil.classList.add('off'),60));
         while(g.alive){

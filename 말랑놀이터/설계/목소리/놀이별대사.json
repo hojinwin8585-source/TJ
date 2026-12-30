@@ -13319,6 +13319,38 @@
 [
 "en",
 "A little oil!"
+],
+[
+"ko",
+"만두 가게!"
+],
+[
+"en",
+"Dumplings!"
+],
+[
+"ko",
+"만두 가게로 가자!"
+],
+[
+"en",
+"Dumpling shop!"
+],
+[
+"ko",
+"다른 만두를 빚을까?"
+],
+[
+"en",
+"Other dumplings?"
+],
+[
+"ko",
+"또 골라 보자!"
+],
+[
+"en",
+"Choose again!"
 ]
 ],
 "bath3d": [
@@ -68163,6 +68195,432 @@
 [
 "en",
 "Bubble, bubble! Wash the paw!"
+]
+],
+"dumpling3d": [
+[
+"ko",
+"반달 만두를 만들자!"
+],
+[
+"en",
+"Let's make half-moon dumplings!"
+],
+[
+"ko",
+"반달 만두 완성!"
+],
+[
+"en",
+"Half-moon dumplings, all done!"
+],
+[
+"ko",
+"동글 왕만두를 만들자!"
+],
+[
+"en",
+"Let's make big round dumplings!"
+],
+[
+"ko",
+"동글 왕만두 완성!"
+],
+[
+"en",
+"Big round dumplings, all done!"
+],
+[
+"ko",
+"바삭 군만두를 만들자!"
+],
+[
+"en",
+"Let's make crispy fried dumplings!"
+],
+[
+"ko",
+"바삭 군만두 완성!"
+],
+[
+"en",
+"Crispy fried dumplings, all done!"
+],
+[
+"ko",
+"무지개 꽃만두를 만들자!"
+],
+[
+"en",
+"Let's make rainbow flower dumplings!"
+],
+[
+"ko",
+"무지개 꽃만두 완성!"
+],
+[
+"en",
+"Rainbow flower dumplings, all done!"
+],
+[
+"ko",
+"동물 만두를 만들자!"
+],
+[
+"en",
+"Let's make animal dumplings!"
+],
+[
+"ko",
+"동물 만두 완성!"
+],
+[
+"en",
+"Animal dumplings, all done!"
+],
+[
+"ko",
+"따끈 만둣국을 만들자!"
+],
+[
+"en",
+"Let's make warm dumpling soup!"
+],
+[
+"ko",
+"따끈 만둣국 완성!"
+],
+[
+"en",
+"Warm dumpling soup, all done!"
+],
+[
+"ko",
+"무슨 만두를 빚을까? 골라 봐!"
+],
+[
+"en",
+"Which dumplings shall we make? You choose!"
+],
+[
+"ko",
+"다른 만두를 빚을까?"
+],
+[
+"en",
+"Other dumplings?"
+],
+[
+"ko",
+"또 골라 보자!"
+],
+[
+"en",
+"Choose again!"
+],
+[
+"ko",
+"만두 속에 무엇을 넣을까?"
+],
+[
+"en",
+"What goes inside the dumplings?"
+],
+[
+"ko",
+"칼로 슥삭슥삭! 만두 속을 썰자!"
+],
+[
+"en",
+"Slice, slice! Chop the filling!"
+],
+[
+"ko",
+"조물조물, 만두 속을 섞자!"
+],
+[
+"en",
+"Mix the filling, round and round!"
+],
+[
+"ko",
+"밀대로 쭉쭉! 반죽을 얇게 밀자!"
+],
+[
+"en",
+"Roll it out, nice and thin!"
+],
+[
+"ko",
+"콕콕콕! 속을 한 숟갈씩!"
+],
+[
+"en",
+"Tap, tap, tap! A spoonful each!"
+],
+[
+"ko",
+"반으로 접어 꾹꾹! 만두를 빚자!"
+],
+[
+"en",
+"Fold it over! Pinch, pinch!"
+],
+[
+"ko",
+"오므려 꾹! 동글동글 빚자!"
+],
+[
+"en",
+"Gather it up! Pinch the top!"
+],
+[
+"ko",
+"오므려 꾹! 꽃처럼 활짝!"
+],
+[
+"en",
+"Gather it up like a flower!"
+],
+[
+"ko",
+"콕콕콕! 귀랑 얼굴을 붙이자!"
+],
+[
+"en",
+"Tap, tap, tap! Add ears and faces!"
+],
+[
+"ko",
+"토끼 만두!"
+],
+[
+"en",
+"Bunny dumpling!"
+],
+[
+"ko",
+"돼지 만두!"
+],
+[
+"en",
+"Piggy dumpling!"
+],
+[
+"ko",
+"병아리 만두!"
+],
+[
+"en",
+"Chick dumpling!"
+],
+[
+"ko",
+"불을 켜자! 물을 끓이자!"
+],
+[
+"en",
+"Heat on! Boil the water!"
+],
+[
+"ko",
+"만두를 찜통에 넣자!"
+],
+[
+"en",
+"Into the steamer!"
+],
+[
+"ko",
+"꾹! 김이 모락모락 쪄 보자!"
+],
+[
+"en",
+"Press! Steam them up!"
+],
+[
+"ko",
+"뚜껑을 열어 볼까? 짠!"
+],
+[
+"en",
+"Open the lid! Ta-da!"
+],
+[
+"ko",
+"불을 켜자! 팬을 데우자!"
+],
+[
+"en",
+"Heat on! Warm the pan!"
+],
+[
+"ko",
+"만두를 팬에 올리자!"
+],
+[
+"en",
+"Into the pan!"
+],
+[
+"ko",
+"꾹! 지글지글 구워 보자!"
+],
+[
+"en",
+"Press! Sizzle, sizzle!"
+],
+[
+"ko",
+"콕콕콕! 뒤집어서 노릇노릇!"
+],
+[
+"en",
+"Tap, tap, tap! Flip them golden!"
+],
+[
+"ko",
+"불을 켜자! 국물을 끓이자!"
+],
+[
+"en",
+"Heat on! Boil the soup!"
+],
+[
+"ko",
+"만두를 국물에 퐁당!"
+],
+[
+"en",
+"Drop them in the soup!"
+],
+[
+"ko",
+"국자로 휘휘! 보글보글 끓이자!"
+],
+[
+"en",
+"Stir with the ladle! Boil, boil!"
+],
+[
+"ko",
+"토토도 하나 주자!"
+],
+[
+"en",
+"One for Toto, too!"
+],
+[
+"ko",
+"마지막은 네 거야! 콕콕, 냠냠!"
+],
+[
+"en",
+"The last one is yours! Munch, munch!"
+],
+[
+"ko",
+"다진 고기에 퐁당!"
+],
+[
+"en",
+"Into the meat!"
+],
+[
+"ko",
+"동그란 만두피 세 장!"
+],
+[
+"en",
+"Three round wrappers!"
+],
+[
+"ko",
+"예쁘게 빚었다!"
+],
+[
+"en",
+"What pretty dumplings!"
+],
+[
+"ko",
+"말랑말랑 다 익었다!"
+],
+[
+"en",
+"Soft and ready!"
+],
+[
+"ko",
+"겉은 바삭, 속은 촉촉!"
+],
+[
+"en",
+"Crispy outside, juicy inside!"
+],
+[
+"ko",
+"만두가 동동 떠올랐어!"
+],
+[
+"en",
+"The dumplings are floating!"
+],
+[
+"ko",
+"냠냠! 맛있다!"
+],
+[
+"en",
+"Yum, yum! So good!"
+],
+[
+"ko",
+"우와! 속이 꽉 찼다!"
+],
+[
+"en",
+"Wow! It is full inside!"
+],
+[
+"ko",
+"잘 먹었습니다!"
+],
+[
+"en",
+"That was delicious!"
+],
+[
+"ko",
+"호호 불어 곰에게 주자!"
+],
+[
+"en",
+"Blow, blow! Give one to your friend!"
+],
+[
+"ko",
+"간장에 콕! 곰에게 주자!"
+],
+[
+"en",
+"Dip it! Give one to your friend!"
+],
+[
+"ko",
+"호호 불어 고양이에게 주자!"
+],
+[
+"ko",
+"간장에 콕! 고양이에게 주자!"
+],
+[
+"ko",
+"호호 불어 강아지에게 주자!"
+],
+[
+"ko",
+"간장에 콕! 강아지에게 주자!"
 ]
 ]
 }
