@@ -17563,6 +17563,22 @@
 [
 "en",
 "Wow! Pink stripes!"
+],
+[
+"ko",
+"섞어서 가득!"
+],
+[
+"en",
+"Mixed fruit!"
+],
+[
+"ko",
+"솔솔! 눈처럼 하얀 설탕을 뿌리자!"
+],
+[
+"en",
+"Shake, shake! Snowy sugar!"
 ]
 ],
 "care": [
@@ -30693,6 +30709,14 @@
 [
 "en",
 "Can of tuna! Chop, chop!"
+],
+[
+"ko",
+"초록 꼭지를 톡 떼자!"
+],
+[
+"en",
+"Pop off the green tops!"
 ]
 ],
 "gem": [
@@ -34279,6 +34303,46 @@
 [
 "en",
 "Mango!"
+],
+[
+"ko",
+"더 쌓을까? 다 됐으면 종을 땡!"
+],
+[
+"en",
+"More scoops? Ring the bell when done!"
+],
+[
+"ko",
+"다 됐다!"
+],
+[
+"en",
+"All done!"
+],
+[
+"ko",
+"두 개!"
+],
+[
+"en",
+"Two scoops!"
+],
+[
+"ko",
+"세 개!"
+],
+[
+"en",
+"Three scoops!"
+],
+[
+"ko",
+"네 개! 와, 높다!"
+],
+[
+"en",
+"Four scoops! So tall!"
 ]
 ],
 "land": [
