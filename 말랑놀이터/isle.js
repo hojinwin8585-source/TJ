@@ -63,17 +63,19 @@ const css=`
 @keyframes isHey{0%,100%{transform:none}25%{transform:scale(1.08) rotate(-4deg)}60%{transform:scale(1.08) rotate(4deg)}}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-let el=null,idle=0,n=0,busy=false,cb=null;
+let el=null,H=null,k=0,busy=false,cb=null;const cur=()=>k%LIST.length,talk=()=>{try{return M.S.sound&&window.ML_VOICE&&ML_VOICE.speaking()}catch(e){return false}};
 function make(host){
   el=document.createElement('div');el.className='isles';el.hidden=true;
   el.innerHTML=`<svg class="sky" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${DEFS}<g class="dr">${paper(cloud(90,120,.9),'#FFFFFF',{t:4})}${paper(cloud(1110,330,1),'#FFFFFF',{t:4})}${paper(cloud(600,60,.8),'#FFFFFF',{t:4})}</g><g class="dr" style="animation-delay:-7s">${paper(cloud(60,620,1.5),'#FFFFFF',{t:5})}${paper(cloud(410,430,.7),'#F4FBFF',{t:4})}${paper(cloud(800,440,.7),'#F4FBFF',{t:4})}${paper(cloud(560,800,1.9),'#FFFFFF',{t:5})}${paper(cloud(1130,770,1.8),'#FFFFFF',{t:5})}</g></svg>`+
     LIST.map(([id,ko],i)=>`<button type="button" class="isle" data-isle="${id}" style="--i:${i}" aria-label="${ko}"><span>${pic(id)}</span><b>${ko}</b></button>`).join('');
   host.appendChild(el);
   el.addEventListener('click',e=>{const b=e.target.closest('.isle');if(b)pick(b)});
-  el.addEventListener('pointerdown',()=>{n=0});
+  /* 기다리는 동안: 손가락이 섬을 하나씩 콕콕, 그 섬 이름도 같이 말함 */
+  H=M.Guide.make(el,{say:(a,b)=>M.say(a,b),late:true,hold:()=>el.hidden||busy||covered()||(M.current&&M.current()!=='home')||talk(),cue:()=>{const b=el.querySelectorAll('.isle')[cur()];b.classList.remove('hey');void b.offsetWidth;b.classList.add('hey')}});
+  el.addEventListener('pointerdown',()=>H.touch());for(const e of['pointerup','pointercancel'])el.addEventListener(e,()=>H.release());
 }
 async function pick(b){
-  if(busy)return;busy=true;clearInterval(idle);const[id,ko,en]=LIST.find(l=>l[0]===b.dataset.isle),sn=M.T3&&M.T3.snd;b.classList.add('go');el.classList.add('pick');
+  if(busy)return;busy=true;H.stop();const[id,ko,en]=LIST.find(l=>l[0]===b.dataset.isle),sn=M.T3&&M.T3.snd;b.classList.add('go');el.classList.add('pick');
   try{sn.up();sn.fx('magic',{v:.35,at:.15});M.say(ko+'으로 가자!','Off to the '+en+'!')}catch(e){}
   await new Promise(r=>setTimeout(r,850/(M.__t3Speed||1)));if(!el||el.hidden){busy=false;return}
   el.classList.add('bye');const f=cb;f&&f(id);const me=el;setTimeout(()=>{if(me.classList.contains('bye'))me.hidden=true},520);busy=false;
@@ -83,9 +85,9 @@ const covered=()=>!!document.getElementById('door');
 /* 한참 가만히 있으면 섬이 하나씩 손짓 */
 function show(host,on,hello){
   if(!el)make(host);cb=on;busy=false;el.hidden=false;el.classList.remove('bye','pick');el.querySelectorAll('.go').forEach(b=>b.classList.remove('go'));
-  clearInterval(idle);n=0;idle=setInterval(()=>{if(el.hidden||document.hidden||covered()||(M.current&&M.current()!=='home'))return;n++;if(n%4)return;const b=el.querySelectorAll('.isle')[(n/4-1)%LIST.length];b.classList.remove('hey');void b.offsetWidth;b.classList.add('hey');if(n%12===4)M.say('어느 섬에 갈까?','Which island?')},1500);
+  k=0;H.start({type:'tap',after:3000,at:()=>{const b=el.querySelectorAll('.isle')[cur()];return[b.offsetLeft+b.offsetWidth/2,b.offsetTop+b.offsetHeight*.55]},words:i=>{if(i)k++;const l=LIST[cur()];return i%3===2?['어느 섬에 갈까?','Which island?']:[l[1]+'으로 가자!','Off to the '+l[2]+'!']}});
   if(hello){const hi=()=>{if(el.hidden||busy||(M.current&&M.current()!=='home'))return;if(covered())return setTimeout(hi,200);el.querySelectorAll('.isle').forEach(b=>{b.style.animation='none';void b.offsetWidth;b.style.animation=''});const q=M.SEASON,v=q&&q.seol()&&(((M.CFG||window.MLCFG||{}).themes||{}).seollal||{}).voice;v?M.say(v.ko+' 어느 섬에 갈까?',v.en+' Which island?'):q&&q.winter()?M.say('눈이 와요! 어느 섬에 갈까?','It is snowing! Which island?'):M.say('안녕! 어느 섬에 갈까?','Hi! Which island?')};hi()}
 }
-function hide(){clearInterval(idle);if(el)el.hidden=true}
+function hide(){if(H)H.stop();if(el)el.hidden=true}
 M.ISLE={LIST,pic,show,hide,get open(){return!!el&&!el.hidden&&!el.classList.contains('bye')}};
 })();

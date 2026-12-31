@@ -55,7 +55,7 @@ async function ask(g,def,lv){
   const read=async first=>{if(first)await speak(g,'참 잘했어요! 동전을 받았어!','Well done! Coins for you!',2.2,over);for(let i=0;i<3&&!over();i++){cards.forEach((b,j)=>b.classList.toggle('te-hop',i===j));T.snd.pop&&T.snd.pop();await speak(g,C[i].q[0],C[i].q[1],2.6,over)}if(!over())cards.forEach(b=>b.classList.remove('te-hop'))};
   /* flow: 깨면 다음 단계가 이어서 나오는 놀이(찾기). 다음 카드가 통통 튀는 동안 다른 카드를 고르지 않으면 저절로 넘어감 */
   if(flow)(async()=>{cards[0].classList.add('te-go');await speak(g,'참 잘했어요! 동전을 받았어!','Well done! Coins for you!',2.2,over);if(over())return;cards[0].classList.add('te-hop');await speak(g,C[0].q[0],C[0].q[1],2.6,over);await g.wait(2.6);if(!over()){pick='next';go('next')}})();
-  else (async()=>{await read(true);await g.wait(7);if(!over())await read(false);await g.wait(9);if(!over()){pick='home';go('home')}})();
+  else (async()=>{await read(true);await g.wait(4.5);if(!over())await read(false);await g.wait(9);if(!over()){pick='home';go('home')}})();
   await chosen;if(!g.alive)return null;
   const P=M.Progress,at=P.get(id).level;let r=null;
   if(def.pick&&(pick==='next'||pick==='again')){const a=pick==='again',q=a?['한 번 더 하자!','One more time!']:def.pick.go;if(a)def.pick.again();await speak(g,q[0],q[1],1.6,()=>!g.alive)}

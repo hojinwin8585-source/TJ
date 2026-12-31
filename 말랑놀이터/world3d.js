@@ -253,7 +253,7 @@ function start(){
   const step={type:'swipe',hintAt:()=>near(g,x),down(p){held=true;v=0;p.hit=T.under([...g.spots,...g.live.map(l=>l.o)],p.x,p.y,110);p.t0=performance.now();if(p.hit)g.squash(p.hit.o,.05);snd.plop();return true},
     move(p){if(!held||leaving)return;if(p.moved<14)return;const d=-p.dx*worldPerPx(g);x+=(x<g.minX&&d<0)||(x>g.maxX&&d>0)?d*.3:d;const n=performance.now(),q=Math.max(8,n-(p.tl||n-16));p.tl=n;v=lerp(v,d/q*1000,.45)},
     up(p){held=false;if(leaving)return;if(p.moved<24){v=0;const h=p.hit&&p.hit.o;if(!h)return;if(h.H||h.W)enterDoor(g,h);else{const l=g.live.find(q=>q.o===h);l&&l.f(p.hit.p)}}else{v=clamp(performance.now()-(p.tl||0)>90?0:v,-16,16);if(x<=g.minX||x>=g.maxX)snd.squish()}}};
-  g.step=step;g.hand.start({type:'tap',at:()=>{const o=near(g,x);return o?g.screen(T.center(o)):[-200,-200]},ko:'집을 콕 눌러 봐!',en:'Tap a house!',after:5200});
+  g.step=step;g.hand.start({type:'tap',at:()=>{const o=near(g,x);return o?g.screen(T.center(o)):[-200,-200]},ko:'집을 콕 눌러 봐!',en:'Tap a house!',after:3000});
 }
 function worldPerPx(g){const h=host.clientHeight||innerHeight;return 2*Math.tan(g.cam.fov*PI/360)*18.4/h}
 const near=(g,x)=>{let b=null,bd=1e9;for(const o of g.spots){const q=o.getWorldPosition(new V3()).x,d=Math.abs(q-x);if(d<bd){bd=d;b=o}}return b};

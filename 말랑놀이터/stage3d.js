@@ -210,7 +210,7 @@ function addFX(g){
 let P=null;   // the one finger we follow
 const SEEN={};   // 놀이마다 그 손놀림을 몇 번째 하는지(처음 한 번만 손이 일찍 나와 보여 줌)
 const PICK=/골라|어떤|무슨|누구|누가|어느|뭐|무엇|제일/;
-const HOW={tap:['여기를 콕 눌러 봐!','Tap right here!',/콕|눌러|누르|톡/],pick:['하나를 콕 골라 봐!','Tap the one you like!',/골라|콕|눌러/],hold:['여기를 꾹 눌러 봐!','Press and hold!',/꾹|눌러/],rub:['손가락으로 쓱쓱 문질러 봐!','Rub it with your finger!',/문질|쓱쓱|손가락/],stir:['손가락으로 빙글빙글 돌려 봐!','Go round and round!',/빙글|돌려/],cut:['손가락으로 쓱 그어 봐!','Swipe with your finger!',/그어|쓱/],drag:['손가락으로 끌어다 놓아 봐!','Drag it over there!',/끌어|옮겨|콕/]};
+const HOW={tap:['여기를 콕 눌러 봐!','Tap right here!',/콕|눌러|누르|톡/],pick:['하나를 콕 골라 봐!','Tap the one you like!',/골라|콕|눌러/],hold:['여기를 꾹 눌러 봐!','Press and hold!',/꾹|눌러/],rub:['손가락으로 쓱쓱 문질러 봐!','Rub it with your finger!',/문질|쓱쓱|손가락/],stir:['손가락으로 빙글빙글 돌려 봐!','Go round and round!',/빙글|돌려/],cut:['손가락으로 쓱 그어 봐!','Swipe with your finger!',/그어|쓱|콕/],drag:['손가락으로 끌어다 놓아 봐!','Drag it over there!',/끌어|옮겨|콕/]};
 const NEAR=140,NEAR3=110; // px: how close counts as touching (one thing / a choice of three)
 const far=()=>G&&G.miss>=1?1.4:1;   // after a miss everything gets easier to reach (설계/3D/터치상담.md)
 function toRay(x,y){const r=canvas.getBoundingClientRect();tmp2.set((x-r.left)/r.width*2-1,-((y-r.top)/r.height)*2+1);ray.setFromCamera(tmp2,G.cam);return ray}
@@ -249,13 +249,17 @@ function addHands(g){
   /* 시작 전에는 아무 안내도 하지 않음: 막이 걷히고, 카메라가 멈추고, 하던 말이 끝나야 ready */
   const VL=host.querySelector('.t3-veil');let vt=0,tk=0;
   const ready=()=>{const s=g.step;if(!s)return false;if(VL&&!VL.classList.contains('off')){vt=g.t;return false}if(g.t-vt<.7)return false;for(const w of g.tweens)if(w.o===g.camPos)return false;if(g.talking()){if(!tk)tk=g.t;if(g.t-tk<8)return false}else tk=0;return g.t-(s.t0||0)>.35};
-  g.hand=M.Guide.make(host,{say:M.say,late:true,hold:()=>!ready()});g.idle=0;
+  /* 기다리는 동안: 친구들이 할 일을 쳐다보고(g.eyeOn → cast3d actor), 손가락이 말할 때마다 한 친구가 가리킴 */
+  let cq=0;const inTree=(o,r)=>{for(;o&&o.isObject3D;o=o.parent)if(o===r)return true;return false};
+  const cue=()=>{const o=g.eyeObj;if(!o)return;const l=(g.actors||[]).filter(a=>a.canPoint()&&vis(a.root)&&inTree(a.root,g.scene)&&(()=>{const v=a.head.getWorldPosition(tmpB).project(g.cam);return Math.abs(v.x)<.95&&Math.abs(v.y)<1})());if(!l.length)return;
+    l.sort((a,b)=>(b.kind==='bunny')-(a.kind==='bunny'));const a=l[cq++%l.length];if(!o.isVector3&&inTree(o,a.root))a.wave(2);else a.point(center(o))};
+  g.hand=M.Guide.make(host,{say:M.say,late:true,hold:()=>!ready(),cue:()=>g.wait(.12).then(cue)});g.idle=0;g.eyeV=new V3();
   g.react=(o,f)=>{g.live.push({o,f:f||(()=>{snd.plop();g.squash(o)})});return o};
   g.unreact=o=>{g.live=g.live.filter(l=>l.o!==o)};
   const begin=(s)=>{g.step=s;s.t0=g.t;g.miss=Math.max(0,Math.floor((g.miss||0)-1));const L=s.line;
     const w=s.how||(s.drag?'drag':s.strokes?'cut':s.stir?'stir':s.many&&s.many()?'pick':s.type),H=HOW[w]||HOW.tap,key=g.id+w,n=SEEN[key]=(SEEN[key]||0)+1,told=!!(L&&H[2].test(L[0]));s.nth=n;
-    s.tell=!told&&!s.quiz&&!s.quiet&&n<=2?H:null;
-    g.hand.start({type:'tap',kind:()=>s.drag||s.demoOn?'lead':s.type==='hold'?'hold':s.type==='rub'?'scrub':'tap',at:()=>handAt(s),ko:L&&L[0],en:L&&L[1],how:[H[0],H[1],told],repeat:7000,after:()=>s.quiz?6000:n===1&&!s.tch?1000:3600});
+    const Q=L||(g.lastL&&g.lastL[2]===w?g.lastL:null);g.lastL=Q&&[Q[0],Q[1],w];   // 되풀이하는 단계(line 없음)에서는 바로 앞의 말을 다시 들려줌
+    g.hand.start({type:'tap',kind:()=>s.drag||s.demoOn?'lead':s.type==='hold'?'hold':s.type==='rub'?'scrub':'tap',at:()=>handAt(s),ko:Q&&Q[0],en:Q&&Q[1],how:[H[0],H[1],told||!!(Q&&H[2].test(Q[0]))],after:()=>s.quiz?6000:n===1&&!s.tch?(told?1600:1000):2600});
     if(L&&!s.quiet)M.say(L[0],L[1]||'',g.talking())};   // 앞말이 아직 나오는 중이면 끊지 않고 이어서
   const end=()=>{g.step=null;g.hand.stop()};
   /* ===== 어디를 · 무엇을 · 어떻게 =====
@@ -267,11 +271,12 @@ function addHands(g){
     o.traverseVisible(m=>{if(!m.isMesh||m.userData.ghost||m.userData.nofoc||(m.material&&m.material.opacity<.08))return;const q=m.geometry;if(!q.boundingBox)q.computeBoundingBox();const b=q.boundingBox;for(let i=0;i<8;i++){bv.set(i&1?b.max.x:b.min.x,i&2?b.max.y:b.min.y,i&4?b.max.z:b.min.z).applyMatrix4(m.matrixWorld).project(g.cam);const x=(bv.x+1)/2*r.width,y=(1-bv.y)/2*r.height;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}});
     const p=g.screen(center(o));if(x1<x0||x1-x0>r.width*.8)c={dx:0,dy:0,w:x1<x0?130:210,h:x1<x0?130:210,none:1};else c={dx:(x0+x1)/2-p[0],dy:(y0+y1)/2-p[1],w:Math.max(96,Math.min(r.width*.6,(x1-x0)*1.1+22)),h:Math.max(96,Math.min(r.height*.7,(y1-y0)*1.08+22))};c.t=g.t;SZ.set(o,c);return c};
   const pickOf=s=>{const m=s.many&&s.many();return m&&m.length>1?m:null},turnOf=(s,m)=>m[Math.floor(Math.max(0,g.t-s.t0)/1.15)%m.length];
-  const handAt=s=>{if(s.demoOn){const c=g.screen(s.demo.T.getWorldPosition(tmpB));return c}const m=!s.quiz&&pickOf(s),o=m?turnOf(s,m):s.hintAt&&s.hintAt();if(!o)return[-200,-200];const c=g.screen(center(o)),a=area(o);return[c[0]+a.dx*.6,c[1]+a.dy*.6+Math.max(0,a.h/2-75)*.45]};
+  const objAt=s=>{const m=!s.quiz&&pickOf(s);return m?turnOf(s,m):s.hintAt&&s.hintAt()};
+  const handAt=s=>{if(s.demoOn){const c=g.screen(s.demo.T.getWorldPosition(tmpB));return c}const o=objAt(s);if(!o)return[-200,-200];const c=g.screen(center(o)),a=area(o);return[c[0]+a.dx*.6,c[1]+a.dy*.6+Math.max(0,a.h/2-75)*.45]};
   let BT=[];
+  g.upd.add(()=>{const s=g.step,h=g.hand.state().on;g.tk=g.talking();g.eyeOn=null;if(g.eyeS!==s){g.eyeS=s;g.eyeObj=null}if(!s||P||g.idle<.6||!(h||(s.nth&&!s.quiz)))return;let o=null;try{o=objAt(s)}catch(e){}g.eyeObj=o||null;if(o&&(o.isVector3||vis(o)))g.eyeOn=g.eyeV.copy(center(o))});
   g.upd.add(dt=>{const s=g.step;let on=0;BT=[];
     if(s){const m=pickOf(s),ok=ready();if(P){s.tch=1;s.rd=0}else if(ok)s.rd=(s.rd||0)+dt;
-      if(ok&&s.tell&&!P&&g.idle>.5&&s.rd>.9){const h=s.tell;s.tell=null;g.say(h[0],h[1],true)}
       if(ok&&g.nud&&g.t>g.nud&&!P){g.nud=0;if(!s.quiz)g.hand.nudge()}
       const T=2.8,add=(o,d,t)=>{if(!o||o.isVector3||!vis(o)||BT.length>7)return;const a=area(o);if(a.none)return;const k=((t-d)%T)/.72;if(t<d||k<0||k>1)return;BT.push([o,Math.min(.1,17/Math.max(a.w,a.h))*Math.abs(Math.sin(k*Math.PI*2))*(1-k*.45)])};
       const held=P&&s.goals&&s.goals();

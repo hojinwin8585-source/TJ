@@ -88,7 +88,13 @@ function actor(g,root,p){
   a.spin=async(d=.9)=>{a.busy++;snd.fx('swoosh',{v:.32,gap:300});const y=root.rotation.y;await g.tw(root.rotation,{y:y+PI*2},d);root.rotation.y=y;a.busy--};
   a.shake=async(d=.8)=>{a.busy++;const y=p.bodyG.rotation.y;for(let i=0;i<7;i++)await g.tw(p.bodyG.rotation,{y:y+(i%2?-.32:.32)*(1-i/9)},d/8,'io');await g.tw(p.bodyG.rotation,{y},.1);a.busy--};
   a.eat=async()=>{const m=a.moodName;a.mood('ah');await g.wait(.25);snd.munch();a.mood('yum');chew=1.1;await g.wait(1.1);g.puff('heart',p.head,{n:3,spread:.5,size:.13,v:[0,1,.6]});a.mood(m==='sad'?'happy':m)};
-  a.sayTalk=s=>{talk=s};
+  /* 할 일을 손으로 가리키기(기다리는 동안 stage3d 의 cue 가 부름). 놀이가 팔을 쓰고 있으면 하지 않음 */
+  const rest=q=>Math.abs(q.rotation.x)<.18&&Math.abs(q.rotation.z-q.userData.rest)<.22;
+  a.canPoint=()=>!a.busy&&!a.dancing&&!a.asleep&&p.kind!=='doll'&&(a.moodName==='idle'||a.moodName==='happy')&&Math.abs(root.rotation.x)+Math.abs(root.rotation.z)<.3&&rest(p.armL)&&rest(p.armR);
+  a.point=async v=>{a.busy++;const q=root.worldToLocal(v.clone()),s=q.x<0?-1:1,m=s<0?p.armL:p.armR,z=s*clamp(Math.atan2(Math.abs(q.x),Math.max(.3,q.z)),.1,1.25),near=(x)=>Math.abs(m.rotation.x-x)<.25;
+    await g.tw(m.rotation,{x:-1.25,z},.28,'back');for(let i=0;i<3&&near(-1.25);i++){await g.tw(m.rotation,{x:-1.62},.17);await g.tw(m.rotation,{x:-1.25},.2)}await g.wait(.5);
+    if(near(-1.25))await g.tw(m.rotation,{x:0,z:m.userData.rest},.35);a.busy--};
+  (g.actors||(g.actors=[])).push(a);
   a.walk=async(to,sp=3.2,face)=>{a.busy++;let st=0;const t=new V3(...to),d=t.distanceTo(root.position),dur=Math.max(.3,d/sp),ang=Math.atan2(t.x-root.position.x,t.z-root.position.z);if(d>.15)await g.tw(root.rotation,{y:ang},.22);let on=true;
     const stop=g.every(()=>{const k=Math.sin(g.t*11);if((k>0)!==(st>0)){st=k>0?1:-1;snd.fx('step',{v:.2,gap:130})}p.legL&&(p.legL.rotation.x=k*.7,p.legR.rotation.x=-k*.7);p.armL.rotation.x=-k*.6;p.armR.rotation.x=k*.6;p.bodyG.position.y=by+Math.abs(Math.cos(g.t*11))*.16});
     await g.tw(root.position,{x:to[0],y:to[1],z:to[2]},dur,'lin');stop();if(p.legL)p.legL.rotation.x=p.legR.rotation.x=0;p.armL.rotation.x=p.armR.rotation.x=0;p.bodyG.position.y=by;root.userData.gy=to[1];await g.tw(root.rotation,{y:face||0},.25);a.busy--};
@@ -102,10 +108,12 @@ function actor(g,root,p){
     p.body.scale.x=(p.body.userData.bx||(p.body.userData.bx=p.body.scale.x))*(1+Math.sin(tt*2.1)*.016);
     blink-=dt;if(blink<0){blink=2.4+Math.random()*2.8;blinkT=.16}if(blinkT>0){blinkT-=dt;setEye(clamp(Math.abs(blinkT-.08)/.08,0,1)*.9+.1)}else setEye(1);
     /* looks at the finger, or at what the stage says */
-    let tx=Math.sin(tt*.5)*.08,ty=Math.sin(tt*.37)*.05;const q=a.look;
+    let tx=Math.sin(tt*.5)*.08,ty=Math.sin(tt*.37)*.05;const q=a.look||g.eyeOn;
     if(q){lv.copy(g.world(q));p.head.parent.worldToLocal(lv).sub(p.head.position);tx=clamp(Math.atan2(lv.x,Math.max(.4,lv.z)),-.7,.7);ty=clamp(-Math.atan2(lv.y,Math.hypot(lv.x,lv.z)),-.4,.45)}
     lx=lerp(lx,tx,Math.min(1,dt*5));ly=lerp(ly,ty,Math.min(1,dt*5));p.head.rotation.y=lx;p.head.rotation.x=ly+(chew>0?Math.sin(t*22)*.04:0);if(!a.busy)p.head.rotation.z=lerp(p.head.rotation.z,Math.sin(tt*.8)*.035,.1);
     if(chew>0){chew-=dt;p.head.scale.y=1+Math.sin(t*22)*.035;if(chew<=0)p.head.scale.y=1}
+    /* 토토는 안내하는 친구: 말이 나오는 동안 입이 움직임 */
+    if(p.kind==='bunny'&&p.mouth){const on=g.tk&&chew<=0&&(a.moodName==='idle'||a.moodName==='happy');if(on){talk=1;p.mouth.visible=true;p.smile.visible=false;const k=.3+.65*Math.abs(Math.sin(t*9.5)*Math.cos(t*3.1));p.mouth.scale.set(.82,k,1)}else if(talk){talk=0;a.mood(a.moodName)}}
     if(p.ears)p.ears.forEach((e,i)=>{const r=e.userData.r0==null?(e.userData.r0=e.rotation.z):e.userData.r0;const f=(tt+i*.7)%5.2;e.rotation.z=r+(f<.35?Math.sin(f/.35*PI)*.2*(i?-1:1):0)+(a.earDroop||0)*(i?-.9:.9)});
     if(p.tail)p.tail.rotation.z=Math.sin(tt*(a.moodName==='happy'?9:2.4))*(p.kind==='dog'?.5:.22);
     if(a.dancing){const b=t*PI*2*(a.bpm||100)/120;root.rotation.z=Math.sin(b)*.09;p.bodyG.position.y=by+Math.abs(Math.sin(b))*.18;p.armL.rotation.z=-1.6-Math.sin(b)*.7;p.armR.rotation.z=1.6-Math.sin(b)*.7}
