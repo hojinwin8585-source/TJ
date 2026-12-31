@@ -313,5 +313,13 @@ const NM={apple:['사과','apple'],orange:['오렌지','orange'],strawberry:['�
   bunny:['토끼','rabbit'],bear:['곰','bear'],cat:['고양이','cat'],dog:['강아지','dog'],duck:['오리','duck'],koala:['코알라','koala'],pig:['돼지','pig'],lion:['사자','lion'],tiger:['호랑이','tiger'],giraffe:['기린','giraffe'],zebra:['얼룩말','zebra'],monkey:['원숭이','monkey'],panda:['판다','panda'],fox:['여우','fox'],penguin:['펭귄','penguin'],polar:['북극곰','polar bear'],seal:['물범','seal'],reindeer:['순록','reindeer']};
 for(const k in THING){const f=THING[k];if(NM[k])THING[k]=(...a)=>{const o=f(...a);if(o&&o.userData)o.userData.nm=NM[k];return o}}
 const animalN=(g,k,o)=>{const a=animal(g,k,o);if(a&&a.root&&NM[k])a.root.userData.nm=NM[k];return a};
-M.C3={faceGeo,NM,garland,fab,rain,fabOK,fabName,tall,PAL,RAIN,GLIT,DUO,PATS,animal:animalN,doll,THING,cloud,tree,pine,flower,fireTruck,room,windowBox,shelf,jar,plant,plate,table,ground,hill,planks,tiles,stripes,face,wheel,leaf,pickNew,KIND,INK};
+/* 식탁 앞쪽 받침 선반: 고를 것이 식탁(윗면 1.5) 앞 허공에 놓이면 서랍처럼 저절로 나와 받쳐 주고, 다 고르면 들어감 */
+function ledge(g,c='#EBC597',w=8.6,x=0,z0=3.2){
+  const y=1.5,B=new TH.Box3(),v=new V3(),sh=S.group([x,0,0],g.scene),top=S.box(w,.16,1,clay('#fff',{map:planks(c,c),rough:.55}),[0,y-.07,0],{to:sh,round:.06}),lip=S.box(w-.1,.13,.1,clay('#FFFDF7',{rough:.5}),[0,y+.03,0],{to:sh,round:.05});
+  sh.visible=false;sh.userData.nm=['선반'];let d=0,want=0,t=9,keep=0,last=null;
+  g.upd.add(dt=>{t+=dt;keep-=dt;const s=g.step;
+    if(s&&s.pts&&(t>.2||s!==last)){t=0;last=s;let m=0;for(const o of s.pts()){if(!o||!o.isObject3D||o.parent!==g.scene||o.userData.actor||o.position.y>3.2||o.scale.x<.05)continue;v.copy(o.position);if(v.z<z0-1.2||Math.abs(v.x-x)>w/2+.5)continue;B.setFromObject(o);if(B.min.y<1.2||B.min.y>1.8||(B.min.z+B.max.z)/2<z0-.05||B.max.x-B.min.x>w)continue;m=Math.max(m,Math.min(B.max.z+.12,z0+2.3)-z0)}if(m){want=Math.max(m,keep>0?want:0);keep=.7}}
+    if(keep<=0)want=0;const k=Math.min(1,dt*9);d+=(want-d)*k;if(d<.03&&!want){sh.visible=false;return}sh.visible=true;const a=z0-.35,b=z0+d;top.scale.z=b-a;top.position.z=(a+b)/2;lip.position.z=b-.05});
+  return sh}
+M.C3={ledge,faceGeo,NM,garland,fab,rain,fabOK,fabName,tall,PAL,RAIN,GLIT,DUO,PATS,animal:animalN,doll,THING,cloud,tree,pine,flower,fireTruck,room,windowBox,shelf,jar,plant,plate,table,ground,hill,planks,tiles,stripes,face,wheel,leaf,pickNew,KIND,INK};
 })();

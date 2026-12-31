@@ -60,7 +60,7 @@ T.game('pizza3d',{name:'피자 가게',en:'Pizza shop',max:5,look:{sky:['#FBE6CC
     g.react(ov,()=>{g.squash(ov,.04);snd.giggle();g.puff('heart',[5.2,5.6,-1.8],{n:3,size:.16})});
     /* the counter */
     const tb=S.group([-.2,0,1.6],g.scene);S.box(9.6,.3,3.3,clay('#fff',{map:C.planks('#EBC597','#E5BC8B'),rough:.55}),[0,TOPY-.15,0],{to:tb,round:.12});S.box(9,1.3,2.7,clay('#C98A62'),[0,.62,0],{to:tb,round:.1});for(let i=0;i<4;i++)S.box(1.9,.86,.08,clay('#DDA47C'),[-3.3+i*2.2,.66,1.36],{to:tb,round:.08});
-    S.cyl(1.95,1.95,.1,clay('#D9A878',{rough:.6}),[0,TOPY+.05,0],{to:tb});g.board=tb;
+    S.cyl(1.95,1.95,.1,clay('#D9A878',{rough:.6}),[0,TOPY+.05,0],{to:tb});g.board=tb;C.ledge(g,'#EBC597',8.6,-.2);
     g.view([0,6,14.2],[.1,2.4,0],0);
   },
   async play(g,lv){

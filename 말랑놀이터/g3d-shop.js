@@ -7,7 +7,7 @@ const {S,SHAPE,clay,TH,V3,snd,lerp,clamp}=T,PI=Math.PI,rnd=(a,b)=>a+Math.random(
 const NAME={bear:['곰','Bear'],cat:['고양이','Kitty'],dog:['강아지','Puppy'],bunny:['토토','Toto']};
 const pickKind=(k,l)=>C.pickNew(k,l);
 const TOP=1.5;
-function counter(g,c='#EBC597',front='#C98A62',panel='#DDA47C',w=9.6){const tb=S.group([0,0,1.6],g.scene);S.box(w,.3,3.3,clay('#fff',{map:C.planks(c,c),rough:.55}),[0,TOP-.15,0],{to:tb,round:.12});S.box(w-.6,1.3,2.7,clay(front),[0,.62,0],{to:tb,round:.1});const n=Math.round(w/2.3);for(let i=0;i<n;i++)S.box(1.85,.86,.08,clay(panel),[(i-(n-1)/2)*2.15,.66,1.36],{to:tb,round:.08});return tb}
+function counter(g,c='#EBC597',front='#C98A62',panel='#DDA47C',w=9.6){const tb=S.group([0,0,1.6],g.scene);S.box(w,.3,3.3,clay('#fff',{map:C.planks(c,c),rough:.55}),[0,TOP-.15,0],{to:tb,round:.12});S.box(w-.6,1.3,2.7,clay(front),[0,.62,0],{to:tb,round:.1});const n=Math.round(w/2.3);for(let i=0;i<n;i++)S.box(1.85,.86,.08,clay(panel),[(i-(n-1)/2)*2.15,.66,1.36],{to:tb,round:.08});C.ledge(g,c,w-1);return tb}
 const guest=(g,k,at,s=1,o={})=>{const a=C.animal(g,k,Object.assign({at,s},o));a.root.userData.gy=at[1];a.K=k;return a};
 /* a thing in the hand comes to a mouth, three bites */
 async function bite(g,a,o){for(let i=0;i<3;i++){const s=o.scale.x;await a.eat();await g.tw(o.scale,{x:s*.72,y:s*.72,z:s*.72},.15,'in')}o.visible=false}
