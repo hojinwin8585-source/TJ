@@ -1,5 +1,5 @@
 /* 화면 검사: node tests/frame.js 놀이,놀이 [가로x세로] [단계,단계]
-   놀이를 끝까지 하면서 손놀림마다 만질 것과 친구들이 잘리는지(밖으로 나감), 서로 겹치는지, 다른 것에 가려지는지, 단추 밑에 들어가는지 봅니다.
+   놀이를 끝까지 하면서 손놀림마다 만질 것과 친구들이 잘리는지(밖으로 나감), 서로 겹치는지, 다른 것에 가려지는지, 식탁에 파묻히는지, 단추 밑에 들어가는지 봅니다.
    LOG=파일 을 붙이면 순서(말과 손놀림)를 적어 둡니다. */
 const {chromium}=require('playwright');const path=require('path'),fs=require('fs');
 const URL='file://'+path.resolve(__dirname,'..','index.html')+'?v=3d';
@@ -19,6 +19,9 @@ const AUD=()=>{const g=ML.T3.G;if(!g||!g.beat||!g.step||!g.step.pts)return null;
   for(const q of small)for(const r of ui){const f=inter(q.b,r)/area(q.b);if(f>.2)out.push('단추 밑 '+name(q.o)+' '+Math.round(f*100)+'%')}
   const ray=new H.Raycaster(),mine=(o,r)=>{for(;o;o=o.parent)if(o===r)return true;return false},all=TB.map(q=>q.o);
   for(const q of TB.slice(0,9)){if(q.o.isVector3)continue;const l=q.l.filter(([x,y])=>x>0&&y>0&&x<W&&y<Hh),st=Math.max(1,Math.floor(l.length/14));let n=0,h=0;const who={};for(let i=0;i<l.length;i+=st){ray.setFromCamera(new H.Vector2(l[i][0]/W*2-1,1-l[i][1]/Hh*2),g.cam);const x=ray.intersectObjects(g.scene.children,true).filter(k=>k.object.visible&&vis(k.object)&&!k.object.userData.ghost&&!(k.object.material&&k.object.material.transparent&&k.object.material.opacity<.6));const mi=x.findIndex(k=>mine(k.object,q.o));if(mi<0)continue;n++;if(mi>0&&x[mi].distance-x[0].distance>.12){h++;let r=x[0].object;while(r.parent&&r.parent!==g.scene)r=r.parent;const w=all.includes(r)?'다른 고를 것':name(r)||'물건';who[w]=(who[w]||0)+1}}if(n>4&&h/n>.4)out.push('가림 '+name(q.o)+' '+Math.round(h/n*100)+'% ('+Object.keys(who).join()+')')}
+  /* 식탁(윗면 높이 1.5)에 올려 둔 것이 식탁 속으로 파묻혀 잘려 보이는지: 바닥에 선 가구와 친구는 뺌 */
+  for(const o of g.scene.children){if(!vis(o)||o.userData.actor)continue;let n=0,k=0,low=9,lo=9,who='';o.traverse(m=>{if(!m.isMesh||!m.geometry||!vis(m)||m.userData.ghost)return;const q=m.geometry.attributes.position,st=Math.max(1,Math.floor(q.count/150));for(let i=0;i<q.count;i+=st){V.fromBufferAttribute(q,i).applyMatrix4(m.matrixWorld);lo=Math.min(lo,V.y);if(Math.abs(V.x)>4.6||V.z<.1||V.z>3.1)continue;n++;if(V.y<1.4){k++;if(V.y<low)low=V.y,who=m.geometry.type}}});
+    if(lo>.7&&n>20&&k>2&&low<1.36&&k/n<.95)out.push('파묻힘 '+(name(o)||who)+' '+Math.round(k/n*100)+'% 깊이 '+(1.5-low).toFixed(2))}
   /* 친구 얼굴(두 눈)이 물건에 가려지는지 */
   for(const o of ac){const es=o.userData.eyes;if(!es)continue;let hid=0,inn=0,who='';for(const e of es){e.getWorldPosition(V);const d=V.distanceTo(g.cam.position),q=V.clone().project(g.cam);if(Math.abs(q.x)>.98||Math.abs(q.y)>.98)continue;const f=new H.Vector3(0,0,1).transformDirection(e.parent.matrixWorld),t=V.clone().sub(g.cam.position).normalize();if(f.dot(t)>-.2)continue;inn++;ray.setFromCamera(new H.Vector2(q.x,q.y),g.cam);const x=ray.intersectObjects(g.scene.children,true).find(k=>vis(k.object)&&!k.object.userData.ghost&&!mine(k.object,o)&&!(k.object.material&&k.object.material.transparent&&k.object.material.opacity<.6));if(x&&x.distance<d-.15){hid++;let r=x.object;while(r.parent&&r.parent!==g.scene)r=r.parent;who=(all.includes(r)?'고를 것':r.userData.actor?'다른 친구':(r.userData.nm&&r.userData.nm[0])||'물건')}
       else for(const r of ui){const X=(q.x+1)/2*W,Y=(1-q.y)/2*Hh;if(X>r[0]&&X<r[2]&&Y>r[1]&&Y<r[3]){hid++;who='단추'}}}if(hid)out.push('얼굴 가림('+who+')')}
